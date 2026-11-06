@@ -1,0 +1,3 @@
+B_DEF_K0               2/3  car1 A FAIL[c1_distinct=16 [21,70]; steer_distinct=28 [33,96]; abs_steer_median=0.5 [7.0,23.0]] | car2 A PASS | car3 A PASS
+B_DEF_K1               2/3  car1 A FAIL[c1_distinct=19 [21,70]; steer_distinct=31 [33,96]; abs_steer_median=0.0 [7.0,23.0]] | car2 A PASS | car3 A PASS
+B_DEF_K26              0/3  car1 A NOT SCORED (207 of 220 calls) | car2 A NOT SCORED (207 of 220 calls) | car3 A FAIL[c0_distinct=36 [13,35]; abs_steer_median=25.0 [7.0,23.0]]

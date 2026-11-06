@@ -1,0 +1,7 @@
+D:/MashedWT/D4-FLIP-ST5-LEG2_data/arms/B_DEF_K0.step.csv
+  v1 start=0 n=220 flag=[0] regime0=1 k_own=99 launch=1280.5 ft_median_m0=2562.8 (n=99) ft_median=2409.5 (n=112) wmax=3527.0
+  v2 start=0 n=220 flag=[0] regime0=1 k_own=22 launch=1801.2 ft_median_m0=2066.9 (n=22) ft_median=2349.3 (n=183) wmax=3903.5
+  v3 start=0 n=220 flag=[0] regime0=1 k_own=0 launch=1793.9 ft_median_m0=2301.1 (n=38) ft_median=2669.1 (n=152) wmax=4544.5
+      v1 (e) FAIL: launch=1280.5 not in [1397.2,1454.2] (ref 1425.7, -10.2%)
+      v2 (e) FAIL: launch=1801.2 not in [2011.5,2093.6] (ref 2052.5, -12.2%)
+      v3 (e) FAIL: launch=1793.9 not in [2013.9,2096.1] (ref 2055.0, -12.7%)

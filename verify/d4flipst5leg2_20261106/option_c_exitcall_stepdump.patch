@@ -1,0 +1,17 @@
+diff --git a/mashedmod/src/mashed_re/D3d9Render/TrackRenderer.cpp b/mashedmod/src/mashed_re/D3d9Render/TrackRenderer.cpp
+index 587a2408e..566c94866 100644
+--- a/mashedmod/src/mashed_re/D3d9Render/TrackRenderer.cpp
++++ b/mashedmod/src/mashed_re/D3d9Render/TrackRenderer.cpp
+@@ -5313,6 +5313,12 @@ void TrackRenderer::St5Leg2(int units, float dt, float accel, bool exitCall) {
+         g_aiTrack = this;
+         AiBridgeSnapshot();
+         Ai::Ai_Standalone_Tick();
++        // [D4-FLIP-ST5-LEG2 (c), L-92 evidence] MEASUREMENT ONLY: the exit call's AI step (leg 1 already stored 6 at
++        // 0x004104e3, so c4 != 0 here) was the one AI call the step dump missed. The racing frame dumps right after the
++        // tick (UpdateRace's AiStepDump), so this does the same. The original's capture records this call, so the (b)/(e)
++        // window (first call with c4 != 0, ai_ctrl_window.py:3-4) starts here on both sides. St5Leg2 runs only with
++        // MASHED_ST5_LEG2 on, so the opt-out dump is unchanged. Writes nothing the game reads.
++        if (exitCall) AiStepDump();
+     }
+     // FUN_00424eb0 (0x00425a82): the race frame's pieces, the round-end-7 loop and the FUN_0046c7d0 loop for the AI slots.
+     if (s_roundEnd7 && phys) {
