@@ -423,7 +423,7 @@ private:
     // See re/analysis/D3_AUDIT_2026-09-14.md section 1.
     void  AiBridgeSnapshot();
     void  AiStepDump();
-    // [D4-DC-77b0-STATE5-LEG2] MASHED_ST5_LEG2 (default OFF): FUN_00425a40's body on a sub-state-5 call
+    // [D4-DC-77b0-STATE5-LEG2] MASHED_ST5_LEG2 (default ON since D4-FLIP-ST5-LEG2, MASHED_NO_ST5_LEG2=1 opts out): FUN_00425a40's body on a sub-state-5 call
     // (FUN_0040fc00 0x0040fc6c). verify/d4dc77b0st5leg2_20261101/PREREG_D4-DC-77b0-STATE5-LEG2.md.
     void  St5Leg2(int units, float dt, float accel, bool exitCall);
     // [U-9186 leg G1] MEASUREMENT ONLY, default-OFF (MASHED_U9186_GATES=<path>).

@@ -1878,8 +1878,12 @@ void VehicleStep(int v)
     // cars, verify/d4dc77b0st5hold_20261101). Without it the exe ran FUN_00416250 on those ticks and wrote
     // c4 0xff / 0x40 from call 1 (the ST5-HOLD knob arms). PREREG verify/d4dc77b0st5c4accel_20261102.
     {
+        // MASHED_ST5_LEG2 is default ON since D4-FLIP-ST5-LEG2 (L-91 (a)); MASHED_NO_ST5_LEG2=1 or MASHED_ST5_LEG2=0
+        // opts out (same parse as TrackRenderer.cpp St5Leg2Enabled).
         static const bool s_mode5 = (std::getenv("MASHED_MODE5_RESET") != nullptr) || [] {
-            const char* e = std::getenv("MASHED_ST5_LEG2"); return e && e[0] && e[0] != '0'; }();
+            const char* no = std::getenv("MASHED_NO_ST5_LEG2");
+            if (no && no[0] && no[0] != '0') return false;
+            const char* e = std::getenv("MASHED_ST5_LEG2"); return !(e && e[0] == '0'); }();
         if (s_mode5) {
             const int subMode = s_host.game_sub_mode();          // FUN_0040e350 @0x0041858e
             if (subMode == 5) {                                  // 0x00418593

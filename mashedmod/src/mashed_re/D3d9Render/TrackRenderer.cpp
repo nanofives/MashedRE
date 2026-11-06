@@ -5218,7 +5218,8 @@ extern "C" void __cdecl RaceComputeDistancesTick(int site);
 extern "C" void __cdecl RaceRefDistTraceFrame();
 extern "C" void __cdecl RaceRefDistTraceAiEntry();
 
-// [D4-DC-77b0-STATE5-LEG2] MASHED_ST5_LEG2 (default OFF). FUN_004111c0 case 5 = FUN_004103a0 (leg 1, SubStateHeldCountdown5_C)
+// [D4-DC-77b0-STATE5-LEG2] MASHED_ST5_LEG2, default ON since D4-FLIP-ST5-LEG2 (L-91 (a), Mariano 2026-11-06,
+// verify/d4flipst5leg2_20261106); MASHED_NO_ST5_LEG2=1 or MASHED_ST5_LEG2=0 opts out. FUN_004111c0 case 5 = FUN_004103a0 (leg 1, SubStateHeldCountdown5_C)
 // then FUN_0040fc00, whose FUN_00425a40 call at 0x0040fc6c is taken on every case-5 call of the canonical scenario (112/112,
 // TRAINING and Egypt: verify/d4dc77b0st5orig_20261101). FUN_00425a40 (0x00425a40):
 //   FUN_00423b00(); if (DAT_007f1a50 == 1) { if (DAT_007f1a54 != 4 || (DAT_007f1a74 == 0 && DAT_007f1a70 == 0)) return 0;
@@ -5227,7 +5228,12 @@ extern "C" void __cdecl RaceRefDistTraceAiEntry();
 // Each callee maps to the exe piece the race frame uses for it (UpdateCar below). FUN_004252c0 has no exe port (not run).
 // PREREG: verify/d4dc77b0st5leg2_20261101/PREREG_D4-DC-77b0-STATE5-LEG2.md.
 static bool St5Leg2Enabled() {
-    static const bool s_on = [] { const char* e = std::getenv("MASHED_ST5_LEG2"); return e && e[0] && e[0] != '0'; }();
+    static const bool s_on = [] {   // same parse as Ai/AiStandalone.cpp's FUN_00418860 mode-5 branch
+        const char* no = std::getenv("MASHED_NO_ST5_LEG2");
+        if (no && no[0] && no[0] != '0') return false;
+        const char* e = std::getenv("MASHED_ST5_LEG2");
+        return !(e && e[0] == '0');
+    }();
     return s_on;
 }
 // [D4-DC-77b0-ST5-RING] The FUN_00534870 ring draws of the original's audio pass that runs before the state-2 roll.
@@ -5245,8 +5251,8 @@ static bool St5Leg2Enabled() {
 // The exe's engine voice (Audio/AudioWire.cpp) keeps its private RNG, and the rpm state machine is not ported, so
 // only this first pass is reproduced: values discarded, run once at the exe's state-2 entry before
 // SubStateRollCountdown414180. The original's later audio passes (4 to 8 draws per frame in sub-state 3) are not.
-// On with MASHED_ST5_LEG2 (the knob whose mode-5 branch reads the rolled cd); MASHED_NO_RING_AUDIO_PASS=1 opts out
-// (A/B), MASHED_RING_AUDIO_PASS=1 turns it on without MASHED_ST5_LEG2.
+// On with MASHED_ST5_LEG2 (the knob whose mode-5 branch reads the rolled cd; default ON since D4-FLIP-ST5-LEG2, so this
+// pass is too); MASHED_NO_RING_AUDIO_PASS=1 opts out (A/B), MASHED_RING_AUDIO_PASS=1 turns it on without MASHED_ST5_LEG2.
 static bool RingAudioPassEnabled() {
     static const bool s_on = [] {
         auto on = [](const char* n) { const char* e = std::getenv(n); return e && e[0] && e[0] != '0'; };
