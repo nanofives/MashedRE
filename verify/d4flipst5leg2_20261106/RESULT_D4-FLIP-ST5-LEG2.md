@@ -1,6 +1,7 @@
-# RESULT D4-FLIP-ST5-LEG2 (2026-11-06) — DRAFT, paused for the LIVING-PC reboot
+# RESULT D4-FLIP-ST5-LEG2 (2026-11-06)
 
-**Status: DRAFT. Row at `decision` (L-92 open with Mariano). Owed: 13 tracks, option (c) measurement.**
+**Status: measured, row at `decision` (L-92 open with Mariano). Flip: G-CTRL / B / D2 3/3 / 13 tracks GREEN, (b) RED and (e) RED.
+With option (c) (dump only): (e) PASS 3/3, (b) still RED (car1 K0/K1, K26 0/3). Not enqueued, merge_train.json not edited.**
 
 Decided flip L-91 (a) (Mariano 2026-11-06): `MASHED_ST5_LEG2` default ON, opt-out `MASHED_NO_ST5_LEG2=1`
 (`MASHED_ST5_LEG2=0` is an explicit off too). Evidence of the knob itself: `verify/d4dc77b0st5ring_20261106/RESULT_D4-DC-77b0-ST5-RING.md`.
@@ -76,21 +77,93 @@ Facts (offline, no new original runs):
 L-92 options (conductor's filing): (a) merge the flip, rebase `e_launch`, record (b) as a known move. (b) hold the flip.
 (c) (added by the conductor 2026-11-06): add `AiStepDump()` to St5Leg2's exit call, measurement only. St5Leg2 runs only
 with the knob on, so the opt-out dump is unchanged. Then re-measure (b), (e), G-CTRL and B.
-Patch: `option_c_exitcall_stepdump.patch` (not applied on the branch, not built, not measured).
+Patch: `option_c_exitcall_stepdump.patch`, applied as commit `aac8e1545` and measured below.
 
-## Owed after the reboot
+## Option (c), measured 2026-11-06 after the reboot
 
-1. 13 tracks on exe a7905657 (merge_train.json `run13` recipe, root `D:/MashedWT/D4-FLIP-ST5-LEG2_root13`, out
-   `D:/MashedWT/D4-FLIP-ST5-LEG2_data/tracks`, solo), then score against `verify/run13p3_20261029/tracks_score_sub_p3.txt`.
-   If the table moves, write a new reference here with every moved row and its cause.
-2. Option (c): `git apply option_c_exitcall_stepdump.patch`, build (`MASHED_NO_DEPLOY=1`), commit separately, then run
-   H_DEF, B_DEF_K0/K1/K26, H_NST5L2, B_NST5L2_K0/K1/K26 and (b)/(e) on both. Report three hash sets: flip without (c)
-   (above), flip with (c), opt-out with (c).
-3. Finish this RESULT, commit, message the conductor (cmw4cxp880bsdo21cyoqk2t6z). Do not enqueue, do not edit merge_train.json.
+Commit `aac8e1545` (patch above, separate commit). Exe `ff540119ca43d92a...` (`MASHED_NO_DEPLOY=1`), frozen copy
+`D:/MashedWT/D4-FLIP-ST5-LEG2_data/exe_c`, arms in `.../arms_c` (`RUNLOG_c_20261106.txt`, `SHA256_raw_c_20261106.txt`).
+Every arm exit=0, self_exited.
+
+### The three hash sets (sha8)
+
+| set | G-CTRL step / gates / ptrace | B K0 / K1 / K26 |
+|---|---|---|
+| flip without (c) (exe a7905657) | a6ec3b06 / 09882e44 / 85b28ac8 | ebc6afd1 / 3acd6e97 / a0903356 |
+| flip with (c) (exe ff540119) | **fe16f189** / 09882e44 / 85b28ac8 | **454264d0 / ec76458a / 9eece8f9** |
+| opt-out with (c) (exe ff540119, `MASHED_NO_ST5_LEG2=1`) | 8284be46 / 67931834 / 31fe043e | 1d5bf4f9 x3 |
+
+- The opt-out is byte-identical to the opt-out without (c) and to today's refs: (c) does not reach it.
+- With the flip, (c) moves only the step dumps. G-CTRL gates.csv and ptrace.log are unchanged (09882e44 / 85b28ac8), so
+  the extra dump writes nothing the game reads. H_DEF.step.csv has 14233 lines against 14230: 3 more rows, the exit
+  call of cars 1-3. Each B step.csv has 3 more lines (967 / 967 / 739 against 964 / 964 / 736).
+
+### (e) with (c): PASS 3/3 on the flip (`SCORE_e_flip_c_20261106.txt`, `SCORE_e_optout_c_20261106.txt`)
+
+| | launch v1 / v2 / v3 | verdict |
+|---|---|---|
+| flip with (c) | 1425.7 / 2052.5 / 2037.0 | v1 PASS, v2 PASS, v3 PASS |
+| opt-out with (c) | 1425.7 / 2052.5 / 2055.0 | PASS x3 |
+
+Cars 1 and 2 now equal the original's reference exactly. Car 3 is 2037.0 against 2055.0 (-0.9%, inside the 2% band).
+
+### (b) with (c): still RED on the flip (`SCORE_vsum_b_flip_c_20261106.txt`)
+
+| | K0 | K1 | K26 |
+|---|---|---|---|
+| flip with (c) | 2/3, car1 A FAIL (c1_distinct 15 [21,70], steer_distinct 27 [33,96], abs_steer_median 0.0 [7,23]) | 2/3, car1 A FAIL (18 / 30 / 0.0) | 0/3, car1 and car2 NOT SCORED (208 of 220 calls), car3 A FAIL (c0_distinct 36 [13,35], abs_steer_median 24.5 [7,23]) |
+| opt-out with (c) | 3/3 | 3/3 | 3/3 |
+
+So (c) removes the (e) miss (fact 3 above) but not the (b) FAIL. The (b) FAIL is a behaviour difference, not dump alignment:
+
+Per-call controls inside the window, flip-with-(c) B_DEF_K0 against opt-out B_NST5L2_K0 (`car_diverge.py`, plus the
+column scan below):
+
+| car | c0 | c1 | c4 | ai_mode |
+|---|---|---|---|---|
+| 1 | identical for 220 calls | first diff idx 180 (0 vs 255) | idx 180 (0 vs 255) | idx 180 (7 vs 0) |
+| 2 | idx 203 | idx 160 (190 vs 106) | idx 191 | idx 160 (3 vs 0) |
+| 3 | idx 1 (0 vs 4) | idx 1 (22 vs 0) | idx 0 (64 vs 255) | idx 0 (7 vs 0) |
+
+`ai_mode == 7` count inside the window, against the original's 7 B captures (`verify/d3_bscore_20261009/o_breg_r{1,2,3,4,5,7,8}`):
+
+| source | car1 mode-7 calls (first idx) | car2 | car3 |
+|---|---|---|---|
+| original r1, r3, r4, r5, r7, r8 | 80 (100) | 0 | 0 |
+| original r2 | 49 (100) | 0 | 0 |
+| opt-out with (c) | 80 (100) | 0 | 0 |
+| flip with (c) | **90 (100)** | 0 | **2 (0)** |
+
+- Car 1: in the original (o_breg_r1, frames 1056-1058) and in the opt-out, mode 7 ends at idx 179 and c4 goes to 255 at
+  idx 180. On the flip mode 7 holds through idx 189 and c4 goes to 255 at idx 190. Those 10 extra calls at c1 = 0 are
+  what drives car1's c1_distinct / steer_distinct / abs_steer_median below the envelope.
+- Car 3: the original and the opt-out start the window at ai_mode 0, c4 = 255. The flip starts at ai_mode 7, c4 = 64
+  for idx 0-1. That is car3's K26 c0 / steer move.
+- Every port row also differs at idx 0 in own_z by about 9.2e-5 (car1 -0.901938975 vs -0.902031064). That is the
+  sub-state-5 physics step the flip runs. Whether the original's own_z at that call equals the flip's or the
+  opt-out's is not measured here.
+- [UNCERTAIN] Which write holds `ai_mode` 7 ten calls longer for car 1 and sets it at the window start for car 3 on the
+  flip. Memory `mode7-gated-by-held-word-not-refdist`: mode 7 is gated by the held word. Missing: a per-call dump of the
+  held word, flip against opt-out, over car1 idx 170-190 and car3's sub-state-5 calls.
+
+## 13 tracks on the flip (exe a7905657): identical to the reference
+
+`verify/rsky_20261016/run13.py run` on a frozen copy of exe a7905657 (`D:/MashedWT/D4-FLIP-ST5-LEG2_data/exe_flip`),
+root `D:/MashedWT/D4-FLIP-ST5-LEG2_root13`, out `D:/MashedWT/D4-FLIP-ST5-LEG2_data/tracks`, solo (test slot outside,
+mashed_lock `--solo` inside). 13 of 13 tracks OK after 1 attempt. Scored with `--cite verify/rres_20261016/cites_rres.json`
+(merge_train.json `run13_cites`): `tracks_score_flip_20261106.txt` sha256 **2431afb1**da35f95d..., byte-identical to
+`verify/run13p3_20261029/tracks_score_sub_p3.txt` (39 of 39 CITED, 0 RED, INSTRUMENT GATES: PASS). The reference does
+not move. The 13 tracks were not re-run on the (c) exe: (c) leaves gates.csv and ptrace.log unchanged (above).
 
 ## Refs for merge_train.json (pending L-92)
 
-- gctrl: a6ec3b06 / 09882e44 / 85b28ac8 (without (c)).
-- b: ebc6afd1 / 3acd6e97 / a0903356 (without (c)).
-- e_launch: depends on L-92. Without (c) the flip's values are 1280.5 / 1801.2 / 1793.9.
-- run13_reference: owed.
+| key | flip without (c) | flip with (c) |
+|---|---|---|
+| gctrl | a6ec3b06 / 09882e44 / 85b28ac8 | fe16f189 / 09882e44 / 85b28ac8 |
+| b | ebc6afd1 / 3acd6e97 / a0903356 | 454264d0 / ec76458a / 9eece8f9 |
+| e_launch | 1280.5 / 1801.2 / 1793.9 (FAIL against the original's reference) | 1425.7 / 2052.5 / 2037.0 (PASS, reference unchanged) |
+| (b) | K0 2/3, K1 2/3, K26 0/3 | K0 2/3, K1 2/3, K26 0/3 |
+| d2 | 3/3 in band | not re-run ((c) is dump only) |
+| run13_reference | 2431afb1 (unchanged) | not re-run |
+
+Opt-out refs (both exes): 8284be46 / 67931834 / 31fe043e, B 1d5bf4f9 x3, (b) 9/9, (e) 1425.7 / 2052.5 / 2055.0.
