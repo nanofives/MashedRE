@@ -62,20 +62,8 @@ using mashed_re::Vehicle::kOff_Secondary;
 //     the 0xd04 stride, so it is not a field of this record.
 // ─────────────────────────────────────────────────────────────────────────────
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 0x0046c7b0  VehicleSlotGetter
-// Ghidra decomp:
-//   if (0xf < param_1) return 0xffffffff;
-//   return (&DAT_008815a4)[param_1 * 0x341];
-// ─────────────────────────────────────────────────────────────────────────────
-extern "C" __declspec(dllexport) std::uint32_t __cdecl VehicleSlotGetter(std::uint32_t vehicleIdx) {
-    if (vehicleIdx > 0xfu) return 0xffffffffu;
-    // [H1a] record-base rebind; .asi resolves to the original absolute.
-    const char* rec = VehRecord(vehicleIdx);
-    if (!rec) return 0u;                    // standalone pre-race: no array yet
-    return *reinterpret_cast<const std::uint32_t*>(rec + kOff_Alive);
-}
-RH_ScopedInstall(VehicleSlotGetter, 0x0046c7b0);  // re-enabled 2026-05-24 c3-vehicle
+// MATCH-S11-FU-VEHBASE: the body of 0x0046c7b0 (VehicleSlotGetter) moved to Match/MatchS11_0046c7b0.cpp,
+// which compiles the byte-matched source re/match/s11/0046c7b0.c.
 
 // MATCH-S11: the body of 0x0046c770 (VehicleDestructionStateGetter) moved to Match/MatchS11_0046c770.cpp,
 // which compiles the byte-matched source re/match/s11/0046c770.c.
@@ -83,22 +71,8 @@ RH_ScopedInstall(VehicleSlotGetter, 0x0046c7b0);  // re-enabled 2026-05-24 c3-ve
 // MATCH-S11: the body of 0x0046c6d0 (VehicleEntitySlotRead) moved to Match/MatchS11_0046c6d0.cpp,
 // which compiles the byte-matched source re/match/s11/0046c6d0.c.
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 0x0046dbe0  VehicleRacePositionGet
-// Ghidra decomp:
-//   return (&DAT_008815a8)[param_1 * 0x341];
-// No bounds guard.  Race position: 0=1st, 1=2nd, 2=3rd, 3=4th.
-// Disassembly 0x0046dbe0..0x0046dbf0: mov eax,[esp+4]; imul eax,eax,0xd04; mov eax,[eax+0x8815a8]; ret.
-// [dcleaf 2026-10-22] The ONE body for 0x0046dbe0 in both targets. Record base through VehRecord (the
-// standalone's g_vehicleArrayBase, the .asi's absolute 0x008815a0), so the exe reads its own record
-// (+0x08) instead of image pad. Its one exe consumer is Vehicle/ForceIntegratorLeaves.cpp:RubberBandGrip
-// (0x00442d28 / 0x00442d35), whose former private copy CarContactCount read g_vehicleArrayBase + 8 +
-// car*0xd04, the same word. No null guard, as the original (a null base faults in both forms).
-// ─────────────────────────────────────────────────────────────────────────────
-extern "C" __declspec(dllexport) std::uint32_t __cdecl VehicleRacePositionGet(int param_1) {
-    return *reinterpret_cast<const std::uint32_t*>(VehRecord(static_cast<std::uint32_t>(param_1)) + 0x08);
-}
-RH_ScopedInstall(VehicleRacePositionGet, 0x0046dbe0);  // re-enabled 2026-05-24 c3-vehicle
+// MATCH-S11-FU-VEHBASE: the body of 0x0046dbe0 (VehicleRacePositionGet) moved to Match/MatchS11_0046dbe0.cpp,
+// which compiles the byte-matched source re/match/s11/0046dbe0.c.
 
 // MATCH-S11: the body of 0x00468b40 (VehicleContactHistoryLookup) moved to Match/MatchS11_00468b40.cpp,
 // which compiles the byte-matched source re/match/s11/00468b40.c.
@@ -106,26 +80,8 @@ RH_ScopedInstall(VehicleRacePositionGet, 0x0046dbe0);  // re-enabled 2026-05-24 
 // MATCH-S11: the body of 0x0046d700 (VehicleVec3At9C8Get) moved to Match/MatchS11_0046d700.cpp,
 // which compiles the byte-matched source re/match/s11/0046d700.c.
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 0x0046cbb0  VehicleCarStateRead
-// Ghidra decomp:
-//   if (0xf < param_1) return 0;
-//   *param_2 = (&DAT_00881f90)[param_1 * 0x341];
-//   *param_3 = *(undefined4*)(&DAT_00881f94 + param_1 * 0xd04);
-//   return 1;
-// param_1 = car index 0..15; param_2 = out: state field (0=alive, 2=slide per callers);
-// param_3 = out: secondary field (U-1856: purpose unconfirmed)
-// ─────────────────────────────────────────────────────────────────────────────
-extern "C" __declspec(dllexport) int __cdecl VehicleCarStateRead(std::uint32_t carIdx, std::uint32_t* outState, std::uint32_t* outSecondary) {
-    if (carIdx > 0xfu) return 0;
-    // [H1a] record-base rebind; .asi resolves to the original absolutes.
-    const char* rec = VehRecord(carIdx);
-    if (!rec) { *outState = 0u; *outSecondary = 0u; return 1; }  // pre-race
-    *outState     = *reinterpret_cast<const std::uint32_t*>(rec + kOff_State);
-    *outSecondary = *reinterpret_cast<const std::uint32_t*>(rec + kOff_Secondary);
-    return 1;
-}
-RH_ScopedInstall(VehicleCarStateRead, 0x0046cbb0);  // re-enabled 2026-05-24 phase-a2 GREEN (9/9 2 distinct)
+// MATCH-S11-FU-VEHBASE: the body of 0x0046cbb0 (VehicleCarStateRead) moved to Match/MatchS11_0046cbb0.cpp,
+// which compiles the byte-matched source re/match/s11/0046cbb0.c.
 
 
 // ─────────────────────────────────────────────────────────────────────────────

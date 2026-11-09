@@ -39,23 +39,5 @@
 // ptr_ok/ptr_x/ptr_z columns of TrackRenderer::U9186GateDump, which call this
 // body and compare the x/z it yields against VehiclePhysics_RecordF32.
 // PREREG: verify/d3_u9186_20261008/PREREG_H1.md section 1 (H1b).
-#include "../Core/HookSystem.h"
-#include "VehicleRecordBase.h"
-
-#include <cstdint>
-
-extern "C" __declspec(dllexport) std::uint32_t __cdecl PtrCompute881ec8(std::uint32_t* out,
-                                                                        std::uint32_t idx) {
-    if (idx > 0xfu) return 0;                                   // CMP 0x10 / JC
-    const char* rec = mashed_re::Vehicle::VehRecord(idx);       // IMUL EAX,0xd04
-    if (!rec) return 0;                 // standalone pre-race: array not allocated
-    const std::uint32_t t = *reinterpret_cast<const std::uint32_t*>(
-                                rec + mashed_re::Vehicle::kOff_WheelSetSel);
-    *out = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
-               rec + mashed_re::Vehicle::kOff_WheelMatrices
-                   + static_cast<std::size_t>(t) * 0x40u));     // SHL 6 ; LEA
-    return 1;
-}
-// No-op in the exe build; installs the hook in the .asi, as the deleted
-// PromoLoop_round58.cpp copy did.
-RH_ScopedInstall(PtrCompute881ec8, 0x0046d4a0);
+// MATCH-S11-FU-VEHBASE (2026-11-09): the body of 0x0046d4a0 (PtrCompute881ec8) moved to Match/MatchS11_0046d4a0.cpp,
+// which compiles the byte-matched source re/match/s11/0046d4a0.c. This TU now holds no body.
