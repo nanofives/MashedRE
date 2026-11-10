@@ -142,7 +142,7 @@ Machine rules:
   priolinger lock with a live pid. The first build waited about 20 min behind merge-train `20261110_172333`.
 - Every launch was `test-slot bash -c 'py -3.12 <orch-wt>/re/orchestrator/mashed_lock.py run --label HUDINIT-A[-gates] -- ...'`.
 - Roots: `D:/MashedWT/HUDINIT-A_root` (boots, captures) and `_rootA` (gates), `original` = junction to
-  `D:/MashedWT/PORT-TOP-04J_rootK/original`. `A4_OUT` = `D:/MashedWT/HUDINIT-A_data/arms`, created beforehand.
+  `D:/MashedWT/PORT-TOP-04J_rootK/original`. `A4_OUT` = `D:/MashedWT/HUDINIT-A_data2/arms`, created beforehand.
 
 | check | result |
 |---|---|
