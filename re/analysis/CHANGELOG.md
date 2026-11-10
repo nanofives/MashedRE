@@ -112,6 +112,7 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-11-10  0x00552b50  FUN_00552b50  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s24/00552b50.c; evidence: verify/portorigtop_20261109/RESULT_HUDINIT-A.md
 2026-11-10  0x004b3fc0  FUN_004b3fc0  C4->C4  refiled third-party-library[msvc-crt-main] -> render (L-116), status waived-platform-crt -> mapped (out of the L-67 band waiver; game RpClump walker, calls 0x004e66d0 with callback 0x004b3f20); c4=match re/match/s29/004b3fc0.c byte-identical + relocheck OK; also repaired line 13 of this header, which the POWERUPINIT-B insert had split; evidence: verify/portorigtop_20261109/RESULT_POWERUPINIT-B.md
 2026-11-10  0x00452f70  FUN_00452f70  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s29/00452f70.c; evidence: verify/portorigtop_20261109/RESULT_POWERUPINIT-B.md
 2026-11-10  0x00454e40  FUN_00454e40  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s29/00454e40.c; evidence: verify/portorigtop_20261109/RESULT_POWERUPINIT-B.md
