@@ -39,13 +39,18 @@ FIXED = {  # rva -> (name or None, kind, symbol, note, level, caller)
     0x00556d20: ('FontSys_InitBuffers', 'matched', 'Orig_00556d20', T + 'Match/PortTop_00556d20.cpp = re/match/rwl05/00556d20.c '
                  '(BYTE-IDENTICAL 73 B): RwGlobals +0x108 0x2400 bytes -> DAT_00912a04, freelist 0x007dc7e8 (0x78-byte '
                  'entries) -> DAT_00912a00' + EV, 4, OPEN),
-    0x00555360: (None, 'port', 'PortTop_Port_00555360', T + 'Match/PortTop_00555360.cpp: port body written from '
-                 're/match/s24/00555360.c (94.4%, residual = the three failed-check returns, not the L-115 class, so the source '
-                 'does not run): freelists 0x007dc7a0 -> DAT_00912a08, 0x007dc7c4 -> DAT_00912a14, path buffer DAT_00912a0c '
-                 '"fonts\\\\", index table 0x00912700, DAT_00912a1c = DAT_00912a20 = RwTexDictionaryCreate() (librw), '
-                 'DAT_00913100 = the 0x00555910 stand-in' + EV, 4, OPEN),
     0x005571e0: ('FontSys_InitFontPool', 'matched', 'Orig_005571e0', T + 'Match/PortTop_005571e0.cpp = re/match/s24/005571e0.c '
                  '(BYTE-IDENTICAL 49 B): freelist 0x007dc81c -> DAT_00912a2c' + EV, 4, OPEN),
+    0x00555360: (None, 'stand-in', 'PortTop_StandInHIA_00555360', T + 'Match/PortTop_StandInsHIA.cpp (logs, returns 0). '
+                 're/match/s24/00555360.c is 94.4%: residual = the three failed-check return blocks (own jne / ret vs one '
+                 'shared xor eax, eax / ret) and one 16-bit store order in the index loop. Outside L-115 (SIB order only), so '
+                 'the stand-in runs until L0 rules on the proof in the RESULT. Not written: 0x00912a08 / 0a0c / 0a10 / 0a14 / '
+                 '0a18 / 0a1c / 0a20, 0x0091325c / 0x00913260 / 0x00913100, the 0x00912700 table' + EV, 4, OPEN),
+    0x005c4ad0: (None, 'stand-in', 'PortTop_StandInHIA_005c4ad0', T + 'Match/PortTop_StandInsHIA.cpp (logs, returns 0). '
+                 're/match/s28/005c4ad0.c is 96.7% (ops 100%): residual = the operand order of one imul (0x005c4b57 / '
+                 '0x005c4b62 load +0x8, multiply by +0xc; the source loads +0xc first). Outside L-115, so the stand-in runs '
+                 'until L0 rules on the proof in the RESULT. 0x00553f40 then returns 0 and leaves its node unchanged' + EV,
+                 6, 0x00553f40),
     0x00552c10: ('FontSys_InitRenderState', 'matched', 'Orig_00552c10', T + 'Match/PortTop_00552c10.cpp = '
                  're/match/s24/00552c10.c (BYTE-IDENTICAL 254 B): matrix stack 0x00912a84 ([0] = RwMatrixCreate), 0x00912a44, '
                  '0x00912500. ORIGTOP-ONLY CROSS-TARGET vs .asi-only HUD/FontCtx.cpp' + EV, 4, OPEN),
@@ -59,11 +64,9 @@ FIXED = {  # rva -> (name or None, kind, symbol, note, level, caller)
                  're/match/s24/00552750.c (BYTE-IDENTICAL 238 B). ORIGTOP-ONLY CROSS-TARGET vs .asi-only HUD/TextCluster.cpp'
                  + EV, 5, 0x00552c10),
     0x00553f40: ('FontGlyph_UploadData', 'matched', 'Orig_00553f40', T + 'Match/PortTop_00553f40.cpp = '
-                 're/match/rwl04/00553f40.c (BYTE-IDENTICAL 205 B): one 0x005c4ad0 list for the 0x005540d0 node' + EV,
+                 're/match/rwl04/00553f40.c (BYTE-IDENTICAL 205 B). Its list create 0x005c4ad0 is a stand-in, so it returns 0 for '
+                 'the 0x005540d0 node' + EV,
                  5, 0x005540d0),
-    0x005c4ad0: (None, 'port', 'PortTop_Port_005c4ad0', T + 'Match/PortTop_005c4ad0.cpp: port body written from '
-                 're/match/s28/005c4ad0.c (96.7%, ops 100%, residual = register allocation, not the L-115 class, so the source '
-                 'does not run): RwGlobals +0x108 header {list, 0, 0x14, count} and list' + EV, 6, 0x00553f40),
     0x005c4c60: (None, 'stand-in', 'PortTop_StandInHIA_005c4c60', T + 'Match/PortTop_StandInsHIA.cpp (logs, returns 0): '
                  're/match/s28/005c4c60.c is 93.0%; 0x00553f40 calls it only for a node with a non-zero count, and the only '
                  'node on this path has 0' + EV, 6, 0x00553f40),
@@ -72,24 +75,16 @@ FIXED = {  # rva -> (name or None, kind, symbol, note, level, caller)
                  6, 0x00553f40),
     0x004cc9e0: ('thunk_FUN_004cc820', 'matched', 'Orig_004cc9e0', T + 'Match/PortTop_004cc9e0.cpp = '
                  're/match/rwl01/004cc9e0.c (BYTE-IDENTICAL 5 B): jmp 0x004cc820' + EV, 5, 0x00557250),
-    0x004cc820: ('RwFreeListCreate', 'port', 'PortTop_RwFreeListCreate_004cc820', T + 'Match/PortTop_004cc820.cpp: port '
-                 'body onto the exe freelist (RwGlobals +0x118 / +0x11c, one allocation per entry): header +0x0 rounded '
+    0x004cc820: ('RwFreeListCreate', 'bound', 'PortTop_RwFreeListCreate_004cc820', T + 'Match/PortTop_004cc820.cpp: binding '
+                 '(L0 ruling 2026-11-10: a binding, like a librw one, not a hand transcription) onto the exe freelist (RwGlobals +0x118 / +0x11c, one allocation per entry): header +0x0 rounded '
                  'entry size, +0x4, +0x8, +0xc alignment, +0x10 empty block list, +0x18 2 / 3. re/match/rwl01/004cc820.c is '
                  '74.5% and does not run. Deviations, no reader on this path: no block preallocation, no link into '
                  'DAT_007d45cc (BSS in the exe)' + EV, 6, 0x004cc9e0),
-    0x004c5890: ('RwTexDictionaryCreate', 'bound', 'MashedRw_TexDictionaryCreate_004c5890', T + 'LibRw/RwApiBind.cpp: '
-                 'RwTexDictionaryCreate -> rw::TexDictionary::create. librw owns the exe\'s dictionaries (lead decision for '
-                 'HUDINIT-A); no RW 3.x-layout dictionary' + EV, 5, 0x00555360),
-    0x00555910: (None, 'stand-in', 'PortTop_StandInHIA_00555910', T + 'Match/PortTop_StandInsHIA.cpp (logs, returns 0): the '
-                 'font-file reader 0x00555360 stores at 0x00913100. re/match/s24/00555910.c is 100%, its callees are the '
-                 'font-read chain (HUDINIT-C). Not called on this path' + EV, 5, 0x00555360),
 }
 
 APPEND = {  # rva -> text appended to the existing note
     0x004c57a0: ' ' + T + 'also called by the matched 0x00552c10 (Rt2d open, matrix stack [0])' + EV,
     0x005c4d30: ' ' + T + 'also named by the matched 0x00553f40, on a branch that cannot run there' + EV,
-    0x004d7ff0: ' ' + T + 'also called by the 0x005c4ad0 port body on a failed malloc' + EV,
-    0x004d8480: ' ' + T + 'also called by the 0x005c4ad0 port body on a failed malloc' + EV,
 }
 
 

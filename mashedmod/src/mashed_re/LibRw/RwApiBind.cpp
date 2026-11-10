@@ -217,8 +217,9 @@ int MashedRw_TexDictionaryDestroy_004c5930(int dict) {
 // dictionary plugin constructors (0x004d8000 on the registry 0x00618150). librw: rw::TexDictionary::create does the same
 // (texture.cpp: object init, empty texture list, plugin constructors). librw owns the exe's textures and dictionaries
 // end to end (RwTextureRead 0x004c5cb0, RwTexDictionaryDestroy 0x004c5930 and RwTexDictionarySetCurrent 0x004c5c80 are
-// bound above), so no second, RW 3.x-layout dictionary is made. Caller: the matched 0x00555360 (Rt2d open, writes
-// DAT_00912a1c / DAT_00912a20). The dictionary 0x00912a20 holds is destroyed by the matched 0x00427620 (AppDestroy).
+// bound above), so no second, RW 3.x-layout dictionary is made. Caller: 0x00555360 (Rt2d open, writes DAT_00912a1c /
+// DAT_00912a20), which is a logging stand-in on the knob path until L0 rules on its L-115 proof (RESULT_HUDINIT-A.md), so
+// this binding is not reached yet. The dictionary 0x00912a20 holds is destroyed by the matched 0x00427620 (AppDestroy).
 int MashedRw_TexDictionaryCreate_004c5890(void) {
     rw::TexDictionary* const d = rw::TexDictionary::create();
     BindLog("RwTexDictionaryCreate() -> rw::TexDictionary::create %p", static_cast<void*>(d));

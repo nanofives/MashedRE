@@ -1,7 +1,7 @@
-// HUDINIT-A (L-111 step 1, chain 1 of 0x00427ca0 FontText_HudInit: the Rt2d open 0x00552b60): exe-only port body of
+// HUDINIT-A (L-111 step 1, chain 1 of 0x00427ca0 FontText_HudInit: the Rt2d open 0x00552b60): exe-only BINDING of
 // rva 0x004cc820 RwFreeListCreate (cdecl (entrySize, entriesPerBlock, alignment, blocksToPreallocate, header, hint)).
-// Not the matched source: re/match/rwl01/004cc820.c is a best 74.5% (regs 78.4%), and the lead's rule is that a near-match
-// this far off does not run. This body is a binding onto the exe's freelist, the one RwGlobals +0x118 / +0x11c implement
+// Not the matched source: re/match/rwl01/004cc820.c is a best 74.5% (regs 78.4%) and does not run. L0 ruling 2026-11-10:
+// this counts as a binding (like a librw binding), not a hand transcription. It binds onto the exe's freelist, the one RwGlobals +0x118 / +0x11c implement
 // under MASHED_ORIG_TOP_RWMOD=1 (LibRw/RwApiBind.cpp RwGlobalsFreeListAlloc / RwGlobalsFreeListFree): one allocation per
 // entry, entry size from header +0x0 and alignment from +0xc, no block pool.
 // It writes the header the way the original does, cited against re/match/rwl01/004cc820.c (the decompiled body):
