@@ -26,6 +26,8 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-11-10  0x00552b50  FUN_00552b50  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s24/00552b50.c; evidence: verify/portorigtop_20261109/RESULT_HUDINIT-A.md
+2026-11-10  0x00552b50  FUN_00552b50  (none)->C1  added (HUDINIT-A): xref: the matched 0x00552a60 (re/match/s24/00552a60.c) compares camera +0x1c with this address and stores it there, keeping the old value at 0x00912c58; subsystem hud as 0x00552a60. Body (capstone, original/MASHED.exe.unpatched): 0x00552b50 jmp dword ptr [0x00912c58], then 10 x 90 to 0x00552b60; evidence: verify/portorigtop_20261109/RESULT_HUDINIT-A.md
 2026-11-10  0x005aa060  FUN_005aa060  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/s25/005aa060.c; evidence: verify/portorigtop_20261109/RESULT_L115-ADMIT-3-TABLE.md
 2026-11-10  0x0047f7d0  FUN_0047f7d0  (none)->C1  added (TL-MATCH-REST): callback argument of 0x0047f840 at 0x0047f8f7 (re/analysis/pointer_callers_2026-10-11.tsv); in the 0x00426e10 track-loader closure (verify/portorigtop_20261109/tl_closure.py, norow). Source re/match/tlr/0047f7d0.c is a near miss, not matched (verify/tlmatchrest_20261110/scores.tsv); evidence: verify/portorigtop_20261109/RESULT_TL-MATCH-REST.md
 2026-11-10  0x005ac930  FUN_005ac930  (none)->C1  added (TL-MATCH-REST): callback argument of 0x005ac900 at 0x005ac90e (re/analysis/pointer_callers_2026-10-11.tsv); in the 0x00426e10 track-loader closure (verify/portorigtop_20261109/tl_closure.py, norow). Source re/match/tlr/005ac930.c is a near miss, not matched (verify/tlmatchrest_20261110/scores.tsv); evidence: verify/portorigtop_20261109/RESULT_TL-MATCH-REST.md
