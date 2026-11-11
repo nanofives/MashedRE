@@ -26,6 +26,8 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-11-10  0x00552b50  FUN_00552b50  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s24/00552b50.c; evidence: verify/portorigtop_20261109/RESULT_HUDINIT-A.md
+2026-11-10  0x00552b50  FUN_00552b50  (none)->C1  added (HUDINIT-A): xref: the matched 0x00552a60 (re/match/s24/00552a60.c) compares camera +0x1c with this address and stores it there, keeping the old value at 0x00912c58; subsystem hud as 0x00552a60. Body (capstone, original/MASHED.exe.unpatched): 0x00552b50 jmp dword ptr [0x00912c58], then 10 x 90 to 0x00552b60; evidence: verify/portorigtop_20261109/RESULT_HUDINIT-A.md
 2026-11-10  U-9802  UNCERTAINTIES  Active->struck  the exe's clump read now resolves material textures with RW's find rule (current dictionary, else every dictionary newest first, 0x004c7490); the oil slick reaches 0x0053fd30 4 times as in the original (evidence: verify/portorigtop_20261109/RESULT_CLUMP-TEXREAD.md)
 2026-11-10  0x004b3f20  FUN_004b3f20  (none)->C1  added (POWERUPINIT-C): RpClumpForAllAtomics callback pushed by 0x004b3fc0 (push 0x4b3f20 at 0x004b3fd8); Ghidra has no function here (extent 34 B in re/console/pc_funcs.csv); evidence: verify/portorigtop_20261109/RESULT_POWERUPINIT-C.md
 2026-11-10  0x00452f70  FUN_00452f70  (none)->C1  added (POWERUPINIT-B): type-table init, slot 8 of 0x005f9998 (+0x14 pointer at 0x005f9bac, the only xref); strings smoke / mortar.dff / MortarRound.dff; evidence: verify/portorigtop_20261109/RESULT_POWERUPINIT-B.md
