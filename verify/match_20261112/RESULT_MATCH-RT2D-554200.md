@@ -1,0 +1,89 @@
+# RESULT MATCH-RT2D-554200: compiler shaping for 0x00554200 (Rt2d path stream read)
+
+Verdict: RED. 0x00554200 stays at 99.3% under rw9044 (141/141 ins, regs 99.3%, ops 100%). Source body unchanged; the
+header comment of `re/match/s24/00554200.c` gains a run 41 note (comment only). No promotion TSV (nothing matched).
+Match-only row: no build, no gates. Branch `orch/MATCH-RT2D-554200` from `orch/MATCH-RT2D-RESID` b7414f7ae.
+
+Toolchain and flags: the file's own `// TOOLCHAIN rw9044` (VC6 SP5 cl 12.00.8804 + Processor Pack c2 13.00.9044,
+L-131) and `// FLAGS: /O2 /Ob1 /G5`, C. Command: `py -3.12 re/tools/match/match.py re/match/s24/00554200.c --only 0x00554200 --show`.
+The source is not #included by mashedmod (checked: no PortTop include of `re/match/s24/00554200.c`), so no VS2022 compile was needed.
+
+## The residual (unchanged)
+
+Block 0x0055428d..0x005542b4, original vs ours (current source):
+
+| # | original | ours |
+|---|---|---|
+| 0x00554295 | `mov eax,[esp+0x20]` (hdr.extra) | same |
+| 0x00554299 | `lea ecx,[ecx+ecx*2]` | same |
+| 0x0055429c | `mov [esi+0x18],esi` (parent) | `mov [esi+0x10],eax` (extra) |
+| 0x0055429f | `mov [esi+8],edx` (flagA) | `mov [esi+0x18],esi` |
+| 0x005542a2 | `mov [esi+0x10],eax` (extra) | `mov [esi+8],edx` |
+| 0x005542a5 | `mov edx,[0x7d3ff8]` | same |
+
+## What was measured this run (about 10,800 compiles)
+
+1. **Flag sweep** on the current source and on form (d) (store through `obj->parent`): `/G3 /G4 /GB /Ox /Op /Gf /Ogtyb1`
+   leave 99.3% / 94.3%; `/G6` 82.3%, `/Oy-` and `/Og /Oi /Ot` 73.9%, `/O1` 38.3%. Flags are not the lever.
+2. **Statement order sweeps** (all at or below 99.3%):
+   - 5,640: every order of flagB / count / parent / flagA / extra store, with and without an `extra` temp and a `size`
+     temp, extra stored directly, through the temp, or through `obj->parent`.
+   - 270: parent-routed flagA and extra stores x order x size from `count`, `obj->count`, `obj->parent->count`.
+   - 720: the three hdr reads (count, flags, extra) into locals in all 6 orders at the top x 120 store orders. Reading
+     extra at the top costs (best 92.9%): the original's load sits after the flagB store.
+   - 496: `count *= 0x18` / `count = count * 0x18` (multi-definition count) at every position. c2 still sinks the multiply
+     to the call.
+   - 2,520: stores through `result` and `obj->parent = result` (1 or 2 swaps) x 120 orders. `result` is copy-propagated
+     to `obj`; no effect.
+   - 800: local declaration order (400 orders x forms (c) and (d)). Scores identical across orders: declaration order is
+     not a lever.
+3. **Multi-definition temporaries** (temp reused from `c`, `buf`, `flags`, or `int extra = 0`): all 93.6%, same as form (c).
+4. **Dead or redundant stores** (`obj->extra = hdr.extra` then a second store through `obj->parent` or `obj`): c2 keeps
+   both stores, 78.5% to 99.3%.
+5. **Pointer to the field** (`px = &obj->extra; ... *px = extra;`, `((int *)obj)[4]`, `*(int *)((char *)obj + 0x10)`):
+   94.3% / 93.6%, the same as forms (d) / (c).
+6. **Float `extra` in both structs**, direct copy x 120 orders: identical to int (99.3% best).
+7. **Typed RwGlobals** (`char *` global; a struct with `rwmalloc` at +0x108 accessed as `g->rwmalloc` or
+   `((RwG *)g)->rwmalloc`): 99.3% (char *), 97.9% (struct, changes registers in other blocks).
+8. **Malloc call forms** (unsigned / swapped / `sizeof` products, `[0]` indexing, function-pointer local): no gain;
+   a function-pointer local adds an instruction (83.8%).
+
+## New finding: the block can be produced, at a cost elsewhere
+
+Form (d) plus the global loaded into a local right before the call:
+
+```c
+      extra = hdr.extra;
+      obj->parent = obj;
+      obj->flagA = flags & 1;
+      obj->parent->extra = extra;
+      g = DAT_007d3ff8;                       /* int g; */
+      buf = (*(MallocFn *)(g + 0x108))(count * 0x18, 0x301a1);
+```
+
+gives the original's exact order of all eight instructions from 0x00554295 to 0x005542a2, including
+`lea ecx,[ecx+ecx*2]` right after the hdr.extra load (85.1%, regs 88.7%, ops 100%). What is left: the global goes to
+eax instead of edx (`mov eax,[0x7d3ff8]` is the 5-byte A1 form, so every later jump target moves by one), and the
+item-array read size uses `lea edx` instead of `lea eax` at 0x005542c7. The mechanism, read off the outputs: in every
+form where the extra store comes last (d, pointer-to-field), c2 gives the `count * 0x18` product eax and the lea stays
+after the stores; when another value holds eax at the multiply (here `g`), the product stays in ecx and the scheduler
+hoists the lea next to the load, as in the original. Placing `g` anywhere else (before the stores, between them,
+before `FUN_00554150`, as `char *` or `unsigned`, 147 variants) scores 80.1% to 94.3% with other registers moved.
+[UNCERTAIN: which source form keeps eax busy at the multiply with the global in edx. Evidence missing: a variant that
+does it. The `g` form is the first that reproduces the block's instruction order.]
+
+A micro test harness (the case-1 block alone in a small function, rw9044 `/O2 /Ob1 /G5 /FAs`) reproduces the current
+output exactly for the direct form, but not for the temp forms (there the extra store stays last), so the full
+function is the only reliable test bed.
+
+## Not tried yet
+
+- `g` (or another value in eax) combined with permutations of the item-array read and the 0x1a1 chunk code, to move
+  the global back to edx.
+- The permuter (`match_permute.py --walk`) started from the `g` form.
+
+## Files
+
+- `re/match/s24/00554200.c`: header comment only (run 41 note); score re-checked at 99.3% after the edit.
+- `verify/match_20261112/RESULT_MATCH-RT2D-554200.md`: this file.
+- Variant generators and per-variant outputs stayed in the session scratchpad. They are not evidence for a promotion.

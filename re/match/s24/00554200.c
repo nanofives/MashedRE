@@ -1,5 +1,12 @@
 // TOOLCHAIN rw9044
 // FLAGS: /O2 /Ob1 /G5
+/* MATCH-RT2D-554200 run 41 (2026-11-12): still 99.3%, body unchanged (~10,800 compiles, list in
+   verify/match_20261112/RESULT_MATCH-RT2D-554200.md). New: form (d) below plus `g = DAT_007d3ff8;` (int local) right
+   before the malloc call, called through `(g + 0x108)`, gives the original's exact block 0x00554295..0x005542a2
+   (lea ecx hoisted after the hdr.extra load, extra store last) but puts the global in eax instead of edx (5-byte A1
+   form shifts every later jump) and the item-array size in edx (85.1%). When nothing holds eax at the multiply, c2
+   gives the product eax and leaves the lea after the stores. Not levers: flags, local declaration order, stores via
+   result, multi-definition temps, float extra, typed RwGlobals. */
 /* MATCH-RT2D-RESID run 40 (2026-11-12): still 99.3%, source text unchanged, one store out of place. Correction to
    the run 39 note below: the original's `mov [esi+0x10],eax` is at 0x005542a2 (0x005542a5 is the next instruction).
    What c2 9044 does in this block (0x0055427d..0x005542b4), measured on this file:
