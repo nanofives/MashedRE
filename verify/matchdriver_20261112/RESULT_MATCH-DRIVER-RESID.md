@@ -1,6 +1,6 @@
 # RESULT MATCH-DRIVER-RESID: RWC-DRIVER-2 residuals (0x004c7a70, 0x004d1e30, 0x004db3e0, 0x005405c0)
 
-Row: MATCH-DRIVER-RESID, branch `orch/MATCH-DRIVER-RESID` (from `orch/integration` @ 0e277caaf), L2 worker on claude3,
+Row: MATCH-DRIVER-RESID, branch `orch/MATCH-DRIVER-RESID` @ cc2fbcabc (source + RESULT commit; from `orch/integration` @ 0e277caaf), L2 worker on claude3,
 2026-11-12. Kind: match-only (WORKER_RULES "Match-only, tracker and text rows"): no build, no gates. Prior row:
 `verify/rwdriver2_20261111/RESULT_RWC-DRIVER-2.md`.
 
