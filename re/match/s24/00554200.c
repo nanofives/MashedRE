@@ -1,5 +1,11 @@
 // TOOLCHAIN rw9044
 // FLAGS: /O2 /Ob1 /G5
+/* MATCH-RT2D-554200 run 41 attempt 2 (2026-11-12): still 99.3%, body unchanged (~33,400 compiles, list in the same
+   RESULT). c2 never moves an hdr load above an obj store, and late-store ties follow source order, so the original
+   needs a surviving temporary. Every surviving-temporary form changes the (product, global) registers at the malloc
+   call: (eax, ecx), (eax, edx), (ecx, eax) and others, never the original's (ecx, edx) (1,500-body census). Not
+   levers: inline setters, comma side effects, block-scoped locals, `register`, no count local, multiply / read
+   spellings, boolean spellings, stores through obj->parent on B / C / F as merge blockers. */
 /* MATCH-RT2D-554200 run 41 (2026-11-12): still 99.3%, body unchanged (~10,800 compiles, list in
    verify/match_20261112/RESULT_MATCH-RT2D-554200.md). New: form (d) below plus `g = DAT_007d3ff8;` (int local) right
    before the malloc call, called through `(g + 0x108)`, gives the original's exact block 0x00554295..0x005542a2
