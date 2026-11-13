@@ -1,5 +1,16 @@
 // TOOLCHAIN rw9044
 // FLAGS: /O2 /Ob1 /G5
+/* MATCH-RT2D-554200 run 42, Fable attempt (2026-11-13): still 99.3%, body unchanged (about 640 compiles, RESULT
+   "Attempt 3"). Measured: c2 hands scratch registers to unnamed tree values in rotation eax, ecx, edx, and the
+   rotation carries over from one basic block to the next. A value assigned to a local (a plain load, the switch
+   temporary, the flags copy) does not advance it. The last scratch before this block is `lea edx,[esp+0x10]`
+   (0x0055424e), so with `extra` in a temporary the multiply takes eax and the store is pulled up to the load. One
+   more scratch landing on eax before the multiply gives the original block exactly (0x0055427d..0x005542b4), but
+   every form found costs an instruction or a byte somewhere else: `if (hdr.type - 1 == 0)` for the switch
+   (extra `test eax,eax` after 0x00554270), a discarded volatile read of hdr.type (second
+   `mov eax,[esp+0x10]`), `obj->extra = extra` embedded in the call target (`call [edx+eax+0x108]`).
+   [UNCERTAIN: which source form allocates a scratch on eax between 0x0055424e and 0x005542b0 with no instruction
+   of its own. Evidence missing: a variant that does it.] */
 /* MATCH-RT2D-554200 run 41 attempt 2 (2026-11-12): still 99.3%, body unchanged (~33,400 compiles, list in the same
    RESULT). c2 never moves an hdr load above an obj store, and late-store ties follow source order, so the original
    needs a surviving temporary. Every surviving-temporary form changes the (product, global) registers at the malloc

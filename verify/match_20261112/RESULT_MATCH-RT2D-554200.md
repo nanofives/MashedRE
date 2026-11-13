@@ -145,3 +145,123 @@ Fable 5.2 high on claude3 (gate 1: Opus high failed twice on this RVA). Leads no
 (`/d2...` debug dumps of the scheduler or allocator), if any can be made to print the statement list; a source form
 where the extra value comes from a second, non-mergeable read (for example an hdr field read through a pointer
 that c2 does not copy-propagate).
+
+# Attempt 3 (run 42, Fable 5.2 high on claude3, L-146 gate 1, 2026-11-13)
+
+Verdict: RED. 0x00554200 stays at 99.3% under rw9044 (141/141 ins, regs 99.3%, ops 100%, 6 differing bytes). Source
+body unchanged. The header comment of `re/match/s24/00554200.c` gains a run 42 note (comment only, score re-checked
+at 99.3% after the edit, 0x00553e80 in the same file still 100%). No promotion TSV, no `c4_reclass.py` run (nothing
+matched). Match-only row: no build, no gates, no game run. About 640 compiles, toolchain and flags as above. The
+branch was merged up to orch/integration 145dec4d0 before the work (`git -c merge.autoStash=false merge`).
+
+The residue is the one of runs 39 to 41: the original stores parent (0x0055429c), flagA (0x0055429f), then extra
+(0x005542a2). Ours stores extra first.
+
+## What is new in this attempt
+
+### 1. The Xbox twin, and what it says about the source
+
+The Xbox build has the same function. File `re/console/xbox/default.xbe`
+(SHA-256 `eab17d5f41cec7b0af1d7979b1d95160447df6275c9df39c1d95add4b85d59fb`), found by searching for
+`push 0x301a1` / `push 0x1a1`, disassembled with capstone at file offsets (not VAs):
+
+- 0xc5b0: the outer function (freelist alloc, 7 init stores, 16-byte read, `dec eax / jne` on the type).
+- 0xc260: the type-1 body as a separate function (node in esi, header pointer in edi, stream on the stack).
+- 0xc0c0: the twin of PC 0x00554150 (same instruction shape).
+
+The Xbox body stores in this order: `[esi+0x18]=esi` (0xc26c), `[esi+4]=[edi+4]` (0xc26f / 0xc272),
+`[esi+8]=[edi+8]&1` (0xc275..0xc27b), `[esi+0xc]=([edi+8]>>1)&1` (0xc27e..0xc286), `[esi+0x10]=[edi+0xc]`
+(0xc289 / 0xc28c), then the multiply from a reload of `[esi+4]` (0xc28f). It reads `[edi+8]` three times and keeps
+no local for count or flags.
+
+The PC function does not compile from that text under rw9044: with the Xbox statement order and direct header
+reads c2 reloads the flags after every store (78.9%, 142 ins), with or without `/Oa` / `/Ow` / `/Ob2`, and with the
+body as an inlined static function taking the header by pointer (60.3%). PC loads the flags once (0x0055427d) and
+the count once (0x00554281) before the first store. A twin is a reading aid only (CLAUDE.md): this moves no C level.
+[UNCERTAIN: whether the PC and Xbox libraries were built from the same revision of this function. Evidence
+missing: the RenderWare source or a second PC build.]
+
+### 2. How c2 13.00.9044 picks the registers in this block (measured)
+
+Unnamed tree values (the load of a direct memory-to-memory copy, a call argument, the call target, the operand of
+a compare) get eax, ecx, edx in rotation, starting after the last one handed out. The rotation is not reset at a
+call or at a basic-block boundary. A value assigned to a local does not advance it: a plain load into a local, the
+switch temporary, the flags copy `mov edx,eax`, an in-place operation on a dying local, and a tree whose result is
+assigned to a local (`extra = _rotl(hdr.extra, 0)`).
+
+Before the block the rotation stands after edx: `mov eax,[0x912a24]` (0x00554200), `mov ecx,[0x7d3ff8]`
+(0x00554205), `lea edx,[esp+0x10]` (0x0055424e). The switch load at 0x0055426c is a local.
+
+| Source form of the block | Scratch allocations after 0x0055424e | Multiply | Global | Stores |
+|---|---|---|---|---|
+| direct `obj->extra = hdr.extra` (committed, 99.3%) | copy load eax | ecx | edx | extra, parent, flagA |
+| `extra` temporary (93.6%) | none | eax | ecx | extra pulled up to the load |
+| temporary + `obj->buf = (void *)hdr.type` after the store (143 ins) | copy load eax | ecx | edx | parent, flagA, extra |
+| same copy placed before the store | copy load edx | eax | ecx | |
+| temporary + `if (hdr.type - 1 == 0)` for the switch (142 ins) | type load eax | ecx | edx | parent, flagA, extra |
+| temporary + `(void)*(volatile int *)&hdr.type;` before the switch (142 ins) | discarded load eax | ecx | edx | parent, flagA, extra |
+| temporary + the header read call written twice (149 ins) | second `lea` eax | ecx | edx | |
+
+The store order follows from the multiply's register. With the multiply in eax the scheduler must place the extra
+store (which reads eax) before `lea eax,[ecx+ecx*2]`, and it places that lea early. With the multiply in ecx the
+stores keep their source order and the lea sits right after the load, as in the original (0x00554299).
+
+So the original's block needs the `extra` value held in a local across the parent and flagA statements, plus one
+scratch allocation landing on eax between 0x0055424e and the multiply. Three forms give the original's 19
+instructions from 0x0055427d to 0x005542b4 exactly, registers included. Each pays somewhere else:
+
+| Form | Score | What differs |
+|---|---|---|
+| `if (hdr.type - 1 == 0) { ... }` in place of `switch (hdr.type) { case 1:` + temporary | 88.0%, 142/141 | one extra `test eax,eax` after `dec eax` (0x00554270), every later jump target moves by 2 |
+| discarded volatile read of `hdr.type` before the switch + temporary | 88.0%, 142/141 | a second `mov eax,[esp+0x10]` |
+| `obj->extra = extra` embedded in the call target (`DAT_007d3ff8 + 0x108 + (obj->extra = extra)`), wrong semantics, probe only | 87.9%, 141/141 | `call [edx+eax+0x108]` instead of `call [edx+0x108]` (0x005542b4) |
+
+The third works by keeping `extra` live in eax while the multiply is allocated, not by the rotation.
+
+[UNCERTAIN: which source form allocates a scratch on eax between 0x0055424e and 0x005542b0 with no instruction of
+its own, or keeps eax occupied at the multiply at no cost. Evidence missing: a variant that does it. The three
+instructions that write eax in that range (0x0055426c, 0x0055427d, 0x00554295) are plain loads into locals in
+every form that keeps the bytes.]
+
+### 3. Forwarded reloads
+
+A read through `obj->parent` after `obj->parent = obj` is resolved late: the pointer becomes esi, and a field read
+through it is taken from the register that stored the field, through a scratch. When the scratch lands on the
+register that holds the value and that value is dying, no `mov` is emitted. `obj->extra = extra;
+obj->parent->extra = obj->extra;` gives the original's block plus a duplicate `mov [esi+0x10],eax` (142 ins).
+c2 does not remove the duplicate store, and no existing instruction can take the reloaded value in its place.
+A reload of `hdr.extra` after the parent and flagA stores is a real load (not forwarded).
+
+## Tried this attempt, none above 99.3% (about 640 compiles)
+
+| Family | Variants | Best |
+|---|---|---|
+| Store orders in direct form, flag sweeps (`/G6`, `/Os`, `/Ow`, `/Oa`, `/GB`, `/Ox`, `/Op`, `/Gr`, `/Gz`, `/Oy-`, `/Zi`, `/Zp1`) on forms direct / temp / parent | 60 | 99.3 |
+| Side effects inside one statement: parent and flagA stores embedded in the left side, in the right side with `+ - \| ^`, in the call target, the size and the hint (comma and value-used forms) | 40 | 98.6 (embedded stores are emitted before the load) |
+| Identity operations on the stored value (`+ 0`, `\| 0`, `& -1`, casts, `x & x`, `x \| x`, `_rotl(x, 0)`) and temporary types (unsigned, pointer, long, short, `__int64`, struct, union, array, bitfield, float, double, volatile float) | 70 | 93.6 (all folded or scalarized. `_rotl(x, 0)` emits `rol eax,0`) |
+| Named locals and destructive two-variable forms for the two flag values, embedded assignments for flags and count, bit-0 store first, 120 spellings of the two flag expressions in temporary form | 150 | 93.6 (c2 normalizes them to the same code) |
+| Bitfield header layout (`closed:1, flat:1, next:1`), Xbox statement order, float fields with direct copy and with a float local (`fld / fstp`, 92.9. Integer moves under `/Op`, 93.6) | 30 | 99.3 (direct) |
+| Global in a local at 5 positions, size in a local from `count` / `obj->count` / `obj->parent->count` at every position, direct count copy with the size read back from the node | 60 | 87.9 (`g` between flagA and the store gives the global in edx but loads it before the store and the multiply in eax) |
+| No-op statements after the store (self copies, duplicate stores through `obj->parent`, discarded volatile reads, dead address and load expressions) | 60 | 93.6 at 141 ins. The ones that fix the registers add an instruction |
+| Type test spellings: 30 `if` forms and 35 switch selectors (casts, identities, inline functions, 64-bit narrowing, bitfield, volatile, union, array), read-compare spellings, the free call's return value | 110 | 93.6. A scratch selector always carries `test eax,eax` (c2 reuses flags after `xor`, `neg`, `sub reg,reg` and an 8-bit `dec`, not after a 32-bit load followed by `dec`) |
+| Inline helpers taking the header by pointer, a field pointer, or by value (the by-value copy fixes the registers at 147 ins) | 14 | 98.6 |
+| Destroy written out in the header-failure branch (c2 does not merge it with the tail: 168 ins) | 6 | 53.6 |
+
+## Remaining diff (unchanged)
+
+`py -3.12 re/tools/match/match.py re/match/s24/00554200.c --only 0x00554200 --show`: one store out of place at
+0x0055429c..0x005542a2. Every other instruction of the 141 matches, registers included.
+
+## Next (if the row is picked up again)
+
+The search is now one question: an allocation of a scratch register on eax, with no instruction of its own,
+anywhere in codegen order between 0x0055424e and 0x005542b0, with `extra` in a temporary. The
+`if (hdr.type - 1 == 0)` form is the closest (one instruction over). Not measured: other c2 flag-reuse cases for a
+32-bit `dec` on a freshly loaded scratch, and whether another RenderWare unit in the image (same compiler) shows a
+32-bit `mov / dec / jne` produced from an `if`.
+
+## Files (run 42)
+
+- `re/match/s24/00554200.c`: header comment only (run 42 note).
+- `verify/match_20261112/RESULT_MATCH-RT2D-554200.md`: this section.
+- Variant generators and outputs stayed in the session scratchpad. They are not evidence for a promotion.
