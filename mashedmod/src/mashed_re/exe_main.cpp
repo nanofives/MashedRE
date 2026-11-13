@@ -179,6 +179,7 @@
 #include "Frontend/RowMovers.h"             // FrontendModeIndex / SplitScreenTrackAssignment: matched 0x004309b0 / 0x00430830
 #include "Frontend/PortStateFrontend.h"     // MASHED_PORTSTATE_FRONTEND + the DAT_0067e9fc bridge (PORT-STATE-01)
 #include "Compat/PortStateSeed.h"           // port-state seed (default ON, MASHED_NO_PORTSTATE_SEED=1 opts out): original file-backed bytes into the pad (PORT-STATE-02, L-99 a)
+#include "Compat/PortTopCodePtr.h"          // PORT-OT-SEED-CODEPTR: code-pointer bindings, MASHED_ORIG_TOP only
 #include "Frontend/MenuMeasure.h"           // MenuMenusBA: the shared 0x004282a0 body + its cells
 #include "Race/GameFlow.h"                  // top-level game state machine + race scaffold
 #include "Race/GameModeState.h"             // [MATCH-PORTSTATE-GAMEFLOW] game-mode machine port-state (knob)
@@ -1134,6 +1135,15 @@ static BOOL CALLBACK CountGameCtrlCb(LPCDIDEVICEINSTANCEA inst, LPVOID ref) {
     return DIENUM_CONTINUE;   // 0x00495fd0: always 1
 }
 
+// [PORT-TOP-08] MASHED_ORIG_TOP only (set in WinMain before PortTop_WinMain): store the slot types where the original
+// keeps them, dword 0x007e96fc + i*0x200 (= [0x007e96c8 + i*0x200 + 0x34]). 0x00498510 writes that word in its
+// fill loop: 1 at 0x0049861a (i < pad count), 2 at 0x0049865f (i == pad count), 0 at 0x004986cd. Without it the
+// matched pause arm 0x0042c220 sees 0x00497450(id) == 0 for the human slot, 0x0042c280 posts modal 0x27f /
+// 0xff210000 through 0x0042bf30 (DAT_0067eab0 0 -> 1, 0x0043d7c0 steps it to 2) and 0x004929d0 case 3 goes to 7 on
+// the first race frame (verify/porttop08_20261112/RESULT_PORT-TOP-08.md). MASHED_TOP08_NO_SLOTSTORE=1 opts out.
+// The default path never writes it (unchanged).
+static bool g_top08_slot_store = false;
+
 // FUN_00498510's slot types (no contcfg<i>.bin override, see the note) and
 // FUN_004967e0's active count.
 static void DeriveInputSlots() {
@@ -1148,10 +1158,15 @@ static void DeriveInputSlots() {
     }
     g_input_active_slots = n;
     g_input_slots_derived = true;
+    if (g_top08_slot_store) {
+        for (int i = 0; i < 4; ++i)   // 0x0049861a / 0x0049865f / 0x004986cd: [esi + 0x34], esi = 0x007e96c8 + i*0x200
+            *reinterpret_cast<std::int32_t*>(0x007e96fcu + static_cast<std::uintptr_t>(i) * 0x200u) = g_input_slot_type[i];
+    }
     if (std::FILE* log = std::fopen(kLogPath, "a")) {
-        std::fprintf(log, "\ninput slots: game controllers %d, types %d %d %d %d, active %d\n",
+        std::fprintf(log, "\ninput slots: game controllers %d, types %d %d %d %d, active %d%s\n",
                      j, g_input_slot_type[0], g_input_slot_type[1],
-                     g_input_slot_type[2], g_input_slot_type[3], n);
+                     g_input_slot_type[2], g_input_slot_type[3], n,
+                     g_top08_slot_store ? ", stored at 0x007e96fc (PORT-TOP-08)" : "");
         std::fclose(log);
     }
 }
@@ -3542,21 +3557,31 @@ static float DeriveMenuMeasureDiv() {
 
 // The exe's binding for the shared menu-width body (Match/MatchS06_004282a0.cpp, the byte-matched
 // source re/match/s06/004282a0.c since MATCH-S06-FU; Frontend/MenuMeasure.h). Plain cdecl C functions
-// standing in the body's three callee slots, and the addresses of its two globals:
-//   FUN_00427780 slot (MenuBa_ExeLookup): the message id itself; the text is read by the remap slot.
-//   FUN_004277a0 slot (MenuBa_ExeRemap): GetMenuMessage over g_msg_dat, which applies the
-//           control-code remap; an unknown id leaves an empty string.
+// standing in two of the body's callee slots (the third, FUN_004277a0, is the S06 body itself):
+//   FUN_00427780 slot (MenuBa_ExeLookup): the id's record in g_msg_dat, [u16 len][len * u16 chars],
+//           the shape FUN_00427780 returns from the table at 0x0066d828 (base + *(u32*)(base + id*4)).
+//           An id outside the table, or a record past its end, gives a zero-length record (the
+//           previous GetMenuMessage binding gave an empty string there too).
 //   FUN_005554d0 slot (MenuBa_ExeMeasure) over g_font: sum over 16-bit codes
 //           of (rec+0x00 width + [ctx+0x0c] tracking) for codes with a glyph (ASCII LUT ctx+0x24
 //           below 0x80, ext table ctx+0x12c for code-[ctx+0x124] < [ctx+0x128], no advance
 //           otherwise), times the size argument (0x0055559f). The font argument is unused.
-//   Font cell: a zero dword. Div cell: [0x0067d830] as derived by DeriveMenuMeasureDiv.
+//   Globals (DDKOBJ-CELLS, 2026-11-12): the body reads [0x0067d838] and [0x0067d830] at their
+//           original addresses (the exe's arena, BSS in the original). [0x0067d838] stays zero on
+//           the hand path. [0x0067d830] is stored by MeasureMenuMessage (DeriveMenuMeasureDiv) when
+//           it is zero. Before, both were exe-private cells, which the object build cannot bind.
 extern "C" short* MenuBa_ExeLookup(int id) {
-    return reinterpret_cast<short*>(static_cast<std::intptr_t>(id));
-}
-extern "C" void MenuBa_ExeRemap(short* src, short* dst) {
-    GetMenuMessage(static_cast<int>(reinterpret_cast<std::intptr_t>(src)),
-                   reinterpret_cast<wchar_t*>(dst), 0x200);
+    static short s_empty[2] = { 0, 0 };
+    if (!g_msg_dat || id < 0) return s_empty;
+    const std::uint32_t off_pos = static_cast<std::uint32_t>(id) * 4u;
+    if (off_pos + 4 > g_msg_dat_len) return s_empty;
+    std::uint32_t off;
+    std::memcpy(&off, g_msg_dat + off_pos, 4);
+    if (off + 2 > g_msg_dat_len || (off & 1u)) return s_empty;
+    std::uint16_t len;
+    std::memcpy(&len, g_msg_dat + off, 2);
+    if (off + 2 + static_cast<std::uint32_t>(len) * 2u > g_msg_dat_len) return s_empty;
+    return reinterpret_cast<short*>(g_msg_dat + off);
 }
 static float __cdecl ExeMenuMeasureGlyphs(const void* /*font*/, const wchar_t* buf, float size) {
     const float trk = g_font.tracking();
@@ -3570,14 +3595,10 @@ static float __cdecl ExeMenuMeasureGlyphs(const void* /*font*/, const wchar_t* b
     }
     return sum * size;                                    // 0x0055559f
 }
-static const std::uint32_t s_menuMeasureFont = 0;
-static float s_menuMeasureDiv = 0.f;
 extern "C" float MenuBa_ExeMeasure(int font, short* text, float size) {
     return ExeMenuMeasureGlyphs(reinterpret_cast<const void*>(static_cast<std::intptr_t>(font)),
                                 reinterpret_cast<const wchar_t*>(text), size);
 }
-extern "C" const void*  g_menuBa_FontCell = &s_menuMeasureFont;
-extern "C" const float* g_menuBa_DivCell  = &s_menuMeasureDiv;
 
 // The standalone's caller of the shared body. The original runs it at x87 PC_24 (every return
 // the 2026-10-12 probe read is float-exact), so the call is scoped to PC_24 and the x87 body
@@ -3585,8 +3606,8 @@ extern "C" const float* g_menuBa_DivCell  = &s_menuMeasureDiv;
 // return for ids 0x59/0x1b2/0x1b1 at 0.6/0.7/0.72 (arrow_fix/measure_table.txt).
 float MeasureMenuMessage(int id, float scale) {
     if (!g_font.ready()) return 0.f;
-    static const bool s_div = (s_menuMeasureDiv = DeriveMenuMeasureDiv(), true);
-    (void)s_div;
+    float& div = *reinterpret_cast<float*>(static_cast<std::uintptr_t>(0x0067d830u));   // DDKOBJ-CELLS
+    if (div == 0.f) div = DeriveMenuMeasureDiv();
     unsigned int cw = 0, t = 0;
     _controlfp_s(&cw, 0, 0);
     _controlfp_s(&t, _PC_24, _MCW_PC);
@@ -9611,6 +9632,7 @@ static void HandTop_Prelude() {
         if (clr) std::fclose(clr);
     }
     mashed_re::Compat::PortStateSeed_Log(kLogPath);   // ON only (PORT-STATE-02)
+    mashed_re::Compat::PortTopCodePtr_Log(kLogPath);  // PORT-OT-SEED-CODEPTR: the lines held since WinMain
 
     // Scripted nav-demo verification harness (in-process input only). Enabled
     // via env var MASHED_NAV_DEMO; drives push/pop/cursor + dumps backbuffer BMPs.
@@ -10493,7 +10515,13 @@ static bool HandTop_FrameDetTick() {
 }
 
 // Frame piece 2 (after PollKeyboard): harness steps, menu navigation, input globals, game flow.
-static void HandTop_FrameUpdate() {
+// [PORT-TOP-05] split into four pieces so the knob path can run the matched frame machine with the menu piece at its
+// frontend-machine call (Match/PortTop_00492d30.cpp). The default path runs the four in the same order (HandTop_FrameUpdate).
+//   a HandTop_FrameHarness      dev harness steps + window title (no original counterpart)
+//   b HandTop_FrameMenu         menu navigation (on the knob path, the frontend machine's stand-in)
+//   c HandTop_FrameInputGlobals DInput keyboard -> MASHED input globals
+//   d HandTop_FrameGameFlow     the hand session (Frontend -> LoadingRace -> InRace)
+static void HandTop_FrameHarness() {
     // Scripted nav-demo: inject the next in-process key edge / capture a
     // backbuffer BMP (no-op unless MASHED_NAV_DEMO is set). Runs right after
     // PollKeyboard so injected edges feed UpdateMenuSelection this frame.
@@ -10519,12 +10547,16 @@ static void HandTop_FrameUpdate() {
     UpdateWindowTitle();
     // B13: PgUp/PgDn cycle through uploaded atlas slots; Home -> 0.
     UpdateTitleSlotFromKeyboard();
+}
+static void HandTop_FrameMenu() {
     // State-machine-driven nav: Up/Down move the cursor, Enter pushes the
     // highlighted item's child screen, Esc/Backspace pop. Returns true only
     // when Esc is pressed at the ROOT (nothing left to pop) -> quit the app.
     if (UpdateMenuSelection()) {
         PostQuitMessage(0);
     }
+}
+static void HandTop_FrameInputGlobals() {
     // B14: mirror DInput keyboard state into MASHED's input globals
     // (0x007f1044 active / 0x007f1504 processed, player 0). As of
     // 2026-09-04 this is no longer write-only in the standalone:
@@ -10533,11 +10565,19 @@ static void HandTop_FrameUpdate() {
     // real behaviour rather than only feeding future frontend code.
     WriteMashedInputGlobalsFromKeyboard();
     CookCtrlByteAFromKeyboard();   // [D3-CF-R7INPUT] MASHED_R7_INPUT (default ON since 2026-10-25)
+}
+static void HandTop_FrameGameFlow() {
     // Top-level game-flow scaffold: drives the Frontend->LoadingRace->InRace
     // state machine + the RaceSession subsystem stubs. In Frontend mode (the
     // default — nothing requests a race yet) this is a no-op, so the menu is
     // unaffected; the wiring is in place for when the frontend launches a race.
     mashed_re::Race::GameFlow_Update(0.016f);
+}
+static void HandTop_FrameUpdate() {
+    HandTop_FrameHarness();
+    HandTop_FrameMenu();
+    HandTop_FrameInputGlobals();
+    HandTop_FrameGameFlow();
 }
 
 // stand-in for 0x00402a40 (AppDestroy).
@@ -10569,6 +10609,11 @@ void PortTop_HandInit_FrontendAssets() { HandTop_InitFrontendAssets(); }
 IDirect3DDevice9* PortTop_ExeDevice() { return g_device; }
 void PortTop_HandPollKeyboard() { PollKeyboard(); }
 void PortTop_HandFrameUpdate() { if (HandTop_FrameDetTick()) HandTop_FrameUpdate(); }
+// [PORT-TOP-05] the pieces of HandTop_FrameUpdate for the matched 0x00492d30 (Match/PortTop_00492d30.cpp).
+int  PortTop_HandFrameBegin() { if (!HandTop_FrameDetTick()) return 0; HandTop_FrameHarness(); return 1; }
+void PortTop_HandFrameMenu() { HandTop_FrameMenu(); }
+void PortTop_HandFrameInputGlobals() { HandTop_FrameInputGlobals(); }
+void PortTop_HandFrameGameFlow() { HandTop_FrameGameFlow(); }
 int  PortTop_HandRenderFrame() { if (!RenderFrame()) { PostQuitMessage(0); return 0; } return 1; }
 void PortTop_HandAppDestroy() { HandTop_AppDestroy(); }
 void PortTop_HandDeviceShutdown() { HandTop_DeviceShutdown(); }
@@ -10598,7 +10643,13 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     {
         char ot[8] = {};
         if (GetEnvironmentVariableA("MASHED_ORIG_TOP", ot, sizeof(ot)) > 0 && ot[0] && ot[0] != '0')
+        {
+            // PORT-OT-SEED-CODEPTR: the code-pointer entries the seed leaves out, bound to exe bodies or stop thunks.
+            mashed_re::Compat::PortTopCodePtr_Apply(kLogPath);
+            char ns[8] = {};   // [PORT-TOP-08] slot-type store at 0x007e96fc, knob path only
+            g_top08_slot_store = !(GetEnvironmentVariableA("MASHED_TOP08_NO_SLOTSTORE", ns, sizeof(ns)) > 0 && ns[0] && ns[0] != '0');
             return PortTop_WinMain(hInstance, hPrevInstance, lpCmdLine, nCmdShow);
+        }
     }
     int rc = 0;
     HandTop_Prelude();
