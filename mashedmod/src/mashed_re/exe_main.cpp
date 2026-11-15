@@ -1306,6 +1306,10 @@ void PollKeyboard() {
 // the push/pop/cursor-move transitions are captured without any screen-grab.
 // --------------------------------------------------------------------------
 bool g_nav_demo = false;
+// [NAVDEMO-KNOBPATH] set in WinMain on the MASHED_ORIG_TOP branch only. The nav demo then follows the original's
+// frontend phase word DAT_0067eca4 (read as a plain int) instead of the hand-path g_frontend_phase, which nothing
+// writes on the knob path. Default (hand) path unchanged.
+bool g_navphase_orig = false;
 // Round-1 race-flow verification driver (env MASHED_RACE_DEMO=1). Like the nav
 // demo, drives the REAL input path but launches a race from Challenge Select and
 // captures the in-race 3D view. Defined below; also bypasses the focus gate.
@@ -1564,12 +1568,24 @@ void NavDemoLog(int phase, const char* what, bool ok) {
 // and logs the live nav depth/screen/cursor. Step advances are gated on the
 // observed frontend state (phase/modal) so they adapt to the variable
 // splash/loading-modal timing.
+// [NAVDEMO-KNOBPATH] phase the nav demos wait on. Hand path: g_frontend_phase. Knob path: DAT_0067eca4 (0x0067eca4),
+// logged on every change as NAV_PHASE so the value seen at title and menu is measured, not assumed.
+static int NavDemoPhase() {
+    if (!g_navphase_orig) return g_frontend_phase;
+    const int v = *reinterpret_cast<volatile int*>(0x0067eca4u);
+    static int last = -12345;
+    if (v != last) {
+        last = v;
+        if (std::FILE* lf = std::fopen(kLogPath, "a")) { std::fprintf(lf, "NAV_PHASE orig(0x0067eca4)=%d hand=%d\n", v, g_frontend_phase); std::fclose(lf); }
+    }
+    return v;
+}
 bool RunNavDemoStep(int /*phase*/) {
     if (!g_nav_demo) return false;
     using namespace mashed_re::Frontend;
     static int step = 0, cool = 0;
     if (cool > 0) { --cool; return false; }
-    const int ph = g_frontend_phase;
+    const int ph = NavDemoPhase();
     const int modal = g_modal_step;
     auto cap = [&](const char* tag) {
         char path[160];
@@ -1697,7 +1713,7 @@ bool RunNavKeysStep() {
         g_keys[holdDik] = 0x80; g_keys_prev[holdDik] = 0x80; --holdLeft;
     }
     if (frame < 0) {
-        if (g_frontend_phase != 3 || g_modal_step != 0) return false;
+        if (NavDemoPhase() != 3 || g_modal_step != 0) return false;
         frame = 0;
         wait = g_nav_keys_gap;           // settle before the first tap
     }
@@ -10653,6 +10669,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     {
         if (origTop)
         {
+            g_navphase_orig = true;   // [NAVDEMO-KNOBPATH]
             // PORT-OT-SEED-CODEPTR: the code-pointer entries the seed leaves out, bound to exe bodies or stop thunks.
             mashed_re::Compat::PortTopCodePtr_Apply(kLogPath);
             // [IMG-3-TEXT-TRAP] MASHED_CODE_TRAP=1|2 (default OFF): 0x00401000..0x005cbfff PAGE_NOACCESS + reporting handler.
