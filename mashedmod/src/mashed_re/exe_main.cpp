@@ -1578,7 +1578,11 @@ static int NavDemoPhase() {
         last = v;
         if (std::FILE* lf = std::fopen(kLogPath, "a")) { std::fprintf(lf, "NAV_PHASE orig(0x0067eca4)=%d hand=%d\n", v, g_frontend_phase); std::fclose(lf); }
     }
-    return v;
+    // Measured (NAVDEMO-KNOBPATH, ONT and OFFT arms): hand=0 while orig=1 at the title, so the injected Return hit the hand
+    // splash branch (phase 0 -> 1) and never confirmed the title. Raise the hand phase to the original's value so the
+    // hand menu stand-in sees the same title; the hand code's own writes (confirm -> 3) are kept by taking the max.
+    if (g_frontend_phase < v) g_frontend_phase = v;
+    return g_frontend_phase;
 }
 bool RunNavDemoStep(int /*phase*/) {
     if (!g_nav_demo) return false;
