@@ -43,7 +43,7 @@ SPEC = {
         "0042f500": ("GetDat0067ea64", "Match/MatchS07_0042f500.cpp"),
         "00430830": ("SplitScreenTrackAssignment", "Match/MatchS07_00430830.cpp"),
         "00430b60": ("MenuSlotCount", "Match/MatchS07_00430b60.cpp"),
-        "00492d10": ("Global771968Get", "Match/MatchS15_00492d10.cpp (exe since PORT-TOP-BODY-43DFD0)"),
+        "00492d10": ("PortTop_Bound_00492d10", "Match/PortTop_00492d10.cpp (PORT-TOP-AUDIOTICK-STOPS, on the base since run 48)"),
         "00496900": ("SlotActiveThunk", "Match/MatchGFFU_00497450.cpp"),
         "00497450": ("Pred497450", "Match/MatchGFFU_00497450.cpp")}),
     "0042f400": ("re/match/s07/0042f400.c", "Orig_0042f400", "100%", {

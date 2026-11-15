@@ -8,7 +8,7 @@
 #define FUN_0042aa00 Orig_0042aa00   // Match/PortTopB43_0042aa00.cpp
 #define FUN_0042f6b0 PortTopB43_004322c0_0042f6b0   // local copy in the source (100%, 0x0042f6b0)
 #define FUN_00430830 PortTopB43_004322c0_00430830   // local copy in the source (100%, 0x00430830)
-#define FUN_00430910 PortTopB43_004322c0_00430910   // local copy in the source (100%, 0x00430910); 0x0043dfd0 binds it too
+#define FUN_00430910 PortTopB43_004322c0_00430910   // local copy in the source (100% byte-identical since this row, 0x00430910); 0x0043dfd0 binds it too
 extern "C" {
 #include "../../../../re/match/s08/004322c0.c"
 }

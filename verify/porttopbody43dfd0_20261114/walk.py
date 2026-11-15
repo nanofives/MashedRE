@@ -36,7 +36,7 @@ def main():
         env = dict(os.environ, PORTTOP_OUT=d, KNOB_EXE=exe, PYTHONWARNINGS='ignore')
         for k in ('MASHED_ORIG_TOP', 'MASHED_DET_MPG_PIN', 'MASHED_PROV_43DFD0'):
             env.pop(k, None)
-        p = subprocess.run(['py', '-3.12', 'verify/porttop_20261108/knob_boot.py', lab, root, '300'] + kv, cwd=W, env=env,
+        p = subprocess.run(['py', '-3.12', 'verify/porttop_20261108/knob_boot.py', lab, root, os.environ.get('WALK_TMO', '300')] + kv, cwd=W, env=env,
                            capture_output=True, text=True)
         m = re.search(r'rc=(-?\d+)', p.stdout)
         rc = m.group(1) if m else '?'
