@@ -1,3 +1,162 @@
+# RESULT PORT-TOP-BODY-43DFD0 (run 49, row PORT-TOP-BODY-43DFD0-AV): GREEN on the PREREG legs, one named deviation
+
+Worker cmwi79ed70xzpp015uhkkexpo (claude3, Opus 5.5), continuing cmwi62bwt0thpp015uvnmxgzy. Parent cmwi60pou0t0tp015o0rupyr6.
+Branch `orch/PORT-TOP-BODY-43DFD0`, restacked on orch/integration **38a6f3ae5** (merge 2c280e8c2, which carries the
+RWC-FRAME-BOOT-AV fix ce227be22). Top-down row: no G-CTRL, no B, no 12 x 4 captures. Run 48 and run 47 sections below are
+kept as they were. Arm driver: `run49.sh` (legs self, frame, ro, orig, walk, frameT, origi, count), under `test-slot`
+with `mashed_lock.py run` inside. Every arm ran on this PC (no `[test-hub]` line in the batch logs).
+
+## Verdict (run 49)
+
+**GREEN on every PREREG pass leg, with one deviation named.** The frame-route leg passes only with `MASHED_OT_TIMER=1`
+added to the PREREG env (see section 2).
+- Self-test (L-165 (a), the call now after MainLoopInit): **returned with no fault on both builds** (`code=00000000`,
+  0 stub calls). This wrapper prints `returned`, not `PASS`, for a clean SEH-guarded call.
+- Frame route: the body drives `DAT_0067eca4` 1 -> 2 -> 3 on both builds and makes the calls the ladder stand-in skipped
+  (Frida counts). Exit 0x5257F001 after present 120.
+- Replay pair against og1: the same NEW-block result as run 48 (`newblocks_pair.txt` byte-identical, sha256 65ee0fac...).
+  The first NEW block at or before record 17, `0x0067f000`@16, is named with its writer on the original side. The exe
+  never writes it before the warp.
+- Walk: OFFT x2 equal to each other and to run 48's OFF list. ONT reaches the title capture and stops after it, because
+  of how the nav-demo harness works. That is recorded as the knob's behaviour: the PREREG makes no P1 claim for ON.
+- Bar for 0x0043dfd0: `match.py` 19.2% now (regs 31.7%, ops 59.1%) against the listed 17.7 in PROVISIONAL.tsv:23, so it is
+  not worse. Provisional, never C4.
+
+## Builds and the object-build check (38a6f3ae5 + this branch)
+
+- Built by the predecessor after the L-165 (a) edits (sources 15:32, exe 15:42, object build and check 15:52;
+  `build_vs_r49.log` / `build_ddk_r49.log` "Build OK"). Not rebuilt here: the edits are older than both builds, and
+  e9cba4827 commits exactly those edits.
+  mashed_re.exe `de82438c75cc15d700b78177c58de499e540c099f5d7cd6c2f5f48d27375f948`, mashed_re_ddk.exe
+  `4091f8c28283a4369a8a179b3686186845472201941d47a5002c6144116aebd5`.
+- `ddkobj_summary.json`: IDENTICAL **1569/1615**, DIFFERENT 31, not-in-map 15, units linked 1547/1756, refusals 9
+  (externalized-static-register-convention 5, wrapper-redefines-globals 4). Base 38a6f3ae5 per INTEGRATION_LOG
+  (RWC-FRAME-BOOT-AV, 2026-11-15 07:50): DIFFERENT 28. The difference is exactly this branch's three classified rows
+  (0x0042aa00 admitted, 0x00432b30 and 0x0043d2a0 provisional; run 48 table). No new DIFFERENT row.
+
+## 0. Self-test after MainLoopInit (L-165 (a))
+
+`MASHED_ORIG_TOP=1 MASHED_DET_FRAMES=600 MASHED_PROV_43DFD0_SELFTEST=1`. The call is in `PortTop_MainLoopInit`
+(Match/PortTop_00492370.cpp), after `0x00492770 MainLoopInit returned 1`.
+
+| arm | build | result |
+|---|---|---|
+| selftest49 | VS | rc 0 after 600 frames. `self-test returned code=00000000 at=00000000 (exe+0x0) DAT_00771a0c=003a85a8 stub calls=0 distinct stubs=0 of 10` |
+| ddk_selftest49 | object | rc 0 after 600 frames. Same line, `DAT_00771a0c=003a65a8` |
+
+`DAT_00771a0c` is now the 0x004caea0 stand-in device (non-zero). In run 48, at WinMain, it was 0.
+
+## 1. Frame route (`MASHED_ORIG_TOP=1 MASHED_RWC_CORE=1 MASHED_RWC_FRAME=1 MASHED_RWC_FRAME_N=120`)
+
+| arm | build | extra env | result |
+|---|---|---|---|
+| vs_frameN49 / ddk_frameN49 | VS / object | none | exit 0x5257F001 after present 120 (the RWC-FRAME-BOOT-AV AV is gone) |
+| vs_b43N49 / ddk_b43N49 | VS / object | `MASHED_PROV_43DFD0=1` | exit 0x5257F001 after present 120. `DAT_0067eca4` stays 1: `DAT_007f1004` reads 0.000000 at every logged call, so `DAT_0067eca8 + (int)(DAT_007f1004 * _DAT_005cc9fc)` (0x0043e0a7) never moves |
+| vs_frameNT49 / ddk_frameNT49 | VS / object | `MASHED_OT_TIMER=1` | exit 0x5257F001 after present 120 |
+| vs_b43NT49 / ddk_b43NT49 | VS / object | `MASHED_OT_TIMER=1 MASHED_PROV_43DFD0=1` | exit 0x5257F001 after present 120. **`DAT_0067eca4` 1 -> 2 at call 17 (`DAT_0067eca8` 240 -> 255), 2 -> 3 at call 49**, `DAT_007f1004` 0.016667 from call 2, on both builds |
+| count_vs / count_ddk (`catch_av.py`, `CATCH_COUNT`) | VS / object | as b43NT49 | Frida counts at process exit: `Prov_0043d2a0` (0x0043d2a0) **1 call, 1 from `ProvBody_0043dfd0`**. `MenuAnimTickTwin` (0x004325c0) **98, all 98 from the body**. Body 115. Same on both builds |
+
+- **Deviation from the PREREG env:** the PREREG frame-route arms did not list `MASHED_OT_TIMER=1`. Without it the body
+  runs but the ladder does not advance. With it (RO-BIND-TIMER, default OFF: 0x00493480 runs its matched exe body and
+  writes the clock globals, `[OT_TIMER] ... checks failed 0`), the body drives the ladder exactly as in the replay arm
+  (calls 17 and 49 there too).
+- The counts agree with the source path (`re/match/s08/0043dfd0.c:317-329`). Phase 1 -> 2 stores 2 and calls
+  `FUN_0043d2a0(DAT_0067ecac, 0)` once (`DAT_0067ecac` 22). Phase 2 calls `FUN_004325c0` on each call. The 98 =
+  calls 18..49 (32) plus one per later call from `:450`. That split is read from the source and was not counted
+  per site.
+- Stand-ins at call 60 (all four knob-ON frame arms and RO_B43IMG-b43on): `FUN_00494f30` 59, `thunk_FUN_00494480` 59.
+  The other 8 are 0, and so are the six 0x0040acd0 callee stand-ins. The ONT walk adds `FUN_004098b0` = 1 (raw-source
+  stand-in, reason in `gen_wrapper.py`).
+
+## 2. Replay pair against og1 (object build, `A4_RO_CKPT=0,1,16,17,18,299,301,600`, `A4_RO_WATCH=0x0067f0b8`)
+
+| arm | result |
+|---|---|
+| RO_ROIMG-b43off | `[TRACE] self-test PASS (0 of 38843)`, `[REPLAY] self-test PASS (0 of 666)`. Watch: 2 hits, both at tick 300 (rec 300), value 0, eip 0x001c0f61 = `PinNorm+0x71` (PortTop_Replay.obj, the warp normalisation), bt `_PortTop_Replay_00493390+0x145` |
+| RO_B43IMG-b43on | both self-tests PASS. Body ladder 1 -> 2 at call 17, 2 -> 3 at call 49. Watch: **the same 2 hits only** (watch.jsonl byte-identical to the off arm) |
+| og1w49 (original, og1 recipe + `--watch 0x0067f0b8`) | rc 0, 600 records, 23 ckpts. Watch armed at the race anchor (after the warp): 0 hits. Re-run below |
+| og1wi49 (+ `--watch-from install`) | rc 0, 600 records. **One write: tick 16 (rec 16), value 0x1, eip 0x0042e6c5**, main thread. Value at the warp re-arm: 0x1 |
+
+- NEW blocks (`detorig_ticks.py`, masks warp_normalize + replay_masks): off 629, first `0x00898c00`@17. On 630, first
+  `0x0067f000`@16. Body blocks 0x0067ec00 / 0x0067e800 / 0x007d6000 not NEW in either arm. 0x00898c00 NEW only off,
+  0x00898800 NEW on from record 300 (the warp). This is the run 48 result unchanged.
+- **Writer of 0x0067f0b8 on the original side:** the instruction before eip 0x0042e6c5 is
+  `0x0042e6bf mov dword ptr [0x67f0b8], edx`, after `0x0042e6b3 mov edx, [0x67f0b8]`, `0x0042e6b9 test dl, 1`,
+  `0x0042e6bc jne 0x42e6c5`, `0x0042e6be inc edx` (capstone over `MASHED.exe.unpatched`). 0x0042e6bf lies in 0x0042e5b0
+  (hooks.csv `MenuChromeShellB`, no row between 0x0042e5b0 and 0x0042e700). That is the `++` form of
+  `re/match/s07/0042e5b0.c:81`.
+- **The exe writes 0x0067f0b8 at no tick before the warp in either arm.** So the block's first difference at record 16
+  is a write the exe does not make, not a wrong value from the body.
+- [UNCERTAIN] the caller of 0x0042e5b0 at tick 16 in the original. The watch backtrace is `0x134efe70|0x0042e6c5`, and
+  0x134efe70 is outside the image. The source says 0x0043c5b0 (`re/match/s08/0043c5b0.c:118`, frontend render, when
+  2 <= `DAT_0067eca4` < 5), which the exe compiles only under `MASHED_RWC_CORE` (0 `[RWC_CORE]` lines in the replay arm,
+  run 48). Test: a write watch with `--watch-mode w` plus an ebp-chain backtrace that resolves the frame, or an
+  original-side Interceptor on 0x0042e5b0 for ticks 15..17 (low rate) logging its return address.
+
+## 3. Menu walk (VS, `walk.py`, nav demo, 300 s cap per run)
+
+| run | spec | rc | captures |
+|---|---|---|---|
+| walk_r01 / r02 | OFFT (knob off, `MASHED_OT_TIMER=1`) | 0 / 0 | 12 of 12, equal to each other **and to run 48's OFF list** (walk3/walk.tsv) |
+| walk_r03 / r04 | ONT (`MASHED_PROV_43DFD0=1 MASHED_OT_TIMER=1`) | 1 / 1 (cap) | capture 1 (`01_title`) equal to OFF, 2..12 not written |
+
+- Under ONT the body drives `DAT_0067eca4` 1 -> 2 -> 3 (calls 17, 49) and stays at 3 for the rest of the run (no later
+  phase line; the logger prints every phase change up to 32). In run 48, without the timer, it stayed at 1.
+- Where the nav demo stops: `RunNavDemoStep` (exe_main.cpp:1567) step 2 waits for `g_frontend_phase == 3 && g_modal_step == 0`
+  (exe_main.cpp:1583). `g_frontend_phase` is a plain exe variable (exe_main.cpp:654) that the hand frontend sets
+  (exe_main.cpp:2515-2537). It is not `DAT_0067eca4`. Steps 3+ read `Nav_ScreenId` / `Nav_Cursor`, which are hand-menu
+  state too. Under the knob the hand menu does not run (PREREG), so the demo cannot get past step 2. [UNCERTAIN] read from
+  source. Test: log `g_frontend_phase` per frame under ONT, or a knob-path nav driver keyed on the original globals
+  (proposed row below).
+
+## Proposed rows
+
+1. **NAVDEMO-KNOBPATH:** a nav-demo driver for the knob path that steps on the original's globals (`DAT_0067eca4`, the
+   menu screen and cursor globals the body writes) instead of the hand `g_frontend_phase` / `Nav_*`, so the ON walk can
+   be compared past the title.
+2. **RO-67F0B8-CALLER:** name the original's caller of 0x0042e5b0 at tick 16 (test above). The exe side needs the RW-core
+   frontend render (0x0043c5b0) on the replay route, or a replay arm on the frame route, before 0x0067f0b8 can match.
+3. PREREG follow-up: knob-ON frame arms take `MASHED_OT_TIMER=1`. Without it `DAT_007f1004` is 0 on the frame route.
+
+## Tool changes (this run)
+
+- `run49.sh` (new): the run 49 legs.
+- `b43_arms.sh`: `B43D` overrides the data folder, and a new `orig` mode runs the og1 recipe (`oraclegate/og_arms.sh orig`)
+  on `D:\MashedWT\RO-ORACLE-GATE_root` with this row's lock label. Its continuation backslashes were joined into one
+  line by a heredoc edit, with no change to its behaviour.
+- `catch_av.py`: `CATCH_COUNT=<map syms>` counts calls (Interceptor, low-rate functions only), and `CATCH_CALLER=<sym>`
+  counts the calls whose return address lies in that symbol. Counts are sent at process exit.
+
+## Raw files run 49 (D:/MashedWT/PORT-TOP-BODY-43DFD0_data/r49)
+
+| file | sha256 |
+|---|---|
+| selftest49.log | 8f5e1611ac0591f3fa6edf7465078836e1a20c7bd58d8f5be72141edd9d94408 |
+| ddk_selftest49.log | 5dc00bc89c95ee3c89d06ec316980b8fcd3397356e54f828e4efb9b9a13a6fde |
+| vs_frameN49.log | f20e3f0fb6872511aee4840bf1de8f2754ad3f4173cb7bac63dac16df34db6b2 |
+| vs_b43N49.log | ae95bd0d2c51c6086e81312d8c765d2852d2fa7101af169ba434c3fd2196b064 |
+| ddk_frameN49.log | 05c2528dfdb201d7355740866c59be53cb89158be458068cafd7f104e5064363 |
+| ddk_b43N49.log | 51aca755fa41f573f3008e655f7412c9141fb5cee23cd6b3bd23b7fb27796d92 |
+| vs_frameNT49.log | a859ee3229bae9f7ffd477d7ac54fa80464f48c4a130f2eaa9347ca4ea9bfcb6 |
+| vs_b43NT49.log | c16090754c28a61dd1188222e57a6152ad68e8b55ec7a3ee24c659bf0ff7a548 |
+| ddk_frameNT49.log | fe31a1f20fef85c1a00f13ab3baa9c79724721ce6bebc3bb779e8231682e23c5 |
+| ddk_b43NT49.log | e67e6fe5d2ac8b0008be2555a24cbba55023dd02074a5aec0aaa901bcb809477 |
+| count_vs_b43NT49.json / .out | 8b22bea73b77b407d741442c7c03af401095f8ab8fe8ef2ee05f50ac23bbc337 / 4d18958fbf39ee5ed515d2cc01d510bdb1de0ce892709b0b1fe4e1a2b52350fb |
+| count_ddk_b43NT49.json / .out | a16169e0cca17cd196d771031d776802aa20b649166d186b19b90bf7870c3ed4 / 0cda2c0ff657957e4bd5a3b6ba8e44d72112455253b015803df0fa54f3865d33 |
+| RO_ROIMG-b43off.log | 2c82a24b1fd32f80a10aaeb8018eb4f4ae7fe0b48c68c482b79f2644cff0c5c2 |
+| RO_B43IMG-b43on.log | dc9b1d1f32e54dfd7dfe9eb2c4a40deb9a89ecdf1033552b03ae6b35d995c27f |
+| RO_ROIMG-b43off/watch.jsonl = RO_B43IMG-b43on/watch.jsonl | cd45645f265bb460680463ce15a6df84e9fc07231245444776e97f6864536d89 |
+| og1w49.log | befdc8baa284bae3d25b9f9c3310d79102e4168adf37b1b9ce8e0ad7be9ebb89 |
+| og1wi49.log | fa2cefdf13b6b56a9d39f5001cf2ab5fdf754239be43713d97a81df8e46d88e0 |
+| og1wi49/watch.jsonl | 1966f850488f112360766a80b95347c480106d09579dc3beaaf72e23c10f2044 |
+| ticks_RO_ROIMG-b43off.json | 71d8002f7b451303c8a036125e4e5a61e1b1c600fc33db2954eaf901cd271bb3 |
+| ticks_RO_B43IMG-b43on.json | 4b0e496ecadbd2e42b6c142ec6edc10bca16d7f48b7ee5b34e3c45565d553ec6 |
+| newblocks_pair.txt | 65ee0facf262f3483b62fcc1913d092b5cab3c8188555c4e4aedbe2f491e4cc7 |
+| walk49/walk.tsv | 5ceb765ae59d0a5efb7f23664a946b8a5e3fb17fb614c6919285254f50e21db4 |
+| run49_batch.txt / run49b_batch.txt / run49c_batch.txt | fcf8857268e5b3478e85f5b568500343f4b541823396def06ce3456715cb0373 / d03eae02496927c57cea99e1196af24c39d280726e21c4b14c45ad4a49e93284 / ef8f3e8431ee6f4f9fc0334ba9a029363b6afccbb8ba68877fff894f07436aeb |
+
+---
+
 # RESULT PORT-TOP-BODY-43DFD0 (run 48, row PORT-TOP-BODY-43DFD0-AV): RED, one leg open
 
 Worker cmwhjoibo01mtp015nkyp9w3q (claude2, Opus 5.5), lead cmwhjm7s5019tp015txdj5koh. Branch `orch/PORT-TOP-BODY-43DFD0`,

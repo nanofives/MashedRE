@@ -25,6 +25,20 @@ syms.sort()
 keys = [a for a, _ in syms]
 
 
+def sym_off(nm):
+    """run 49: offset of a .map symbol and of the next symbol (its extent), for CATCH_COUNT / CATCH_CALLER."""
+    for i, (a, n) in enumerate(syms):
+        if n == nm:
+            return a - (base or 0), (syms[i + 1][0] if i + 1 < len(syms) else a + 1) - (base or 0)
+    raise SystemExit("symbol not in map: " + nm)
+
+
+# run 49: CATCH_COUNT=<sym>,<sym>... counts calls of those exe symbols (Interceptor, low-rate functions only), and with
+# CATCH_CALLER=<sym> also the calls whose return address lies inside that symbol. Counts are sent at process exit.
+CNT = [(n,) + sym_off(n) for n in env.get("CATCH_COUNT", "").split(",") if n]
+CALLER = sym_off(env["CATCH_CALLER"]) if env.get("CATCH_CALLER") else (0, 0)
+
+
 def name(off):
     va = (base or 0) + off
     i = bisect.bisect_right(keys, va) - 1
@@ -53,6 +67,15 @@ Process.setExceptionHandler(function (d) {
 });
 // run 48: a process that ends with no exception reported names its own exit: the exit code and the exe-range stack words
 // of the thread that calls NtTerminateProcess / ExitProcess (an unhandled-exception filter or a fail-fast ends here).
+const CNT = __CNT__, CALLER = __CALLER__, counts = {};
+CNT.forEach(function (c) {
+  counts[c[0]] = {all: 0, from_caller: 0};
+  Interceptor.attach(ptr(lo).add(c[1]), { onEnter: function () {
+    counts[c[0]].all++;
+    const r = this.returnAddress.toUInt32() - lo;
+    if (r >= CALLER[0] && r < CALLER[1]) counts[c[0]].from_caller++;
+  }});
+});
 let exits = 0;
 function onExit(fn) {
   const m = Process.findModuleByName(fn[0]);
@@ -60,6 +83,7 @@ function onExit(fn) {
   if (!p) return;
   Interceptor.attach(p, { onEnter: function (a) {
     if (exits++ >= 2) return;
+    if (CNT.length) send({type: 'counts', counts: counts});
     const code = fn[1] === 'NtTerminateProcess' ? a[1].toUInt32() : a[0].toUInt32();
     const st = [];
     for (let i = 0; i < 2048 && st.length < 64; i++) {
@@ -76,7 +100,7 @@ gone = []
 pid = frida.spawn([exe], cwd=root, env=env)
 s = frida.attach(pid)
 s.on("detached", lambda reason, crash=None: gone.append(str(reason)))
-sc = s.create_script(AGENT)
+sc = s.create_script(AGENT.replace("__CNT__", json.dumps([[n, a, e] for n, a, e in CNT])).replace("__CALLER__", json.dumps(list(CALLER))))
 sc.on("message", lambda m, d: events.append(m.get("payload", m)))
 sc.load()
 frida.resume(pid)
@@ -100,6 +124,9 @@ for e in events:
         e["eip_sym"] = name(e["eip_off"])
         e["stack_sym"] = [(o, "0x%x" % v, name(v)) for o, v in e["stack"]]
 json.dump(events, open(out, "w"), indent=1)
+for e in events:
+    if isinstance(e, dict) and e.get("type") == "counts":
+        print("counts", json.dumps(e["counts"]), "caller", env.get("CATCH_CALLER", "-"))
 for e in events:
     if isinstance(e, dict) and "eip_off" in e:
         print(e["type"], e.get("code", ""), e["addr"], "mem", e["mem"], "eip", e["eip_sym"], e["regs"])
