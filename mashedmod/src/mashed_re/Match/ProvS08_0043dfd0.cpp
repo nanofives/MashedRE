@@ -105,7 +105,7 @@ void ProvBody_0043dfd0_LogStubs(const char* when) {
         std::fclose(f);
     }
 }
-// MASHED_PROV_43DFD0_SELFTEST=1 (default off): one call of the provisional body at WinMain, SEH-guarded, logged.
+// MASHED_PROV_43DFD0_SELFTEST=1 (default off): one call of the provisional body after MainLoopInit (L-165), SEH-guarded, logged.
 int ProvBody_0043dfd0_SelfTest(void) {
     char b[8];
     if (GetEnvironmentVariableA("MASHED_PROV_43DFD0_SELFTEST", b, sizeof(b)) == 0 || b[0] != '1') return -1;

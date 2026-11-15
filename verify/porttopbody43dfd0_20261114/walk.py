@@ -31,8 +31,10 @@ def main():
         shutil.copyfile(BASE, os.path.join(root, 'mashed_re_settings.bin'))
         kv = ['MASHED_NAV_DEMO=1', 'MASHED_DETERMINISTIC=1', 'MASHED_VERIFY_OUT=' + out, 'MASHED_ORIG_TOP=1',
               'MASHED_WIN_POS=primary-bl']
-        if spec == 'ON':
+        if spec.startswith('ON'):
             kv.append('MASHED_PROV_43DFD0=1')
+        if spec.endswith('T'):   # run 49: ONT / OFFT add MASHED_OT_TIMER=1 (0x00493480 writes DAT_007f1004)
+            kv.append('MASHED_OT_TIMER=1')
         env = dict(os.environ, PORTTOP_OUT=d, KNOB_EXE=exe, PYTHONWARNINGS='ignore')
         for k in ('MASHED_ORIG_TOP', 'MASHED_DET_MPG_PIN', 'MASHED_PROV_43DFD0'):
             env.pop(k, None)

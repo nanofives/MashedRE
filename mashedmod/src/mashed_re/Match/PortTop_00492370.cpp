@@ -216,9 +216,13 @@ int PortTop_Bound_00493560(void) {
 // rva 0x00492770 MainLoopInit: the matched exe body (Match/MatchS15_00492770.cpp), its 5 callees bound by name since
 // PORT-TOP-01. Called directly since PORT-TOP-04A (the SEH guard is gone). 0x00495110's QPF divisor is the one the
 // boot gate 0x00495120 stored, as in the original order.
+int ProvBody_0043dfd0_SelfTest(void);
 int PortTop_MainLoopInit(void) {
     const int r = MainLoopInit();
     PortTop_Log("0x00492770 MainLoopInit returned %d", r);
+    // L-165 (a), run 49: the 0x0043dfd0 self-test runs here, after the engine opens (at WinMain it faulted in
+    // rw::Raster::create through an unset driver entry). MASHED_PROV_43DFD0_SELFTEST=1 only (default off).
+    ProvBody_0043dfd0_SelfTest();
     return r;
 }
 // rva 0x004929d0 game-mode machine: the matched exe body Orig_004929d0 (Match/PortTop_004929d0.cpp, re/match/s15/004929d0.c
@@ -561,7 +565,6 @@ extern "C" {
 #include "../../../../re/match/s15/00492370.c"
 #include "../../../../re/match/s15/00492290.c"
 
-int ProvBody_0043dfd0_SelfTest(void);
 int PortTop_WinMain(void* hInstance, void* hPrevInstance, char* lpCmdLine, int nCmdShow) {
     PortTop_HandPrelude();
     s_focusPause = (std::getenv("MASHED_ORIG_TOP_FOCUSPAUSE") != nullptr);
@@ -569,7 +572,6 @@ int PortTop_WinMain(void* hInstance, void* hPrevInstance, char* lpCmdLine, int n
     PortTop_SeedRdata();
     PortTop_NoFocusPause();
     Replay_Init();                  // RO-EXE-REPLAY-KNOB: MASHED_REPLAY only (default off)
-    ProvBody_0043dfd0_SelfTest();   // PROVISIONAL-BODIES: MASHED_PROV_43DFD0_SELFTEST=1 only (default off)
     const int r = Orig_00492370(static_cast<int>(reinterpret_cast<std::uintptr_t>(hInstance)),
                                 static_cast<int>(reinterpret_cast<std::uintptr_t>(hPrevInstance)),
                                 static_cast<int>(reinterpret_cast<std::uintptr_t>(lpCmdLine)), nCmdShow);
