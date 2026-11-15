@@ -211,6 +211,17 @@ long __stdcall FakeDevSetRenderState(void* self, int state, int value) {
     Log04E("0x004caea0 device stand-in: SetRenderState(0x%x, %d) recorded, not sent to the D3D9 device", state, value);
     return 0;
 }
+// [PORT-TOP-BODY-43DFD0-AV] slot 7 (+0x1c, GetDeviceCaps): rva 0x00494fd0 (re/match/s16/00495080.c, reached from the
+// provisional 0x0043dfd0 through 0x00495080) calls it on DAT_00771a0c first; the empty slot was the knob-ON fault (execute
+// at 0, return address Prov_00495080+0x4a, run 48 catch_av.py). The stand-in fails the call (D3DERR_INVALIDCALL
+// 0x8876086c), so 0x00494fd0 returns 0 without the gamma-ramp calls (+0x58 / +0x54). 0x00495080 discards that result.
+long __stdcall FakeDevGetDeviceCaps(void* self, void* caps) {
+    (void)self; (void)caps;
+    static unsigned s_n;
+    if (++s_n <= 3 || (s_n % 600) == 0)
+        Log04E("0x004caea0 device stand-in: GetDeviceCaps call %u failed (D3DERR_INVALIDCALL), no gamma ramp set", s_n);
+    return static_cast<long>(0x8876086cu);
+}
 struct FakeDev { void** vt; };
 void* s_fakeVt[58] = {};
 FakeDev s_fakeDev = {s_fakeVt};
@@ -218,6 +229,7 @@ FakeDev s_fakeDev = {s_fakeVt};
 // rva 0x004caea0 (no source): 0x00402750 stores its result in DAT_00771a0c and calls SetRenderState through vtable
 // slot 57 (+0xe4) twice (0x19 = 5, 0x18 = 0).
 void* PortTop_StandIn04E_004caea0(void) {
+    s_fakeVt[7] = reinterpret_cast<void*>(&FakeDevGetDeviceCaps);   // PORT-TOP-BODY-43DFD0-AV
     s_fakeVt[57] = reinterpret_cast<void*>(&FakeDevSetRenderState);
     Log04E("0x004caea0: stand-in device %p (SetRenderState slot +0xe4 records only)", static_cast<void*>(&s_fakeDev));
     return &s_fakeDev;

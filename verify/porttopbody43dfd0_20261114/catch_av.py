@@ -38,6 +38,8 @@ Process.enumerateModules().forEach(function (m) {
   if (m.name.toLowerCase().indexOf('mashed_re') === 0) { lo = m.base.toUInt32(); hi = m.base.add(m.size).toUInt32(); }
 });
 Process.setExceptionHandler(function (d) {
+  // OutputDebugString raises a first-chance exception Frida types 'system' (DbgPrintf_004987b0): not a fault, pass it on
+  if (d.type === 'system') return false;
   if (n++ >= 3) return false;
   const c = d.context, st = [];
   for (let i = 0; i < 512 && st.length < 48; i++) {
@@ -49,11 +51,31 @@ Process.setExceptionHandler(function (d) {
         stack: st});
   return false;
 });
+// run 48: a process that ends with no exception reported names its own exit: the exit code and the exe-range stack words
+// of the thread that calls NtTerminateProcess / ExitProcess (an unhandled-exception filter or a fail-fast ends here).
+let exits = 0;
+function onExit(fn) {
+  const m = Process.findModuleByName(fn[0]);
+  const p = m ? m.findExportByName(fn[1]) : null;
+  if (!p) return;
+  Interceptor.attach(p, { onEnter: function (a) {
+    if (exits++ >= 2) return;
+    const code = fn[1] === 'NtTerminateProcess' ? a[1].toUInt32() : a[0].toUInt32();
+    const st = [];
+    for (let i = 0; i < 2048 && st.length < 64; i++) {
+      try { const v = this.context.esp.add(i * 4).readU32(); if (v >= lo && v < hi) st.push([i * 4, v - lo]); } catch (e) { break; }
+    }
+    send({type: 'exit:' + fn[1], code: '0x' + (code >>> 0).toString(16), eip_off: 0, stack: st, regs: {}, addr: p.toString(), mem: null});
+  }});
+}
+[['ntdll.dll', 'NtTerminateProcess'], ['kernel32.dll', 'ExitProcess']].forEach(onExit);
 send({type: 'armed', lo: lo, hi: hi});
 """
 events = []
+gone = []
 pid = frida.spawn([exe], cwd=root, env=env)
 s = frida.attach(pid)
+s.on("detached", lambda reason, crash=None: gone.append(str(reason)))
 sc = s.create_script(AGENT)
 sc.on("message", lambda m, d: events.append(m.get("payload", m)))
 sc.load()
@@ -62,9 +84,13 @@ print("spawned pid", pid, flush=True)
 t0 = time.time()
 while time.time() - t0 < float(env.get("CATCH_TMO", "60")):
     time.sleep(0.5)
-    if any(e.get("type") not in ("armed",) for e in events if isinstance(e, dict)) and time.time() - t0 > 2:
+    if gone:
+        break
+    if any(e.get("type") not in ("armed",) and not str(e.get("type", "")).startswith("exit:")
+           for e in events if isinstance(e, dict)) and time.time() - t0 > 2:
         time.sleep(2)
         break
+print("detached:", gone, "after %.1f s" % (time.time() - t0), flush=True)
 try:
     frida.kill(pid)
 except Exception:
@@ -76,6 +102,6 @@ for e in events:
 json.dump(events, open(out, "w"), indent=1)
 for e in events:
     if isinstance(e, dict) and "eip_off" in e:
-        print(e["type"], e["addr"], "mem", e["mem"], "eip", e["eip_sym"], e["regs"])
-        for o, v, nm in e["stack_sym"][:20]:
+        print(e["type"], e.get("code", ""), e["addr"], "mem", e["mem"], "eip", e["eip_sym"], e["regs"])
+        for o, v, nm in e["stack_sym"][:40]:
             print("   esp+0x%x %s %s" % (o, v, nm))

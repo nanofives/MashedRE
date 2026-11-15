@@ -109,10 +109,13 @@ void ProvBody_0043dfd0_LogStubs(const char* when) {
 int ProvBody_0043dfd0_SelfTest(void) {
     char b[8];
     if (GetEnvironmentVariableA("MASHED_PROV_43DFD0_SELFTEST", b, sizeof(b)) == 0 || b[0] != '1') return -1;
-    unsigned code = 0; int ok = 1;
-    __try { ProvBody_0043dfd0(); } __except (code = GetExceptionCode(), EXCEPTION_EXECUTE_HANDLER) { ok = 0; }
+    unsigned code = 0, at = 0; int ok = 1;
+    // run 48: the fault address (exe offset, against mashed_re.map) and the device global DAT_00771a0c at the call
+    const unsigned dev = *reinterpret_cast<const volatile unsigned*>(static_cast<unsigned long>(0x00771a0cu));
+    __try { ProvBody_0043dfd0(); } __except (code = GetExceptionCode(), at = static_cast<unsigned>(reinterpret_cast<unsigned long>(GetExceptionInformation()->ExceptionRecord->ExceptionAddress)), EXCEPTION_EXECUTE_HANDLER) { ok = 0; }
+    const unsigned base = static_cast<unsigned>(reinterpret_cast<unsigned long>(GetModuleHandleA(nullptr)));
     unsigned distinct = 0; for (unsigned i = 0; i < 10; ++i) if (g_ProvStubFirst_0043dfd0[i]) ++distinct;
-    if (std::FILE* f = std::fopen("mashed_re.log", "a")) { std::fprintf(f, "[ORIG_TOP] [prov-43dfd0] self-test %s code=%08x stub calls=%u distinct stubs=%u of 10\n", ok ? "returned" : "FAULT", code, g_ProvStubCalls_0043dfd0, distinct); std::fclose(f); }
+    if (std::FILE* f = std::fopen("mashed_re.log", "a")) { std::fprintf(f, "[ORIG_TOP] [prov-43dfd0] self-test %s code=%08x at=%08x (exe+0x%x) DAT_00771a0c=%08x stub calls=%u distinct stubs=%u of 10\n", ok ? "returned" : "FAULT", code, at, ok ? 0u : at - base, dev, g_ProvStubCalls_0043dfd0, distinct); std::fclose(f); }
     return ok;
 }
 }
