@@ -24,7 +24,7 @@ SPEC = {
         "0042aa00": ("Orig_0042aa00", "Match/PortTopB43_0042aa00.cpp"),
         "0042f6b0": ("PortTopB43_004322c0_0042f6b0", "local copy in the source (100%, 0x0042f6b0)"),
         "00430830": ("PortTopB43_004322c0_00430830", "local copy in the source (100%, 0x00430830)"),
-        "00430910": ("PortTopB43_004322c0_00430910", "local copy in the source (100%, 0x00430910); 0x0043dfd0 binds it too")}),
+        "00430910": ("PortTopB43_004322c0_00430910", "local copy in the source (100% byte-identical since this row, 0x00430910); 0x0043dfd0 binds it too")}),
     "0042c1f0": ("re/match/s07/0042c1f0.c", "Orig_0042c1f0", "100%", {
         "00496900": ("SlotActiveThunk", "Match/MatchGFFU_00497450.cpp")}),
     "00432450": ("re/match/s08/00432450.c", "Orig_00432450", "100%", {
@@ -58,6 +58,15 @@ SPEC = {
     "0043d2a0": ("re/match/s08/0043d2a0.c", "Prov_0043d2a0", "54.3%, PROVISIONAL (equiv NOT-PROVEN call-regargs)", {
         "0040ad20": ("FrontendGlobalGet", "Match/MatchS02_0040ad20.cpp"),
         "0040b810": ("TimerGlobalsReset", "Match/MatchS02_0040b810.cpp"),
+        # the source's six file-static register-convention callees (MATCH lines); ddkobj promotes MATCH statics to
+        # externals, and FUN_0042ac50 (re/match/s08/004332a0.c) and FUN_0042ad10 (Match/MatchS06_0042ad10.cpp) already
+        # exist under those names in the object build (LNK2005, run 47), so each local copy takes a unit-private name
+        "0042ac00": ("PortTopB43_0043d2a0_0042ac00", "local copy in the source (static, 0x0042ac00)"),
+        "0042ac50": ("PortTopB43_0043d2a0_0042ac50", "local copy in the source (static, 0x0042ac50)"),
+        "0042ad10": ("PortTopB43_0043d2a0_0042ad10", "local copy in the source (static, 0x0042ad10)"),
+        "0042ad90": ("PortTopB43_0043d2a0_0042ad90", "local copy in the source (static, 0x0042ad90)"),
+        "0042add0": ("PortTopB43_0043d2a0_0042add0", "local copy in the source (static, 0x0042add0)"),
+        "00432b30": ("PortTopB43_0043d2a0_00432b30", "local copy in the source (static, 0x00432b30)"),
         "00414120": ("CopyTable005f2a70To0089a384", "Frontend/SmallLeaves_t1.cpp (re/match/s03/h1_00414120.c, byte-identical)"),
         "00422b30": ("TimerArrayClear", "Match/MatchS05_00422b30.cpp"),
         "0042a9c0": ("ModeCodeLookup", "Match/MatchS06_0042a9c0.cpp"),

@@ -7,14 +7,20 @@
 #define FUN_0043d2a0 Prov_0043d2a0
 #define FUN_0040ad20 FrontendGlobalGet   // Match/MatchS02_0040ad20.cpp
 #define FUN_0040b810 TimerGlobalsReset   // Match/MatchS02_0040b810.cpp
-#define FUN_00414120 CopyTable005f2a70To0089a384   // Frontend/SmallLeaves_t1.cpp (re/match/s03/h1_00414120.c, EQUIV)
+#define FUN_00414120 CopyTable005f2a70To0089a384   // Frontend/SmallLeaves_t1.cpp (re/match/s03/h1_00414120.c, byte-identical)
 #define FUN_00422b30 TimerArrayClear   // Match/MatchS05_00422b30.cpp
 #define FUN_0042a9c0 ModeCodeLookup   // Match/MatchS06_0042a9c0.cpp
+#define FUN_0042ac00 PortTopB43_0043d2a0_0042ac00   // local copy in the source (static, 0x0042ac00)
+#define FUN_0042ac50 PortTopB43_0043d2a0_0042ac50   // local copy in the source (static, 0x0042ac50)
+#define FUN_0042ad10 PortTopB43_0043d2a0_0042ad10   // local copy in the source (static, 0x0042ad10)
+#define FUN_0042ad90 PortTopB43_0043d2a0_0042ad90   // local copy in the source (static, 0x0042ad90)
+#define FUN_0042add0 PortTopB43_0043d2a0_0042add0   // local copy in the source (static, 0x0042add0)
 #define FUN_0042b920 ConstantGetter22   // Match/MatchS07_0042b920.cpp
 #define FUN_0042d3e0 MenuEntryArrayInit   // Match/MatchS07_0042d3e0.cpp
 #define FUN_00431d90 FrontendPanelFlagAdvance   // Match/MatchS07_00431d90.cpp
 #define FUN_00431f30 FrontendPageIdDispatch   // Match/MatchS07_00431f30.cpp
 #define FUN_00432800 Orig_00432800   // Match/PortTopB43_00432800.cpp
+#define FUN_00432b30 PortTopB43_0043d2a0_00432b30   // local copy in the source (static, 0x00432b30)
 #define FUN_00472640 Set86ecc8   // Match/MatchS11_00472640.cpp
 extern "C" {
 #include "../../../../re/match/s08/0043d2a0.c"

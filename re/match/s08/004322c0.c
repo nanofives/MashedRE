@@ -5,7 +5,8 @@
    without /GL when those three leaf callees are defined EARLIER IN THE SAME FILE (intra-TU side-effect knowledge:
    0x00430830/0x00430910 write no global, 0x0042f6b0 writes only DAT_0067e9fc). With local-variable caching instead
    the best was 83.6% (EBX/EDI swap + store of the copy). So this file holds the real bodies of 0x0042f6b0 (100%),
-   0x00430830 (100%) and 0x00430910 (61.7%, only the `return 0` block placement differs; tried negated/local forms).
+   0x00430830 (100%) and 0x00430910 (100% since PORT-TOP-BODY-43DFD0, 2026-11-14: the one-if-per-test body of
+   re/match/s07/00430910.c, indexed as DAT_007f0a40[DAT_0067f17c * 12 + DAT_0067f184]; the || chain gave 61.7%).
    They sit behind a guard because 0x004323c0's file holds the same three (the port must keep them in the same TU,
    ahead of these callers). Other forms: `(DAT_0067ea68 != 0) * 2 + 1` gives an extra ECX copy (ternary `? 3 : 1`
    is the source form), `idx > 12` gives cmp 0xc/jle (`>= 13` is the form), final stores are f1a4 then f17c.
@@ -103,9 +104,31 @@ int FUN_00430910(void)
   case 3:
   case 4:
   case 5:
-    if (DAT_0067f184 == 0 || DAT_0067f184 == 3 || DAT_0067f184 == 4 || DAT_0067f184 == 6 ||
-        DAT_0067f184 == 7 || DAT_0067f184 == 8 || DAT_0067f184 == 9 || DAT_0067f184 == 10 ||
-        DAT_0067f184 == 11) {
+    if (DAT_0067f184 == 0) {
+      return 0;
+    }
+    if (DAT_0067f184 == 3) {
+      return 0;
+    }
+    if (DAT_0067f184 == 4) {
+      return 0;
+    }
+    if (DAT_0067f184 == 6) {
+      return 0;
+    }
+    if (DAT_0067f184 == 7) {
+      return 0;
+    }
+    if (DAT_0067f184 == 8) {
+      return 0;
+    }
+    if (DAT_0067f184 == 9) {
+      return 0;
+    }
+    if (DAT_0067f184 == 10) {
+      return 0;
+    }
+    if (DAT_0067f184 == 11) {
       return 0;
     }
     return DAT_007f0a40[DAT_0067f17c * 12 + DAT_0067f184];
@@ -113,8 +136,28 @@ int FUN_00430910(void)
   case 7:
   case 8:
   case 9:
-    if (DAT_0067f184 == 0 || DAT_0067f184 == 1 || DAT_0067f184 == 2 || DAT_0067f184 == 5 ||
-        DAT_0067f184 == 6 || DAT_0067f184 == 7 || DAT_0067f184 == 4 || DAT_0067f184 == 11) {
+    if (DAT_0067f184 == 0) {
+      return 0;
+    }
+    if (DAT_0067f184 == 1) {
+      return 0;
+    }
+    if (DAT_0067f184 == 2) {
+      return 0;
+    }
+    if (DAT_0067f184 == 5) {
+      return 0;
+    }
+    if (DAT_0067f184 == 6) {
+      return 0;
+    }
+    if (DAT_0067f184 == 7) {
+      return 0;
+    }
+    if (DAT_0067f184 == 4) {
+      return 0;
+    }
+    if (DAT_0067f184 == 11) {
       return 0;
     }
     return DAT_007f0a40[DAT_0067f17c * 12 + DAT_0067f184];
