@@ -1,0 +1,4 @@
+# PORT-TOP-BODY-43DFD0 (verify/porttopbody43dfd0_20261114/PREREG_PORT-TOP-BODY-43DFD0.md): the RO image arm with the
+# provisional 0x0043dfd0 as the frontend machine (MASHED_PROV_43DFD0, default OFF)
+@ROIMG
+MASHED_PROV_43DFD0=1
