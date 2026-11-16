@@ -1,0 +1,10 @@
+== base re/match/s01/00401690.c
+0x00401690 _FUN_00401690: 60.2% (regs 60.2%, ops 63.5%)  460/292 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 1280 B whole symbol, 713 differing unmasked bytes (first at +0x6)
+0x004025f0 _FUN_004025f0: 96.2% (regs 96.2%, ops 96.2%)  53/51 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 211 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+== base re/match/s16/00498810.c
+0x00498810 _FUN_00498810: 86.7% (regs 100.0%, ops 100.0%)  30/30 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 69 B whole symbol, 4 differing unmasked bytes (first at +0xc)
+0x00498860 _FUN_00498860: 100.0% (regs 100.0%, ops 100.0%)  47/47 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 171 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)

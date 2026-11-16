@@ -1,0 +1,18 @@
+== a1_A.c
+0x004025f0 _FUN_004025f0: 88.7% (regs 88.7%, ops 92.5%)  53/51 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 211 B whole symbol, 31 differing unmasked bytes (first at +0x84)
+== a1_B.c
+0x004025f0 _FUN_004025f0: 92.5% (regs 92.5%, ops 94.3%)  53/51 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 211 B whole symbol, 28 differing unmasked bytes (first at +0x87)
+== a1_C.c
+0x004025f0 _FUN_004025f0: 90.6% (regs 90.6%, ops 94.3%)  53/51 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 211 B whole symbol, 31 differing unmasked bytes (first at +0x84)
+== h5_A.c
+0x00498860 _FUN_00498860: 89.6% (regs 89.6%, ops 95.8%)  48/47 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 172 B whole symbol, 31 differing unmasked bytes (first at +0x81)
+== h5_B.c
+0x00498860 _FUN_00498860: 87.2% (regs 87.2%, ops 95.7%)  47/47 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 173 B whole symbol, 35 differing unmasked bytes (first at +0x81)
+== h5_C.c
+0x00498860 _FUN_00498860: 89.4% (regs 89.4%, ops 95.7%)  46/47 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 170 B whole symbol, 29 differing unmasked bytes (first at +0x81)
