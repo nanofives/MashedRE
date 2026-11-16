@@ -1,0 +1,8 @@
+  118  kind 1  ret 0x005ab058
+  102  kind 1  ret 0x004950ce
+    6  kind 0  ret 0x0049d089
+    5  kind 0  ret 0x0049cfcd
+    1  kind 0  ret 0x004a5811
+    1  kind 1  ret 0x004a581d
+    1  kind 1  ret 0x005aafbb
+totals by kind: {1: 222, 0: 12} records 234
