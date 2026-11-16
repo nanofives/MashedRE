@@ -1582,6 +1582,18 @@ static int NavDemoPhase() {
         last = v;
         if (std::FILE* lf = std::fopen(kLogPath, "a")) { std::fprintf(lf, "NAV_PHASE orig(0x0067eca4)=%d hand=%d\n", v, g_frontend_phase); std::fclose(lf); }
     }
+    // [NAVDEMO-KNOBPATH-INPUT] phase 1 of 0x0043dfd0 is a fade: DAT_0067eca8 += (int)(DAT_007f1004 * _DAT_005cc9fc) at 0x0043e0a7,
+    // phase 2 at >= 0xff. Log both every 300 calls while the phase is 1 so a stalled fade is measured.
+    {
+        static unsigned n = 0;
+        if (v == 1 && (n++ % 300) == 0) {
+            if (std::FILE* lf = std::fopen(kLogPath, "a")) {
+                std::fprintf(lf, "NAV_FADE call %u: DAT_0067eca8=%d DAT_007f1004=%g\n", n - 1,
+                             *reinterpret_cast<volatile int*>(0x0067eca8u), (double)*reinterpret_cast<volatile float*>(0x007f1004u));
+                std::fclose(lf);
+            }
+        }
+    }
     // Measured (NAVDEMO-KNOBPATH, ONT and OFFT arms): hand=0 while orig=1 at the title, so the injected Return hit the hand
     // splash branch (phase 0 -> 1) and never confirmed the title. Raise the hand phase to the original's value so the
     // hand menu stand-in sees the same title; the hand code's own writes (confirm -> 3) are kept by taking the max.
