@@ -79,7 +79,7 @@ zero-argument calls on the original.
   `skip_teardown` exist for dirty exits (re/analysis/patch_scripts_inventory_20260818.md:35,39). Not investigated.
 - Run r1 loaded `mashed_re_dev.asi` and `mashed_qol.asi` from the private root (installed hooks; 5 RpClumpDestroy calls
   came from outside MASHED.exe, return addresses 0x5b3981xx). Runs r2noasi, c0_* had both files parked in
-  `D:/MashedWT/RWC-NULL-DESTROY-GUARD_data/asi_parked/` (private root only; `original\` untouched). The zero count is 0
+  `D:/MashedWT/RWC-NULL-DESTROY-GUARD_data/asi_parked/` (private root only; `original\` untouched), and both were moved back into the private root after the last run. The zero count is 0
   with and without them.
 - The probe's synthetic call is made once, at the entry of 0x00402a40, through a Frida NativeFunction that catches the
   fault, so the run continues.
