@@ -1540,9 +1540,13 @@ bool DumpBackbufferBMP(const char* path) {
 
 // Inject a key edge (held this frame, released last frame) into the DInput state
 // buffers so UpdateMenuSelection sees a rising edge. In-process only.
+extern "C" void PortTop_HandFrameInputGlobals(void);
 void NavDemoTap(unsigned char dik) {
     g_keys_prev[dik] = 0x00;   // was up last frame
     g_keys[dik]      = 0x80;   // held this frame -> rising edge
+    // [NAVDEMO-KNOBPATH-INPUT] On the knob path the matched 0x0043dfd0 body replaces the stand-in that copies g_keys into the
+    // original's input globals (HandTop_FrameInputGlobals, exe_main.cpp), so mirror the injected edge there now.
+    if (g_navphase_orig) PortTop_HandFrameInputGlobals();
 }
 
 // Per-frame scripted driver. `phase` counts RenderFrame iterations after the
