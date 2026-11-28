@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_00559b50 PortTop_Bound_00559b50
 #define FUN_00559560 PortTop_Bound_00559560
-#define FUN_005595d0 PortTop_RLStop_005595d0   // named stop
+#define FUN_005595d0 PortTop_Bound_005595d0
 #define FUN_00564130 PortTop_Bound_00564130
 extern "C" {
 #include "../../../../re/match/rwl05/00559b50.c"

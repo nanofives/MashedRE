@@ -187,3 +187,9 @@
 004b4eb0
 # RACE-LOAD-004E99B0: stop 0x0057c4b0 (caller 0x0047f4c0), new byte-matched source re/match/rwl06/0057c4b0.c (re/promotions/RACE-LOAD-004E99B0.tsv)
 0057c4b0
+# RACE-LOAD-005595D0 (run 57, L-186): stop 0x005595d0 (caller 0x00559b50, provisional) and its callee 0x005645b0 (new byte-matched source re/match/rwl05/005645b0.c, re/promotions/RACE-LOAD-005595D0.tsv)
+005595d0
+005645b0
+# RACE-LOAD-005595D0: matched C4 callees of 0x005595d0 (re/match/rwl05/00563df0.c, 00564100.c)
+00563df0
+00564100

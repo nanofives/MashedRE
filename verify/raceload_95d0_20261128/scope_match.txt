@@ -1,0 +1,4 @@
+re/match/rwl05/005595d0.c | 0x005595d0 _FUN_005595d0: 89.9% (regs 94.0%, ops 97.6%)  497/496 ins  flags=/O2 /Ob1 /G5 tc=rw9044    bytes: 1397 B whole symbol, 1259 differing unmasked bytes (first at +0x9)  | 0x005595d0	BAD
+re/match/rwl05/005645b0.c | 0x005645b0 _FUN_005645b0: 100.0% (regs 100.0%, ops 100.0%)  73/73 ins  flags=/O2 /Ob1 /G5 tc=rw9044    bytes: 267 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)  | 0x005645b0	OK
+re/match/rwl05/00563df0.c | 0x00563df0 _FUN_00563df0: 100.0% (regs 100.0%, ops 100.0%)  43/43 ins  flags=/O2 /Ob1 /G5 tc=rw9044    bytes: 114 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)  | 0x00563df0	OK
+re/match/rwl05/00564100.c | 0x00564100 _FUN_00564100: 100.0% (regs 100.0%, ops 100.0%)  21/21 ins  flags=/O2 /Ob1 /G5 tc=ddk    bytes: 47 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)  | 0x00564100	OK
