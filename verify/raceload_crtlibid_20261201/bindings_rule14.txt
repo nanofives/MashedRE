@@ -1,0 +1,10 @@
+dropped new row not owned: 0x0055f520
+dropped new row not owned: 0x0055f670
+dropped new row not owned: 0x00567350
+dropped new row not owned: 0x005676f0
+dropped new row not owned: 0x00569140
+dropped new row not owned: 0x005697f0
+dropped new row not owned: 0x0056a450
+dropped new row not owned: 0x0056adb0
+dropped new row not owned: 0x0056b310
+reverted 72 foreign updates; added 0 : 
