@@ -1873,7 +1873,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0049fcc0	FUN_0049fcc0	missing	PortTop_BulkStop_0049fcc0	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
 0x0049ffb0	FUN_0049ffb0	missing	PortTop_BulkStop_0049ffb0	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
 0x004a21a0	FUN_004a21a0	missing	PortTop_BulkStop_004a21a0	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
-0x004a3907	FUN_004a3907	missing	PortTop_BulkStop_004a3907	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	3	0x00472820
+0x004a3907	FUN_004a3907	matched	MashedCrt_finite_004a3907	RO-AUDIOINIT-45D460-REACH-8: existing exe body Match/PortTop_CrtMath.cpp	3	0x00472820
 0x004a4554	FUN_004a4554	missing	PortTop_BulkStop_004a4554	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
 0x004a45cf	FUN_004a45cf	missing	PortTop_BulkStop_004a45cf	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
 0x004a467e	FUN_004a467e	matched	PortTop_Bound_004a467e	RACE-BIND-C4-BULK: re/match/s17/004a467e.c (c4=match), Match/PortTop_004a467e.cpp	1	

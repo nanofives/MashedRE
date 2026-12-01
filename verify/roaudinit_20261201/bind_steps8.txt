@@ -25,3 +25,20 @@ updated 0 added 0 (dry run)
 refs 122 bound bodies with no bound caller: 0x004074a0 0x0040cea0 0x00411750 0x00411d90 0x0041a8d0 0x0041f120 0x00420230 0x00420420 0x004218b0 0x004218d0 0x00421a90 0x00421ba0 0x004220d0 0x004223b0 0x004224d0 0x0045bfd0 0x00472330 0x00487e20 0x00489ce0 0x00489da0 0x00495fe0 0x00496100 0x00496530 0x0
 CHANGED mashedmod/src/mashed_re/Match/PortTop_BulkRefs.cpp
 1 files changed
+== round 2 (0x004a3907 _finite, crt route MashedCrt_finite_004a3907 in Match/PortTop_CrtMath.cpp)
+== write --profile bulk
+Counter({'reuse': 213, 'stop': 189, 'bind': 97}) Counter({'match': 96, 'replay': 1})
+wrote 97 bind files + 189 stops; 2 files changed
+CHANGED mashedmod/src/mashed_re/Match/PortTop_00472820.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_BulkStops.cpp
+== sync --profile bulk
+rsp - 0
+allowlist - 0
+rsp + 0
+allowlist + 1
+== refs --profile raceload
+refs 122 bound bodies with no bound caller: 0x004074a0 0x0040cea0 0x00411750 0x00411d90 0x0041a8d0 0x0041f120 0x00420230 0x00420420 0x004218b0 0x004218d0 0x00421a90 0x00421ba0 0x004220d0 0x004223b0 0x
+0 files changed
+== bindings --profile bulk --dry
+updated 1 added 0 (dry run)
+updated 1 added 0 
