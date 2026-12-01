@@ -10,7 +10,7 @@
 #define FUN_00564310 PortTop_Bound_00564310
 #define FUN_005646c0 PortTop_RLStop_005646c0   // named stop
 #define FUN_00565120 PortTop_Bound_00565120
-#define FUN_00565160 FUN_00565160   // exe body (Collision/RwpSolverLeaves1.cpp)
+#define FUN_00565160 PortTop_RLStop_00565160   // named stop
 #define FUN_005651b0 PortTop_Bound_005651b0
 extern "C" {
 #include "../../../../re/match/rwps/00564c80.c"

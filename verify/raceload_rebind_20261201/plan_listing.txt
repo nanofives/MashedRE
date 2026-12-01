@@ -1,4 +1,4 @@
-Counter({'bind': 348, 'reuse': 171, 'stop': 42}) Counter({'match': 321, 'provisional': 16, 'replay': 11})
+Counter({'bind': 351, 'reuse': 170, 'stop': 49}) Counter({'match': 321, 'provisional': 19, 'replay': 11})
 00404e00 reuse IdxPtr404e00 C4 IdxPtr404e00
 00404e20 reuse IdxPtr404e20 C4 IdxPtr404e20
 004053d0 reuse Orig_004053d0 C4 TrackDataSlotSet
@@ -496,7 +496,9 @@ Counter({'bind': 348, 'reuse': 171, 'stop': 42}) Counter({'match': 321, 'provisi
 0055e440 bind re/match/rwl05/0055e440.c C4 FUN_0055e440
 0055f450 bind re/match/rwl05/0055f450.c C4 FUN_0055f450
 0055f480 bind re/match/rwl05/0055f480.c C4 FUN_0055f480
-0055f800 stop  C3 FUN_0055f800
+0055f520 bind re/match/rwl05/0055f520.c C3 FUN_0055f520
+0055f670 bind re/match/rwl05/0055f670.c C3 FUN_0055f670
+0055f800 bind re/match/rwl05/0055f800.c C3 FUN_0055f800
 0055fe10 bind re/match/rwl05/0055fe10.c C4 FUN_0055fe10
 0055fe30 bind re/match/rwl05/0055fe30.c C4 FUN_0055fe30
 0055fe40 bind re/match/rwl05/0055fe40.c C4 FUN_0055fe40
@@ -520,12 +522,14 @@ Counter({'bind': 348, 'reuse': 171, 'stop': 42}) Counter({'match': 321, 'provisi
 005646c0 stop  C4 FUN_005646c0
 00564c80 bind re/match/rwps/00564c80.c C4 FUN_00564c80
 00565120 bind re/match/rwps/00565120.c C4 FUN_00565120
-00565160 reuse FUN_00565160 C4 FUN_00565160
+00565160 stop  C4 FUN_00565160
 005651b0 bind re/match/rwps/005651b0.c C4 FUN_005651b0
 00565260 stop  C4 FUN_00565260
 00565590 bind re/match/rwl06/00565590.c C4 FUN_00565590
 005672c0 bind re/match/rwl06/005672c0.c C4 FUN_005672c0
+00567350 stop  C3 FUN_00567350
 00567630 bind re/match/rwl06/00567630.c C4 FUN_00567630
+005676f0 stop  C3 FUN_005676f0
 00567c40 bind re/match/rwl06/00567c40.c C4 FUN_00567c40
 005687a0 bind re/match/rwl06/005687a0.c C4 FUN_005687a0
 005687d0 bind re/match/rwl06/005687d0.c C4 FUN_005687d0
@@ -534,6 +538,11 @@ Counter({'bind': 348, 'reuse': 171, 'stop': 42}) Counter({'match': 321, 'provisi
 00568c80 bind re/match/rwl06/00568c80.c C4 FUN_00568c80
 00568cf0 bind re/match/rwl06/00568cf0.c C4 FUN_00568cf0
 00568d20 bind re/match/rwl06/00568d20.c C3 FUN_00568d20
+00569140 stop  C1 FUN_00569140
+005697f0 stop  C1 FUN_005697f0
+0056a450 stop  C3 FUN_0056a450
+0056adb0 stop  C2 FUN_0056adb0
+0056b310 stop  C1 FUN_0056b310
 005749b0 bind re/match/rwl06/005749b0.c C4 FUN_005749b0
 00574a20 stop  C3 FUN_00574a20
 00574ac0 bind re/match/rwl06/00574ac0.c C4 FUN_00574ac0

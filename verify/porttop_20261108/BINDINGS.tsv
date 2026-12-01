@@ -1576,10 +1576,10 @@ rva	name	kind	exe_symbol	note	level	caller
 0x00557fb0	FUN_00557fb0	matched	PortTop_Bound_00557fb0	PORT-TOP-06: re/match/rwl05/00557fb0.c (c4=match), Match/PortTop_00557fb0.cpp	6	0x0044df80
 0x00558100	FUN_00558100	matched	PortTop_Bound_00558100	PORT-TOP-06: re/match/s24/00558100.c (c4=match), Match/PortTop_00558100.cpp	6	0x0044df80
 0x00558140	FUN_00558140	matched	PortTop_Bound_00558140	PORT-TOP-06: re/match/s24/00558140.c (c4=match), Match/PortTop_00558140.cpp	6	0x0044df80
-0x00559c40	FUN_00559c40	missing	PortTop_RFStop_00559c40	PORT-TOP-06: named stop (log + exit code = rva, Match/PortTop_RaceFrameStops.cpp). No matched or admitted body	5	0x00421d20
+0x00559c40	FUN_00559c40	matched	PortTop_Bound_00559c40	RACE-LOAD-WALLS-REBIND: re/match/rwl05/00559c40.c (c4=match), Match/PortTop_00559c40.cpp	5	0x00421d20
 0x00559ee0	FUN_00559ee0	missing	PortTop_RFStop_00559ee0	PORT-TOP-06: named stop (log + exit code = rva, Match/PortTop_RaceFrameStops.cpp). No matched or admitted body	4	0x004222d0
-0x0055ab30	FUN_0055ab30	missing	PortTop_RFStop_0055ab30	PORT-TOP-06: named stop (log + exit code = rva, Match/PortTop_RaceFrameStops.cpp). No matched or admitted body	5	0x0047d180
-0x0055ac00	FUN_0055ac00	missing	PortTop_RFStop_0055ac00	PORT-TOP-06: named stop (log + exit code = rva, Match/PortTop_RaceFrameStops.cpp). No matched or admitted body	5	0x0047d180
+0x0055ab30	FUN_0055ab30	matched	PortTop_Bound_0055ab30	RACE-LOAD-WALLS-REBIND: re/match/rwps/0055ab30.c (c4=match), Match/PortTop_0055ab30.cpp	5	0x0047d180
+0x0055ac00	FUN_0055ac00	matched	PortTop_Bound_0055ac00	RACE-LOAD-WALLS-REBIND: re/match/rwps/0055ac00.c (c4=match), Match/PortTop_0055ac00.cpp	5	0x0047d180
 0x0055ac50	FUN_0055ac50	matched	PortTop_Bound_0055ac50	PORT-TOP-06: re/match/rwl05/0055ac50.c (c4=match), Match/PortTop_0055ac50.cpp	6	0x0047cea0
 0x0055ad30	FUN_0055ad30	matched	PortTop_Bound_0055ad30	PORT-TOP-06: re/match/rwl05/0055ad30.c (c4=match), Match/PortTop_0055ad30.cpp	6	0x00421750
 0x0055ade0	FUN_0055ade0	matched	PortTop_Bound_0055ade0	PORT-TOP-06: existing exe body Match/PortTop_0055ade0.cpp	5	0x0047d180
@@ -1587,7 +1587,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0055b650	FUN_0055b650	near-match	PortTop_Bound_0055b650	PORT-TOP-LAND-06-RF: re/match/rwl05/0055b650.c (hooks.csv C4 by c4=frida-replay, NOT a byte match; L-126 provisional, re/match/PROVISIONAL.tsv), Match/PortTop_0055b650.cpp	6	0x00421750
 0x0055dec0	FUN_0055dec0	matched	UtilDeref55dec0	PORT-TOP-06: existing exe body Util/UtilLeaves_ab6.cpp	3	0x004111c0
 0x0055dff0	FUN_0055dff0	matched	PortTop_Bound_0055dff0	RACE-LOAD-WALLS-REBIND: existing exe body Match/PortTop_0055dff0.cpp	5	0x0047d180
-0x00564c80	FUN_00564c80	missing	PortTop_RFStop_00564c80	PORT-TOP-06: named stop (log + exit code = rva, Match/PortTop_RaceFrameStops.cpp). No matched or admitted body	6	0x0055ae70
+0x00564c80	FUN_00564c80	matched	PortTop_Bound_00564c80	RACE-LOAD-WALLS-REBIND: re/match/rwps/00564c80.c (c4=match), Match/PortTop_00564c80.cpp	6	0x0055ae70
 0x00565200	FUN_00565200	missing	PortTop_RFStop_00565200	PORT-TOP-06: named stop (log + exit code = rva, Match/PortTop_RaceFrameStops.cpp). No matched or admitted body	6	0x0055ae70
 0x00565260	FUN_00565260	missing	PortTop_RFStop_00565260	PORT-TOP-06: named stop (log + exit code = rva, Match/PortTop_RaceFrameStops.cpp). No matched or admitted body	6	0x0055ae70
 0x00565570	FUN_00565570	matched	PortTop_Bound_00565570	PORT-TOP-06: re/match/rwl05/00565570.c (c4=match), Match/PortTop_00565570.cpp	6	0x0055ae70
@@ -2275,7 +2275,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x00458dd0	FUN_00458dd0	matched	PortTop_Bound_00458dd0	RACE-LOAD-BIND-C4-WALLS: re/match/s09/00458dd0.c (c4=match), Match/PortTop_00458dd0.cpp	4	0x00458e00
 0x00458e00	FUN_00458e00	matched	PortTop_Bound_00458e00	RACE-LOAD-BIND-C4-WALLS: re/match/s09/00458e00.c (c4=match), Match/PortTop_00458e00.cpp	3	0x00458fd0
 0x00458fa0	FUN_00458fa0	matched	TtlSet68b1b0	RACE-LOAD-BIND-C4-WALLS: existing exe body Match/MatchS09_00458fa0.cpp	3	0x00458fd0
-0x0045de80	FUN_0045de80	missing	PortTop_RLStop_0045de80	RACE-LOAD-BIND-C4-WALLS: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	3	0x00462950
+0x0045de80	FUN_0045de80	near-match	PortTop_Bound_0045de80	RACE-LOAD-WALLS-REBIND: re/match/s10/0045de80.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_0045de80.cpp	3	0x00462950
 0x0045e160	FUN_0045e160	matched	PortTop_Bound_0045e160	RACE-LOAD-BIND-C4-WALLS: re/match/s10/0045e160.c (c4=match), Match/PortTop_0045e160.cpp	3	0x00462950
 0x0045e2a0	FUN_0045e2a0	matched	PortTop_Bound_0045e2a0	RACE-LOAD-BIND-C4-WALLS: re/match/s10/0045e2a0.c (c4=match), Match/PortTop_0045e2a0.cpp	3	0x00462950
 0x00462950	FUN_00462950	near-match	PortTop_Bound_00462950	RACE-LOAD-BIND-C4-WALLS: re/match/s10/00462950.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_00462950.cpp	2	0x00426e10
@@ -2514,7 +2514,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0055dc70	FUN_0055dc70	matched	PortTop_Bound_0055dc70	RACE-LOAD-BIND-C4-WALLS: re/match/rwl05/0055dc70.c (c4=match), Match/PortTop_0055dc70.cpp	5	0x0047f4c0
 0x0055dca0	FUN_0055dca0	matched	PortTop_Bound_0055dca0	RACE-LOAD-BIND-C4-WALLS: re/match/rwl05/0055dca0.c (c4=match), Match/PortTop_0055dca0.cpp	6	0x0055dc70
 0x0055ddd0	FUN_0055ddd0	matched	PortTop_Bound_0055ddd0	RACE-LOAD-BIND-C4-WALLS: re/match/rwl05/0055ddd0.c (c4=match), Match/PortTop_0055ddd0.cpp	4	0x0047f840
-0x0055ded0	FUN_0055ded0	missing	PortTop_RLStop_0055ded0	RACE-LOAD-BIND-C4-WALLS: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	5	0x0057c300
+0x0055ded0	FUN_0055ded0	matched	PortTop_Bound_0055ded0	RACE-LOAD-WALLS-REBIND: re/match/rwl05/0055ded0.c (c4=match), Match/PortTop_0055ded0.cpp	5	0x0057c300
 0x0055e440	FUN_0055e440	matched	PortTop_Bound_0055e440	RACE-LOAD-BIND-C4-WALLS: re/match/rwl05/0055e440.c (c4=match), Match/PortTop_0055e440.cpp	4	0x0047f940
 0x0055f450	FUN_0055f450	matched	PortTop_Bound_0055f450	RACE-LOAD-BIND-C4-WALLS: re/match/rwl05/0055f450.c (c4=match), Match/PortTop_0055f450.cpp	7	0x0055dca0
 0x0055f480	FUN_0055f480	matched	PortTop_Bound_0055f480	RACE-LOAD-BIND-C4-WALLS: re/match/rwl05/0055f480.c (c4=match), Match/PortTop_0055f480.cpp	1	0x0040d270
@@ -2556,3 +2556,17 @@ rva	name	kind	exe_symbol	note	level	caller
 0x005c4d20	FUN_005c4d20	matched	PortTop_Bound_005c4d20	RACE-LOAD-BIND-C4-WALLS: re/match/s28/005c4d20.c (c4=match), Match/PortTop_005c4d20.cpp	5	0x00558df0
 0x005c4df0	FUN_005c4df0	matched	RwCore_005c4df0	RACE-LOAD-BIND-C4-WALLS: existing exe body RwCore/RwCore_005c4df0.cpp	5	0x00558df0
 0x005c4e10	FUN_005c4e10	matched	PortTop_Bound_005c4e10	RACE-LOAD-BIND-C4-WALLS: re/match/s28/005c4e10.c (c4=match), Match/PortTop_005c4e10.cpp	3	0x00558cb0
+0x004b0068	FUN_004b0068	missing	PortTop_RLStop_004b0068	RACE-LOAD-WALLS-REBIND: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	2	0x004bb7a0
+0x004b9950	FUN_004b9950	missing	PortTop_RLStop_004b9950	RACE-LOAD-WALLS-REBIND: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	2	0x004bb7a0
+0x004baa70	FUN_004baa70	missing	PortTop_RLStop_004baa70	RACE-LOAD-WALLS-REBIND: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	2	0x004bb7a0
+0x004bb160	FUN_004bb160	missing	PortTop_RLStop_004bb160	RACE-LOAD-WALLS-REBIND: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	2	0x004bb7a0
+0x004bb7a0	FUN_004bb7a0	matched	PortTop_Bound_004bb7a0	RACE-LOAD-WALLS-REBIND: re/match/walls58/004bb7a0.c (c4=match), Match/PortTop_004bb7a0.cpp	1	0x0040d270
+0x004bcfc0	FUN_004bcfc0	matched	PortTop_Bound_004bcfc0	RACE-LOAD-WALLS-REBIND: re/match/walls58/004bcfc0.c (c4=match), Match/PortTop_004bcfc0.cpp	1	0x0040d270
+0x004bcfe0	FUN_004bcfe0	missing	PortTop_RLStop_004bcfe0	RACE-LOAD-WALLS-REBIND: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	2	0x004bcfc0
+0x0053dba0	FUN_0053dba0	missing	PortTop_RLStop_0053dba0	RACE-LOAD-WALLS-REBIND: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	2	0x0053d460
+0x0053e430	FUN_0053e430	matched	PortTop_Bound_0053e430	RACE-LOAD-WALLS-REBIND: re/match/rwl03/0053e430.c (c4=match), Match/PortTop_0053e430.cpp	1	0x0040d270
+0x0053e6d0	FUN_0053e6d0	matched	PortTop_Bound_0053e6d0	RACE-LOAD-WALLS-REBIND: re/match/rwl03/0053e6d0.c (c4=match), Match/PortTop_0053e6d0.cpp	1	0x0040d270
+0x0055b800	FUN_0055b800	missing	PortTop_RLStop_0055b800	RACE-LOAD-WALLS-REBIND: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	5	0x0055dff0
+0x0055bbf0	FUN_0055bbf0	missing	PortTop_RLStop_0055bbf0	RACE-LOAD-WALLS-REBIND: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	5	0x0055b940
+0x00565160	FUN_00565160	missing	PortTop_RLStop_00565160	RACE-LOAD-WALLS-REBIND: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	6	0x00564c80
+0x00568d20	FUN_00568d20	matched	PortTop_Bound_00568d20	RACE-LOAD-WALLS-REBIND: re/match/rwl06/00568d20.c (c4=match), Match/PortTop_00568d20.cpp	9	0x0055f800
