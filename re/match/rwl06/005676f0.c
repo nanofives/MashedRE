@@ -37,16 +37,16 @@ typedef struct Arena76f0 { int f0; int f4; int cur; } Arena76f0;                
 // MATCH: 0x005676f0 FUN_005676f0
 void FUN_005676f0(Arena76f0 *arena, Set2_76f0 *s2, Set3_76f0 *s3, int *base, int n5, int n6, int n7, int n8)
 {
-  int sz7x4 = ALIGN16_76F0(n7 * 4);
   int sz6x32 = ALIGN16_76F0(n6 * 32);
   int sz6x48 = ALIGN16_76F0(n6 * 48);
   int sz5x4 = ALIGN16_76F0(n5 * 4);
   int szq = ALIGN16_76F0((n5 / 4) * 16);
+  int sz7x4 = ALIGN16_76F0(n7 * 4);
   int sz8x4 = ALIGN16_76F0(n8 * 4);
   int sz7x64 = ALIGN16_76F0(n7 * 64);
+  int sz5x64 = ALIGN16_76F0(n5 * 64);
   int third = n5 / 3;
   int sz3 = ALIGN16_76F0(third * 4);
-  int sz5x64 = ALIGN16_76F0(n5 * 64);
   int sz7x8 = ALIGN16_76F0(n7 * 8);
   int total, off;
   struct { int f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27; } ts;

@@ -1,0 +1,2 @@
+#define CARVE_76F0(dst, sz) \
+  { int p_ = 0, n_ = off + (sz); if (n_ <= total) { p_ = *base + off; off = n_; } (dst) = p_; }
