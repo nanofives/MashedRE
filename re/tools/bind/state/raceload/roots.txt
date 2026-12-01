@@ -240,3 +240,7 @@
 00574ac0
 0057c210
 005c229b
+# FIX-0055F800-CRASH (run 58): stop 0x0055f800 (caller 0x0055f450, provisional) and its provisional callees 0x0055f520 / 0x0055f670
+0055f800
+0055f520
+0055f670
