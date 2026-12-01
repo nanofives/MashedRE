@@ -179,6 +179,26 @@ def cleanup_for_step(step, base=None, min_age_days=MIN_AGE_DAYS, dry_run=False, 
     return res
 
 
+IMAGE_NAME = "mashed_image.bin"
+EXTRACT_IMAGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "re", "tools", "image",
+                             "extract_image.py")
+
+
+def stage_image(src, dst):
+    """RO-AUDIOINIT-45D460-REACH-7 (KICKOFF_run58 rule 15): stage dst\\original\\mashed_image.bin with
+    re/tools/image/extract_image.py from src\\MASHED.exe.unpatched (anchor-checked, exclusive create) when the copy
+    has none. src is only read. Returns False only when extract_image.py fails. A src with no MASHED.exe.unpatched (not
+    an install, e.g. the self-test's fake one) prints a warning and returns True: there is nothing to stage from."""
+    img = os.path.join(dst, "original", IMAGE_NAME)
+    if os.path.exists(img):
+        return True
+    exe = os.path.join(src, "MASHED.exe.unpatched")
+    if not os.path.exists(exe):
+        print("[prep] WARNING no %s: %s not staged" % (exe, IMAGE_NAME))
+        return True
+    return subprocess.run([sys.executable, EXTRACT_IMAGE, "--exe", exe, "--out", img]).returncode == 0
+
+
 # ---- HB-MASHEDWT-DATA-RETENTION (2026-12-01, run policy 12) -------------------------------------------------
 # Data retention under BASE. DRY RUN BY DEFAULT: nothing is deleted unless apply=True (CLI --apply).
 #  A. <step>_data* of a row whose ledger stage is "merged" for >= RETAIN_DAYS: drop *.bmp (captures; RESULT keeps hashes).
@@ -380,10 +400,13 @@ def selftest():
 
 
 def prep_root(src, dst):
-    """Root-prep copy: robocopy src to dst\\original without hook_dual_install.log (no /MIR, nothing deleted)."""
+    """Root-prep copy: robocopy src to dst\\original without hook_dual_install.log (no /MIR, nothing deleted), then
+    stage_image() (original\\mashed_image.bin, rule 15)."""
     cmd = ["robocopy", src, os.path.join(dst, "original"), "/E", "/NFL", "/NDL", "/NJH", "/NJS", "/NP",
            "/XF", *EXCLUDE_FILES]
-    return subprocess.run(cmd).returncode < 8
+    if subprocess.run(cmd).returncode >= 8:
+        return False
+    return stage_image(src, dst)
 
 
 if __name__ == "__main__":

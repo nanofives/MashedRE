@@ -1,0 +1,22 @@
+
+
+exe C:\MashedWT_cleanup_test_18736\_src_original\MASHED.exe.unpatched size 17 sha256 4A9EEC7B7A1710B9107216A67B2C1B7D7A728A3CE1C596E664F59C3D97798EE2
+REFUSED: exe is not the anchor BDCAE093A30FBF226BDD852B9C36798A987AEE33B3AE82BF7404B0336EFD3C0E size 2846720
+[prep] WARNING no C:\MashedWT_cleanup_test_18736\_src_original\MASHED.exe.unpatched: mashed_image.bin not staged
+PASS prep_root robocopy rc<8
+PASS prep_root copies the install and leaves hook_dual_install.log out
+PASS prep_root stages no image from a src without MASHED.exe.unpatched
+PASS prep_root fails when extract_image.py refuses the exe (non-anchor), no image written
+PASS stage_image keeps an existing image
+PASS plain root: original\ removed
+PASS root files and _data kept
+MEASURED STEPA tree 0.0094 GB, free-bytes delta 0.0094 GB (fake 9 MB install)
+PASS reported bytes == tree size
+PASS root with an inbound junction is refused, target intact
+PASS linked original\: link removed alone, target intact
+PASS junction inside original\ unlinked, not followed
+PASS root written < 7 d ago refused
+PASS root named in a live command line refused
+PASS fixed tool root refused
+PASS diag.py wt-remove calls _close_step_root on both paths
+RESULT PASS 0

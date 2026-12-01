@@ -11,7 +11,7 @@
 #define FUN_005aee20 PortTop_Bound_005aee20
 #define FUN_005c6f50 PortTop_Bound_005c6f50
 #define FUN_005c7070 PortTop_Bound_005c7070
-#define FUN_005c70d0 PortTop_AStop_005c70d0   // named stop
+#define FUN_005c70d0 PortTop_Bound_005c70d0
 extern "C" {
 #include "../../../../re/match/s28/005c6cc0.c"
 }

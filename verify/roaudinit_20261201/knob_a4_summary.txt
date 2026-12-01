@@ -1,0 +1,25 @@
+[arm] vs_init_audio: vs_init_audio D:/MashedWT/RO-AUDIOINIT-45D460-REACH-7_root 180 MASHED_WIN_POS=primary-bl MASHED_DET_FRAMES=600 MASHED_ORIG_TOP=1 MASHED_OT_TIMER=1 MASHED_PORTSTATE_IMAGE=1 MASHED_CODE_TRAP=1 MASHED_OT_CODEPTR=1 MASHED_OT_AUDIOTHREAD_STANDIN=1 MASHED_ORIG_TOP_RWMOD=1 MASHED_OT_AUDIOINIT=1 MASHED_OT_AUDIOTICK=1
+vs_init_audio: exited rc=4577184 (0x0045D7A0) after 2.1 s, log -> D:/MashedWT/RO-AUDIOINIT-45D460-REACH-7_data\vs_init_audio.log
+[arm] vs_init_audio rc=0
+[arm] ddk_init_audio: ddk_init_audio D:/MashedWT/RO-AUDIOINIT-45D460-REACH-7_root 180 MASHED_WIN_POS=primary-bl MASHED_DET_FRAMES=600 MASHED_ORIG_TOP=1 MASHED_OT_TIMER=1 MASHED_PORTSTATE_IMAGE=1 MASHED_CODE_TRAP=1 MASHED_OT_CODEPTR=1 MASHED_OT_AUDIOTHREAD_STANDIN=1 MASHED_ORIG_TOP_RWMOD=1 MASHED_OT_AUDIOINIT=1 MASHED_OT_AUDIOTICK=1
+ddk_init_audio: exited rc=4577184 (0x0045D7A0) after 2.0 s, log -> D:/MashedWT/RO-AUDIOINIT-45D460-REACH-7_data\ddk_init_audio.log
+[arm] ddk_init_audio rc=0
+vs: [code-trap] partial: 0x00401000..0x0041DFFF (29 pages) is exe image below the B17 pad 0x0041DDA0, not trapped
+vs: [code-trap] armed: 0x0041E000..0x005CBFFF (430 pages) PAGE_NOACCESS, was 0x8; mode 1 (report the first trap, exit)
+vs: [code-trap] self-test pages PAGE_NOACCESS 430/430
+vs: [code-trap] self-test read         0x00500000: faulted 1 kind read va 0x00500000 slot none 0x00000000 (want 0x00000000) ret 00000000 ok
+vs: [code-trap] self-test write        0x00500004: faulted 1 kind write va 0x00500004 slot none 0x00000000 (want 0x00000000) ret 00000000 ok
+vs: [code-trap] self-test execute      0x0041E000: faulted 1 kind execute va 0x0041E000 slot 0x01054800 (want 0x01054800) ret 00176611 ok
+vs: [code-trap] self-test execute-null 0x00000000: faulted 1 kind execute-null va 0x00000000 slot 0x01054800 (want 0x01054800) ret 00176611 ok
+vs: [code-trap] carved page 0x005CB000 (RWX, 0xCC-filled) for a B16 thunk
+vs: [code-trap] self-test breakpoint   0x005CB010: faulted 1 kind execute va 0x005CB010 slot 0x01054800; page restored 1 ok
+vs: [code-trap] self-test PASS (0 of 6 checks failed)
+vs: [code-trap] carved page 0x0042B000 (RWX, 0xCC-filled) for a B16 thunk
+vs: [code-trap] carved page 0x0042D000 (RWX, 0xCC-filled) for a B16 thunk
+vs: [code-trap] carved page 0x00472000 (RWX, 0xCC-filled) for a B16 thunk
+vs: [code-trap] carved page 0x00473000 (RWX, 0xCC-filled) for a B16 thunk
+vs: [ORIG_TOP] [OT_TIMER] STOP: the matched 0x00000000 called original 0x0045D7A0 (DAT_006904e8 = 1, DAT_006904ec = 1); the exe has no body for it. Return address 00194FC0
+ddk: [code-trap] partial: 0x00401000..0x00416FFF (22 pages) is exe image below the B17 pad 0x00416DC0, not trapped
+ddk: [code-trap] armed: 0x00417000..0x005CBFFF (437 pages) PAGE_NOACCESS, was 0x8; mode 1 (report the first trap, exit)
+ddk: [code-trap] self-test PASS (0 of 6 checks failed)
+ddk: [ORIG_TOP] [OT_TIMER] STOP: the matched 0x00000000 called original 0x0045D7A0 (DAT_006904e8 = 1, DAT_006904ec = 1); the exe has no body for it. Return address 0001927D

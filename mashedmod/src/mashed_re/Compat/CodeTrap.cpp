@@ -42,6 +42,13 @@ constexpr std::uintptr_t kLo = 0x00401000u;          // .text start
 constexpr std::uintptr_t kHi = 0x005cc000u;          // .rdata start (end of _rwcseg 0x005cb451, page rounded)
 constexpr std::uintptr_t kPages = (kHi - kLo) >> 12; // 459
 
+// RO-AUDIOINIT-45D460-REACH-7 (2026-12-01): the low bound actually trapped. The exe image grew past 0x00401000, so the
+// B17 pad starts above kLo (0x0041DDA0 / 0x00416DC0 / 0x0041BD60 in the run-57 and run-58 knob boots) and the old
+// all-or-nothing check left the trap unarmed ("NOT ARMED: ... outside the B17 pad"): every unbound code pointer then ran
+// pad bytes and faulted far from the cause. CodeTrap_Arm now traps the part of kLo..kHi the pad covers, from the pad
+// start rounded up to a page, and logs the head it cannot trap (exe image bytes, not the pad).
+std::uintptr_t s_lo = kLo;
+
 int  s_mode = -1;
 bool s_armed = false;
 unsigned char s_carved[(kPages + 7) / 8];
@@ -291,11 +298,11 @@ LONG CALLBACK CodeTrapVeh(PEXCEPTION_POINTERS ep) {
     if (er->ExceptionCode == EXCEPTION_ACCESS_VIOLATION && er->NumberParameters >= 2) {
         va = static_cast<std::uintptr_t>(er->ExceptionInformation[1]);
         const ULONG_PTR op = er->ExceptionInformation[0];
-        if (va >= kLo && va < kHi) kind = op == 8 ? "execute" : op == 1 ? "write" : "read";
+        if (va >= s_lo && va < kHi) kind = op == 8 ? "execute" : op == 1 ? "write" : "read";
         else if (op == 8 && va < 0x10000u) kind = "execute-null";
     } else if (er->ExceptionCode == EXCEPTION_BREAKPOINT) {
         va = reinterpret_cast<std::uintptr_t>(er->ExceptionAddress);
-        if (va >= kLo && va < kHi) kind = "execute";   // a 0xCC byte of a carved page
+        if (va >= s_lo && va < kHi) kind = "execute";   // a 0xCC byte of a carved page
     }
     if (!kind) return EXCEPTION_CONTINUE_SEARCH;
     if (s_probe.active) {   // self-test probe: record what the report would say, let the probe's __except take it
@@ -369,20 +376,21 @@ bool InExe(std::uintptr_t a) {
 void SelfTest() {
     unsigned fail = 0, checks = 0;
     unsigned noacc = 0;
-    for (std::uintptr_t p = kLo; p < kHi; p += 0x1000u) {
+    const std::uintptr_t pages = (kHi - s_lo) >> 12;
+    for (std::uintptr_t p = s_lo; p < kHi; p += 0x1000u) {
         MEMORY_BASIC_INFORMATION mbi{};
         if (VirtualQuery(reinterpret_cast<LPCVOID>(p), &mbi, sizeof(mbi)) && mbi.State == MEM_COMMIT &&
             mbi.Protect == PAGE_NOACCESS) ++noacc;
     }
-    ++checks; if (noacc != kPages) ++fail;
-    TrapLog("self-test pages PAGE_NOACCESS %u/%u", noacc, static_cast<unsigned>(kPages));
+    ++checks; if (noacc != pages) ++fail;
+    TrapLog("self-test pages PAGE_NOACCESS %u/%u", noacc, static_cast<unsigned>(pages));
 
     const std::uintptr_t slot = reinterpret_cast<std::uintptr_t>(&s_probeSlot);
     struct Case { const char* name; int what; std::uintptr_t addr; const char* kind; bool wantSlot; };
     const Case cases[] = {
         {"read", 0, 0x00500000u, "read", false},
         {"write", 1, 0x00500004u, "write", false},
-        {"execute", 2, 0x00401000u, "execute", true},
+        {"execute", 2, s_lo, "execute", true},
         {"execute-null", 2, 0x00000000u, "execute-null", true},
     };
     for (const Case& k : cases) {
@@ -430,13 +438,16 @@ int CodeTrap_Mode() {
 
 bool CodeTrap_Armed() { return s_armed; }
 
-bool CodeTrap_InRange(std::uintptr_t addr) { return s_armed && addr >= kLo && addr < kHi; }
+bool CodeTrap_InRange(std::uintptr_t addr) { return s_armed && addr >= s_lo && addr < kHi; }
 
 bool CodeTrap_Arm() {
     if (s_armed || CodeTrap_Mode() == 0) return s_armed;
     const std::uintptr_t lo = reinterpret_cast<std::uintptr_t>(&g_b17_low_arena_pad[0]);
     const std::uintptr_t hi = lo + sizeof(g_b17_low_arena_pad);
-    if (kLo < lo || kHi > hi) {
+    // The trapped low bound: kLo, or the pad start rounded up to a page when the exe image reaches past kLo.
+    const std::uintptr_t padLo = (lo + 0xFFFu) & ~static_cast<std::uintptr_t>(0xFFFu);
+    const std::uintptr_t tlo = padLo > kLo ? padLo : kLo;
+    if (tlo >= kHi || kHi > hi) {
         TrapLog("NOT ARMED: range 0x%08X..0x%08X is outside the B17 pad 0x%08X..0x%08X", static_cast<unsigned>(kLo),
                 static_cast<unsigned>(kHi), static_cast<unsigned>(lo), static_cast<unsigned>(hi));
         return false;
@@ -446,14 +457,19 @@ bool CodeTrap_Arm() {
         return false;
     }
     DWORD old = 0;
-    if (!VirtualProtect(reinterpret_cast<LPVOID>(kLo), kHi - kLo, PAGE_NOACCESS, &old)) {
-        TrapLog("NOT ARMED: VirtualProtect(0x%08X, 0x%X, PAGE_NOACCESS) failed (%lu)", static_cast<unsigned>(kLo),
-                static_cast<unsigned>(kHi - kLo), GetLastError());
+    if (!VirtualProtect(reinterpret_cast<LPVOID>(tlo), kHi - tlo, PAGE_NOACCESS, &old)) {
+        TrapLog("NOT ARMED: VirtualProtect(0x%08X, 0x%X, PAGE_NOACCESS) failed (%lu)", static_cast<unsigned>(tlo),
+                static_cast<unsigned>(kHi - tlo), GetLastError());
         return false;
     }
+    s_lo = tlo;
     s_armed = true;
-    TrapLog("armed: 0x%08X..0x%08X (%u pages) PAGE_NOACCESS, was 0x%X; mode %d (%s)", static_cast<unsigned>(kLo),
-            static_cast<unsigned>(kHi - 1), static_cast<unsigned>(kPages), static_cast<unsigned>(old), s_mode,
+    if (tlo > kLo)
+        TrapLog("partial: 0x%08X..0x%08X (%u pages) is exe image below the B17 pad 0x%08X, not trapped",
+                static_cast<unsigned>(kLo), static_cast<unsigned>(tlo - 1), static_cast<unsigned>((tlo - kLo) >> 12),
+                static_cast<unsigned>(lo));
+    TrapLog("armed: 0x%08X..0x%08X (%u pages) PAGE_NOACCESS, was 0x%X; mode %d (%s)", static_cast<unsigned>(tlo),
+            static_cast<unsigned>(kHi - 1), static_cast<unsigned>((kHi - tlo) >> 12), static_cast<unsigned>(old), s_mode,
             s_mode == 2 ? "report every decoded call, simulate the return" : "report the first trap, exit");
     SelfTest();
     return true;
@@ -461,7 +477,7 @@ bool CodeTrap_Arm() {
 
 bool CodeTrap_AllowPage(std::uintptr_t page) {
     page &= ~static_cast<std::uintptr_t>(0xFFFu);
-    if (!s_armed || page < kLo || page >= kHi) return false;
+    if (!s_armed || page < s_lo || page >= kHi) return false;
     const std::uintptr_t i = (page - kLo) >> 12;
     DWORD old = 0;
     if (!VirtualProtect(reinterpret_cast<LPVOID>(page), 0x1000, PAGE_EXECUTE_READWRITE, &old)) {

@@ -1,0 +1,197 @@
+{
+ "label": "vs_00636024",
+ "exe": "C:\\Users\\maria\\Desktop\\Proyectos\\Mashed\\.worktrees\\RO-AUDIOINIT-45D460-REACH-7\\mashedmod\\build\\mashed_re.exe",
+ "slot": "0x00636024",
+ "env": {
+  "MASHED_WIN_POS": "primary-bl",
+  "MASHED_DET_FRAMES": "600",
+  "MASHED_ORIG_TOP": "1",
+  "MASHED_OT_TIMER": "1",
+  "MASHED_PORTSTATE_IMAGE": "1",
+  "MASHED_CODE_TRAP": "1",
+  "MASHED_OT_CODEPTR": "1",
+  "MASHED_OT_AUDIOTHREAD_STANDIN": "1",
+  "MASHED_ORIG_TOP_RWMOD": "1",
+  "MASHED_OT_AUDIOINIT": "1",
+  "MASHED_OT_AUDIOTICK": "1",
+  "MASHED_ROOT": "D:/MashedWT/RO-AUDIOINIT-45D460-REACH-7_root"
+ },
+ "events": [
+  {
+   "type": "ready",
+   "threads": 4
+  },
+  {
+   "type": "hit",
+   "n": 1,
+   "tid": 8008,
+   "pc": "0x1726b4",
+   "bt": [
+    "0x2d597b5d",
+    "0x6a0e0",
+    "0x6a0e0",
+    "0x77b03812"
+   ]
+  },
+  {
+   "type": "hit",
+   "n": 5,
+   "tid": 8008,
+   "pc": "0x318dce",
+   "bt": [
+    "0x2",
+    "0x172720",
+    "0x6a0e0",
+    "0x6a0e0"
+   ]
+  },
+  {
+   "type": "hit",
+   "n": 9,
+   "tid": 8008,
+   "pc": "0x17280c",
+   "bt": [
+    "0x2d597b5d",
+    "0x6a0e0",
+    "0x6a0e0",
+    "0x77b03812"
+   ]
+  },
+  {
+   "type": "hit",
+   "n": 13,
+   "tid": 8008,
+   "pc": "0x169666",
+   "bt": [
+    "0x10000",
+    "0x352d7",
+    "0x330bd9",
+    "0x33d70d"
+   ]
+  },
+  {
+   "type": "hit",
+   "n": 14,
+   "tid": 8008,
+   "pc": "0x1696a6",
+   "bt": [
+    "0x3695e0",
+    "0x352d7",
+    "0x330bd9",
+    "0x33d70d"
+   ]
+  },
+  {
+   "type": "hit",
+   "n": 15,
+   "tid": 8008,
+   "pc": "0x1717ee",
+   "bt": [
+    "0x10000",
+    "0x352d7",
+    "0x330bd9",
+    "0x33d70d"
+   ]
+  },
+  {
+   "type": "exception",
+   "kind": "access-violation",
+   "addr": "0x1765eb",
+   "mem": {
+    "op": "read",
+    "addr": "0x500000"
+   }
+  },
+  {
+   "type": "exception",
+   "kind": "access-violation",
+   "addr": "0x1765fd",
+   "mem": {
+    "op": "write",
+    "addr": "0x500004"
+   }
+  },
+  {
+   "type": "exception",
+   "kind": "access-violation",
+   "addr": "0x41e000",
+   "mem": {
+    "op": "execute",
+    "addr": "0x41e000"
+   }
+  },
+  {
+   "type": "exception",
+   "kind": "access-violation",
+   "addr": "0x0",
+   "mem": {
+    "op": "execute",
+    "addr": "0x0"
+   }
+  },
+  {
+   "type": "exception",
+   "kind": "breakpoint",
+   "addr": "0x5cb010",
+   "mem": null
+  },
+  {
+   "type": "exception",
+   "kind": "system",
+   "addr": "0x7784d444",
+   "mem": null
+  },
+  {
+   "type": "exception",
+   "kind": "system",
+   "addr": "0x7784d444",
+   "mem": null
+  },
+  {
+   "type": "exception",
+   "kind": "system",
+   "addr": "0x7784d444",
+   "mem": null
+  },
+  {
+   "type": "hit",
+   "n": 16,
+   "tid": 8008,
+   "pc": "0x249768",
+   "bt": [
+    "0x9",
+    "0x24b30b",
+    "0x241656",
+    "0x2416c1"
+   ]
+  },
+  {
+   "type": "exception",
+   "kind": "system",
+   "addr": "0x7784d444",
+   "mem": null
+  },
+  {
+   "type": "exception",
+   "kind": "system",
+   "addr": "0x7784d444",
+   "mem": null
+  },
+  {
+   "type": "exit",
+   "code": "0x45d7a0",
+   "hits": 16,
+   "per_pc": {
+    "0x1726b4": 4,
+    "0x318dce": 4,
+    "0x17280c": 4,
+    "0x169666": 1,
+    "0x1696a6": 1,
+    "0x1717ee": 1,
+    "0x249768": 1
+   }
+  }
+ ],
+ "ended": false,
+ "secs": 3.0
+}

@@ -1,0 +1,1 @@
+0x005c6b60	EQUIV-IF-CALLERS-IGNORE(ECX)	[REG,FRAME,VALUE-FLOW]	callers 4, scan says ignore: 2/4: 0x005c72ca:ignores 0x005c72d5:unknown 0x005c74d3:ignores 0x005c74e4:unknown
