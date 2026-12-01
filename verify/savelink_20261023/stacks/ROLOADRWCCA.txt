@@ -1,0 +1,7 @@
+# FIX-0055F800-CRASH-2 mapping stack: the count-mode race-load arm (ROLOADRWCC) with the matched audio init and its knobs
+# (ROAUDINIT), so the RW-audio init table 0x00632ba8 runs (0x005a7810 sets the list head 0x007dca7c that 0x005a7ee0 links into).
+@ROLOADRWCC
+MASHED_OT_AUDIOINIT=1
+MASHED_OT_AUDIOTHREAD_STANDIN=1
+MASHED_ORIG_TOP_RWMOD=1
+MASHED_OT_CODEPTR=1
