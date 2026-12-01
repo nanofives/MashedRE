@@ -1,0 +1,16 @@
+0x005c6cc0 _FUN_005c6cc0: 100.0% (regs 100.0%, ops 100.0%)  170/170 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 603 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x005c6cc0	OK	checked=26	unchecked=0	005c6cc0.c	
+0x005c70d0 _FUN_005c70d0: 85.4% (regs 89.9%, ops 98.3%)  177/178 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 599 B whole symbol, 392 differing unmasked bytes (first at +0x27)
+0x005c70d0	BAD	checked=10	unchecked=0	005c70d0.c	+0xc2 _FUN_005c7500: ours 0x005c7500 vs orig 0x5673e59a; +0xe2 _FUN_005c7330: ours 0x005c7330 vs orig 0x5665e5b8; +0x16a _FUN_005a9280: ours 0x005a9280 vs orig 0x515ddc8e; +0x185 _DAT_005cc320: ours 0x005cc320 vs orig 0xd8385689; +0x18d _FUN_005c7500: ours 0x005c7500 vs orig 0x48bb4b61; +0x1ac _FUN_005c7330: ours 0x005c7330 vs orig 0x5673e680; +0x1dc _FUN_005c6b40: ours 0x005c6b40 vs orig 0x44a2fbe8; +0x1e8 _FUN_005c6b40: ours 0x005c6b40 vs orig 0x575c72bc; +0x1f6 _FUN_005c6b60: ours 0x005c6b60 vs orig 0x52adc336; +0x201 _FUN_005c6b60: ours 0x005c6b60 vs orig 0x57acc349
+0x005c6b60 _FUN_005c6b60: 54.8% (regs 77.4%, ops 87.1%)  31/31 ins  flags=/O2 tc=ddk
+   bytes: 74 B whole symbol, 66 differing unmasked bytes (first at +0x1)
+0x005c6b60	OK	checked=0	unchecked=0	005c6b60.c	
+0x005c7700 _FUN_005c7700: 100.0% (regs 100.0%, ops 100.0%)  5/5 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 14 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x005c7700	OK	checked=0	unchecked=0	005c7700.c	
+== prov_drop (dry)
+KEEP	not-included	0x00499400	provisional	re/match/s16/00499400.c	ddk	/O2 /GS /Ob1	90.1%, 657 B, 269 differing bytes	BAD checked=66 unchecked=6 +0x72 _DAT_00773408: ours 0x00773408 vs orig 0xc0333024; +0xb8 _DAT_007731f8: ours 0x007731f8 vs orig 0x83a9048b; +0xce _DAT_00773410: ours 0x00773410 vs orig 0x50c18345; +0xea _FUN_00498950: ours 0x0	-	PROVISIONAL.tsv
+KEEP	not-included	0x00551ad0	provisional	re/match/rwl04/00551ad0.c	ddk	/O2 /Ob1 /G5	59.3%, 284 B, 212 differing bytes	BAD checked=6 unchecked=1 +0x15 _FUN_0052da20: ours 0x0052da20 vs orig 0xbf8b0339; +0x28 _DAT_007dc770: ours 0x007dc770 vs orig 0xc7700d8b; +0x2e _DAT_007d3ff8: ours 0x007d3ff8 vs orig 0x3ff8158b; +0xf0 _FUN_005522e0: ours 0x0	-	PROVISIONAL.tsv
+KEEP	not-included	0x005a75b0	provisional	re/match/s25/005a75b0.c	ddk	/O2 /Ob1 /G5	43.5%, 578 B, 462 differing bytes	BAD checked=21 unchecked=0 +0x13 _DAT_005d757c: ours 0x005d757c vs orig 0x00005841; +0x29 _DAT_005cc320: ours 0x005cc320 vs orig 0x418b0000; +0x39 _DAT_007dca48: ours 0x007dca48 vs orig 0x2dd83041; +0x42 _DAT_007dca4c: ours 0x0	-	PROVISIONAL.tsv

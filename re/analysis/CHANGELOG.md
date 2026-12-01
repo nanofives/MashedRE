@@ -26,6 +26,8 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-01  0x005c7700  FUN_005c7700  (none)->C1  added (RO-AUDIOINIT-45D460-REACH-7): its address is stored in .data at 0x006350fc and 0x00635eec (file dwords, records of the 0x006350cc shape); the port calls it from PortTop_Bound_005a6d90+0x21 (knob-on audio-tick AV after 0x005c70d0 was bound); source from the listing 0x005c7700..0x005c770d, match.py BYTE-IDENTICAL, relocheck OK; evidence: verify/roaudinit_20261201/RESULT_RO-AUDIOINIT-45D460-REACH-7.md
+2026-12-01  0x005c70d0  FUN_005c70d0  (none)->C1  added (RO-AUDIOINIT-45D460-REACH-7): its address is stored at param_1+0x2c by 0x005c6cc0 (re/match/s28/005c6cc0.c:56); the knob-on audio-tick boots stop on it (RO-AUDIOINIT-45D460-REACH-6, called from the exe tick); source from the listing 0x005c70d0..0x005c732b, match.py 85.4%, equiv NOT-PROVEN (unreachable block 0x005c715e only), equiv_dyn SAME 32+32 (L-126 provisional, class P3); evidence: verify/roaudinit_20261201/RESULT_RO-AUDIOINIT-45D460-REACH-7.md
 2026-11-28  0x005645b0  FUN_005645b0  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl05/005645b0.c; evidence: verify/raceload_95d0_20261128/RESULT_RACE-LOAD-005595D0.md
 2026-11-27  0x0057c4b0  FUN_0057c4b0  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl06/0057c4b0.c; evidence: verify/raceload_99b0_20261127/RESULT_RACE-LOAD-004E99B0.md
 2026-11-27  0x005a66c0  FUN_005a66c0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s25/005a66c0.c; evidence: verify/roaudinit_20261127/RESULT_RO-AUDIOINIT-45D460-REACH-5.md

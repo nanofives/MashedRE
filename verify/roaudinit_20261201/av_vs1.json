@@ -1,0 +1,65 @@
+{
+ "label": "vs1",
+ "exe": "C:/Users/maria/Desktop/Proyectos/Mashed/.worktrees/RO-AUDIOINIT-45D460-REACH-7/mashedmod/build/mashed_re.exe",
+ "env": {
+  "MASHED_WIN_POS": "primary-bl",
+  "MASHED_DET_FRAMES": "600",
+  "MASHED_ORIG_TOP": "1",
+  "MASHED_OT_TIMER": "1",
+  "MASHED_PORTSTATE_IMAGE": "1",
+  "MASHED_CODE_TRAP": "1",
+  "MASHED_OT_CODEPTR": "1",
+  "MASHED_OT_AUDIOTHREAD_STANDIN": "1",
+  "MASHED_ORIG_TOP_RWMOD": "1",
+  "MASHED_OT_AUDIOINIT": "1",
+  "MASHED_OT_AUDIOTICK": "1",
+  "MASHED_ROOT": "D:/MashedWT/RO-AUDIOINIT-45D460-REACH-7_root"
+ },
+ "events": [
+  {
+   "type": "access-violation",
+   "addr": "0x5cc2f4",
+   "mod": "mashed_re.exe",
+   "base": "0x10000",
+   "mem": {
+    "op": "read",
+    "addr": "0xffffffff"
+   },
+   "eax": "0x5c7700",
+   "ebx": "0x989680",
+   "ecx": "0xa1beb84",
+   "edx": "0xa0227a0",
+   "esi": "0xa1beb18",
+   "edi": "0xafd0102",
+   "ebp": "0x18df9d6",
+   "esp": "0x153fe0c",
+   "stack": [
+    "23e591",
+    "a0227a0",
+    "1",
+    "153fe40",
+    "0",
+    "23e5f6",
+    "a1beb18",
+    "1",
+    "2",
+    "153fe40",
+    "23fa7c",
+    "a1beb18",
+    "1",
+    "2",
+    "0",
+    "0",
+    "194605",
+    "18de6a",
+    "0",
+    "1",
+    "0",
+    "183189",
+    "1",
+    "1"
+   ]
+  }
+ ],
+ "secs": 2.8
+}

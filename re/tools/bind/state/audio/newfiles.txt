@@ -430,12 +430,15 @@ mashedmod/src/mashed_re/Match/PortTop_005be160.cpp
 mashedmod/src/mashed_re/Match/PortTop_005bf610.cpp
 mashedmod/src/mashed_re/Match/PortTop_005bf670.cpp
 mashedmod/src/mashed_re/Match/PortTop_005bf690.cpp
+mashedmod/src/mashed_re/Match/PortTop_005c6b60.cpp
 mashedmod/src/mashed_re/Match/PortTop_005c6bb0.cpp
 mashedmod/src/mashed_re/Match/PortTop_005c6c20.cpp
 mashedmod/src/mashed_re/Match/PortTop_005c6cc0.cpp
 mashedmod/src/mashed_re/Match/PortTop_005c6f50.cpp
 mashedmod/src/mashed_re/Match/PortTop_005c7070.cpp
+mashedmod/src/mashed_re/Match/PortTop_005c70d0.cpp
 mashedmod/src/mashed_re/Match/PortTop_005c75c0.cpp
+mashedmod/src/mashed_re/Match/PortTop_005c7700.cpp
 mashedmod/src/mashed_re/Match/PortTop_005c78c0.cpp
 mashedmod/src/mashed_re/Match/PortTop_005c7990.cpp
 mashedmod/src/mashed_re/Match/PortTop_005c7a00.cpp

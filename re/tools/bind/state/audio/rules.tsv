@@ -92,3 +92,7 @@ alias	004a2d30	RwCoreCrt_pow	RwCore/RwCore_Crt.cpp
 # RO-AUDIOINIT-45D460-REACH-5: bind the replay-verified source re/match/s26/005aeb90.c (c4=frida-replay) for 0x005b8910 / 0x005b8c40
 # instead of reusing the hand body AudioLinearToLog (Audio/AudioLinearToLog.cpp), as BIND-AUDIO-ONE-GENERATOR did for 0x005b10a0
 force	005aeb90
+# RO-AUDIOINIT-45D460-REACH-7: the knob-on audio-tick stop 0x005c70d0 (stored at +0x2c by 0x005c6cc0); new source from the listing, equiv NOT-PROVEN (dead block 0x005c715e only), PROVISIONAL.tsv class P3
+prov_bind	005c70d0
+# RO-AUDIOINIT-45D460-REACH-7: 0x005c70d0 callee 0x005c6b60 (EQUIV-IF-CALLERS-IGNORE(ECX), 2 callers unknown), PROVISIONAL.tsv class P3
+prov_bind	005c6b60

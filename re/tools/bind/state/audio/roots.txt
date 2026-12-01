@@ -85,3 +85,5 @@
 005c9230
 # RO-AUDIOINIT-45D460-REACH-6: 0x005c78c0, reached only through the .data slots 0x006350cc / 0x00636024 (no source names it)
 005c78c0
+# RO-AUDIOINIT-45D460-REACH-7: 0x005c7700, reached only through the .data slots 0x006350fc / 0x00635eec (no source names it)
+005c7700

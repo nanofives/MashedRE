@@ -3,3 +3,6 @@
 slot	target	evidence
 0x006350cc	0x005c78c0	RO-AUDIOINIT-45D460-REACH-5: execute AV at 0x005c78c0 from PortTop_Bound_005a6d60+0x21; byte search of the exe (verify/roaudinit_20261127/RESULT_RO-AUDIOINIT-45D460-REACH-6.md)
 0x00636024	0x005c78c0	RO-AUDIOINIT-45D460-REACH-5: as 0x006350cc (24-byte record of the same shape, verify/roaudinit_20261127/RESULT_RO-AUDIOINIT-45D460-REACH-6.md)
+0x006350fc	0x005c7700	RO-AUDIOINIT-45D460-REACH-7: execute AV in the code trap at 0x005c7700 from PortTop_Bound_005a6d90+0x21 (table entry fn); byte search of the exe, record of the 0x006350cc shape (verify/roaudinit_20261201/RESULT_RO-AUDIOINIT-45D460-REACH-7.md)
+0x00635eec	0x005c7700	RO-AUDIOINIT-45D460-REACH-7: as 0x006350fc (24-byte record of the same shape, verify/roaudinit_20261201/RESULT_RO-AUDIOINIT-45D460-REACH-7.md)
+0x0063600c	0x004d7ff0	RO-AUDIOINIT-45D460-REACH-7: unlisted code pointer carried from RO-AUDIOINIT-45D460-REACH-6 section 3 (record of the 0x006350cc shape; target has the exe body Orig_004d7ff0), byte search of the exe (verify/roaudinit_20261201/RESULT_RO-AUDIOINIT-45D460-REACH-7.md)
