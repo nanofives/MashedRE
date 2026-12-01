@@ -1,0 +1,14 @@
+[7/9] 0x00565120 match PASS byte-identical 60 B, relocheck OK (0/0)
+[8/9] 0x005651b0 match PASS byte-identical 70 B, relocheck OK (0/0)
+[9/9] 0x0057c210 match PASS byte-identical 14 B, relocheck OK (1/0)
+batch: 9 pass, 0 refused, 0 skipped (already C4), 9 rows  [by route: match=9]
+dry run: nothing written. CHANGELOG lines that --apply would prepend:
+  2026-12-01  0x0055ab30  FUN_0055ab30  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/rwps/0055ab30.c; evidence: <RESULT>
+  2026-12-01  0x0055ac00  RwpShapeActiveBitSet  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/rwps/0055ac00.c; evidence: <RESULT>
+  2026-12-01  0x0055dff0  RwpBodyRefreshGate  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/rwps/0055dff0.c; evidence: <RESULT>
+  2026-12-01  0x00563e70  FUN_00563e70  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/rwps/00563e70.c; evidence: <RESULT>
+  2026-12-01  0x00563f60  FUN_00563f60  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/rwps/00563f60.c; evidence: <RESULT>
+  2026-12-01  0x005641b0  FUN_005641b0  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/rwps/005641b0.c; evidence: <RESULT>
+  2026-12-01  0x00565120  FUN_00565120  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/rwps/00565120.c; evidence: <RESULT>
+  2026-12-01  0x005651b0  FUN_005651b0  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/rwps/005651b0.c; evidence: <RESULT>
+  2026-12-01  0x0057c210  RwpBodyTableLookup  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/rwps/0057c210.c; evidence: <RESULT>
