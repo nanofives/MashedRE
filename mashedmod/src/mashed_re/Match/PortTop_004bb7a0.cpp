@@ -6,6 +6,7 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_004bb7a0 PortTop_Bound_004bb7a0
+#define read_string PortTop_Bound_004bb7a0   // the source names 0x004bb7a0 read_string
 #define FUN_004b0068 PortTop_RLStop_004b0068   // named stop
 #define FUN_004b7d20 PortTop_RLStop_004b7d20   // named stop
 #define FUN_004b9950 PortTop_RLStop_004b9950   // named stop

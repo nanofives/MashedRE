@@ -6,6 +6,7 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_004bcfc0 PortTop_Bound_004bcfc0
+#define code_string PortTop_Bound_004bcfc0   // the source names 0x004bcfc0 code_string
 #define FUN_004bcfe0 PortTop_RLStop_004bcfe0   // named stop
 #define FUN_004bf0f0 luaK_kstr   // exe body (lib:lua-4.0:src/lcode.c:97)
 extern "C" {

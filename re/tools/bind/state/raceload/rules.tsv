@@ -277,3 +277,7 @@ extra_def	00564310	#define _rand PortTop_RLStop_005c229b   // the libcmt rand 0x
 lib	004bf0f0	lua-4.0	luaK_kstr
 # RACE-LOAD-WALLS-REBIND (run 58): 0x0045de80 c4=frida-replay in re/promotions/RACE-LOAD-WALLS-RW-3.tsv (not yet in hooks.csv), binds from its PROVISIONAL.tsv source re/match/s10/0045de80.c, identical to the replay-verified 13f42d38e:re/match/s10/0045de80.c (RULE 13)
 prov_bind	0045de80
+# RACE-LOAD-WALLS-REBIND: re/match/walls58/004bb7a0.c defines 0x004bb7a0 as read_string (Lua 4.0 llex.c name), first VS2022 build C2065 PortTop_Bound_004bb7a0
+name_def	004bb7a0	read_string
+# RACE-LOAD-WALLS-REBIND: re/match/walls58/004bcfc0.c defines 0x004bcfc0 as code_string (Lua 4.0 lparser.c name)
+name_def	004bcfc0	code_string
