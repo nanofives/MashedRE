@@ -13,7 +13,7 @@ rva	class	calls_to_anchor	size	confidence	c4_route	name	subsystem	bound_in	stop_
 0x00411750	bound	1	88	C4	match	ReplayStartLap	vehicle	bulk:bind:match		re/match/s02/00411750.c
 0x00411d90	bound	1	407	C4	match	Replay::CreateOrLoad	vehicle	bulk:bind:match		re/match/topm01/00411d90.c
 0x00412050	bound	1	165	C4	match	FUN_00412050	render	raceload:bind:match		re/match/s02/00412050.c
-0x0041a400	bound	2	156	C4	frida-replay	FUN_0041a400	gameplay	raceload:bind:provisional		
+0x0041a400	c4_unbound	2	156	C4	frida-replay	FUN_0041a400	gameplay			
 0x0041a8d0	bound	1	135	C4	match	FUN_0041a8d0	gameplay	raceload:bind:match	bulk	
 0x0041e8b0	bound	1	9	C4	match	TrackNodeDispatch14	render	raceload:bind:match		re/match/s04/0041e8b0.c
 0x0041e9d0	bound	1	9	C4	match	TrackNodeFnPtrGet14	render	raceload:bind:match		re/match/s04/0041e9d0.c
@@ -103,8 +103,8 @@ rva	class	calls_to_anchor	size	confidence	c4_route	name	subsystem	bound_in	stop_
 0x0047b000	bound	3	145	C4	match	RWP_Object_Properties	render	raceload:bind:match		re/match/s13/0047b000.c
 0x0047b110	bound	3	71	C4	match	RWP_Object_BaseLabel	render	raceload:bind:match		re/match/s13/0047b110.c
 0x0047b160	bound	3	66	C4	match	RWP_Object_ShatterVel	render	raceload:bind:match		re/match/s13/0047b160.c
-0x0047bc90	bound	648	36	C4	match	FUN_0047bc90	gameplay	raceload:bind:match		
-0x0047bcc0	bound	2	431	C4	match	TriEdgePairsBuild	track	raceload:bind:match		
+0x0047bc90	c4_unbound	648	36	C4	match	FUN_0047bc90	gameplay			
+0x0047bcc0	c4_unbound	2	431	C4	match	TriEdgePairsBuild	track			
 0x0047be80	c4_unbound	2	235	C4	frida-replay	FUN_0047be80	track		raceload	
 0x0047bf70	bound	2	309	C4	match	FUN_0047bf70	track	raceload:bind:match		re/match/s13/0047bf70.c
 0x0047c0b0	bound	1	63	C4	match	ClearColl47c0b0	track	raceload:bind:match		re/match/s13/0047c0b0.c

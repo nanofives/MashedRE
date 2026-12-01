@@ -1,6 +1,6 @@
 [selftest] lib kind: 1 lib roots, 11 profile x rva lib bindings resolve, 0 fail (unit test: re/tools/bind/test_porttop_bind_lib.py)
-[selftest] raceload roots 215: plan IDENTICAL (bind 329 reuse 170 stop 47), wrappers+stops IDENTICAL (330 checked)
-[selftest] raceload refs: 141 caller-less bound bodies, Match/PortTop_BulkRefs.cpp IDENTICAL, 0x0040cea0 (own) drops out with a bound caller 0x00405780; 0x004074a0 (foreign) drops out with a bound caller 0x00405780 (own 53, foreign 88)
+[selftest] raceload roots 212: plan IDENTICAL (bind 326 reuse 170 stop 47), wrappers+stops IDENTICAL (327 checked)
+[selftest] raceload refs: 138 caller-less bound bodies, Match/PortTop_BulkRefs.cpp IDENTICAL, 0x0040cea0 (own) drops out with a bound caller 0x00405780; 0x004074a0 (foreign) drops out with a bound caller 0x00405780 (own 50, foreign 88)
 [selftest] C emit: 58 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
 [selftest] C emit fixture: as C compiles, as C++ fails (expected)
 [selftest] C emit of the 1 held rvas (c_hold.txt, not bound): 1 compile, 0 fail

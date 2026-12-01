@@ -2234,9 +2234,8 @@ rva	name	kind	exe_symbol	note	level	caller
 0x00409680	FUN_00409680	matched	PortTop_Bound_00409680	RACE-LOAD-BIND-C4-WALLS: re/match/s01/raw/00409680.c (c4=match), Match/PortTop_00409680.cpp	2	0x00426e10
 0x00409710	FUN_00409710	matched	PortTop_Bound_00409710	RACE-LOAD-BIND-C4-WALLS: existing exe body Match/PortTop_00409710.c	2	0x00426e10
 0x00412050	FUN_00412050	matched	PortTop_Bound_00412050	RACE-LOAD-BIND-C4-WALLS: re/match/s02/00412050.c (c4=match), Match/PortTop_00412050.cpp	2	0x00426e10
-0x0041a400	FUN_0041a400	near-match	PortTop_Bound_0041a400	RACE-LOAD-BIND-C4-WALLS: re/match/s03/h1_0041a4a0.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_0041a400.cpp	3	
-0x0041a5b0	FUN_0041a5b0	matched	PortTop_Bound_0041a5b0	RACE-LOAD-BIND-C4-WALLS: re/match/s03/raw_0041a5b0.c (c4=match), Match/PortTop_0041a5b0.cpp	3	
-0x0041a5d0	FUN_0041a5d0	matched	PortTop_Bound_0041a5d0	RACE-LOAD-BIND-C4-WALLS: re/match/s03/h3_0041a5d0.c (c4=match), Match/PortTop_0041a5d0.cpp	3	
+0x0041a5b0	FUN_0041a5b0	matched	PortTop_Bound_0041a5b0	RACE-LOAD-BIND-C4-WALLS: re/match/s03/raw_0041a5b0.c (c4=match), Match/PortTop_0041a5b0.cpp	2	0x0041a8d0
+0x0041a5d0	FUN_0041a5d0	matched	PortTop_Bound_0041a5d0	RACE-LOAD-BIND-C4-WALLS: re/match/s03/h3_0041a5d0.c (c4=match), Match/PortTop_0041a5d0.cpp	2	0x0041a8d0
 0x0041e870	FUN_0041e870	matched	TrackNodeRecordScan	RACE-LOAD-BIND-C4-WALLS: existing exe body Match/MatchS04_0041e870.cpp	2	0x00426e10
 0x0041e8b0	FUN_0041e8b0	matched	PortTop_Bound_0041e8b0	RACE-LOAD-BIND-C4-WALLS: re/match/s04/0041e8b0.c (c4=match), Match/PortTop_0041e8b0.cpp	2	0x00426e10
 0x0041e970	FUN_0041e970	matched	PortTop_Bound_0041e970	RACE-LOAD-BIND-C4-WALLS: re/match/s04/0041e970.c (c4=match), Match/PortTop_0041e970.cpp	2	0x00426e10
@@ -2357,8 +2356,6 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0047b8a0	FUN_0047b8a0	matched	PortTop_Bound_0047b8a0	RACE-LOAD-BIND-C4-WALLS: re/match/s13/0047b8a0.c (c4=match), Match/PortTop_0047b8a0.cpp	5	0x0047b8d0
 0x0047b8d0	FUN_0047b8d0	matched	PortTop_Bound_0047b8d0	RACE-LOAD-BIND-C4-WALLS: re/match/s13/0047b8d0.c (c4=match), Match/PortTop_0047b8d0.cpp	4	0x0047b9b0
 0x0047b980	FUN_0047b980	matched	PortTop_Bound_0047b980	RACE-LOAD-BIND-C4-WALLS: re/match/s13/0047b980.c (c4=match), Match/PortTop_0047b980.cpp	4	0x00440bc0
-0x0047bc90	FUN_0047bc90	matched	PortTop_Bound_0047bc90	RACE-LOAD-BIND-C4-WALLS: re/match/s13/0047bf70.c (c4=match), Match/PortTop_0047bc90.cpp	3	
-0x0047bcc0	FUN_0047bcc0	matched	PortTop_Bound_0047bcc0	RACE-LOAD-BIND-C4-WALLS: re/match/s13/0047bf70.c (c4=match), Match/PortTop_0047bcc0.cpp	3	
 0x0047be80	FUN_0047be80	missing	PortTop_RLStop_0047be80	RACE-LOAD-BIND-C4-WALLS: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	4	0x0047bf70
 0x0047bf70	FUN_0047bf70	matched	PortTop_Bound_0047bf70	RACE-LOAD-BIND-C4-WALLS: re/match/s13/0047bf70.c (c4=match), Match/PortTop_0047bf70.cpp	3	0x0047c0f0
 0x0047c0b0	FUN_0047c0b0	matched	PortTop_Bound_0047c0b0	RACE-LOAD-BIND-C4-WALLS: re/match/s13/0047c0b0.c (c4=match), Match/PortTop_0047c0b0.cpp	2	0x00426e10
@@ -2409,7 +2406,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x004b46b0	FUN_004b46b0	matched	Vec3Equal	RACE-LOAD-BIND-C4-WALLS: existing exe body Render/RenderLeaves_ae1.cpp	3	0x00478660
 0x004b4eb0	FUN_004b4eb0	near-match	PortTop_Bound_004b4eb0	RACE-LOAD-BIND-C4-WALLS: re/match/tlr/004b4eb0.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_004b4eb0.cpp	4	0x004b5030
 0x004b5030	FUN_004b5030	matched	PortTop_Bound_004b5030	RACE-LOAD-BIND-C4-WALLS: re/match/s18/004b5030.c (c4=match), Match/PortTop_004b5030.cpp	3	0x00478660
-0x004b51d0	FUN_004b51d0	matched	Orig_004b51d0	RACE-LOAD-BIND-C4-WALLS: existing exe body Match/PortTop_004b51d0.cpp	3	
+0x004b51d0	FUN_004b51d0	matched	Orig_004b51d0	RACE-LOAD-BIND-C4-WALLS: existing exe body Match/PortTop_004b51d0.cpp	2	0x0041a8d0
 0x004b53b0	FUN_004b53b0	near-match	PortTop_Bound_004b53b0	RACE-LOAD-BIND-C4-WALLS: re/match/s18/004b53b0.c (hooks.csv C4 by c4=frida-replay, NOT a byte match; L-126 provisional, re/match/PROVISIONAL.tsv), Match/PortTop_004b53b0.cpp	4	0x00479030
 0x004b6570	FUN_004b6570	matched	PortTop_Bound_004b6570	RACE-LOAD-BIND-C4-WALLS: re/match/s18/004b6570.c (c4=match), Match/PortTop_004b6570.cpp	1	0x0040d270
 0x004b65e0	FUN_004b65e0	matched	PortTop_Bound_004b65e0	RACE-LOAD-BIND-C4-WALLS: re/match/s18/004b65e0.c (c4=match), Match/PortTop_004b65e0.cpp	2	0x004b67a0
