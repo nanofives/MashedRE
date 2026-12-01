@@ -1,0 +1,232 @@
+00567350  sub esp, 0xc
+00567353  mov eax, dword ptr [esp + 0x20]
+00567357  mov ecx, dword ptr [esp + 0x24]
+0056735b  cdq 
+0056735c  and edx, 3
+0056735f  push ebx
+00567360  add eax, edx
+00567362  push ebp
+00567363  sar eax, 2
+00567366  mov dword ptr [esp + 0xc], eax
+0056736a  mov ebx, eax
+0056736c  lea edx, [eax + eax]
+0056736f  lea eax, [eax*8 + 0xf]
+00567376  push esi
+00567377  and al, 0xf0
+00567379  lea esi, [edx + edx*2]
+0056737c  lea ebp, [edx*4 + 0xf]
+00567383  mov edx, dword ptr [esp + 0x34]
+00567387  push edi
+00567388  mov dword ptr [esp + 0x10], eax
+0056738c  lea edi, [ecx*4 + 0xf]
+00567393  mov eax, 0x55555556
+00567398  lea ecx, [edx*4 + 0xf]
+0056739f  imul dword ptr [esp + 0x30]
+005673a3  mov eax, edx
+005673a5  and ecx, 0xfffffff0
+005673a8  shr eax, 0x1f
+005673ab  add edx, eax
+005673ad  mov dword ptr [esp + 0x18], ecx
+005673b1  shl ebx, 4
+005673b4  shl edx, 6
+005673b7  add ebx, 0xf
+005673ba  add edx, 0xf
+005673bd  and ebx, 0xfffffff0
+005673c0  and edx, 0xfffffff0
+005673c3  and edi, 0xfffffff0
+005673c6  and ebp, 0xfffffff0
+005673c9  lea eax, [ebx + edx*2]
+005673cc  mov edx, dword ptr [esp + 0x10]
+005673d0  add eax, ebx
+005673d2  add eax, ebx
+005673d4  add eax, ebx
+005673d6  add eax, ebx
+005673d8  add eax, edx
+005673da  add eax, edx
+005673dc  mov edx, dword ptr [esp + 0x20]
+005673e0  add eax, ecx
+005673e2  mov ecx, dword ptr [edx + 8]
+005673e5  add eax, edi
+005673e7  add ecx, 0xf
+005673ea  add eax, edi
+005673ec  and ecx, 0xfffffff0
+005673ef  add eax, edi
+005673f1  mov dword ptr [edx + 8], ecx
+005673f4  mov edx, dword ptr [esp + 0x2c]
+005673f8  shl esi, 5
+005673fb  add eax, edi
+005673fd  add esi, 0xf
+00567400  add eax, ebp
+00567402  mov dword ptr [edx], ecx
+00567404  mov ecx, dword ptr [esp + 0x20]
+00567408  and esi, 0xfffffff0
+0056740b  add eax, ebp
+0056740d  mov edx, dword ptr [ecx + 8]
+00567410  add eax, esi
+00567412  lea edx, [eax + edx + 0xf]
+00567416  and edx, 0xfffffff0
+00567419  mov dword ptr [ecx + 8], edx
+0056741c  xor ecx, ecx
+0056741e  cmp esi, eax
+00567420  mov dword ptr [esp + 0x20], ecx
+00567424  jg 0x567432
+00567426  mov ecx, dword ptr [esp + 0x2c]
+0056742a  mov edx, dword ptr [ecx]
+0056742c  mov ecx, esi
+0056742e  mov dword ptr [esp + 0x20], edx
+00567432  mov edx, dword ptr [esp + 0x28]
+00567436  mov esi, dword ptr [esp + 0x20]
+0056743a  mov dword ptr [esp + 0x28], 0
+00567442  mov dword ptr [edx], esi
+00567444  lea esi, [ecx + ebp]
+00567447  cmp esi, eax
+00567449  mov dword ptr [esp + 0x20], esi
+0056744d  jg 0x56745d
+0056744f  mov esi, dword ptr [esp + 0x2c]
+00567453  mov esi, dword ptr [esi]
+00567455  add esi, ecx
+00567457  mov ecx, dword ptr [esp + 0x20]
+0056745b  jmp 0x567461
+0056745d  mov esi, dword ptr [esp + 0x28]
+00567461  mov dword ptr [edx + 0x1c], esi
+00567464  add ebp, ecx
+00567466  xor esi, esi
+00567468  cmp ebp, eax
+0056746a  jg 0x567476
+0056746c  mov esi, dword ptr [esp + 0x2c]
+00567470  mov esi, dword ptr [esi]
+00567472  add esi, ecx
+00567474  mov ecx, ebp
+00567476  mov dword ptr [edx + 0x28], esi
+00567479  lea ebp, [ecx + edi]
+0056747c  xor esi, esi
+0056747e  cmp ebp, eax
+00567480  jg 0x56748c
+00567482  mov esi, dword ptr [esp + 0x2c]
+00567486  mov esi, dword ptr [esi]
+00567488  add esi, ecx
+0056748a  mov ecx, ebp
+0056748c  mov dword ptr [edx + 0x34], esi
+0056748f  lea ebp, [ecx + edi]
+00567492  xor esi, esi
+00567494  cmp ebp, eax
+00567496  jg 0x5674a2
+00567498  mov esi, dword ptr [esp + 0x2c]
+0056749c  mov esi, dword ptr [esi]
+0056749e  add esi, ecx
+005674a0  mov ecx, ebp
+005674a2  mov dword ptr [edx + 0x10], esi
+005674a5  lea ebp, [ecx + edi]
+005674a8  xor esi, esi
+005674aa  cmp ebp, eax
+005674ac  jg 0x5674b8
+005674ae  mov esi, dword ptr [esp + 0x2c]
+005674b2  mov esi, dword ptr [esi]
+005674b4  add esi, ecx
+005674b6  mov ecx, ebp
+005674b8  mov dword ptr [edx + 0x40], esi
+005674bb  add edi, ecx
+005674bd  xor esi, esi
+005674bf  cmp edi, eax
+005674c1  jg 0x5674cd
+005674c3  mov esi, dword ptr [esp + 0x2c]
+005674c7  mov esi, dword ptr [esi]
+005674c9  add esi, ecx
+005674cb  mov ecx, edi
+005674cd  mov edi, dword ptr [esp + 0x18]
+005674d1  mov dword ptr [edx + 4], esi
+005674d4  add edi, ecx
+005674d6  xor esi, esi
+005674d8  cmp edi, eax
+005674da  jg 0x5674e6
+005674dc  mov esi, dword ptr [esp + 0x2c]
+005674e0  mov esi, dword ptr [esi]
+005674e2  add esi, ecx
+005674e4  mov ecx, edi
+005674e6  mov ebp, dword ptr [esp + 0x10]
+005674ea  mov dword ptr [edx + 0x4c], esi
+005674ed  xor esi, esi
+005674ef  lea edi, [ecx + ebp]
+005674f2  cmp edi, eax
+005674f4  jg 0x567500
+005674f6  mov esi, dword ptr [esp + 0x2c]
+005674fa  mov esi, dword ptr [esi]
+005674fc  add esi, ecx
+005674fe  mov ecx, edi
+00567500  mov dword ptr [edx + 0x70], esi
+00567503  lea edi, [ecx + ebp]
+00567506  mov ebp, dword ptr [esp + 0x2c]
+0056750a  xor esi, esi
+0056750c  cmp edi, eax
+0056750e  jg 0x567517
+00567510  mov esi, dword ptr [ebp]
+00567513  add esi, ecx
+00567515  mov ecx, edi
+00567517  mov dword ptr [edx + 0x64], esi
+0056751a  lea edi, [ecx + ebx]
+0056751d  xor esi, esi
+0056751f  cmp edi, eax
+00567521  jg 0x56752a
+00567523  mov esi, dword ptr [ebp]
+00567526  add esi, ecx
+00567528  mov ecx, edi
+0056752a  mov dword ptr [edx + 0x88], esi
+00567530  lea edi, [ecx + ebx]
+00567533  xor esi, esi
+00567535  cmp edi, eax
+00567537  jg 0x567540
+00567539  mov esi, dword ptr [ebp]
+0056753c  add esi, ecx
+0056753e  mov ecx, edi
+00567540  mov dword ptr [edx + 0x94], esi
+00567546  lea esi, [ecx + ebx]
+00567549  xor edi, edi
+0056754b  cmp esi, eax
+0056754d  jg 0x567556
+0056754f  mov edi, dword ptr [ebp]
+00567552  add edi, ecx
+00567554  mov ecx, esi
+00567556  mov esi, dword ptr [esp + 0x24]
+0056755a  add ebx, ecx
+0056755c  mov dword ptr [esi], edi
+0056755e  xor edi, edi
+00567560  cmp ebx, eax
+00567562  jg 0x567569
+00567564  mov edi, dword ptr [ebp]
+00567567  add edi, ecx
+00567569  mov eax, dword ptr [esp + 0x14]
+0056756d  mov ecx, dword ptr [esp + 0x34]
+00567571  add eax, eax
+00567573  mov dword ptr [esi + 0xc], edi
+00567576  add eax, 0xf
+00567579  pop edi
+0056757a  and al, 0xf0
+0056757c  mov dword ptr [edx + 0x24], eax
+0056757f  mov dword ptr [edx + 0x30], eax
+00567582  lea eax, [ecx + 0xf]
+00567585  mov ecx, dword ptr [esp + 0x10]
+00567589  and al, 0xf0
+0056758b  mov dword ptr [edx + 0x3c], eax
+0056758e  mov dword ptr [edx + 0x18], eax
+00567591  mov dword ptr [edx + 0x48], eax
+00567594  mov dword ptr [edx + 0xc], eax
+00567597  mov eax, dword ptr [esp + 0x34]
+0056759b  add eax, 0xf
+0056759e  and al, 0xf0
+005675a0  mov dword ptr [edx + 0x54], eax
+005675a3  lea eax, [ecx + 0xf]
+005675a6  and al, 0xf0
+005675a8  mov dword ptr [edx + 0x78], eax
+005675ab  mov dword ptr [edx + 0x6c], eax
+005675ae  mov eax, dword ptr [esp + 0x2c]
+005675b2  add eax, 0xf
+005675b5  and al, 0xf0
+005675b7  mov dword ptr [edx + 0x90], eax
+005675bd  mov dword ptr [edx + 0x9c], eax
+005675c3  mov dword ptr [esi + 8], eax
+005675c6  mov dword ptr [esi + 0x14], eax
+005675c9  pop esi
+005675ca  pop ebp
+005675cb  pop ebx
+005675cc  add esp, 0xc
+005675cf  ret 
