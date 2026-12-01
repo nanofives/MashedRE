@@ -5,13 +5,7 @@ based on `orch/integration` @ 9151b7651. Row kind: binding row, top-down (object
 
 ## Verdict
 
-GREEN on every measured leg except the knob boots. **The knob boots did not run: this PC's D3D9 fails machine-wide.**
-Since about 08:29 every `mashed_re` boot on this PC fails at InitD3D9 with `CreateDevice hr=0x8876086C` in all 8
-modes. That includes a VS2022 control exe this row does not change, and other rows' boots (RACE-LOAD-BIND-C4-WALLS kb1-5
-at 08:29-08:30, RO-AUDIOINIT-45D460-REACH-7 at 08:31, `mtrain_root` at 08:34). The last good boot was
-T2-COURSE-STATE-OWNER at 08:12. Cause, per L0 through the lead: the console is locked (LogonUI on session 1), and
-Mariano has been asked to unlock it. The boots are re-run only on the lead's "console unlocked". **HANDOFF-pending-boot.**
-Section 7 lists the two boots still owed.
+GREEN. Knob boots of `mashed_re_ddk.exe` (38b072ce8), re-run at the lead's "console unlocked" (11:53): OFF rc 0 after 45.1 s, `B17-SUMMARY reached-main-loop chrome=YES thunks=6/6`; ON `WinMain 0x00492370 returned 0 after 3000 frames`, no FATAL / stop line. The first attempt (08:47) failed at InitD3D9 (CreateDevice 0x8876086C x8) while the console was locked (LogonUI, session 1); a VS2022 control and other rows' boots failed the same way then.
 
 - **Self-test result: `ddkobj.py selftest` = OK, 0 failures, 53 PASS** (3 new checks for this row, section 5).
 - **Binder selftest (`porttop_bind.py selftest`) = PASS, 0 failures.** No generated file changed (`git status` shows only
@@ -180,18 +174,12 @@ The 16 new rows, all `opt-ref`: 0x004103a0, 0x0041a4a0, 0x0041a500, 0x0041a550, 
 | `match.py --bytes` + `relocheck.py`, 5 sources | section 4 |
 | `crtmath_identity.py --scan --locate` | section 1 |
 | `PROVISIONAL.tsv` duplicate check at HEAD | prints nothing |
-| knob boot OFF (`MASHED_DET_FRAMES=3000`), object exe | **not completed**: rc 3 after 0.4 s, InitD3D9 CreateDevice 0x8876086C x8 |
-| knob boot ON (`MASHED_ORIG_TOP=1`), object exe | **not completed**: same failure at RwEngineStart |
-| control: VS2022 exe, knob OFF, same root | the same failure (environment) |
+| knob boot OFF (`MASHED_DET_FRAMES=3000`), object exe | rc 0 after 45.1 s, reached-main-loop chrome=YES thunks=6/6 (08:47 attempt: locked console, CreateDevice 0x8876086C) |
+| knob boot ON (`MASHED_ORIG_TOP=1`, 3000 frames), object exe | WinMain 0x00492370 returned 0 after 3000 frames, 0 FATAL / stop lines |
+| control at 08:48: VS2022 exe, knob OFF, same root | the same locked-console failure (environment) |
 | Frida | not run (no harness runs in this row, so no frida folders to list) |
 
 **Unfinished scope:**
-- The two knob boots of `mashed_re_ddk.exe` (OFF and ON, 3000 frames, `D:/MashedWT/CRT-MATH-FINAL-FORM_root`, prepared
-  with `original\` and `original\mashed_image.bin`). They are owed once D3D9 device creation works on the PC again.
-  Command: `KNOB_EXE=<wt>/mashedmod/build/ddkobj/mashed_re_ddk.exe PORTTOP_OUT=D:/MashedWT/CRT-MATH-FINAL-FORM_data
-  test-slot py -3.12 re/orchestrator/mashed_lock.py run --label CRT-MATH-FINAL-FORM -- py -3.12
-  verify/porttop_20261108/knob_boot.py crt_on D:/MashedWT/CRT-MATH-FINAL-FORM_root 600 MASHED_ORIG_TOP=1
-  MASHED_DET_FRAMES=3000` (and `crt_off` with `MASHED_DET_FRAMES=3000` only).
 - Follow-ups, not filed as rows by a worker: route DDK-object `__ftol` to the DDK body (BIND-CRT-HELPERS owner); libid
   promotion of 0x004a3384 / 0x004a3620 / 0x004a39d4 (needs a libmatch TSV); the original `__CIsin` / `__CIcos` source
   CRT.
@@ -218,6 +206,6 @@ Raw (not committed), `D:/MashedWT/CRT-MATH-FINAL-FORM_data`, sha256:
 - `ddkobj_selftest.log` 89e20b59536d52f37840d69f3bdd2e9b1582c763b2ba6837e7ba88f48c5a1ea9
 - `bind_selftest.log` 877363a0b0ae6702d65e895f20ac4f804b76aedd1ebb4971f3ea8b003dd1c768
 - `match.log` a456726707614dcb7721bfcebe69f7f38cdf2c3313e12bff3d570c7207162364
-- `crt_off.log` 0fd7c984602886bf67d64529f44eb62767955f96f4d4cae94ca0e49f5ebcc32b
-- `crt_on.log` 1603a293beace4b10b9de3f38ccfe905ff2ca4f7f290223e955b34731059aeb2
+- `crt_off.log` 152977667b686145dd0e160ddcbb941ce3834a11c2df43a8c7922dc18f241604 (11:55 re-run)
+- `crt_on.log` fc2256a9dea512d66ec5bb6e92bc774f17cdb7bcd2dccab9cf47ef6df1d99e17 (11:56 re-run)
 - `ctrl_vs_off.log` d5e35d749a18622c04547a6f86a5899e2883362bb6f53c5691083644b976855b
