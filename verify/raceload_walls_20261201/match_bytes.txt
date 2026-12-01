@@ -1,0 +1,20 @@
+0x0055ab30 _FUN_0055ab30: 100.0% (regs 100.0%, ops 100.0%)  46/46 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 117 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0055ac00 _FUN_0055ac00: 100.0% (regs 100.0%, ops 100.0%)  31/31 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 78 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0055dff0 _FUN_0055dff0: 100.0% (regs 100.0%, ops 100.0%)  29/29 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 83 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x00563e70 _FUN_00563e70: 100.0% (regs 100.0%, ops 100.0%)  66/66 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 239 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x00563f60 _FUN_00563f60: 100.0% (regs 100.0%, ops 100.0%)  59/59 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 221 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x005641b0 _FUN_005641b0: 100.0% (regs 100.0%, ops 100.0%)  108/108 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 351 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x00565120 _FUN_00565120: 100.0% (regs 100.0%, ops 100.0%)  14/14 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 60 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x005651b0 _FUN_005651b0: 100.0% (regs 100.0%, ops 100.0%)  16/16 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 70 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x00565260 _FUN_00565260: 25.3% (regs 52.6%, ops 71.6%)  190/190 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 738 B whole symbol, 647 differing unmasked bytes (first at +0x2)
+0x0057c210 _FUN_0057c210: 100.0% (regs 100.0%, ops 100.0%)  4/4 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 14 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
