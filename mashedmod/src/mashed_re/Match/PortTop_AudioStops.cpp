@@ -7,8 +7,6 @@
 extern "C" {
 void PortTop_AudioCalleeStop(unsigned rva, unsigned caller, void* ret);   // Match/PortTop_00492370.cpp
 void PortTop_AStop_004075a0(void) { PortTop_AudioCalleeStop(0x004075a0u, 0u, _ReturnAddress()); }
-void PortTop_AStop_0045d7a0(void) { PortTop_AudioCalleeStop(0x0045d7a0u, 0u, _ReturnAddress()); }
-void PortTop_AStop_0045dd60(void) { PortTop_AudioCalleeStop(0x0045dd60u, 0u, _ReturnAddress()); }
 void PortTop_AStop_0045e990(void) { PortTop_AudioCalleeStop(0x0045e990u, 0u, _ReturnAddress()); }
 void PortTop_AStop_0045efe0(void) { PortTop_AudioCalleeStop(0x0045efe0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_00461e90(void) { PortTop_AudioCalleeStop(0x00461e90u, 0u, _ReturnAddress()); }
@@ -57,7 +55,6 @@ void PortTop_AStop_005b7750(void) { PortTop_AudioCalleeStop(0x005b7750u, 0u, _Re
 void PortTop_AStop_005b7980(void) { PortTop_AudioCalleeStop(0x005b7980u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005b7a90(void) { PortTop_AudioCalleeStop(0x005b7a90u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005b92e0(void) { PortTop_AudioCalleeStop(0x005b92e0u, 0u, _ReturnAddress()); }
-void PortTop_AStop_005ba7f0(void) { PortTop_AudioCalleeStop(0x005ba7f0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005baa60(void) { PortTop_AudioCalleeStop(0x005baa60u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005bb380(void) { PortTop_AudioCalleeStop(0x005bb380u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005bbf60(void) { PortTop_AudioCalleeStop(0x005bbf60u, 0u, _ReturnAddress()); }
@@ -68,7 +65,7 @@ void PortTop_AStop_005bd640(void) { PortTop_AudioCalleeStop(0x005bd640u, 0u, _Re
 void PortTop_AStop_005bd6f0(void) { PortTop_AudioCalleeStop(0x005bd6f0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005c2dd9(void) { PortTop_AudioCalleeStop(0x005c2dd9u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005c2e79(void) { PortTop_AudioCalleeStop(0x005c2e79u, 0u, _ReturnAddress()); }
-void PortTop_AStop_005c70d0(void) { PortTop_AudioCalleeStop(0x005c70d0u, 0u, _ReturnAddress()); }
+void PortTop_AStop_005c7330(void) { PortTop_AudioCalleeStop(0x005c7330u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005c8010(void) { PortTop_AudioCalleeStop(0x005c8010u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005c83a0(void) { PortTop_AudioCalleeStop(0x005c83a0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005c8810(void) { PortTop_AudioCalleeStop(0x005c8810u, 0u, _ReturnAddress()); }

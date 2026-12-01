@@ -1,0 +1,5 @@
+005bb750  8b442404                 mov eax, dword ptr [esp + 4]
+005bb754  8b4c240c                 mov ecx, dword ptr [esp + 0xc]
+005bb758  d94038                   fld dword ptr [eax + 0x38]
+005bb75b  d919                     fstp dword ptr [ecx]
+005bb75d  c3                       ret 

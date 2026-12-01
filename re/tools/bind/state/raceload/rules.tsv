@@ -284,3 +284,18 @@ name_def	004bcfc0	code_string
 # RACE-LOAD-WALLS-REBIND (L0 decision run 58): 0x00565160 (callee of 0x00564c80) would reuse the hand-path body Collision/RwpSolverLeaves1.cpp; no hand-path body is bound onto the top-down path (frozen until T4), so it is a named stop
 stop_force	00565160
 stop_reason	00565160	hand-path body only (Collision/RwpSolverLeaves1.cpp, frozen until T4, L0 run 58); matched source re/match/rwl05/00565160.c is byte-identical but not bound by body order
+# FIX-0055F800-CRASH (run 58, L-187 a): stop 0x0055f800 (caller 0x0055f450), callbacks stored as addresses (was their first code byte, PROV-INSITU-REF1 CRASH eip 0x55), NOT-PROVEN (equiv.py), re/match/PROVISIONAL.tsv, knob path only
+prov_bind	0055f800
+# FIX-0055F800-CRASH (L0, run 58: ownership moved from RACE-LOAD-WALLS-PHYS-CRT): callees 0x0055f520 / 0x0055f670 of 0x0055f800, raw g2s sources, NOT-PROVEN, PROV-INSITU-REF1 IDENTICAL-FOR-600, re/match/PROVISIONAL.tsv
+prov_bind	0055f520
+prov_bind	0055f670
+# FIX-0055F800-CRASH: C unit 0x0055f800 (cpp_unclean), its float global _DAT_005cc56c is extern in C and unresolved in the exe (build_vs_2.log LNK2019); same data form as 0x0047a1b0 above, original address kept
+extra_pre	0055f800	#define MATCH_PREAMBLE 1   // C unit: the source preamble is replaced by these lines (its MGLOBAL is `extern T n` in C, unresolved in the exe)
+extra_pre	0055f800	typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
+extra_pre	0055f800	typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned __int64 undefined8;
+extra_pre	0055f800	typedef unsigned int uint; typedef unsigned short ushort; typedef unsigned char uchar; typedef unsigned char byte;
+extra_pre	0055f800	typedef unsigned long ulong; typedef __int64 longlong; typedef unsigned __int64 ulonglong; typedef signed char sbyte;
+extra_pre	0055f800	typedef unsigned short word; typedef unsigned int dword; typedef long double float10; typedef unsigned char bool;
+extra_pre	0055f800	#define MGLOBAL(T, n, a) enum { mglobal_##n }   // the name is a #define at its original address below
+extra_pre	0055f800	#define MGLOBALA(T, n, N, a) enum { mglobala_##n }
+extra_pre	0055f800	#define _DAT_005cc56c (*(float *)0x005cc56cu)   // MGLOBAL re/match/rwl05/0055f800.c:47

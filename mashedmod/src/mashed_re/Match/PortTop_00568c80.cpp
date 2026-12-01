@@ -9,5 +9,4 @@
 extern "C" {
 #include "../../../../re/match/rwl06/00568c80.c"
 }
-extern "C" { void *PortTop_Keep_00568c80 = (void *)PortTop_Bound_00568c80; }   // anchor: Match/PortTop_BulkRefs.cpp /include (no bound caller yet)
 #endif // MASHED_STANDALONE

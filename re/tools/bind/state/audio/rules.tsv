@@ -92,3 +92,14 @@ alias	004a2d30	RwCoreCrt_pow	RwCore/RwCore_Crt.cpp
 # RO-AUDIOINIT-45D460-REACH-5: bind the replay-verified source re/match/s26/005aeb90.c (c4=frida-replay) for 0x005b8910 / 0x005b8c40
 # instead of reusing the hand body AudioLinearToLog (Audio/AudioLinearToLog.cpp), as BIND-AUDIO-ONE-GENERATOR did for 0x005b10a0
 force	005aeb90
+# RO-AUDIOINIT-45D460-REACH-7: the knob-on audio-tick stop 0x005c70d0 (stored at +0x2c by 0x005c6cc0); new source from the listing, equiv NOT-PROVEN (dead block 0x005c715e only), PROVISIONAL.tsv class P3
+prov_bind	005c70d0
+# RO-AUDIOINIT-45D460-REACH-7: 0x005c70d0 callee 0x005c6b60 (EQUIV-IF-CALLERS-IGNORE(ECX), 2 callers unknown), PROVISIONAL.tsv class P3
+prov_bind	005c6b60
+# RO-AUDIOINIT-45D460-REACH-8: the knob-on audio-tick stop 0x0045d7a0 (0x00466b50 at 0x00466b98) and the unconditional tail call 0x0045dd60 (0x00466b50), existing MATCH-S10 sources checked against the listings, equiv NOT-PROVEN, PROVISIONAL.tsv class P3
+prov_bind	0045d7a0
+prov_bind	0045dd60
+# RO-AUDIOINIT-45D460-REACH-8: 0x005ba7f0, the +0x30 code pointer of 0x005b9f30 called by 0x005aab70 (next knob-on stop after 0x004a3907); source rewritten from the listing, equiv NOT-PROVEN, PROVISIONAL.tsv class P3
+prov_bind	005ba7f0
+# RO-AUDIOINIT-45D460-REACH-8: 0x005bc750 binds to the skip_audio_com boot-patch contract of the patched reference (XOR EAX,EAX; RET at entry, re/analysis/BOOT_PATCHES.md:14), not to its byte-matched body: the knob-on audio tick reaches it from 0x005ba7f0 with [p+0xa8] NULL, the fault the patch removes (verify/roaudinit_20261201/av_vs8c2.json)
+alias	005bc750	PortTop_BootPatch_005bc750	Match/PortTop_BootPatchAudioCom.cpp

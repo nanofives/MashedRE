@@ -1,0 +1,5 @@
+rva	route	evidence	result
+0x005c7700	match	re/match/s28/005c7700.c	verify/roaudinit_20261201/RESULT_RO-AUDIOINIT-45D460-REACH-7.md
+0x005bb750	match	re/match/s27/005bb750.c	verify/roaudinit_20261201/RESULT_RO-AUDIOINIT-45D460-REACH-7.md
+0x005bb800	match	re/match/s27/005bb800.c	verify/roaudinit_20261201/RESULT_RO-AUDIOINIT-45D460-REACH-7.md
+0x005c8050	match	re/match/s28/005c8050.c	verify/roaudinit_20261201/RESULT_RO-AUDIOINIT-45D460-REACH-7.md

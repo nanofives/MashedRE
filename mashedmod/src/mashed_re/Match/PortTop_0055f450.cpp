@@ -6,7 +6,7 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_0055f450 PortTop_Bound_0055f450
-#define FUN_0055f800 PortTop_RLStop_0055f800   // named stop
+#define FUN_0055f800 PortTop_Bound_0055f800
 extern "C" {
 #include "../../../../re/match/rwl05/0055f450.c"
 }

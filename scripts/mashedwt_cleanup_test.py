@@ -56,6 +56,22 @@ def main():
         check(os.path.exists(os.path.join(r1, "original", "MASHED.exe"))
               and not os.path.exists(os.path.join(r1, "original", "hook_dual_install.log")),
               "prep_root copies the install and leaves hook_dual_install.log out")
+        # 0b. stage_image (rule 15): an image already in the root is kept; with no MASHED.exe.unpatched in src nothing
+        # is staged and the prep still succeeds; extract_image.py itself refuses a non-anchor exe (nothing written)
+        img = os.path.join(r1, "original", mc.IMAGE_NAME)
+        check(not os.path.exists(img), "prep_root stages no image from a src without MASHED.exe.unpatched")
+        with open(os.path.join(src, "MASHED.exe.unpatched"), "wb") as f:
+            f.write(b"MZ not the anchor")
+        r0 = os.path.join(base, "STEPZ_root")
+        os.makedirs(r0)
+        check(not mc.prep_root(src, r0) and not os.path.exists(os.path.join(r0, "original", mc.IMAGE_NAME)),
+              "prep_root fails when extract_image.py refuses the exe (non-anchor), no image written")
+        os.remove(os.path.join(src, "MASHED.exe.unpatched"))
+        shutil.rmtree(r0)
+        with open(img, "wb") as f:
+            f.write(b"img")
+        check(mc.stage_image(src, r1) and open(img, "rb").read() == b"img", "stage_image keeps an existing image")
+        os.remove(img)
         # 1. plain row close: measured reclaim on the volume
         os.makedirs(os.path.join(base, "STEPA_data"))
         with open(os.path.join(base, "STEPA_data", "keep.txt"), "w") as f:

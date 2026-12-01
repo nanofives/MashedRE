@@ -301,6 +301,9 @@ mashedmod/src/mashed_re/Match/PortTop_0055dff0.cpp
 mashedmod/src/mashed_re/Match/PortTop_0055e440.cpp
 mashedmod/src/mashed_re/Match/PortTop_0055f450.cpp
 mashedmod/src/mashed_re/Match/PortTop_0055f480.cpp
+mashedmod/src/mashed_re/Match/PortTop_0055f520.c
+mashedmod/src/mashed_re/Match/PortTop_0055f670.c
+mashedmod/src/mashed_re/Match/PortTop_0055f800.c
 mashedmod/src/mashed_re/Match/PortTop_0055fe10.cpp
 mashedmod/src/mashed_re/Match/PortTop_0055fe30.cpp
 mashedmod/src/mashed_re/Match/PortTop_0055fe40.cpp
