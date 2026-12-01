@@ -25,7 +25,8 @@ bool CodeTrap_Armed();
 // (EXCEPTION_BREAKPOINT). Pages outside the trap range are not touched. Returns true when the page was in the range.
 bool CodeTrap_AllowPage(std::uintptr_t page);
 
-// True when the trap is armed and addr lies in 0x00401000..0x005cbfff (StandaloneThunks_MapRange clips its granules).
+// True when the trap is armed and addr lies in the trapped range: 0x00401000..0x005cbfff, or from the B17 pad start (page
+// rounded) when the exe image reaches past 0x00401000 (RO-AUDIOINIT-45D460-REACH-7). StandaloneThunks_MapRange clips its granules.
 bool CodeTrap_InRange(std::uintptr_t addr);
 
 // After the per-run log truncate: the "[code-trap]" lines held since Arm.

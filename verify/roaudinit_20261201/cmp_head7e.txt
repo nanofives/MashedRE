@@ -1,0 +1,5 @@
+head  IDENTICAL 2473/2584 DIFFERENT 85 (D:/MashedWT/mtrain_data/20261128_010606/build.log)
+tree  IDENTICAL 2477/2588 DIFFERENT 85 (D:/MashedWT/RO-AUDIOINIT-45D460-REACH-7_data/buildr7e_ddk.log)
+DIFFERENT new: none
+DIFFERENT gone: none
+skip:provisional head 10, tree 10; new: none; gone: none

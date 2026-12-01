@@ -4,7 +4,7 @@
 [selftest] C emit: 56 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
 [selftest] C emit fixture: as C compiles, as C++ fails (expected)
 [selftest] C emit of the 3 held rvas (c_hold.txt, not bound): 3 compile, 0 fail
-[selftest] audio roots 85: plan IDENTICAL (bind 462 reuse 88 stop 73), wrappers+stops IDENTICAL (463 checked)
+[selftest] audio roots 88: plan IDENTICAL (bind 465 reuse 88 stop 73), wrappers+stops IDENTICAL (466 checked)
 [selftest] bulk roots 363: plan IDENTICAL (bind 97 reuse 212 stop 190), wrappers+stops IDENTICAL (98 checked)
 [selftest] bulk listing vs verify/bindbulk_20261121/tools/last_plan.txt: 72 lines moved, all named in state/bulk/moved.tsv
 [selftest] C emit: 0 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures

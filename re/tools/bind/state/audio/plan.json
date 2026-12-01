@@ -934,6 +934,29 @@
 [],
 []
 ],
+"005bb800": [
+"bind",
+"re/match/s27/005bb800.c",
+"match",
+[
+"005bb000"
+],
+[]
+],
+"005bb750": [
+"bind",
+"re/match/s27/005bb750.c",
+"match",
+[],
+[]
+],
+"005c8050": [
+"bind",
+"re/match/s28/005c8050.c",
+"match",
+[],
+[]
+],
 "0040e340": [
 "reuse",
 "GetLiveCarCount",
@@ -2332,6 +2355,24 @@
 [],
 []
 ],
+"005bb000": [
+"bind",
+"re/match/s27/005bb000.c",
+"provisional",
+[
+"004522d0",
+"005aea50",
+"005aeea0",
+"005aef00",
+"005aef30",
+"005bb380",
+"005bbdb0",
+"005bbf30",
+"005bc470",
+"005bc640"
+],
+[]
+],
 "0040e350": [
 "reuse",
 "GetRenderSubMode",
@@ -3686,6 +3727,30 @@
 "005bc0f0": [
 "stop"
 ],
+"005bb380": [
+"stop"
+],
+"005bc470": [
+"bind",
+"re/match/s27/005bc470.c",
+"provisional",
+[
+"005bc450",
+"005bc640",
+"005be0f0"
+],
+[]
+],
+"005bc640": [
+"bind",
+"re/match/s27/005bc640.c",
+"match",
+[
+"005bc450",
+"005be160"
+],
+[]
+],
 "0045c880": [
 "bind",
 "re/match/s10/0045c880.c",
@@ -4338,24 +4403,6 @@
 "AudioDSoundRelease",
 "Audio/AudioDSound.cpp"
 ],
-"005bb000": [
-"bind",
-"re/match/s27/005bb000.c",
-"provisional",
-[
-"004522d0",
-"005aea50",
-"005aeea0",
-"005aef00",
-"005aef30",
-"005bb380",
-"005bbdb0",
-"005bbf30",
-"005bc470",
-"005bc640"
-],
-[]
-],
 "005bbc10": [
 "bind",
 "re/match/s27/005bbc10.c",
@@ -4614,6 +4661,17 @@
 "005aea50",
 "005b36f0",
 "005b3760"
+],
+[]
+],
+"005be160": [
+"bind",
+"re/match/s28/005be160.c",
+"match",
+[
+"005be140",
+"005be190",
+"005bf690"
 ],
 []
 ],
@@ -4971,30 +5029,6 @@
 "005baa60": [
 "stop"
 ],
-"005bb380": [
-"stop"
-],
-"005bc470": [
-"bind",
-"re/match/s27/005bc470.c",
-"provisional",
-[
-"005bc450",
-"005bc640",
-"005be0f0"
-],
-[]
-],
-"005bc640": [
-"bind",
-"re/match/s27/005bc640.c",
-"match",
-[
-"005bc450",
-"005be160"
-],
-[]
-],
 "005b92e0": [
 "stop"
 ],
@@ -5113,6 +5147,26 @@
 ],
 []
 ],
+"005be140": [
+"reuse",
+"AudioSubStructThreeWrite",
+"Audio/AudioRwsLeaves.cpp"
+],
+"005be190": [
+"reuse",
+"AudioRwsSubZeroInit",
+"Audio/AudioRwsLeaves.cpp"
+],
+"005bf690": [
+"bind",
+"re/match/s28/005bf690.c",
+"match",
+[
+"004522d0",
+"005bf660"
+],
+[]
+],
 "004a34b0": [
 "stop"
 ],
@@ -5205,17 +5259,6 @@
 "match",
 [
 "005adf30"
-],
-[]
-],
-"005be160": [
-"bind",
-"re/match/s28/005be160.c",
-"match",
-[
-"005be140",
-"005be190",
-"005bf690"
 ],
 []
 ],
@@ -5344,26 +5387,6 @@
 "match",
 [
 "005ae800"
-],
-[]
-],
-"005be140": [
-"reuse",
-"AudioSubStructThreeWrite",
-"Audio/AudioRwsLeaves.cpp"
-],
-"005be190": [
-"reuse",
-"AudioRwsSubZeroInit",
-"Audio/AudioRwsLeaves.cpp"
-],
-"005bf690": [
-"bind",
-"re/match/s28/005bf690.c",
-"match",
-[
-"004522d0",
-"005bf660"
 ],
 []
 ],

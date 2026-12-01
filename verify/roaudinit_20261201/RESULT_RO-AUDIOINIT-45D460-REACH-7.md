@@ -1,4 +1,12 @@
-# RESULT RO-AUDIOINIT-45D460-REACH-7 (run 58, G2): met, the knob-on audio-tick stop moved from 0x005C70D0 to 0x005C7700 (round 1, both builds); 0x005c7700 is now bound (byte match) and its knob-on run is not measured (the desktop locked at 08:30, every D3D9 device creation fails)
+# RESULT RO-AUDIOINIT-45D460-REACH-7 (run 58, G2): met on round 1, the knob-on audio-tick stop moved from 0x005C70D0 to 0x005C7700 (both builds); HANDOFF-pending-boot: rounds 2-4 (0x005c7700 + 3 carried code pointers bound by byte match, the code trap armed on the pad part of its range) are built and statically green, their boots did not run (console locked since 08:30, CreateDevice hr=0x8876086C)
+
+## Handoff (pending boot, lead's instruction 08:50)
+
+The lead (AUDIO-G3, run 58) asked for the static legs only and a HANDOFF report, and to re-run the boots only on its
+"console unlocked" message. Boots not run on the committed tree (rounds 2 to 4): the two knob-on boots and the RO arm.
+Re-run command and checks: section 7, first item. What to expect: with the code trap now armed (section 10), the knob-on
+boots should end in one `[code-trap] execute original 0x<va> slot 0x<slot> ...` line naming the next unbound target
+instead of a raw AV; 0x005c7700 and the 6 slots of section 3 / 11 are bound, so it is not 0x005c7700. Not measured.
 
 Branch `orch/RO-AUDIOINIT-45D460-REACH-7` on orch/integration 9151b7651. Worktree `.worktrees/RO-AUDIOINIT-45D460-REACH-7`.
 Worker on claude3, Opus 5.5 high (moved from claude2 at pickup). Row kind: race-path / top-down (audio closure). It ran both
@@ -68,8 +76,8 @@ No G-CTRL, no B, no 12 captures.
 - `re/tools/image/CODEPTR_EXTRA.tsv` + 3 rows: 0x006350fc -> 0x005c7700, 0x00635eec -> 0x005c7700, and the carried
   **0x0063600c -> 0x004d7ff0** (exe body `Orig_004d7ff0`, matched). `codeptr_image.py --write`: 117 -> **120** bound slots,
   the 3 new ones only (`git diff` of CODEPTR_IMAGE.tsv / PortTopCodePtrImage.inc).
-- Carried code pointers not added: 0x006350b4 -> 0x005bb800, 0x006350e4 -> 0x005bb750, 0x0063603c -> 0x005c8050. None of the
-  three targets is a pc_funcs.csv entry or has an exe body (codeptr_image.py requires both).
+- Carried code pointers 0x006350b4 -> 0x005bb800, 0x006350e4 -> 0x005bb750, 0x0063603c -> 0x005c8050: none of the three
+  targets was a pc_funcs.csv entry or had an exe body at round 2. Bound in round 4 (section 11).
 - Other .data slots that hold 0x004d7ff0 in records of the same shape (0x0063472c, 0x00635fdc, 0x0063606c, 0x006364a8,
   0x006364d8, 0x00636508) are not this row's and were not added.
 
@@ -123,9 +131,9 @@ No G-CTRL, no B, no 12 captures.
 - The first NEW block 0x00898c00 at record 17: not this row's RVAs (frontend / HUD record table), not worked.
 - The 4 CRT internals under the reused malloc (0x004a4554, 0x004a45cf, 0x004a59bf, 0x004a5984): not bound, still not reached
   by a bound body (0x004a45fb is reused as `MashedCrt_malloc_004a45fb`).
-- REACH-5's `--watch-write` leg on +0xc: not run.
-- The code trap (B17 pad above 0x00401000): not changed. This row read its raw AV with `trace_tab.py` (EAX and the table entry).
-- Carried code pointers 0x006350b4, 0x006350e4, 0x0063603c: no target body (section 3).
+- REACH-5's `--watch-write` leg on +0xc: not run. It is a runtime leg (a boot under the watch harness), blocked by the
+  locked console like the arms.
+- The code trap: fixed statically (section 10), not run.
 - 0x005c7330 and 0x005a9280: named stops, not bound.
 - [UNCERTAIN] the P3 bodies 0x005c70d0 / 0x005c6b60 (reading, unknown ECX callers): one line in
   re/orchestrator/UNCERTAIN_REGISTER.md.
@@ -157,3 +165,56 @@ Raw (`D:/MashedWT/RO-AUDIOINIT-45D460-REACH-7_data/`, full sha256 in `sha256.txt
 | a1/fd_ref1_pr1.json | 88ca0aa88475e562 |
 | a2_d3dfail/roarm.out / a2_d3dfail/arms_knob.out / a3/arms_knob.out | a6f591c8e66154b2 / ae225753ab86b23f / 9d93650903d875d8 |
 | bind_selftest_head.txt | 877363a0b0ae6702 |
+| buildr7d_vs.log / buildr7d_ddk.log (round 3, code trap) | 4a1a565c33d63ca0 / 4ffb63b11ec1c816 |
+| buildr7e_vs.log / buildr7e_ddk.log (round 4) | 0495f4bbc2791b93 / 1975afca26fcf16c |
+| BYTECHECK.tsv (round 4, replaces the round-2 one above in the build folder) | fc2ad6ca8be727c5 |
+
+## 10. Code trap (carried "B17 pad above 0x00401000"), static leg
+
+- Cause, from the boot logs: every knob-on boot of run 57 and run 58 prints `[code-trap] NOT ARMED: range
+  0x00401000..0x005CC000 is outside the B17 pad 0x0041DDA0..0x00E1DDA0` (REACH-6 data `vs_init_audio.log:10`, the RO arm
+  log of REACH-6 recheck57, and this row's a3 log; pad starts 0x0041DDA0 / 0x00416DC0 / 0x0041BD60). The exe image now
+  reaches past 0x00401000, so `g_b17_low_arena_pad` starts above it, and `CodeTrap_Arm` (all-or-nothing range check) never
+  armed. With MASHED_CODE_TRAP=1 set, every call through an unbound code pointer ran pad bytes and faulted far from the
+  cause (round 1: 0x005c7700 -> AV at 0x005cc2f4).
+- Change (`mashedmod/src/mashed_re/Compat/CodeTrap.cpp`, `.h` comment): the trapped low bound `s_lo` is 0x00401000, or the
+  pad start rounded up to a page when the pad starts above it. Arm protects `s_lo..0x005cbfff`, logs one `partial:` line for
+  the head it cannot trap (exe image bytes), and the handler, `CodeTrap_InRange`, `CodeTrap_AllowPage` and the self-test
+  (page count and the execute probe address) use `s_lo`. The `s_carved` bitmap keeps its 0x00401000 base.
+- Scope: MASHED_CODE_TRAP is read only on the MASHED_ORIG_TOP branch, default off. The knob-on arms of this lineage set it;
+  the RO arm stacks (`stacks/ROIMG.txt`, `stacks/ROAUDINIT.txt`) do not, so the round-1 RO arm result is not affected by it.
+- Checks: both builds rc 0 (`buildr7d_*`), rva-lint NEW=0, ddkobj unchanged against the head (`cmp_head7d.txt`). **Not run:**
+  the trap's own self-test (`[code-trap] self-test ...` line) and a knob-on boot. Both need the console.
+
+## 11. Carried code pointers bound (round 4), static leg
+
+- Capstone listings (`listing_005bb800.txt`, `listing_005bb750.txt`, `listing_005c8050.txt`), sources from `mk_carried.py`,
+  pc_funcs.csv rows, hooks.csv (none)->C1 by `c1_add.py`:
+  - 0x005bb800 (23 B, `re/match/s27/005bb800.c`): pushes param_3 and param_1, calls 0x005bb000 (0x005bb80b; already bound,
+    provisional `PortTop_Bound_005bb000`), returns param_1. **BYTE-IDENTICAL**, relocheck OK (1/0).
+  - 0x005bb750 (14 B, `re/match/s27/005bb750.c`): `*param_3 = [param_1+0x38]` through fld / fstp, returns param_1.
+    **BYTE-IDENTICAL under `/O1 /G5`** (its `// FLAGS` line), relocheck OK. Under `/O2 /Ob1 /G5` the DDK copies the float
+    with integer moves (40.0%); two source forms tried there, then the flag sets `/O2 /Ob1 /G5 /Op`, `/O2 /Op`, `/Ox /Op /G5`,
+    `/O1 /G5`.
+  - 0x005c8050 (14 B, `re/match/s28/005c8050.c`): `*param_3 = [param_1+0x30]`, returns param_1. **BYTE-IDENTICAL**,
+    relocheck OK.
+  (`match_carried.txt`.) Promotion rows added to `re/promotions/RO-AUDIOINIT-45D460-REACH-7.tsv`; `c4_reclass.py batch --tsv`
+  dry run: **4 pass** (0x005c7700, 0x005bb750, 0x005bb800, 0x005c8050), 0 refused.
+- roots.txt + the 3 rvas; CODEPTR_EXTRA.tsv + 0x006350b4, 0x006350e4, 0x0063603c. Binder: plan bind 465 reuse 88 stop 73,
+  write 3 files, samesrc 4 (pre-existing), externs 0, sync rsp +3, bindings added 3 (dry 0/0 after), refs 0 files changed.
+  `codeptr_image.py --write`: **123** bound image slots (120 + 3).
+- All 6 carried / found slots of the 0x006350cc record family are now bound: 0x006350b4, 0x006350e4, 0x006350fc, 0x0063600c,
+  0x0063603c, 0x00635eec (plus REACH-6's 0x006350cc / 0x00636024).
+
+## 12. Checks on the committed tree (round 4)
+
+| check | result |
+|---|---|
+| VS2022 build `buildr7e_vs.log` | rc 0, rva-lint 672 findings all allowlisted, **NEW=0** |
+| object build `buildr7e_ddk.log` | rc 0, **IDENTICAL 2477/2588, DIFFERENT 85**, not-in-map 26; the 4 new units 0x005c7700 / 0x005bb750 / 0x005bb800 / 0x005c8050 IDENTICAL in BYTECHECK.tsv |
+| against the head's train build (`cmp_head7e.txt`) | DIFFERENT new none, gone none; skip:provisional 10 / 10, no listed unit -> 100% neighbour fell back |
+| binder selftest | **PASS**, every profile (audio roots 88: bind 465 reuse 88 stop 73; BulkRefs.cpp IDENTICAL; BINDINGS.tsv from the audio and bulk plans IDENTICAL) |
+| RULE 9 (sources included by TUs this branch changes) | **match 5** (0x005c7700, 0x005bb800, 0x005bb750, 0x005c8050 new; 0x005c6cc0 already C4), **replay-C4 0**, admitted 0, **provisional 2** (0x005c70d0, 0x005c6b60) |
+| c4_reclass.py batch --tsv (dry run) | 4 pass, 0 refused |
+| PROVISIONAL.tsv uniq -d | prints nothing |
+| knob-on boots, RO arm, watch-write leg, code-trap self-test | **not run** (console locked; lead: re-run only on "console unlocked") |
