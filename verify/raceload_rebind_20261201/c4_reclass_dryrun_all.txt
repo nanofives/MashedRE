@@ -1,0 +1,12 @@
+== re/promotions/RACE-LOAD-WALLS-PHYS-CRT-2.tsv
+batch: 4 pass, 0 refused, 0 skipped (already C4), 4 rows  [by route: match=4]
+== re/promotions/RACE-LOAD-WALLS-PHYS-CRT.tsv
+batch: 2 pass, 0 refused, 0 skipped (already C4), 2 rows  [by route: match=2]
+== re/promotions/RACE-LOAD-WALLS-PHYS-SRC-2.tsv
+batch: 1 pass, 0 refused, 0 skipped (already C4), 1 rows  [by route: match=1]
+== re/promotions/RACE-LOAD-WALLS-PHYS-SRC.tsv
+batch: 9 pass, 0 refused, 0 skipped (already C4), 9 rows  [by route: match=9]
+== re/promotions/RACE-LOAD-WALLS-RW-3.tsv
+batch: 1 pass, 0 refused, 0 skipped (already C4), 1 rows  [by route: frida-replay=1]
+== re/promotions/RACE-LOAD-WALLS-RW.tsv
+batch: 5 pass, 0 refused, 0 skipped (already C4), 5 rows  [by route: match=5]

@@ -1,0 +1,22 @@
+s05/004222f0 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=8	unchecked=0
+s10/0045de80 | 43.0% (regs 199 differing unmasked bytes | BAD	checked=5	unchecked=0
+walls58/004bb7a0 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=11	unchecked=0
+walls58/004bcfc0 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=2	unchecked=0
+rwl03/00535700 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=2	unchecked=0
+rwl03/0053d460 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=6	unchecked=0
+rwl03/0053e430 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=1	unchecked=0
+rwl03/0053e6d0 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=0	unchecked=0
+rwl05/00559c40 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=4	unchecked=0
+rwps/0055ab30 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=2	unchecked=0
+rwps/0055ac00 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=0	unchecked=0
+rwl05/0055b940 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=5	unchecked=0
+rwl05/0055ded0 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=2	unchecked=0
+rwps/0055dff0 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=1	unchecked=0
+rwps/00563e70 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=0	unchecked=0
+rwps/00563f60 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=0	unchecked=0
+rwps/005641b0 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=12	unchecked=0
+rwps/00564c80 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=9	unchecked=0
+rwps/00565120 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=0	unchecked=0
+rwps/005651b0 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=0	unchecked=0
+rwl06/00568d20 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=2	unchecked=0
+rwps/0057c210 | 100.0% (regs 0 differing unmasked bytes BYTE-IDENTICAL | OK	checked=1	unchecked=0
