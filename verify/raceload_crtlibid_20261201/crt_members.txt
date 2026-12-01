@@ -1,0 +1,12 @@
+cvt.obj  defs: __forcdecpt __cropzeros __positive __real@0000000000000000 __fassign ??_C@_05KLBDPFGC@e?$CL000?$AA@ __cftoe __cftof __cftog __cfltcvt
+cvt.obj  undef: ___decimal_point _isdigit _tolower __fltused __atoflt __atodbl _memmove _strlen _strcpy __fptostr __fltout2 _memset
+intrncvt.obj  defs: __ZeroTail __IncMan __RoundMan __CopyMan __FillZeroMan __IsZeroMan __ShrMan __ld12cvt __ld12tod __ld12tof __ld12told __atodbl __atoldbl __atoflt
+intrncvt.obj  undef: ___addl ___strgtold12
+cfout.obj  defs: ___dtold __fltout2
+cfout.obj  undef: _strcpy _$I10_OUTPUT
+mantold.obj  defs: ___addl ___add_12 ___shl_12 ___shr_12 ___mtold12
+mantold.obj  undef: 
+rand.obj  defs: _srand _rand
+rand.obj  undef: __getptd
+fpexcept.obj  defs: ??_C@_0L@KDOEJCKC@_nextafter?$AA@ ??_C@_05JGDBENOH@_logb?$AA@ ??_C@_03ONILCKOB@_yn?$AA@ ??_C@_03NAKIGLHK@_y1?$AA@ ??_C@_03MJLDFKDL@_y0?$AA@ ??_C@_05GKKHEGJL@frexp?$AA@ ??_C@_04KEPJIHGP@fmod?$AA@ ??_C@_06MEIMCGCF@_hypot?$AA@ ??_C@_05KBKMEMPO@_cabs?$AA@ ??_C@_05CEJMAHNP@ldexp?$AA@ ??_C@_04EHEDPDJG@modf?$AA@ ??_C@_04ODHECPBC@fabs?$AA@ ??_C@_05PBJFFIGL@floor?$AA@ ??_C@_04GFPJNGEK@ceil?$AA@ ??_C@_03IIINPABG@tan?$AA@ ??_C@_03LALBNOCG@cos?$AA@ ??_C@_03BLEJJJBH@sin?$AA@ ??_C@_04EIAKFFMI@sqrt?$AA@ ??_C@_05KNGEOGJB@atan2?$AA@ ??_C@_04MLLJIGOK@atan?$AA@ ??_C@_04PDIFKINK@acos?$AA@ ??_C@_04FIHNOPOL@asin?$AA@ ??_C@_04FJHINJAO@tanh?$AA@ ??_C@_04HPJJNFIM@cosh?$AA@ ??_C@_04COOMCNPB@sinh?$AA@ ??_C@_05HGHHAHAP@log10?$AA@ ??_C@_03MGHMBJCF@log?$AA@ ??_C@_03JGHBODFD@pow?$AA@ ??_C@_03KHJOGHMM@exp?$AA@ __raise_exc __handle_exc __real@0000000000000000 __set_errno __errcode __umatherr __handle_qnan1 __handle_qnan2 __except1 __except2
+fpexcept.obj  undef: __matherr_flag __imp__RaiseException@16 __clrfp __statfp __fltused __decomp __d_inf __d_max __set_statfp __errno __matherr __ctrlfp

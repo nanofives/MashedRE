@@ -62,31 +62,31 @@ int PortTop_RLStop_00491590(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RLStop_004a332b(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004a332bu, "0x00478200 0x00490e50", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004a332bu, 0u, _ReturnAddress()); return 0; }
-// stop rva 004a5aaf: declared (none found) by ; no matched or admitted source
+// stop rva 004a5aaf: declared (none found) by ; libcmt cvt.obj __shift (libid identical), file-static in cvt.obj (no external symbol); callers 0x004a5acc 0x004a5bee are CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)
 int PortTop_RLStop_004a5aaf(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004a5aafu, "", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004a5aafu, 0u, _ReturnAddress()); return 0; }
-// stop rva 004a5bee: declared (none found) by ; no matched or admitted source
+// stop rva 004a5bee: declared (none found) by ; libcmt cvt.obj __cftof2 (libid identical), file-static in cvt.obj; callers 0x004a5c8a 0x004a5cf2 are cvt.obj __cftof / __cftog, which differ from libcmt at +0x5; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)
 int PortTop_RLStop_004a5bee(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004a5beeu, "", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004a5beeu, 0u, _ReturnAddress()); return 0; }
-// stop rva 004a5d92: declared (none found) by ; no matched or admitted source
+// stop rva 004a5d92: declared (none found) by ; libcmt cvt.obj __cfltcvt (libid identical); only reference is the _cfltcvt_tab store at 0x004a2bf8 (0x004a2bf7), read by the original printf, which the port runs as MashedCrt_sprintf_004a2b60 (VS2022); no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)
 int PortTop_RLStop_004a5d92(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004a5d92u, "", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004a5d92u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004a842d: declared (none found) by ; no matched or admitted source
+// stop rva 004a842d: declared (none found) by ; libcmt fpexcept.obj __set_errno (libid identical); the object build already links it as _ddkcrt__set_errno inside the CRT-MATH-FINAL-FORM closure; callers 0x004a8482 0x004a85d2 0x004a8690 0x004ae17b are CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)
 int PortTop_RLStop_004a842d(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004a842du, "", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004a842du, 0u, _ReturnAddress()); return 0; }
-// stop rva 004ac953: declared (none found) by ; no matched or admitted source
+// stop rva 004ac953: declared (none found) by ; libcmt intrncvt.obj __ZeroTail (libid identical); caller 0x004ac9d2 is CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)
 int PortTop_RLStop_004ac953(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004ac953u, "", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004ac953u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004ac985: declared (none found) by ; no matched or admitted source
+// stop rva 004ac985: declared (none found) by ; libcmt intrncvt.obj __IncMan (libid identical); caller 0x004ac9d2 is CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)
 int PortTop_RLStop_004ac985(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004ac985u, "", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004ac985u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004ad0b4: declared (none found) by ; no matched or admitted source
+// stop rva 004ad0b4: declared (none found) by ; libcmt cfout.obj ___dtold (libid identical); caller 0x004ad16e is CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)
 int PortTop_RLStop_004ad0b4(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004ad0b4u, "", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004ad0b4u, 0u, _ReturnAddress()); return 0; }
@@ -94,7 +94,7 @@ int PortTop_RLStop_004ad0b4(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RLStop_004b0068(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004b0068u, "0x004bb7a0", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004b0068u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004b04f8: declared (none found) by ; no matched or admitted source
+// stop rva 004b04f8: declared (none found) by ; libcmt mantold.obj ___shr_12 (libid identical); callers 0x004b0a43 0x004b2bdd are CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)
 int PortTop_RLStop_004b04f8(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004b04f8u, "", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004b04f8u, 0u, _ReturnAddress()); return 0; }
@@ -216,7 +216,7 @@ int PortTop_RLStop_00574a20(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RLStop_005c1d63(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x005c1d63u, "0x004b67e0", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x005c1d63u, 0u, _ReturnAddress()); return 0; }
-// stop rva 005c229b: declared (none found) by ; no matched or admitted source
+// stop rva 005c229b: declared (none found) by ; libcmt rand.obj _rand (libid identical); rand.obj needs __getptd (libcmt per-thread data, not in the VS2022 CRT); callers 0x00564310 and 0x004c03b4 (no pc_funcs / hooks.csv row); no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member (verify/raceload_crtlibid_20261201)
 int PortTop_RLStop_005c229b(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x005c229bu, "", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x005c229bu, 0u, _ReturnAddress()); return 0; }
