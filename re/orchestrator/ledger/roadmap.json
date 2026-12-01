@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "re/orchestrator/roadmap_seed_20261024.md verified by account2 worker 2026-10-24 + DECISIONS.md W0",
-  "updated": "2026-11-28T04:26:46Z",
+  "updated": "2026-12-01T10:40:13Z",
   "rows": [
     {
       "id": "D1-R1",
@@ -17648,7 +17648,7 @@
       "id": "PORT-TOP-BODY-43DFD0",
       "section": "D4",
       "title": "Run 47, ahead of the RWC-FRAME draw rows (T1: no stand-in on the menu path). Real body for 0x0043dfd0 (FUN_0043dfd0, frontend, C2; 10,938 B, 0x0043dfd0..0x00440aa9, ~2817 insns): re/match/s08/0043dfd0.c scores 19.2% (regs 31.7, ops 59.1) tc=ddk /O2 /GS /Ob1; listed in PROVISIONAL.tsv (17.7, NOT-PROVEN x87-region at instruction 1). Blocks: size and x87 region; menu replay diverges at menu tick 1 (RO-MENU-DIV-43DFD0). Goal: an admitted (equiv) or provisional body that runs on the RW core frame route in place of the RWC-FRAME-CLUMP phase-ladder stand-in, judged on the menu replay. Opus high.",
-      "stage": "handoff",
+      "stage": "blocked",
       "owner": "cmwh4mwi92i82mz1b8wnso9w1",
       "parent": "cmwh28sja1x81mz1blmnzmr6m",
       "branch": "orch/PORT-TOP-BODY-43DFD0",
@@ -17660,12 +17660,13 @@
       "decision": "",
       "wave": 7,
       "next": "",
-      "note": "done: both builds link (0x0043d2a0 statics renamed), ddkobj check IDENTICAL 1264/1301, newly DIFFERENT classified (0x0042aa00 admitted, 0x00432b30 / 0x0043d2a0 / 0x004307a0 provisional), 0x00430910 copy in 004322c0.c now byte-identical, knob-off boots rc 0 on both builds. left: knob-ON boot and self-test fault 0xC0000005 in the first body call (site not found, catch_av.py ready), frame route AVs after present 1 even knob off, RO replay pair and walk not run",
-      "updated": "2026-11-15T02:48:21Z",
-      "run": 47,
+      "note": "parked 2026-12-01 (audit): untouched since 2026-11-15; L-168 accepts the hand stand-in for T1, match parked at 52.3%. Reopen when MATCH-43DFD0 passes 80% or T1 is the active goal.",
+      "updated": "2026-12-01T10:40:13Z",
+      "run": 57,
       "runs": [
         46,
-        47
+        47,
+        57
       ]
     },
     {
@@ -20536,7 +20537,7 @@
       "id": "FIX-0055F800-CRASH",
       "section": "REPLAY",
       "title": "Gate 8 on the run 54 rank (15 behind). PROV-INSITU-REF1 sweep: CRASH confirmed 2 of 2, read 0x55 at eip 0x55 (no body address on the stack), source re/match/rwl05/0055f800.c 65.3%, class RenderWare-Physics 3.7 library. Raise the match first (L-168), libid check first, then re-run on ref1 and name the first tick. Evidence verify/provinsitu_ref1_20261121/VERDICTS.tsv.",
-      "stage": "decision",
+      "stage": "open",
       "owner": "",
       "parent": "",
       "branch": "",
@@ -20548,8 +20549,8 @@
       "decision": "L-187",
       "wave": 2,
       "next": "",
-      "note": "",
-      "updated": "2026-11-28T04:05:57Z",
+      "note": "L-187 answered (a) 2026-12-01: release the body for the race load as a PROVISIONAL body (L-126). Start from the C3 Lane-2 port mashedmod/src/mashed_re/Lane2/L2_0055f800.cpp, then the replay crash evidence (verify/provinsitu_ref1_20261121/VERDICTS.tsv) against re/match/rwl05/0055f800.c. No libid check (RW-Physics not vendored, L-145); L-168 does not apply (L-189). Later gates the load reaches: class P4, no decision row (L-188).",
+      "updated": "2026-12-01T10:39:44Z",
       "run": 57,
       "runs": [
         54,
@@ -21805,6 +21806,98 @@
       "next": "",
       "note": "",
       "updated": "2026-11-27T23:25:33Z",
+      "run": 57,
+      "runs": [
+        57
+      ]
+    },
+    {
+      "id": "RACE-LOAD-BIND-C4-WALLS",
+      "section": "BIND",
+      "title": "Bind every c4_unbound wall of the race-load cut in one session: verify/raceload_95d0_20261128/cut_walls.tsv lists 50 c4_unbound of 82 walls (21 source_not_c4, 10 no_source, 1 no_row). Replay-C4 bodies bind from the replay-verified source (RULE 13). Both builds, ddkobj check, binder selftest PASS 0, regenerate the wall table. Done = c4_unbound 0 in the regenerated table. Run policy 11 (L-188).",
+      "stage": "open",
+      "owner": "",
+      "parent": "",
+      "branch": "",
+      "worktree": "",
+      "evidence": "",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 9,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-01T10:39:45Z",
+      "run": 57,
+      "runs": [
+        57
+      ]
+    },
+    {
+      "id": "HB-MASHEDWT-DATA-RETENTION",
+      "section": "META",
+      "title": "D:\\MashedWT retention (run policy 12): 245 GB in 1,134 folders on 2026-12-01, 87.5 GB added by runs 56-57, nothing deletes _data. Extend scripts/mashedwt_cleanup.py clean and the train's Cleanup-Step: merged row + 7 days = drop .bmp from its _data; mtrain_data passes older than 7 days keep logs and result files only; never touch RO-REF-*, PROV-INSITU-REF1*, d2ref*, REPLAY-ORACLE-*; dry-run mode and a selftest. Hand prune of 2026-12-01 removed 29.3 GB from 676 old train passes.",
+      "stage": "open",
+      "owner": "",
+      "parent": "",
+      "branch": "",
+      "worktree": "",
+      "evidence": "",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 9,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-01T10:39:46Z",
+      "run": 57,
+      "runs": [
+        57
+      ]
+    },
+    {
+      "id": "CRT-MATH-FINAL-FORM",
+      "section": "BIND",
+      "title": "L-190 (1): L-120's final form was never filed. CRT math on the top-down path = the DDK bodies; BIND-CRT-MATH still reads HELD by L-120. Bind the DDK CRT math units for the object build, name the 12 functions not in the link map (RUN43_REPORT.md:17), selftest. Needed before the first tick compare.",
+      "stage": "open",
+      "owner": "",
+      "parent": "",
+      "branch": "",
+      "worktree": "",
+      "evidence": "",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 9,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-01T10:39:46Z",
+      "run": 57,
+      "runs": [
+        57
+      ]
+    },
+    {
+      "id": "T2-COURSE-STATE-OWNER",
+      "section": "BIND",
+      "title": "L-190 (2)(3): before the first tick compare, measure on a ROLOADRWC arm whether the hand loader still writes the five course states (L-113, two owners) and whether 0x0047b9b0 is still bound to Save::RunTrackPowerupsScript (L-114 deviation). Evidence-only row unless a second owner is found.",
+      "stage": "open",
+      "owner": "",
+      "parent": "",
+      "branch": "",
+      "worktree": "",
+      "evidence": "",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 9,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-01T10:39:47Z",
       "run": 57,
       "runs": [
         57
