@@ -1,30 +1,161 @@
 {
-  "title": "Mashed RE: greenfield source port",
-  "updatedAt": "2026-10-14T09:40:43Z",
+  "title": "Mashed RE",
+  "updatedAt": "2026-12-01T11:00:00Z",
   "sections": [
     {
-      "heading": "Status 2026-10-14",
+      "heading": "Roadmap loop",
       "fields": [
-        { "label": "Phase", "value": "D3 active (AI (b) open; D2 reopened 2026-09-29)", "kind": "text" },
-        { "label": "Last change", "value": "car2pickup fix default ON; (b) A 1/3, B 2/3, C 0/3 (C at 196 per car); U-9684 brake found, kept OFF", "kind": "text" },
-        { "label": "Tracker rows (hooks.csv)", "value": 5933, "kind": "number" },
-        { "label": "Commits on HEAD", "value": 4397, "kind": "number" },
-        { "label": "Top subsystems", "value": ["render 904", "audio 585", "gameplay 370", "boot 279", "frontend 266"], "kind": "list" }
+        {
+          "label": "Last closed run",
+          "value": "Run 57 (2026-11-28): 10 rows merged, gates unchanged, head b93e68f23, LAN b93e68f23 (2026-12-01). G1 not met (stop 0x004E99B0 -> 0x0055F800, walls 108 -> 82), G2 met, G3 2 of 3 met, G4 met. Report log/orch/RUN57_REPORT.md",
+          "kind": "text"
+        },
+        {
+          "label": "Current",
+          "value": "No run live. Ready for run 58: log/orch/KICKOFF_run58.md (rewritten 2026-12-01). No open decision blocks it.",
+          "kind": "text"
+        },
+        {
+          "label": "Pre-run audit 2026-12-01",
+          "value": [
+            "187 decisions re-checked: 4 wrong (P0-4, L-72, L-98, L-119, all already reversed) plus L-186, now superseded",
+            "L-187 answered (a): 0x0055F800 body released for the race load",
+            "L-188: a gate the race load reaches is released without a decision row (class P4); technical decisions are made by Claude and reported",
+            "New board (5800X, 48 GB, RTX 3070): default gates unchanged, G-CTRL 8284be46/67931834/31fe043e, B 1d5bf4f9 x3",
+            "Run 58 goal: race load length above 3 (ref1 108); walls on the cut 82 (50 only need binding)",
+            "Disk: C: 183 GB free, D: 591 GB free; D:\\MashedWT 216 GB, retention row HB-MASHEDWT-DATA-RETENTION"
+          ],
+          "kind": "list"
+        },
+        {
+          "label": "Before run 57",
+          "value": [
+            "Pre-run check 2026-11-27 15:40 local: nothing broken. Head c880ab12e, merge queue 0, C: 82 GB free, 8 of 8 test slots free",
+            "Goals: G1 race load past 0x004E99B0 (L-184), G2 audio record-0 compare (REACH-6), G3 binder (BULK-DRIFT first), G4 meta",
+            "Corrected: REACH-5 bounced on a duplicate PROVISIONAL.tsv key 0x004ccef0, not on disjoint rows",
+            "Next token-leak reboot warning expected near 2026-11-29 08:00"
+          ],
+          "kind": "list"
+        },
+        {
+          "label": "Batch goal (runs 53-56)",
+          "value": "First tick-by-tick compare of the top-down exe with ref1. After run 55: Lua 4.0 vendored and bound; the race load ends at VFS_Open returning 0 for COURSE.LUA (RW-core file-system install, 0x004955d0 unported); race tick and RenderFrame bodies are bound and execute 0 times on knob-on arms",
+          "kind": "text"
+        },
+        {
+          "label": "Blocked / handoff",
+          "value": [
+            "None blocked or handed off at the run 55 stop",
+            "RO-AUDIOINIT-45D460-REACH-5 waits on RO-AUDIOINIT-DEPTH (decision A)",
+            "Uncommitted 71.0% draft of 0x005b8910 in D:/MashedWT/RO-AUDIOINIT-45D460-REACH-4_data"
+          ],
+          "kind": "list"
+        },
+        {
+          "label": "Open decisions",
+          "value": "L-140 / EQUIV-CRT-FACTS parked. L-184 answered 2026-11-27.",
+          "kind": "list"
+        },
+        {
+          "label": "Head",
+          "value": "race = main = orch/integration, audit commit on b93e68f23",
+          "kind": "text"
+        },
+        {
+          "label": "Branch",
+          "value": "race/first-frame-parity",
+          "kind": "text"
+        },
+        {
+          "label": "LAN release",
+          "value": "b93e68f23 (2026-12-01 07:35)",
+          "kind": "text"
+        }
       ]
     },
     {
-      "heading": "Open items",
+      "heading": "Top-down path (T2)",
       "fields": [
-        { "label": "Next", "value": ["Parked player first-step settle (blocks U-9684, D2 watch list, needs go-ahead)", "Regime A car-1/car-3 contacts at steps 64/129", "U-9683 refdist ordering (untested)", "U-9672 small standalone menu residuals"], "kind": "list" },
-        { "label": "Pending user decisions", "value": ["Default-ON MASHED_ROUND_GRID (+_ORDER)", "MASHED_AILEAF: stack or default-ON", "Gold event / challenge 6,10 routes (not requested)"], "kind": "list" }
+        {
+          "label": "Object build",
+          "value": "IDENTICAL 2455/2562, DIFFERENT 79 (run 56 stop)",
+          "kind": "text"
+        },
+        {
+          "label": "T2-path functions (race load + race tick)",
+          "value": 2450,
+          "kind": "number"
+        },
+        {
+          "label": "Bound / C4 but unbound / no C4 body",
+          "value": "387 / 1358 / 618 at the run 52 census. Of the 1358 only about 1018 are c4=match and bindable (libid 190, replay 66, untagged 66)",
+          "kind": "text"
+        },
+        {
+          "label": "No C4 body, by class",
+          "value": "game code 213, Lua/qhull/CRT 203, RenderWare 92, RW-Physics 62, no tracker row 48",
+          "kind": "text"
+        },
+        {
+          "label": "Replay sweep on ref1 (run 53)",
+          "value": "309 tested: 257 IDENTICAL for 600 ticks (game 176, RW-Physics 43, RW core 38), 14 DIVERGED, 31 CRASH, 7 not wired. 54 promoted to C4 by frida-replay (merged); the rest of the identical bodies wait on the write-set leg (PROV-INSITU-REF1-WS2)",
+          "kind": "text"
+        },
+        {
+          "label": "Top gates (T2-GATE-RANK)",
+          "value": "Run 55 G5: RL_D110 / TITLETICK / RACEFRAME bodies are bound and execute 0 times (the load ends before any race frame). Next all-knobs gate: 0x00420420 (BIND-00420420); 0x00446520, 0x0055f800, 0x00418860, 0x00487280 and 0x004e99b0 wait under decision C",
+          "kind": "text"
+        },
+        {
+          "label": "Exe vs ref1",
+          "value": "Load length not measured: the knob-on arm passes lua_open, lua_mathlibopen and RegisterScriptCommand, then stops with an AV at RwCore_005509b0+0x4. Audio arm stops at 0x005B8910; 0x00604604 not yet compared with ref1",
+          "kind": "text"
+        }
       ]
     },
     {
-      "heading": "Stack",
+      "heading": "Tracker (hooks.csv), run 55 stop",
       "fields": [
-        { "label": "Engine", "value": "RenderWare 3.x (Criterion), native PE32 MSVC-era", "kind": "text" },
-        { "label": "Toolchain", "value": "MSVC Build Tools 2022 (x86), Ghidra 12.0.3, Frida, Python 3.12", "kind": "text" },
-        { "label": "Anchor", "value": "MASHED.exe SHA-256 BDCAE093...3C0E (guard: original\\MASHED.exe.unpatched)", "kind": "text" }
+        {
+          "label": "C4 (reverse engineering certified)",
+          "value": 4749,
+          "kind": "number"
+        },
+        {
+          "label": "C4 by route",
+          "value": "match 3379, libid 1128, frida-replay 146, untagged 96",
+          "kind": "text"
+        },
+        {
+          "label": "ADMITTED / PROVISIONAL",
+          "value": "60 / 984",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "heading": "Project",
+      "fields": [
+        {
+          "label": "What",
+          "value": "Greenfield source port of Mashed: Fully Loaded (2004, RenderWare 3.x) to mashed_re.exe",
+          "kind": "text"
+        },
+        {
+          "label": "Roadmap",
+          "value": "v5 (2026-11-11): T0 exit met per run reports (not yet recorded in ROADMAP.md); T1 open (knob-path nav walk stops at the 0x0043dfd0 fade, menu-path stand-in count not recounted); T2 active",
+          "kind": "text"
+        },
+        {
+          "label": "Anchor",
+          "value": "original/MASHED.exe SHA-256 BDCAE093... (patched; .unpatched is the reference)",
+          "kind": "text"
+        },
+        {
+          "label": "Backups",
+          "value": "original/ 2026-11-21 (C:\\Users\\maria\\MashedRE_Backups); log/orch 2026-11-21 (D:/MashedRE_Backups_orch)",
+          "kind": "text"
+        }
       ]
     }
   ]

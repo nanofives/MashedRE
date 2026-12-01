@@ -45,6 +45,25 @@ the reference race, the audio lane one stop per run). From run 51:
    the verdict line cited, never admitted and never C4. No decision row per function for this class.
 6. **Drains:** evidence and text rows take the text-only path (HB-TRAIN-TEXTONLY-VERIFYPY); batch them with build rows
    rather than drain them alone.
+8. **Standing class P4 (L-188, 2026-12-01):** a held gate, or any stop, that a race-load or race-tick arm actually reaches
+   is released for that path with no decision row. Append one line to `log\orch\DECISIONS.md` ("auto, class P4", RVA,
+   RESULT path) and keep going in the same run. Gates no arm has reached stay held for breadth binding.
+9. **Who decides (L-188):** technical decision rows are answered by L0 or the parent session with the evidence cited
+   ("decided (Claude)") and reported to Mariano in plain language at the run stop. A run does not stop to wait on one.
+   Still Mariano's: destructive or irreversible actions, a default-path flip that moves a gate hash, spending (Fable,
+   caps), what ships. Any decision can be reversed by a later row that cites new evidence.
+10. **Decision hygiene (L-189):** L-168 covers 0x0043dfd0 and bodies under 50% with no replay or crash evidence; a
+    race-path body with a named fault or a replay verdict is worked from that evidence (L-184). Every decision question
+    greps `re/orchestrator/UNCERTAIN_REGISTER.md` and the VERDICTS tables for each RVA it names and cites the hits.
+11. **Walls are bound from the list, not found one stop at a time:** the wall table of the current cut
+    (`verify/<newest raceload>/cut_walls.tsv`) names every `c4_unbound` function. One binder row binds them all in a
+    session; Opus workers go only to `source_not_c4` and `no_source` walls.
+12. **Disk (rules that lived only in kickoffs until 2026-12-01):** L0 staffs nothing new under 25 GB free on C:, and
+    budgets 7.5 GB of C: per live `.worktrees` checkout. A worker lists the `frida-*` folders in Temp before and after
+    and deletes only its own new ones. D:\MashedWT: a row's `_data` folder keeps RESULT inputs (csv, json, msd, logs) and
+    may drop frame dumps (`.bmp`) once its row is merged and 7 days old; merge-train passes under `mtrain_data` older
+    than 7 days keep only logs and result files. Reference captures (`RO-REF-*`, `PROV-INSITU-REF1*`, `d2ref*`,
+    `REPLAY-ORACLE-*`) are never pruned. Stop staffing under 100 GB free on D:.
 
 ## Row kinds (ROADMAP v5, L-127, 2026-11-11)
 Tell each lead the kind of every row it gets, and put the kind in the worker task. Full table: WORKER_RULES.md
@@ -75,8 +94,9 @@ Tell each lead the kind of every row it gets, and put the kind in the worker tas
 ## Caps (decision 5)
 - 4 live leads, 6 live workers in total, 12 workers per run. Leads get at most 3 workers each
   (Mariano 2026-10-29, raised from 3 / 4 / 8 / 2).
-- Test slots are machine-wide (LIVING-PC: 8 since 2026-11-09, shared with SimGolf / SimCity, with the memory gate
-  as the real limit: each run is capped at 8 GB and waits for free memory before it starts; workspace `CLAUDE.md`).
+- Test slots are machine-wide (LIVING-PC: 10 since the 2026-11-30 board change to a Ryzen 7 5800X with 48 GB, shared
+  with SimGolf / SimCity, with the memory gate as the real limit: each run is capped at 12 GB and waits for free
+  memory before it starts; workspace `CLAUDE.md`). Default gates re-measured on that board 2026-12-01: unchanged.
   Text-only and static legs take no slot; prefer them when `test-slot --status` shows the slots full. A train's D2 arms still need the machine alone.
 - Keep the pool fed: when the ready rows cannot fill the live-worker cap, spawn a scoping lead that cuts new
   standalone or text-only steps into the ledger (roadmap.ps1 add) from ROADMAP.md, DEFERRED.md and the open
