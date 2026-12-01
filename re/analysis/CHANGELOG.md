@@ -26,6 +26,7 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-01  0x004222f0  FUN_004222f0  (none)->C1  added (RACE-LOAD-WALLS-RW): address taken by 0x004223b0 (push 0x4222f0 at 0x004223d4); race-load cut no_row wall (verify/raceload_95d0_20261128/cut_walls.tsv); evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-RW.md
 2026-11-28  0x005645b0  FUN_005645b0  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl05/005645b0.c; evidence: verify/raceload_95d0_20261128/RESULT_RACE-LOAD-005595D0.md
 2026-11-27  0x0057c4b0  FUN_0057c4b0  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl06/0057c4b0.c; evidence: verify/raceload_99b0_20261127/RESULT_RACE-LOAD-004E99B0.md
 2026-11-27  0x005a66c0  FUN_005a66c0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s25/005a66c0.c; evidence: verify/roaudinit_20261127/RESULT_RO-AUDIOINIT-45D460-REACH-5.md
