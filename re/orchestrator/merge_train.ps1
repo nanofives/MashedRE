@@ -711,10 +711,16 @@ function Invoke-BinderSelftest([string]$wt) {
   if ($script:BinderRunner) { return (& $script:BinderRunner $wt) }
   $py = Join-Path $wt 're/tools/bind/porttop_bind.py'
   if (-not (Test-Path -LiteralPath $py)) { return @{ ran = $false; out = @(); rc = 0 } }
+  # HB-BIND-SELFTEST-APPLIED-MODE: the same one command a worker runs (`selftest --applied`: any re/promotions/*.tsv
+  # still pending in the tree is applied by c4_reclass to a throwaway hooks.csv copy first). Here Apply-Promotions has
+  # already applied and moved every TSV, so it runs on the tree as is. A tree whose binder predates the option (the base
+  # head while this row merges) runs the plain selftest.
+  $args2 = @('selftest'); if (Test-BinderApplied $py) { $args2 += '--applied' }
   Push-Location $wt
-  try { $o = @(& py.exe -3.12 $LOCKPY run --label "merge-train-bind:$TS" --wait 7200 -- py.exe -3.12 $py selftest 2>&1 | ForEach-Object { "$_" }); $rc = $LASTEXITCODE } finally { Pop-Location }
+  try { $o = @(& py.exe -3.12 $LOCKPY run --label "merge-train-bind:$TS" --wait 7200 -- py.exe -3.12 $py @args2 2>&1 | ForEach-Object { "$_" }); $rc = $LASTEXITCODE } finally { Pop-Location }
   return @{ ran = $true; out = $o; rc = $rc }
 }
+function Test-BinderApplied([string]$py) { [bool](Select-String -LiteralPath $py -SimpleMatch "add_argument('--applied'" -Quiet) }
 function Test-BinderStep([string]$wt, [string]$baseRef) {
   $a = Invoke-BinderSelftest $wt
   if (-not $a.ran) { Say "  binder selftest: SKIPPED (no re/tools/bind/porttop_bind.py in this tree)"; return @{ ok = $true; skipped = $true } }
@@ -1142,6 +1148,12 @@ if ($SelfTest) {
   $tsrc = [IO.File]::ReadAllText($PSCommandPath)
   $iTb = $tsrc.IndexOf('function Try-Batch'); $iAp = $tsrc.IndexOf('$pr = Apply-Promotions $wt $it', $iTb); $iBs = $tsrc.IndexOf('Test-BinderStep $wt $base', $iTb); $iAl = $tsrc.IndexOf('archive_lint.py', $iTb)
   Check ($iAp -gt 0 -and $iBs -gt $iAp -and $iAl -gt $iBs) "binder selftest step: placed in Try-Batch right after Apply-Promotions (c4_reclass --apply --strict) and before archive lint, build and gates"
+  # HB-BIND-SELFTEST-APPLIED-MODE: the step runs the worker's one command, `porttop_bind.py selftest --applied`, when the tree's binder has it
+  $iIb = $tsrc.IndexOf('function Invoke-BinderSelftest'); $iIe = $tsrc.IndexOf('function Test-BinderStep', $iIb)
+  $ibody = if ($iIb -gt 0 -and $iIe -gt $iIb) { $tsrc.Substring($iIb, $iIe - $iIb) } else { '' }
+  $binPy = Join-Path $HERE '..\tools\bind\porttop_bind.py'
+  $oldPy = Join-Path $DATA 'porttop_bind_noapplied.py'; Set-Content -LiteralPath $oldPy -Value "    sp.add_parser('selftest')"
+  Check ($ibody -match "\`$args2 \+= '--applied'" -and $ibody -match '\$py @args2' -and (Test-BinderApplied $binPy) -and -not (Test-BinderApplied $oldPy)) "binder selftest step: runs 'selftest --applied' on a binder that has the option (this tree's), plain 'selftest' on one that predates it"
   Check ($mTA.ok -and $aTA.ok -and $aTA.n -eq 1 -and $hT -match '00401000,FunA,boot,C3,impl,a.cpp,,,na edited by A.*lever=volatile' -and $cT -match '(?m)^<!-- ENTRIES -->\r?\n.*tag .*0x00401000' -and (Test-Path (Join-Path $wt2 're\promotions\applied\TA-tag.tsv')) -and -not (Test-Path (Join-Path $wt2 're\promotions\TA-tag.tsv'))) "tracker: a <ID>-tag.tsv is applied at merge time (c4_reclass tag --strict): notes tagged, confidence untouched, CHANGELOG line written, TSV moved to applied/"
   $mTB = Merge-One $wt2 @{ id = 'T-B'; branch = 't-b' }
   $aTB = Apply-Promotions $wt2 @{ id = 'T-B'; branch = 't-b' }

@@ -39,6 +39,10 @@ import pefile
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 # worktrees carry neither original/ nor tools/ (both untracked): use the main checkout's
 MAIN = ROOT.parent.parent if ROOT.parent.name == ".worktrees" else ROOT
+# HB-BIND-SELFTEST-APPLIED-MODE: a worktree outside .worktrees\ (D:\MashedWT) names the main checkout that holds tools\ and
+# original\ (porttop_bind.py selftest --applied sets it for its c4_reclass run). Read-only use of that checkout.
+if os.environ.get("MASHED_MATCH_MAIN"):
+    MAIN = pathlib.Path(os.environ["MASHED_MATCH_MAIN"])
 EXE = MAIN / "original" / "MASHED.exe.unpatched"
 FUNCS = ROOT / "re" / "console" / "pc_funcs.csv"
 DEFAULT_FLAGS = "/O2"

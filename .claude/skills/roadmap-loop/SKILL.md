@@ -192,7 +192,11 @@ One checkpoint (RACE-BIND-C4-BULK: add the new C4 roots to the cumulative root l
 
 `... selftest` rebinds every profile that has a `plan.json` on the current tree (roots from its `roots.txt`, else the
 roots of its `plan.json`) and passes only when plan, wrappers, stop files and BINDINGS.tsv come out unchanged. Run it
-after editing the tool or a profile. A new closure is a new `state/<profile>/` folder (copy `raceload`'s `profile.json`,
+after editing the tool or a profile. A row that ships `re/promotions/<ID>.tsv`, or rebinds after such rows, runs
+`... selftest --applied` (HB-BIND-SELFTEST-APPLIED-MODE, replaces run 58 lead rule 19): it applies the pending TSVs with
+`c4_reclass.py batch --apply --strict` to a throwaway hooks.csv copy (the tree is not written) and runs the selftest on
+it, the merge train's form; the train's binder step runs the same command. The binder also reads a pending promotion as
+its applied row (`overlay_pending`), so the plain and the applied selftest agree. A new closure is a new `state/<profile>/` folder (copy `raceload`'s `profile.json`,
 change `own_mark`, `own_tag`, the stop file and prefix, the allowlist text), not a new script and not a code edit.
 
 ## Spawning (decisions 1 and 2): always the auto-permission pattern
