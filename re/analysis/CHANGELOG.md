@@ -26,6 +26,10 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-01  0x0055ded0  FUN_0055ded0  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl05/0055ded0.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-PHYS-CRT-2.md
+2026-12-01  0x004bb7a0  FUN_004bb7a0  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/walls58/004bb7a0.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-PHYS-CRT-2.md
+2026-12-01  0x00559c40  PhysicsSceneBodyRegister  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl05/00559c40.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-PHYS-CRT-2.md
+2026-12-01  0x00568d20  FUN_00568d20  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl06/00568d20.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-PHYS-CRT-2.md
 2026-12-01  0x004222f0  FUN_004222f0  (none)->C1  added (RACE-LOAD-WALLS-RW): address taken by 0x004223b0 (push 0x4222f0 at 0x004223d4); race-load cut no_row wall (verify/raceload_95d0_20261128/cut_walls.tsv); evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-RW.md
 2026-12-01  0x005c7700  FUN_005c7700  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s28/005c7700.c; evidence: verify/roaudinit_20261201/RESULT_RO-AUDIOINIT-45D460-REACH-7.md
 2026-12-01  0x005bb750  FUN_005bb750  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s27/005bb750.c; evidence: verify/roaudinit_20261201/RESULT_RO-AUDIOINIT-45D460-REACH-7.md
