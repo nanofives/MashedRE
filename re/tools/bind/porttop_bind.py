@@ -37,6 +37,8 @@ Run from the worktree root. Usage (full walk-through: .claude/skills/roadmap-loo
   py -3.12 re/tools/bind/porttop_bind.py prune   --profile raceload [--apply]   # allowlist lines of rvas no longer bound
   py -3.12 re/tools/bind/porttop_bind.py index   [--out <json>]                 # rva -> exe body index (debug)
   py -3.12 re/tools/bind/porttop_bind.py selftest                               # rebind every profile, expect no change
+  py -3.12 re/tools/bind/porttop_bind.py selftest --applied   # same, on a throwaway hooks.csv with the branch's
+                                                              # re/promotions/*.tsv applied by c4_reclass (the train's form)
 (--roots may be left out of plan / write: the profile's roots.txt is used.)
 """
 import argparse, csv, glob, json, os, re, subprocess, sys
@@ -193,12 +195,75 @@ def state_dir(profile):
 # --------------------------------------------------------------------------------------------------------------------
 # Trackers and the exe body index
 # --------------------------------------------------------------------------------------------------------------------
+# HB-BIND-SELFTEST-APPLIED-MODE: the hooks.csv the binder reads (`selftest --applied` points it at a throwaway copy with
+# the pending promotions applied by c4_reclass)
+HOOKS_CSV = 'hooks.csv'
+
+
+def pending_promotions():
+    """[(tsv path, kind, row dict)] of every promotion file still pending on this tree (re/promotions/*.tsv, not
+    applied/), in the order the merge train applies them (one file at a time, sorted by name). kind: batch | tag;
+    *-refresh.tsv only moves a src sha256 token, which no binder choice reads, so it is not listed."""
+    out = []
+    for p in sorted(glob.glob('re/promotions/*.tsv')):
+        b = os.path.basename(p)
+        if b.endswith('-refresh.tsv'):
+            continue
+        kind = 'tag' if b.endswith('-tag.tsv') else 'batch'
+        with open(p, encoding='utf-8') as f:
+            for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='	'):
+                out.append((p.replace(os.sep, '/'), kind, {k: (v or '').strip() for k, v in r.items() if k}))
+    return out
+
+
+def overlay_pending(rows, pending):
+    """HB-BIND-SELFTEST-APPLIED-MODE: give the binder the hooks.csv rows a pending promotion will leave once the train
+    applies it (c4_reclass batch / demote / tag --apply --strict), so a plan made with the TSV pending equals the plan made
+    after the apply (run 58 drain 5: 0x0045de80 planned 'provisional' pending and 'replay' applied). Mirrors
+    re/tools/c4_reclass.py cmd_batch: an rva already at C4 is skipped unless the row says reearn 1 and its notes carry
+    no c4= tag; route demote turns a C4 row into C3; a route match / libid / frida-replay row becomes C4 with the route
+    fragment `c4=<route>` (match: `match.py <src> --bytes BYTE-IDENTICAL`, the text msrc() reads). Idempotent: on a tree
+    where the TSV was applied already, every row is skipped. A row c4_reclass would refuse is not checked here: --strict
+    sets the whole branch aside in the train. Returns the set of rvas whose row changed. rows is changed in place."""
+    changed = set()
+    for path, kind, b in pending:
+        rva = b.get('rva', '').lower().replace('0x', '')
+        if not re.fullmatch(r'[0-9a-f]{8}', rva) or rva not in rows:
+            continue
+        r = list(rows[rva]) + [''] * max(0, 9 - len(rows[rva]))
+        notes = r[8]
+        if kind == 'tag':
+            tag = b.get('tag', '')
+            if tag and not re.search(r'(?:^|[\s|;,])%s(?=$|[\s|;,])' % re.escape(tag), notes):   # c4_reclass has_tag
+                r[8] = (notes + ' | ' if notes else '') + tag
+                rows[rva] = r; changed.add(rva)
+            continue
+        route = b.get('route', '')
+        if route == 'demote':
+            if r[3] == 'C4':
+                r[3] = 'C3'
+                r[8] = (notes + ' | ' if notes else '') + 'C4->C3 demoted (L-166): pending %s' % path
+                rows[rva] = r; changed.add(rva)
+            continue
+        if route not in ('match', 'libid', 'frida-replay'):
+            continue
+        if r[3] == 'C4' and not (b.get('reearn') == '1' and not re.search(r'(?:^|[\s|;,])c4=', notes)):
+            continue
+        ev = b.get('evidence', '').replace(os.sep, '/').replace('\\', '/')
+        what = ('match.py %s --bytes BYTE-IDENTICAL' % ev) if route == 'match' else ev
+        r[3] = 'C4'
+        r[8] = (notes + ' | ' if notes else '') + 'C4 by route %s (pending %s): c4=%s; %s' % (route, path, route, what)
+        rows[rva] = r; changed.add(rva)
+    return changed
+
+
 def load_trackers():
     rows = {}
-    with open('hooks.csv', encoding='utf-8', errors='replace') as f:
+    with open(HOOKS_CSV, encoding='utf-8', errors='replace') as f:
         for r in csv.reader(f):
             if r and re.fullmatch(r'[0-9a-fA-F]{8}', r[0]):
                 rows[r[0].lower()] = r
+    overlay_pending(rows, pending_promotions())
     adm = {}
     with open('re/match/ADMITTED.tsv', encoding='utf-8') as f:
         for r in csv.reader((l for l in f if not l.startswith('#')), delimiter='\t'):
@@ -210,6 +275,8 @@ def load_trackers():
             if r and r[0].startswith('0x') and len(r) > 10 and r[10] == 'provisional':
                 prov[r[0][2:].lower()] = r
     # a match promotion committed on a branch (re/promotions/<ID>.tsv, HB-TRACKER-AT-MERGE) binds like a c4=match row
+    # (since HB-BIND-SELFTEST-APPLIED-MODE overlay_pending() above also gives that row its applied C4 c4=match note, so
+    # msrc() takes the same hooks.csv route pending and applied; this map stays the fallback for a row with no note path)
     pend = {}
     for p in glob.glob('re/promotions/*.tsv') + glob.glob('re/promotions/applied/*.tsv'):
         with open(p, encoding='utf-8') as f:
@@ -1831,12 +1898,150 @@ def selftest_libs():
     return bad
 
 
+def selftest_pending_applied():
+    """HB-BIND-SELFTEST-APPLIED-MODE case: a promotion pending on a branch (re/promotions/<ID>.tsv) and the same promotion
+    applied (hooks.csv C4 c4=<route>) give the same body choice (msrc) and the same listing confidence. Fixture: the
+    applied rows of this tree for route frida-replay (0x0045de80 first, the run 58 drain 5 rva) and route match; each is
+    turned back into its pending form in memory (last `C4 by route` fragment cut, confidence C3) and given a fake pending
+    TSV row. Control: the pending form WITHOUT the overlay is printed when it differs (0x0045de80: provisional instead of
+    replay, the drain 5 shape), so the case shows the defect the overlay removes. Returns the failure count."""
+    b = Binder('raceload', profile_roots('raceload').split(','))
+    applied = dict(b.rows)
+    bad, parts = 0, []
+    for route, prefer in (('frida-replay', '0045de80'), ('match', None)):
+        cands = [k for k, r in sorted(applied.items()) if len(r) > 8 and r[3] == 'C4'
+                 and re.search(r'C4 by route %s \(L-\d+\): c4=%s;' % (re.escape(route), re.escape(route)), r[8].split(' | ')[-1])]
+        cands = [k for k in cands if b.msrc(k)[0]]
+        if prefer in cands:
+            cands.remove(prefer)
+            cands.insert(0, prefer)
+        if not cands:
+            parts.append('%s: no applied row with a body on this tree, not checked' % route)
+            continue
+        for rva in cands[:3]:
+            r = list(applied[rva])
+            frag = r[8].split(' | ')[-1]
+            pend_row = list(r)
+            pend_row[3] = 'C3'
+            pend_row[8] = ' | '.join(r[8].split(' | ')[:-1])
+            if route == 'match':
+                m = re.search(r'match\.py (\S+) --bytes', frag)
+                ev = m.group(1) if m else ''
+            else:
+                ev = 'verify/fixture/RESULT.md'
+            fx = [('re/promotions/FIXTURE.tsv', 'batch', {'rva': '0x' + rva, 'route': route, 'evidence': ev})]
+            want_src, want_conf = b.msrc(rva), r[3]
+            try:
+                rows_p = dict(applied)
+                rows_p[rva] = pend_row
+                b.rows = rows_p
+                raw_src = b.msrc(rva)                     # control: pending, no overlay
+                overlay_pending(rows_p, fx)
+                got_src, got_conf = b.msrc(rva), rows_p[rva][3]
+                rows_a = dict(applied)                    # idempotent on the applied tree
+                same_a = not overlay_pending(rows_a, fx)
+            finally:
+                b.rows = applied
+            ok = got_src == want_src and got_conf == want_conf and same_a
+            bad += not ok
+            parts.append('%s 0x%s applied %s/%s pending %s/%s%s%s' % (
+                route, rva, want_src[1], want_conf, got_src[1], got_conf, '' if ok else ' FAIL',
+                ' (no overlay: %s)' % raw_src[1] if raw_src != want_src else ''))
+    print('[selftest] pending vs applied promotion, same body: %s%s' % ('; '.join(parts), '' if not bad else ' -- %d fail' % bad))
+    return bad
+
+
+def applied_main_checkout():
+    """The checkout whose tools/ and original/ match.py uses: None when match.py finds them itself (a .worktrees/ tree, or
+    a tree with tools/vc7ddk), else the main checkout of this repository (git common dir's parent), for D:/MashedWT."""
+    here = os.path.abspath('.')
+    if os.path.basename(os.path.dirname(here)) == '.worktrees' or os.path.isdir(os.path.join(here, 'tools', 'vc7ddk')):
+        return None
+    cd = subprocess.run(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'],
+                        capture_output=True, text=True).stdout.strip()
+    return os.path.dirname(cd) if cd else None
+
+
+def read_hook_rows(path):
+    out = {}
+    with open(path, encoding='utf-8', errors='replace') as f:
+        for r in csv.reader(f):
+            if r and re.fullmatch(r'[0-9a-fA-F]{8}', r[0]):
+                out[r[0].lower()] = r
+    return out
+
+
+def cmd_selftest_applied(a):
+    """`selftest --applied` (HB-BIND-SELFTEST-APPLIED-MODE, retires run 58 lead rule 19): the selftest on a throwaway
+    copy with this tree's pending promotions applied the way the merge train applies them. Each re/promotions/*.tsv,
+    sorted by name, goes through `c4_reclass.py batch --apply --strict` (`tag` for *-tag.tsv) against a copy of hooks.csv
+    and re/analysis/CHANGELOG.md in a temp folder; the tree's own files are not written. The binder then reads the copy.
+    A refused row fails the run, as it bounces the branch in the train. Also checks that the in-memory overlay
+    (overlay_pending) gives the same confidence and c4= tags as c4_reclass on every row the promotions touched."""
+    import shutil, tempfile
+    global HOOKS_CSV
+    pend = sorted({p for p, _, _ in pending_promotions()})
+    if not pend:
+        print('[selftest] applied mode: 0 pending promotion files (re/promotions/*.tsv), the tree is its own applied copy')
+        return cmd_selftest(a)
+    tmp = tempfile.mkdtemp(prefix='bind_applied_')
+    try:
+        hk, cl = os.path.join(tmp, 'hooks.csv'), os.path.join(tmp, 'CHANGELOG.md')
+        shutil.copyfile('hooks.csv', hk)
+        shutil.copyfile('re/analysis/CHANGELOG.md', cl)
+        env = dict(os.environ)
+        mm = applied_main_checkout()
+        if mm:
+            env['MASHED_MATCH_MAIN'] = mm
+        for t in pend:
+            with open(t, encoding='utf-8') as f:
+                rr = list(csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'))
+            res = (rr[0].get('result') or '').strip() if rr else ''
+            kind = 'tag' if t.endswith('-tag.tsv') else 'batch'
+            if kind == 'tag' and not res:
+                res = t
+            if not res:
+                print('[selftest] applied mode: %s FAILS, no result column (the train refuses it)' % t)
+                print('[selftest] FAIL 1')
+                return 1
+            cmd = [sys.executable, 're/tools/c4_reclass.py', kind, '--tsv', t, '--result', res, '--apply', '--strict',
+                   '--hooks', hk, '--changelog', cl]
+            p = subprocess.run(cmd, capture_output=True, text=True, env=env)
+            last = (p.stdout.strip().splitlines() or [''])[-1]
+            if p.returncode != 0:
+                ref = [l for l in p.stdout.splitlines() + p.stderr.splitlines() if 'REFUSED' in l or 'refused' in l][:2]
+                print('[selftest] applied mode: c4_reclass %s FAILS, it refused %s (%s)' % (kind, t, ' | '.join(ref) or last))
+                print('[selftest] FAIL 1')
+                return 1
+            print('[selftest] applied mode: %s applied on the copy (%s)' % (t, last))
+        base, app = read_hook_rows('hooks.csv'), read_hook_rows(hk)
+        ovl = dict(base)
+        touched = overlay_pending(ovl, pending_promotions()) | {k for k in app if app[k] != base.get(k)}
+
+        def key(r):
+            return (r[3] if len(r) > 3 else '', tuple(sorted(set(re.findall(r'c4=[\w-]+', r[8] if len(r) > 8 else '')))))
+        diff = sorted(k for k in touched if key(ovl.get(k, [])) != key(app.get(k, [])))
+        print('[selftest] applied mode: %d pending file(s), %d row(s) changed by c4_reclass on the copy, overlay %s' % (
+            len(pend), len(touched),
+            'IDENTICAL' if not diff else 'DIFFERENT %d (%s)' % (len(diff), ' '.join('0x' + k for k in diff[:5]))))
+        HOOKS_CSV = hk
+        rc = cmd_selftest(a)
+        if diff:
+            print('[selftest] FAIL %d (applied-mode overlay)' % len(diff))
+            return 1
+        return rc
+    finally:
+        HOOKS_CSV = 'hooks.csv'
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def cmd_selftest(a):
     # HB-LOCK-ENFORCE: wait line only, no change to what the selftest checks
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'orchestrator'))
     import mashed_lock
     mashed_lock.wait_clear(label='porttop_bind selftest')
     bad = selftest_libs()
+    bad += selftest_pending_applied()
     for prof in sorted(PROFILES, key=lambda p: (PROFILES[p]['selftest_order'], p)):
         if not os.path.exists(os.path.join(state_dir(prof), 'plan.json')):
             print('[selftest] %s: no plan.json, skipped' % prof)
@@ -1962,14 +2167,17 @@ def main():
     s.add_argument('--dry', action='store_true')
     s = sp.add_parser('moved'); s.add_argument('--profile', required=True, choices=sorted(PROFILES))
     s.add_argument('--rva', nargs='*'); s.add_argument('--cause'); s.add_argument('--dry', action='store_true')
-    sp.add_parser('selftest')
+    s = sp.add_parser('selftest')
+    s.add_argument('--applied', action='store_true',
+                   help='run on a throwaway hooks.csv copy with the pending re/promotions/*.tsv applied by c4_reclass '
+                        '(batch --apply --strict), the way the merge train does (HB-BIND-SELFTEST-APPLIED-MODE)')
     a = ap.parse_args()
     if not os.path.exists('hooks.csv') or not os.path.exists(RSP):
         sys.exit('run from the worktree root')
     return {'plan': lambda: cmd_plan(a, False), 'write': lambda: cmd_plan(a, True), 'externs': lambda: cmd_externs(a),
             'sync': lambda: cmd_sync(a), 'bindings': lambda: cmd_bindings(a), 'unclean': lambda: cmd_unclean(a),
             'samesrc': lambda: cmd_samesrc(a), 'prune': lambda: cmd_prune(a), 'index': lambda: cmd_index(a),
-            'selftest': lambda: cmd_selftest(a), 'moved': lambda: cmd_moved(a), 'moved': lambda: cmd_moved(a), 'refs': lambda: cmd_refs(a)}[a.cmd]()
+            'selftest': lambda: (cmd_selftest_applied(a) if a.applied else cmd_selftest(a)), 'moved': lambda: cmd_moved(a), 'moved': lambda: cmd_moved(a), 'refs': lambda: cmd_refs(a)}[a.cmd]()
 
 
 if __name__ == '__main__':

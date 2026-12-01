@@ -9,6 +9,7 @@ the function is identical to one vendored library function (libmatch). Body in t
 port axis (hooks.csv port column, C4R-PORTCOL), not part of this gate. Rubric: re/CONFIDENCE.md, "C4".
 
   c4_reclass.py batch    --tsv <batch.tsv> [--result <RESULT.md>] [--apply] [--strict] [--jobs N] [--report <out.tsv>]
+                         [--hooks <copy>] [--changelog <copy>]   (a throwaway copy: porttop_bind.py selftest --applied)
   c4_reclass.py make-tsv --results <slice results.tsv> [...] --out <batch.tsv>
 
 batch     Reads a TSV with columns `rva`, `route`, `evidence` (header required; extra columns ignored):
@@ -534,6 +535,11 @@ def gate_demote(rva, evid, reason, notes):
 
 # ---------------------------------------------------------------- batch
 def cmd_batch(a):
+    global HOOKS, CHANGELOG
+    if getattr(a, "hooks", None):        # HB-BIND-SELFTEST-APPLIED-MODE: apply to a throwaway copy
+        HOOKS = pathlib.Path(a.hooks)
+    if getattr(a, "changelog", None):
+        CHANGELOG = pathlib.Path(a.changelog)
     if a.apply and not a.result:
         sys.exit("REFUSED: --apply needs --result <RESULT.md> (the CHANGELOG evidence column)")
     if a.result and not (ROOT / a.result).is_file():
@@ -865,6 +871,8 @@ def main(argv=None):
     b.add_argument("--jobs", type=int, default=4)
     b.add_argument("--report")
     b.add_argument("--date")
+    b.add_argument("--hooks", help="hooks.csv to edit instead of the repo's (throwaway copy)")
+    b.add_argument("--changelog", help="CHANGELOG.md to edit instead of the repo's (throwaway copy)")
     d = sub.add_parser("demote")
     d.add_argument("--tsv", required=True)
     d.add_argument("--result")
@@ -873,6 +881,8 @@ def main(argv=None):
     d.add_argument("--jobs", type=int, default=4)
     d.add_argument("--report")
     d.add_argument("--date")
+    d.add_argument("--hooks", help="hooks.csv to edit instead of the repo's (throwaway copy)")
+    d.add_argument("--changelog", help="CHANGELOG.md to edit instead of the repo's (throwaway copy)")
     m = sub.add_parser("make-tsv")
     m.add_argument("--results", nargs="+", required=True)
     m.add_argument("--out", required=True)
