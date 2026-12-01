@@ -1,6 +1,6 @@
 # RESULT LINT-EXEONLY-ASI-CLASS (run 58, lint tool + top-down binding row)
 
-**Met: rva-lint has the class ORIGTOP-HELD-ASI (lint selftest 53/53 PASS), D4 burn-down stays 4, NEW 0, and the 3 walls
+**Met: rva-lint has the class ORIGTOP-HELD-ASI (lint selftest 53/53 PASS), D4 burn-down 4 -> 2 after the rebase (section 7), NEW 0, and the 3 walls
 0x0041a400, 0x0047bc90, 0x0047bcc0 are bound again. Race-load walls 33 -> 30, c4_unbound 16 -> 13, bound 270 -> 273.**
 
 Branch `orch/LINT-EXEONLY-ASI-CLASS` from orch/integration 37f88e7f3, worktree `.worktrees\LINT-EXEONLY-ASI-CLASS`
@@ -106,9 +106,43 @@ UNCERTAIN_REGISTER hits for the 3 RVAs: one, line 98 (WS-OWNSLOT-CALLERSCAN scan
 | G-CTRL / B / 12x4 | not run (row kind) |
 | frida-<hash> folders in %LOCALAPPDATA%\Temp | 220 before, 216 after, 0 new (4 removed by another session); this row ran no harness, 0 deleted |
 
+## 7. Rebase on 20d1f9a18 (L0 decision, after CRT-LIBID merged; worker moved to claude3 for git)
+
+**Met: D4 burn-down 4 -> 2. rva-lint NEW 0, ORIGTOP-HELD-ASI 8. Lint selftest 53 PASS. Binder selftest PASS 0 on every
+profile. No linked code moved, so no rebuild.**
+
+- `git -c merge.autoStash=false merge 20d1f9a18` (orch/integration = race = main, drain 7): clean merge, no conflicts.
+  The head's changes to the bind state (RACE-LOAD-CRT-LIBID-BIND) are raceload rules.tsv (+10 lines), plan.json and
+  `PortTop_RaceLoadStops.cpp`. In the stop file only the 9 CRT stop comment lines changed (`git diff 8edf0381d HEAD --
+  mashedmod`: 1 file, 9 lines, all `// stop rva ...` comments).
+- Regenerated with the tool on the merged tree (RULE 3): `write --profile raceload` bind 354 / reuse 170 / stop 49,
+  **0 files changed** (`bind_write_raceload_rebase.txt`). `sync`: rsp +0 / -0, allowlist +0 / -0
+  (`bind_sync_raceload_rebase.txt`). My allowlist keys did not change, so no retag was needed. `bindings --profile
+  raceload --rva 0041a400 0047bc90 0047bcc0 --dry`: updated 0, added 0, no foreign row touched (RULE 14 needs no revert).
+- D4 retag (step 4): the two D4 lines `CROSS-TARGET:004773f0` (Match/MatchS12_004773f0.cpp asi-only vs
+  PortTop_00477730.cpp, PortTop_004777d0.cpp) and `CROSS-TARGET:004d5480` (RwCore_004d5480 / 004d5bc0 / 004d7480 exe-only vs
+  Util/PromoLoop_sessionB.cpp) now carry the `ORIGTOP-HELD-ASI ` prefix. The old citation is kept and a LINT-EXEONLY-ASI-CLASS
+  note is appended after ` | `. The lint accepts both as the class, so every exe-only body is in a marked TU.
+- **D4 baseline files: none pins D4 = 4.** The merge train (`re/orchestrator/merge_train.ps1:803-805`) fails only on a
+  nonzero lint exit, which means NEW or a class error. `merge_train.json`, the tests and the tools carry no D4 count. The
+  `burn-down` mentions in ROADMAP.md, re/NEXT_SESSION.md and re/CONFIDENCE.md are prose history, not pinned counts. Nothing updated.
+- No promotion TSV is pending on the head (`re/promotions/*.tsv`: 0), so RULE 19 needs no post-apply copy.
+- No build and no ddkobj: no linked code moved. The only mashedmod change since 8edf0381d is the 9 comment lines in the
+  generated stop file, and the regenerated tree is byte-identical to the merged head. Section 5's builds, ddkobj check
+  (2521/2648, DIFFERENT 89) and knob boots stand for this code.
+
+| check (rebase) | result |
+|---|---|
+| mashed_lock.py status before the selftest | free |
+| rva-lint (`lint_after_rebase.txt`) | 707 findings, NEW 0, **D4 burn-down 2**, ORIGTOP-ONLY 672, ORIGTOP-HELD 24, HELD-HAND 1, **ORIGTOP-HELD-ASI 8** |
+| lint selftest (`lint_selftest_rebase.txt`) | 53 PASS, 0 failing |
+| test_rva_body_scan.py (`test_rva_body_scan_rebase.txt`) | OK 13/13 |
+| binder selftest (`binder_selftest_rebase.txt`) | PASS, 0 failures, every profile |
+| PROVISIONAL.tsv duplicate keys | prints nothing |
+
 ## 6. Open, for L0
 
-1. Two of the 4 D4 lines now have the ORIGTOP-HELD-ASI shape (`--seed` tags them): CROSS-TARGET 0x004773f0
+1. (Done in section 7, L0 decision: both retagged, D4 2.) Two of the 4 D4 lines now have the ORIGTOP-HELD-ASI shape (`--seed` tags them): CROSS-TARGET 0x004773f0
    (Match/MatchS12_004773f0.cpp asi vs PortTop_00477730.cpp, PortTop_004777d0.cpp) and 0x004d5480 (RwCore_004d5480 /
    004d5bc0 / 004d7480 exe vs Util/PromoLoop_sessionB.cpp asi). Left untagged so D4 stays 4 as briefed. Retagging them
    would take D4 to 2: an L0 call, one allowlist line each.
