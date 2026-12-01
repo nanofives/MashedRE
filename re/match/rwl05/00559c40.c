@@ -1,4 +1,9 @@
+// TOOLCHAIN rw9044
 // FLAGS: /O2 /Ob1 /G5
+/* RACE-LOAD-WALLS-PHYS-CRT-2 2026-12-01: 100% BYTE-IDENTICAL under rw9044 (the RW-Physics objects, neighbours 0x005595d0 /
+   0x0055deb0 carry it). Was 66.1% (ddk). Levers: the bit operations as BIT_SET / BIT_CLR expressions (CSE temps, so
+   the mask lands in the dead argument slot at [esp+0x34] as at 0x00559cc2), the free-slot search with a separate n,
+   and the bit scan as idx = i << 5, w = used[i], while (w & bit) (0x00559c79..0x00559c94). */
 /* RACE-LOAD-WALLS-PHYS-CRT 2026-12-01: rewritten from the disassembly (0x00559c40..0x00559ed3) with typed scene/body structs and bit-array macros, in place of the raw Ghidra body. */
 /* MATCH-RWL05 0x00559c40 (h2): raw form untouched, 42.4%, class (b). C++ check FAILS (code() arity, int vs float*): not fixed. */
 /* ---- MATCH-S11 preamble (same text in every re/match/s11 source; not part of any function body) ----
@@ -63,47 +68,42 @@ Scene *FUN_00559c40(Scene *s, Body *b, unsigned int idx, unsigned char flags)
 {
   unsigned char buf[32];
   unsigned int i;
-  unsigned int *p;
   unsigned int w;
   unsigned int bit;
-  unsigned int word;
-  unsigned int mask;
   int sh;
 
   if (idx == 0xffffffff) {
     unsigned int n = s->nwords;
-    for (i = 0, p = s->used; i < n; i++, p++) {
-      if (*p != 0xffffffff) break;
+    for (i = 0; i < n; i++) {
+      if (s->used[i] != 0xffffffff) break;
     }
     if (i == n) {
       return 0;
     }
-    w = s->used[i];
     bit = 1;
     idx = i << 5;
-    while (bit & w) {
-      bit += bit;
+    w = s->used[i];
+    while (w & bit) {
+      bit <<= 1;
       idx++;
     }
     if (idx >= s->maxBodies) {
       return 0;
     }
   }
-  word = (idx >> 5) * 4;
-  mask = 1u << (idx & 0x1f);
-  *(unsigned int *)((char *)s->used + word) |= mask;
+  BIT_SET(s->used, idx);
   b->index = (unsigned short)idx;
   b->scene = s;
   s->bodies[idx] = b;
-  *(unsigned int *)((char *)s->bitsA + word) &= ~mask;
-  *(unsigned int *)((char *)s->bitsC + word) &= ~mask;
-  *(unsigned int *)((char *)s->active + word) &= ~mask;
+  BIT_CLR(s->bitsA, idx);
+  BIT_CLR(s->bitsC, idx);
+  BIT_CLR(s->active, idx);
   sh = b->vtbl->shape(b, buf);
   if (sh != 0) {
     FUN_00564c80(s->handle, idx, sh);
-    *(unsigned int *)((char *)s->bitsD + word) |= mask;
+    BIT_SET(s->bitsD, idx);
   } else {
-    *(unsigned int *)((char *)s->bitsD + word) &= ~mask;
+    BIT_CLR(s->bitsD, idx);
   }
   if (flags & 1) {
     BIT_SET(s->bitsA, b->index);
@@ -120,7 +120,7 @@ Scene *FUN_00559c40(Scene *s, Body *b, unsigned int idx, unsigned char flags)
     }
     BIT_CLR(s->bitsC, b->index);
   }
-  *(unsigned int *)((char *)s->active + word) &= ~mask;
+  BIT_CLR(s->active, idx);
   if (flags & 4) {
     if ((b->scene == 0 || !BIT_TST(b->scene->active, b->index)) && s->nActive < s->maxActive) {
       if (b->vtbl->activate(b)) {
