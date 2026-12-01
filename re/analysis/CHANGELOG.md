@@ -26,6 +26,11 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-01  0x0053e6d0  FUN_0053e6d0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl03/0053e6d0.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-RW.md
+2026-12-01  0x0053e430  FUN_0053e430  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl03/0053e430.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-RW.md
+2026-12-01  0x004222f0  FUN_004222f0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s05/004222f0.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-RW.md
+2026-12-01  0x0053d460  FUN_0053d460  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl03/0053d460.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-RW.md
+2026-12-01  0x00535700  FUN_00535700  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl03/00535700.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-RW.md
 2026-12-01  0x0045de80  FUN_0045de80  C2->C4  route frida-replay (L-128): replay IDENTICAL-FOR-N, JMP live, verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-RW-3.md; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-RW-3.md
 2026-12-01  0x0055ab30  FUN_0055ab30  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/rwps/0055ab30.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-PHYS-SRC.md
 2026-12-01  0x0055ac00  RwpShapeActiveBitSet  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/rwps/0055ac00.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-PHYS-SRC.md
