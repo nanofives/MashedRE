@@ -1,0 +1,28 @@
+== b1
+vs_init_audio: exited rc=4864263 (0x004A3907) after 5.3 s, log -> D:/MashedWT/RO-AUDIOINIT-45D460-REACH-8_data\vs_init_audio.log
+  [ORIG_TOP] rva 0x004A3907: race-load stop (RACE-BIND-C4-BULK), call 1, callers 0x00472820, return 00251C19, exits
+  [ORIG_TOP] [OT_TIMER] STOP: the matched 0x00000000 called original 0x004A3907 (DAT_006904e8 = 1, DAT_006904ec = 1); the exe has no body for it. Return address 00251C19
+ddk_init_audio: exited rc=4864263 (0x004A3907) after 4.8 s, log -> D:/MashedWT/RO-AUDIOINIT-45D460-REACH-8_data\ddk_init_audio.log
+  [ORIG_TOP] rva 0x004A3907: race-load stop (RACE-BIND-C4-BULK), call 1, callers 0x00472820, return 000542D2, exits
+  [ORIG_TOP] [OT_TIMER] STOP: the matched 0x00000000 called original 0x004A3907 (DAT_006904e8 = 1, DAT_006904ec = 1); the exe has no body for it. Return address 000542D2
+== b2
+vs_init_audio: exited rc=6006768 (0x005BA7F0) after 2.5 s, log -> D:/MashedWT/RO-AUDIOINIT-45D460-REACH-8_data\vs_init_audio.log
+  [ORIG_TOP] [OT_TIMER] STOP: the matched 0x00000000 called original 0x005BA7F0 (DAT_006904e8 = 1, DAT_006904ec = 1); the exe has no body for it. Return address 00240287
+ddk_init_audio: exited rc=6006768 (0x005BA7F0) after 2.4 s, log -> D:/MashedWT/RO-AUDIOINIT-45D460-REACH-8_data\ddk_init_audio.log
+  [ORIG_TOP] [OT_TIMER] STOP: the matched 0x00000000 called original 0x005BA7F0 (DAT_006904e8 = 1, DAT_006904ec = 1); the exe has no body for it. Return address 00274947
+== b3
+vs_init_audio: exited rc=3221225477 (0xC0000005) after 2.2 s, log -> D:/MashedWT/RO-AUDIOINIT-45D460-REACH-8_data\vs_init_audio.log
+ddk_init_audio: exited rc=3221225477 (0xC0000005) after 1.8 s, log -> D:/MashedWT/RO-AUDIOINIT-45D460-REACH-8_data\ddk_init_audio.log
+== b4
+vs_init_audio: exited rc=3221225477 (0xC0000005) after 2.6 s, log -> D:/MashedWT/RO-AUDIOINIT-45D460-REACH-8_data\vs_init_audio.log
+ddk_init_audio: exited rc=3221225477 (0xC0000005) after 2.2 s, log -> D:/MashedWT/RO-AUDIOINIT-45D460-REACH-8_data\ddk_init_audio.log
+== b5
+vs_init_audio: exited rc=0 (0x00000000) after 7.1 s, log -> D:/MashedWT/RO-AUDIOINIT-45D460-REACH-8_data\vs_init_audio.log
+ddk_init_audio: exited rc=0 (0x00000000) after 7.1 s, log -> D:/MashedWT/RO-AUDIOINIT-45D460-REACH-8_data\ddk_init_audio.log
+== b5 log tails
+[code-trap] self-test PASS (0 of 6 checks failed)
+[ORIG_TOP] WinMain 0x00492370 returned 0 after 600 frames
+[ORIG_TOP] [OT_TIMER] self-test PASS (0 of 8410 checks failed), 0x00493480 calls 600, 0x004926c0 calls 600, audio branch 600, DAT_007f1010 in the VS2022 double-rounding form 0, calls skipped for the replay warp 0; bodies at 0018E490 / 0018E3B0 / 0018E630; 0x00
+[code-trap] self-test PASS (0 of 6 checks failed)
+[ORIG_TOP] WinMain 0x00492370 returned 0 after 600 frames
+[ORIG_TOP] [OT_TIMER] self-test PASS (0 of 8410 checks failed), 0x00493480 calls 600, 0x004926c0 calls 600, audio branch 600, DAT_007f1010 in the VS2022 double-rounding form 0, calls skipped for the replay warp 0; bodies at 00018E30 / 00018D50 / 001F68D0; 0x00

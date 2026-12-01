@@ -33,11 +33,11 @@
 #define FUN_0045b350 RwInitNullStub   // exe body (Match/MatchS09_0045b350.cpp)
 #define FUN_0045c480 PortTop_Bound_0045c480
 #define FUN_0045d3a0 PortTop_Bound_0045d3a0
-#define FUN_0045d7a0 PortTop_AStop_0045d7a0   // named stop
+#define FUN_0045d7a0 PortTop_Bound_0045d7a0
 #define FUN_0045db50 FloatSliderStep   // exe body (Match/MatchS10_0045db50.cpp)
 #define FUN_0045dbe0 PortTop_Bound_0045dbe0
 #define FUN_0045dc80 PortTop_Bound_0045dc80
-#define FUN_0045dd60 PortTop_AStop_0045dd60   // named stop
+#define FUN_0045dd60 PortTop_Bound_0045dd60
 #define FUN_0045df70 PortTop_Bound_0045df70
 #define FUN_0045dfc0 PortTop_Bound_0045dfc0
 #define FUN_0045e460 PortTop_Bound_0045e460

@@ -5,6 +5,12 @@
 //          0x004a70a5) and computes fpatan(fsqrt((1 + x) * (1 - x)), x) (0x004a33a8..0x004a33b6). This body runs that sequence
 //          under the same control word. |x| >= 1 and NaN go to the exe CRT's acos: [UNCERTAIN] that its results there equal
 //          the original's 0x004a33d5.. path (test: re/orchestrator/UNCERTAIN_REGISTER.md, RACE-LOAD-004E99B0 acos line).
+//   _finite  rva 004a3907  hooks.csv C4 (libid __finite, libcmt ieeemisc.obj). Added by RO-AUDIOINIT-45D460-REACH-8: called by
+//          0x00472820 (3 calls), which 0x0045d7a0 calls on the knob-on audio tick; it was the bulk profile's named stop
+//          PortTop_BulkStop_004a3907. The listing 0x004a3907..0x004a391b: mov ax,[esp+0xa] (bytes 6..7 of the double
+//          argument); and ax,0x7ff0; xor ecx,ecx; cmp ax,0x7ff0; setnz cl; mov eax,ecx; ret. One exe body: this name forwards
+//          to the verbatim hand lift RwCoreLift_004a3907 (RwCore/RwCore_Lifted_00.cpp:191, the 7 instructions above), which
+//          reads the double from the caller's stack, so it is called through an int (__cdecl *)(double) pointer.
 // EXE-ONLY: the .asi runs inside MASHED.exe and calls the originals directly.
 // RVA-LINT: ORIGTOP-ONLY
 #ifdef MASHED_STANDALONE
@@ -36,6 +42,13 @@ double __cdecl MashedCrt_acos_004a3384(double x)
         fldcw cw
     }
     return r;
+}
+
+int RwCoreLift_004a3907(void);
+// 0x004a3907
+int __cdecl MashedCrt_finite_004a3907(double x)
+{
+    return reinterpret_cast<int(__cdecl *)(double)>(&RwCoreLift_004a3907)(x);
 }
 }
 #endif // MASHED_STANDALONE

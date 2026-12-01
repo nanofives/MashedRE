@@ -1033,7 +1033,17 @@
 []
 ],
 "0045d7a0": [
-"stop"
+"bind",
+"re/match/s10/0045d7a0.c",
+"provisional",
+[
+"004417e0",
+"00467210",
+"00472820",
+"004728a0",
+"004c3ac0"
+],
+[]
 ],
 "0045db50": [
 "reuse",
@@ -1062,7 +1072,16 @@
 []
 ],
 "0045dd60": [
-"stop"
+"bind",
+"re/match/s10/0045dd60.c",
+"provisional",
+[
+"00431b20",
+"00432290",
+"005a6dc0",
+"005baf00"
+],
+[]
 ],
 "0045df70": [
 "bind",
@@ -2427,6 +2446,35 @@
 ],
 []
 ],
+"004417e0": [
+"bind",
+"re/match/s08/004417e0.c",
+"match",
+[
+"004671a0"
+],
+[]
+],
+"00467210": [
+"reuse",
+"PortTop_Bound_00467210",
+"Match/PortTop_00467210.cpp"
+],
+"00472820": [
+"reuse",
+"PortTop_Bound_00472820",
+"Match/PortTop_00472820.cpp"
+],
+"004728a0": [
+"reuse",
+"PortTop_Bound_004728a0",
+"Match/PortTop_004728a0.cpp"
+],
+"004c3ac0": [
+"reuse",
+"RwCore_004c3ac0",
+"RwCore/RwCore_004c3ac0.cpp"
+],
 "00493f70": [
 "reuse",
 "RwCore_00493f70",
@@ -2455,13 +2503,16 @@
 ],
 []
 ],
-"004417e0": [
-"bind",
-"re/match/s08/004417e0.c",
-"match",
-[
-"004671a0"
+"00431b20": [
+"reuse",
+"SinGlobalProduct431b20",
+"Match/MatchS07_00431b20.cpp"
 ],
+"005baf00": [
+"bind",
+"re/match/s27/005baf00.c",
+"provisional",
+[],
 []
 ],
 "0045e0f0": [
@@ -2613,11 +2664,6 @@
 [],
 []
 ],
-"00431b20": [
-"reuse",
-"SinGlobalProduct431b20",
-"Match/MatchS07_00431b20.cpp"
-],
 "00432230": [
 "bind",
 "re/match/s07/00432230.c",
@@ -2733,11 +2779,6 @@
 "reuse",
 "ActiveSlotCount",
 "Match/MatchS05_00425ef0.cpp"
-],
-"004c3ac0": [
-"reuse",
-"RwCore_004c3ac0",
-"RwCore/RwCore_004c3ac0.cpp"
 ],
 "0046c7b0": [
 "stop"
@@ -3414,7 +3455,15 @@
 []
 ],
 "005ba7f0": [
-"stop"
+"bind",
+"re/match/s27/005ba7f0.c",
+"provisional",
+[
+"005aab70",
+"005baa60",
+"005bc750"
+],
+[]
 ],
 "005bad30": [
 "bind",
@@ -3905,17 +3954,17 @@
 ],
 []
 ],
+"004671a0": [
+"reuse",
+"RwCore_004671a0",
+"RwCore/RwCore_004671a0.cpp"
+],
 "005b0dc0": [
 "bind",
 "re/match/s26/005b0dc0.c",
 "match",
 [],
 []
-],
-"004671a0": [
-"reuse",
-"RwCore_004671a0",
-"RwCore/RwCore_004671a0.cpp"
 ],
 "00534870": [
 "reuse",
@@ -4391,13 +4440,6 @@
 ],
 []
 ],
-"005baf00": [
-"bind",
-"re/match/s27/005baf00.c",
-"provisional",
-[],
-[]
-],
 "005baf90": [
 "reuse",
 "AudioDSoundRelease",
@@ -4435,6 +4477,14 @@
 "reuse",
 "PortTop_Imp_005c1920",
 "Match/PortTop_Imp_005c1920.cpp"
+],
+"005baa60": [
+"stop"
+],
+"005bc750": [
+"reuse",
+"PortTop_BootPatch_005bc750",
+"Match/PortTop_BootPatchAudioCom.cpp"
 ],
 "005aeb90": [
 "bind",
@@ -5025,9 +5075,6 @@
 "005ae330"
 ],
 []
-],
-"005baa60": [
-"stop"
 ],
 "005b92e0": [
 "stop"
