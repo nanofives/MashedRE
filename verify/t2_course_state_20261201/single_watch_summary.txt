@@ -1,0 +1,14 @@
+watch_s0067f17c: hits 1
+watch_s0067f17c: writer ?Replay_QPC@?A0x39956982@@YGHPAT_LARGE_INTEGER@@@Z 1
+watch_s0063ba7c: hits 1
+watch_s0063ba7c: writer ?Replay_QPC@?A0x39956982@@YGHPAT_LARGE_INTEGER@@@Z 1
+watch_s005f2570: hits 4
+watch_s005f2570: writer CopyUpLargeMov 4
+watch_s0066d6d8: hits 2
+watch_s0066d6d8: writer _MemsetInline 1
+watch_s0066d6d8: writer _PortTop_Bound_00478660 1
+watch_s00644158: hits 2
+watch_s00644158: writer _MemsetInline 1
+watch_s00644158: writer _PortTop_Bound_0047a180 1
+watch_s005f2770: hits 4
+watch_s005f2770: writer CopyUpLargeMov 4
