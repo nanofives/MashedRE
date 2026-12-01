@@ -1,0 +1,33 @@
+{
+ "exe": "original/MASHED.exe.unpatched",
+ "bodies": {
+  "0x0045de80": {
+   "slots": [
+    "+0x8/4"
+   ],
+   "body_pop": 0,
+   "direct": [
+    {
+     "site": "0x00462d87",
+     "caller": "0x00462950 FUN_00462950",
+     "slots": [
+      {
+       "slot": "+0x8",
+       "events": [
+        [
+         "RELEASED",
+         "0x00462d8f",
+         "0x00462d8c add esp, 8"
+        ]
+       ]
+      }
+     ],
+     "result": "NO READ"
+    }
+   ],
+   "tail_jumps": [],
+   "dword_refs": [],
+   "verdict": "PASS: no caller reads the slot after the call"
+  }
+ }
+}
