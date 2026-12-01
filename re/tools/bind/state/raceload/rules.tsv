@@ -299,3 +299,5 @@ extra_pre	0055f800	typedef unsigned short word; typedef unsigned int dword; type
 extra_pre	0055f800	#define MGLOBAL(T, n, a) enum { mglobal_##n }   // the name is a #define at its original address below
 extra_pre	0055f800	#define MGLOBALA(T, n, N, a) enum { mglobala_##n }
 extra_pre	0055f800	#define _DAT_005cc56c (*(float *)0x005cc56cu)   // MGLOBAL re/match/rwl05/0055f800.c:47
+# FIX-0055F800-CRASH-2 (run 58, class P4): stop 0x00574a20 (caller 0x00567c40, its only call site), source by RACE-LOAD-WALLS-PHYS-CRT (96.2%), NOT-PROVEN, PROV-INSITU replay IDENTICAL-FOR-600 2 of 2 (verify/fix0055f800_20261201/RESULT_FIX-0055F800-CRASH-2.md), re/match/PROVISIONAL.tsv
+prov_bind	00574a20
