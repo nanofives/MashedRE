@@ -1,6 +1,8 @@
 // FLAGS: /O2 /Ob1 /G5
-/* MATCH-RWL06 0x005676f0: raw g2s.py output (re/tools/match/g2s.py on decomp_pc.py --port --callees), body
-   unchanged; globals moved to MGLOBAL. Score: see verify/matchrwl06_20261108/results.tsv. */
+/* RACE-LOAD-SRC-005676F0 2026-12-01: rewritten from the raw g2s body (4.0%). Block sizes are aligned to 16
+   (add 0xf / and ~0xf), the total is a sum of struct members (members keep the 32-term add chain unfolded,
+   0x005677c6..0x0056780e), each carve is off+size<=total ? base+off : 0 with one store after the join
+   (0x00567819..0x00567b71). See verify/race-load-src-005676f0_20261201/RESULT_RACE-LOAD-SRC-005676F0.md. */
 /* ---- MATCH-S11 preamble (same text in every re/match/s11 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
 #ifndef MATCH_PREAMBLE
@@ -23,275 +25,137 @@ typedef unsigned char bool;
 #endif
 #endif
 /* ---- end preamble ---- */
-typedef unsigned int uint;
-// MATCH: 0x005676f0 FUN_005676f0
-void FUN_005676f0(int param_1,int *param_2,int *param_3,uint *param_4,int param_5,int param_6,
-                 int param_7,int param_8)
+typedef struct Desc76f0 { int data; int zero; int n; } Desc76f0;                 /* 12-byte descriptor */
+typedef struct Set2_76f0 { Desc76f0 d[9]; } Set2_76f0;                             /* param_2, 0x00..0x6b */
+typedef struct Set3_76f0 { int m; int pad4; int pad8; int mn; Desc76f0 d[23]; } Set3_76f0; /* param_3, 0x00..0x123 */
+typedef struct Arena76f0 { int f0; int f4; int cur; } Arena76f0;                   /* cursor at +8 */
 
+#define ALIGN16_76F0(x) (((x) + 0xf) & ~0xf)
+#define CARVE_76F0(dst, sz) \
+  { int p_ = 0, n_ = off + (sz); if (n_ <= total) { p_ = *base + off; off = n_; } (dst) = p_; }
+
+// MATCH: 0x005676f0 FUN_005676f0
+void FUN_005676f0(Arena76f0 *arena, Set2_76f0 *s2, Set3_76f0 *s3, int *base, int n5, int n6, int n7, int n8)
 {
-  uint uVar1;
-  uint uVar2;
-  uint uVar3;
-  uint uVar4;
-  int iVar5;
-  uint uVar6;
-  int iVar7;
-  int iVar8;
-  uint uVar9;
-  uint uVar10;
-  
-  uVar3 = param_7 * 4 + 0xfU & 0xfffffff0;
-  uVar6 = param_5 * 4 + 0xfU & 0xfffffff0;
-  uVar9 = (param_5 / 3) * 4 + 0xfU & 0xfffffff0;
-  uVar10 = param_7 * 8 + 0xfU & 0xfffffff0;
-  iVar7 = (int)(param_5 + (param_5 >> 0x1f & 3U)) >> 2;
-  iVar8 = iVar7 * 0x10;
-  uVar4 = param_8 * 4 + 0xfU & 0xfffffff0;
-  iVar7 = param_6 * 0xa0 + uVar4 * 6 + iVar7 * 0x20 + uVar3 * 2 + uVar10 + uVar9 + uVar6 * 0xe +
-          param_5 * 0x40 + param_7 * 0x40;
-  uVar1 = *(int *)(param_1 + 8) + 0xfU & 0xfffffff0;
-  *(uint *)(param_1 + 8) = uVar1;
-  *param_4 = uVar1;
-  uVar1 = 0;
-  *(uint *)(param_1 + 8) = *(int *)(param_1 + 8) + 0xf + iVar7 & 0xfffffff0;
-  uVar2 = 0;
-  if ((int)uVar6 <= iVar7) {
-    uVar1 = *param_4;
-    uVar2 = uVar6;
-  }
-  param_2[6] = uVar1;
-  if (iVar7 < (int)(uVar2 + uVar6)) {
-    iVar5 = 0;
-  }
-  else {
-    iVar5 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar6;
-  }
-  param_2[9] = iVar5;
-  uVar1 = param_6 * 0x20 + uVar2;
-  if (iVar7 < (int)uVar1) {
-    iVar5 = 0;
-  }
-  else {
-    iVar5 = *param_4 + uVar2;
-    uVar2 = uVar1;
-  }
-  param_2[0xc] = iVar5;
-  uVar1 = param_7 * 0x40 + uVar2;
-  iVar5 = 0;
-  if ((int)uVar1 <= iVar7) {
-    iVar5 = *param_4 + uVar2;
-    uVar2 = uVar1;
-  }
-  param_2[0x12] = iVar5;
-  iVar5 = 0;
-  if ((int)(uVar3 + uVar2) <= iVar7) {
-    iVar5 = *param_4 + uVar2;
-    uVar2 = uVar3 + uVar2;
-  }
-  param_2[0xf] = iVar5;
-  uVar1 = uVar2 + iVar8;
-  iVar5 = 0;
-  if ((int)uVar1 <= iVar7) {
-    iVar5 = *param_4 + uVar2;
-    uVar2 = uVar1;
-  }
-  param_2[3] = iVar5;
-  uVar1 = iVar8 + uVar2;
-  iVar8 = 0;
-  if ((int)uVar1 <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar1;
-  }
-  *param_2 = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar4 + uVar2) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar4 + uVar2;
-  }
-  param_2[0x15] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar4 + uVar2) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar4 + uVar2;
-  }
-  param_2[0x18] = iVar8;
-  param_2[0xe] = param_6;
-  uVar1 = param_5 + 0xfU & 0xfffffff0;
-  param_2[0x14] = param_7;
-  param_2[0xb] = uVar1;
-  param_2[8] = uVar1;
-  param_2[5] = uVar1;
-  param_2[2] = uVar1;
-  param_2[0x11] = param_7;
-  param_2[0x17] = param_8;
-  param_2[0x1a] = param_8;
-  param_2[10] = 0;
-  param_2[7] = 0;
-  param_2[0xd] = 0;
-  param_2[0x13] = 0;
-  param_2[0x10] = 0;
-  param_2[4] = 0;
-  param_2[1] = 0;
-  param_2[0x16] = 0;
-  param_2[0x19] = 0;
-  uVar1 = param_6 * 0x30 + uVar2;
-  iVar8 = 0;
-  if ((int)uVar1 <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar1;
-  }
-  uVar1 = param_6 * 0x20 + uVar2;
-  param_3[0x46] = iVar8;
-  iVar8 = 0;
-  if ((int)uVar1 <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar1;
-  }
-  param_3[0x43] = iVar8;
-  uVar1 = param_5 * 0x40 + uVar2;
-  iVar8 = 0;
-  if ((int)uVar1 <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar1;
-  }
-  *param_3 = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar6) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar6;
-  }
-  param_3[4] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar6) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar6;
-  }
-  param_3[7] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar6) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar6;
-  }
-  param_3[10] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar6) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar6;
-  }
-  param_3[0xd] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar6) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar6;
-  }
-  param_3[0x10] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar6) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar6;
-  }
-  param_3[0x13] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar6) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar6;
-  }
-  param_3[0x16] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar6) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar6;
-  }
-  param_3[0x22] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar6) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar6;
-  }
-  param_3[0x19] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar6) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar6;
-  }
-  param_3[0x1c] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar6) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar6;
-  }
-  param_3[0x1f] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar6 + uVar2) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar6 + uVar2;
-  }
-  param_3[0x25] = iVar8;
-  uVar9 = uVar9 + uVar2;
-  iVar8 = 0;
-  if ((int)uVar9 <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar9;
-  }
-  param_3[0x28] = iVar8;
-  uVar10 = uVar10 + uVar2;
-  iVar8 = 0;
-  if ((int)uVar10 <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar10;
-  }
-  param_3[0x2b] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar3 + uVar2) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar3 + uVar2;
-  }
-  param_3[0x2e] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar4) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar4;
-  }
-  param_3[0x31] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar4) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar4;
-  }
-  param_3[0x34] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar4) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-    uVar2 = uVar2 + uVar4;
-  }
-  param_3[0x37] = iVar8;
-  iVar8 = 0;
-  if ((int)(uVar2 + uVar4) <= iVar7) {
-    iVar8 = *param_4 + uVar2;
-  }
-  param_3[0x48] = param_6;
-  param_3[0x45] = param_6;
-  param_3[0x3a] = iVar8;
-  param_3[3] = param_5;
-  param_3[6] = param_5;
-  param_3[9] = param_5;
-  param_3[0xc] = param_5;
-  param_3[0xf] = param_5;
-  param_3[0x12] = param_5;
-  param_3[0x15] = param_5;
-  param_3[0x18] = param_5;
-  param_3[0x24] = param_5;
-  param_3[0x1b] = param_5;
-  param_3[0x1e] = param_5;
-  param_3[0x21] = param_5;
-  param_3[0x27] = param_5;
-  param_3[0x2d] = param_7;
-  param_3[0x30] = param_7;
-  param_3[0x2a] = param_5 / 3;
-  param_3[0x33] = param_8;
-  param_3[0x36] = param_8;
-  param_3[0x39] = param_8;
-  param_3[0x3c] = param_8;
-  return;
+  int sz7x4 = ALIGN16_76F0(n7 * 4);
+  int sz6x32 = ALIGN16_76F0(n6 * 32);
+  int sz6x48 = ALIGN16_76F0(n6 * 48);
+  int sz5x4 = ALIGN16_76F0(n5 * 4);
+  int szq = ALIGN16_76F0((n5 / 4) * 16);
+  int sz8x4 = ALIGN16_76F0(n8 * 4);
+  int sz7x64 = ALIGN16_76F0(n7 * 64);
+  int third = n5 / 3;
+  int sz3 = ALIGN16_76F0(third * 4);
+  int sz5x64 = ALIGN16_76F0(n5 * 64);
+  int sz7x8 = ALIGN16_76F0(n7 * 8);
+  int total, off;
+  struct { int f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27; } ts;
+
+  ts.f0 = ALIGN16_76F0(n5 * 4);
+  ts.f1 = ALIGN16_76F0(n5 * 4);
+  ts.f2 = ALIGN16_76F0(n6 * 32);
+  ts.f3 = ALIGN16_76F0(n7 * 64);
+  ts.f4 = ALIGN16_76F0(n7 * 4);
+  ts.f5 = ALIGN16_76F0(n6 * 48);
+  ts.f6 = ALIGN16_76F0(n6 * 32);
+  ts.f7 = ALIGN16_76F0(n5 * 64);
+  ts.f8 = ALIGN16_76F0(n5 * 4);
+  ts.f9 = ALIGN16_76F0(n5 * 4);
+  ts.f10 = ALIGN16_76F0(n5 * 4);
+  ts.f11 = ALIGN16_76F0(n5 * 4);
+  ts.f12 = ALIGN16_76F0(n5 * 4);
+  ts.f13 = ALIGN16_76F0(n5 * 4);
+  ts.f14 = ALIGN16_76F0(n5 * 4);
+  ts.f15 = ALIGN16_76F0(n5 * 4);
+  ts.f16 = ALIGN16_76F0(n5 * 4);
+  ts.f17 = ALIGN16_76F0(n5 * 4);
+  ts.f18 = ALIGN16_76F0(n5 * 4);
+  ts.f19 = ALIGN16_76F0(n5 * 4);
+  ts.f20 = ALIGN16_76F0(third * 4);
+  ts.f21 = ALIGN16_76F0(n7 * 8);
+  ts.f22 = ALIGN16_76F0(n7 * 4);
+  ts.f23 = ALIGN16_76F0(n8 * 4);
+  ts.f24 = ALIGN16_76F0(n8 * 4);
+  ts.f25 = ALIGN16_76F0(n8 * 4);
+  ts.f26 = ALIGN16_76F0(n8 * 4);
+  ts.f27 = ALIGN16_76F0(n6 * 48);
+  total = ts.f0 + ts.f1 + ts.f2 + ts.f3 + ts.f4 + ts.f5 + ts.f6 + ts.f7 + ts.f8 + ts.f9 + ts.f10 + ts.f11 + ts.f12 + ts.f13 + ts.f14 + ts.f15 + ts.f16 + ts.f17 + ts.f18 + ts.f19 + ts.f20 + ts.f21 + ts.f22 + ts.f23 + ts.f24 + ts.f25 + ts.f26 + ts.f27 + szq + szq + sz8x4 + sz8x4;
+
+  arena->cur = ALIGN16_76F0(arena->cur);
+  *base = arena->cur;
+  arena->cur = ALIGN16_76F0(arena->cur + total);
+
+  off = 0;
+  CARVE_76F0(s2->d[2].data, sz5x4);
+  CARVE_76F0(s2->d[3].data, sz5x4);
+  CARVE_76F0(s2->d[4].data, sz6x32);
+  CARVE_76F0(s2->d[6].data, sz7x64);
+  CARVE_76F0(s2->d[5].data, sz7x4);
+  CARVE_76F0(s2->d[1].data, szq);
+  CARVE_76F0(s2->d[0].data, szq);
+  CARVE_76F0(s2->d[7].data, sz8x4);
+  CARVE_76F0(s2->d[8].data, sz8x4);
+  s2->d[4].n = n6;
+  s2->d[6].n = n7;
+  s2->d[3].n = ALIGN16_76F0(n5);
+  s2->d[2].n = ALIGN16_76F0(n5);
+  s2->d[1].n = ALIGN16_76F0(n5);
+  s2->d[0].n = ALIGN16_76F0(n5);
+  s2->d[5].n = n7;
+  s2->d[7].n = n8;
+  s2->d[8].n = n8;
+  s2->d[3].zero = 0;
+  s2->d[2].zero = 0;
+  s2->d[4].zero = 0;
+  s2->d[6].zero = 0;
+  s2->d[5].zero = 0;
+  s2->d[1].zero = 0;
+  s2->d[0].zero = 0;
+  s2->d[7].zero = 0;
+  s2->d[8].zero = 0;
+
+  CARVE_76F0(s3->d[22].data, sz6x48);
+  CARVE_76F0(s3->d[21].data, sz6x32);
+  CARVE_76F0(s3->m, sz5x64);
+  CARVE_76F0(s3->d[0].data, sz5x4);
+  CARVE_76F0(s3->d[1].data, sz5x4);
+  CARVE_76F0(s3->d[2].data, sz5x4);
+  CARVE_76F0(s3->d[3].data, sz5x4);
+  CARVE_76F0(s3->d[4].data, sz5x4);
+  CARVE_76F0(s3->d[5].data, sz5x4);
+  CARVE_76F0(s3->d[6].data, sz5x4);
+  CARVE_76F0(s3->d[10].data, sz5x4);
+  CARVE_76F0(s3->d[7].data, sz5x4);
+  CARVE_76F0(s3->d[8].data, sz5x4);
+  CARVE_76F0(s3->d[9].data, sz5x4);
+  CARVE_76F0(s3->d[11].data, sz5x4);
+  CARVE_76F0(s3->d[12].data, sz3);
+  CARVE_76F0(s3->d[13].data, sz7x8);
+  CARVE_76F0(s3->d[14].data, sz7x4);
+  CARVE_76F0(s3->d[15].data, sz8x4);
+  CARVE_76F0(s3->d[16].data, sz8x4);
+  CARVE_76F0(s3->d[17].data, sz8x4);
+  CARVE_76F0(s3->d[18].data, sz8x4);
+  s3->d[22].n = n6;
+  s3->d[21].n = n6;
+  s3->mn = n5;
+  s3->d[0].n = n5;
+  s3->d[1].n = n5;
+  s3->d[2].n = n5;
+  s3->d[3].n = n5;
+  s3->d[4].n = n5;
+  s3->d[5].n = n5;
+  s3->d[6].n = n5;
+  s3->d[10].n = n5;
+  s3->d[7].n = n5;
+  s3->d[8].n = n5;
+  s3->d[9].n = n5;
+  s3->d[11].n = n5;
+  s3->d[12].n = third;
+  s3->d[13].n = n7;
+  s3->d[14].n = n7;
+  s3->d[15].n = n8;
+  s3->d[16].n = n8;
+  s3->d[17].n = n8;
+  s3->d[18].n = n8;
 }
