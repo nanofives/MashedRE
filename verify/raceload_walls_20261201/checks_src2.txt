@@ -1,0 +1,9 @@
+0x00564c80 _FUN_00564c80: 100.0% (regs 100.0%, ops 100.0%)  317/317 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 1179 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x00564c80	OK	checked=9	unchecked=0	00564c80.c	
+0x005646c0 _FUN_005646c0: 89.7% (regs 91.0%, ops 99.2%)  389/390 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 1460 B whole symbol, 1289 differing unmasked bytes (first at +0x30)
+0x005646c0	BAD	checked=22	unchecked=1	005646c0.c	+0x7a _DAT_007dc8c8: ours 0x007dc8c8 vs orig 0x8b000001; +0xa1 _DAT_007dc8c8: ours 0x007dc8c8 vs orig 0x8942000
+0x00565260 _FUN_00565260: 29.5% (regs 54.2%, ops 71.1%)  185/190 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 703 B whole symbol, 618 differing unmasked bytes (first at +0x35)
+0x00565260	OK	checked=1	unchecked=0	00565260.c	
