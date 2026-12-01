@@ -1,4 +1,8 @@
+// TOOLCHAIN rw9044
 // FLAGS: /O2 /Ob1 /G5
+/* RACE-LOAD-WALLS-PHYS-CRT-2 2026-12-01: 100% BYTE-IDENTICAL under // TOOLCHAIN rw9044 (VC6 SP5 cl 12.00.8804 + Processor
+   Pack c2 13.00.9044), the recorded compiler of the Lua 4.0 objects (re/CONFIDENCE.md, L-131 / L-133 (1)). Under ddk the
+   one residual was the l+10 store at 0x004bb802 scheduled after push ebx (99.6%); source text unchanged. */
 /* RACE-LOAD-WALLS-PHYS-CRT 2026-12-01: Lua 4.0 llex.c read_string (llex.c:229, vendored mashedmod/deps/lua-4.0), static,
    body copied verbatim with the llex.c / lzio.h macros. Identity: checkbuffer(L, 10, 0) = luaO_openspace(L, 0x8a)
    at 0x004bb7b1 (10 + EXTRABUFF 128), TK_STRING 0x11b at 0x004bb9a3 / 0x004bb9d6, the 0x004bba88 switch over

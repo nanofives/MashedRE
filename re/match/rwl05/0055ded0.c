@@ -1,4 +1,7 @@
+// TOOLCHAIN rw9044
 // FLAGS: /O2 /Ob1 /G5
+/* MATCH-WALLS58-2 2026-12-01: 100% BYTE-IDENTICAL under rw9044 (the object of its neighbour 0x0055deb0; also under ddk). The SIB residual ([eax+edx-0xc] at 0x0055df3d) was the loop shape: a 12-byte
+   struct array indexed by an unsigned short counter gives the original's tree for the field-0 store. */
 /* MATCH-RWR04 2026-11-08: 98.4% (regs 100%), was 70.3%. Separate loop counter k fixes the ebx/edi swap. Remaining: one store keeps [edx+eax-0xc] where the original has [eax+edx-0xc] (8 spellings, pointer temp, permuter 711 compiles). Class (b). */
 /* MATCH-RWL05 0x0055ded0 (h2): hand, 70.3%, class (b): only the register swap ebx<->edi (original ebx=count, edi=zero) and one store operand order remain; permuter 200 s no gain. */
 /* ---- MATCH-S11 preamble (same text in every re/match/s11 source; not part of any function body) ----
@@ -25,41 +28,39 @@ typedef unsigned char bool;
 /* ---- end preamble ---- */
 MGLOBAL(int, DAT_007d3ff8, 0x007d3ff8);
 typedef int (*AL)(unsigned int,int);
+/* 12-byte entry at list+0x10 (three dwords zeroed at 0x0055df2f / 0x0055df36 / 0x0055df3d) */
+typedef struct Ent55ded0 { int a; int b; int c; } Ent55ded0;
+/* layout from the stores of 0x0055ded0 */
+typedef struct List55ded0 {
+  int f0; int f4; int f8; unsigned short fc; unsigned short fe; Ent55ded0 *e; unsigned short f14; unsigned short f16;
+  int *f18; int f1c; unsigned short f20; unsigned short f22; int f24; int f28; int f2c;
+} List55ded0;
 // MATCH: 0x0055ded0 FUN_0055ded0
-int FUN_0055ded0(int param_1,unsigned short param_2,unsigned short param_3)
+List55ded0 *FUN_0055ded0(List55ded0 *l,unsigned short n,unsigned short m)
 {
-  unsigned int n;
-  int off;
-  int *p;
+  unsigned short i;
 
-  n = param_2;
-  *(unsigned short *)(param_1 + 0x20) = 0xffff;
-  *(int *)(param_1 + 4) = 0;
-  *(int *)(param_1 + 0x24) = 0;
-  *(int *)(param_1 + 8) = 0;
-  *(int *)(param_1 + 0x2c) = 0;
-  *(unsigned short *)(param_1 + 0xe) = param_2;
-  *(int *)(param_1 + 0x10) = (*(AL *)(DAT_007d3ff8 + 0x108))(n * 0xc,0x30900);
-  *(unsigned short *)(param_1 + 0xc) = 0;
-  *(int *)(param_1 + 0x1c) = 0;
-  if (0 < param_2) {
-    unsigned int k = n;
-    off = 0;
-    do {
-      off += 0xc;
-      k--;
-      *(int *)(*(int *)(param_1 + 0x10) + off - 8) = 0;
-      *(int *)(*(int *)(param_1 + 0x10) + off - 4) = 0;
-      *(int *)(off + *(int *)(param_1 + 0x10) - 0xc) = 0;
-    } while (k != 0);
+  l->f20 = 0xffff;
+  l->f4 = 0;
+  l->f24 = 0;
+  l->f8 = 0;
+  l->f2c = 0;
+  l->fe = n;
+  l->e = (Ent55ded0 *)(*(AL *)(DAT_007d3ff8 + 0x108))(n * sizeof(Ent55ded0),0x30900);
+  l->fc = 0;
+  l->f1c = 0;
+  for (i = 0; i < n; i++) {
+    l->e[i].b = 0;
+    l->e[i].c = 0;
+    l->e[i].a = 0;
   }
-  *(unsigned short *)(param_1 + 0x14) = 0;
-  *(unsigned short *)(param_1 + 0x16) = param_3;
-  *(int *)(param_1 + 0x28) = 0;
-  if (param_3 != 0) {
-    *(int *)(param_1 + 0x18) = (*(AL *)(DAT_007d3ff8 + 0x108))((unsigned int)param_3 << 2,0x30900);
-    return param_1;
+  l->f14 = 0;
+  l->f16 = m;
+  l->f28 = 0;
+  if (m != 0) {
+    l->f18 = (int *)(*(AL *)(DAT_007d3ff8 + 0x108))((unsigned int)m << 2,0x30900);
+    return l;
   }
-  *(int *)(param_1 + 0x18) = 0;
-  return param_1;
+  l->f18 = 0;
+  return l;
 }
