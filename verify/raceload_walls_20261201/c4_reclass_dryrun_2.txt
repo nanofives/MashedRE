@@ -1,0 +1,10 @@
+[1/4] 0x0055ded0 match PASS byte-identical 183 B, relocheck OK (2/0)
+[2/4] 0x004bb7a0 match PASS byte-identical 853 B, relocheck OK (11/0)
+[3/4] 0x00559c40 match PASS byte-identical 660 B, relocheck OK (4/0)
+[4/4] 0x00568d20 match PASS byte-identical 175 B, relocheck OK (2/0)
+batch: 4 pass, 0 refused, 0 skipped (already C4), 4 rows  [by route: match=4]
+dry run: nothing written. CHANGELOG lines that --apply would prepend:
+  2026-12-01  0x0055ded0  FUN_0055ded0  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl05/0055ded0.c; evidence: <RESULT>
+  2026-12-01  0x004bb7a0  FUN_004bb7a0  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/walls58/004bb7a0.c; evidence: <RESULT>
+  2026-12-01  0x00559c40  PhysicsSceneBodyRegister  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl05/00559c40.c; evidence: <RESULT>
+  2026-12-01  0x00568d20  FUN_00568d20  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl06/00568d20.c; evidence: <RESULT>

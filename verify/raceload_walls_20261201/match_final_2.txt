@@ -1,0 +1,24 @@
+0x0055ded0 _FUN_0055ded0: 100.0% (regs 100.0%, ops 100.0%)  64/64 ins  flags=/O2 /Ob1 /G5 tc=rw9044
+   bytes: 183 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0055ded0	OK	checked=2	unchecked=0	0055ded0.c	
+0x004bb7a0 _read_string: 100.0% (regs 100.0%, ops 100.0%)  254/254 ins  flags=/O2 /Ob1 /G5 tc=rw9044
+   bytes: 853 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x004bb7a0	OK	checked=11	unchecked=0	004bb7a0.c	
+0x00574a20 _FUN_00574a20: 96.2% (regs 96.2%, ops 98.1%)  52/52 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 153 B whole symbol, 22 differing unmasked bytes (first at +0x7a)
+0x00574a20	BAD	checked=8	unchecked=0	00574a20.c	+0x7d _DAT_007dc8d4: ours 0x007dc8d4 vs orig 0x7dc8d4a3; +0x8f _DAT_007dc8d4: ours 0x007dc8d4 vs orig 0x10c4835b
+0x0055bbf0 _FUN_0055bbf0: 66.7% (regs 66.7%, ops 90.5%)  120/126 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 363 B whole symbol, 171 differing unmasked bytes (first at +0x2a)
+0x0055bbf0	OK	checked=1	unchecked=0	0055bbf0.c	
+0x00559c40 _FUN_00559c40: 100.0% (regs 100.0%, ops 100.0%)  257/257 ins  flags=/O2 /Ob1 /G5 tc=rw9044
+   bytes: 660 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x00559c40	OK	checked=4	unchecked=0	00559c40.c	
+0x00567350 _FUN_00567350: 8.2% (regs 54.7%, ops 62.1%)  228/232 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 656 B whole symbol, 631 differing unmasked bytes (first at +0x3)
+0x00567350	OK	checked=0	unchecked=0	00567350.c	
+0x005676f0 _FUN_005676f0: 4.0% (regs 61.0%, ops 76.7%)  427/454 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 1247 B whole symbol, 1217 differing unmasked bytes (first at +0x2)
+0x005676f0	OK	checked=0	unchecked=0	005676f0.c	
+0x00568d20 _FUN_00568d20: 100.0% (regs 100.0%, ops 100.0%)  68/68 ins  flags=/O2 /Ob1 /G5 tc=rw9044
+   bytes: 175 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x00568d20	OK	checked=2	unchecked=0	00568d20.c	
