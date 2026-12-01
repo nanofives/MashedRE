@@ -177,6 +177,19 @@ promotion) and M4 (library identity) are done: C4 went from 254 on 2026-11-07 to
 **Exit:** `ddkobj.py check` reported on every train pass, `ADMITTED.tsv` and `PROVISIONAL.tsv` exist with their first
 rows, the refused units are recovered or each carries its reason.
 
+**T0 exit recorded (2026-12-01, `ROADMAP-T1-REFRESH`).** Every T0 row above is `merged` or `done` in the ledger
+(`log/orch/roadmap.json`, read 2026-12-01), including the six that the table still lists as open. Exit conditions:
+(1) `ddkobj.py check` on every train pass: `DDKOBJ-TRAIN`, `verify/ddkobjtrain_20261111/RESULT_DDKOBJ-TRAIN.md`.
+(2) `re/match/ADMITTED.tsv` (63 lines) and `re/match/PROVISIONAL.tsv` (1003 lines) exist with rows: `EQUIV-ADMIT-1`
+`verify/equivadmit_20261111/RESULT_EQUIV-ADMIT-1.md`, `PROVISIONAL-BODIES` `verify/provbodies_20261112/RESULT_PROVISIONAL-BODIES.md`.
+(3) Refused units recovered: `DDKOBJ-REGCONV` `verify/ddkobj_20261112/RESULT_DDKOBJ-REGCONV.md` (38 register-convention
+units, 0 `fail:static-register-convention` refusals), `DDKOBJ-CELLS` `verify/ddkobj_20261112/RESULT_DDKOBJ-CELLS.md`,
+`DDKOBJ-CRTMATH` `verify/ddkobj_20261113/RESULT_DDKOBJ-CRTMATH.md`. Also merged: `MATCH-LEDGER-REFRESH`
+`verify/matchledgerrefresh_20261111/RESULT_MATCH-LEDGER-REFRESH.md`, `EQUIV-FU-48E820`
+`verify/equivcheck_20261112/RESULT_EQUIV-FU-48E820.md`, `MATCH-EXACT-DATA` `verify/matchexactdata_20261111/RESULT_MATCH-EXACT-DATA.md`,
+`PORTSTATE-IMAGE` `verify/portstate_20261113/RESULT_PORTSTATE-IMAGE.md`, `HB-V5-SKILL` `verify/hbv5skill_20261111/RESULT_HB-V5-SKILL.md`.
+T0 is closed. The remaining unmeasured part is the per-row "State" column above, which this paragraph supersedes.
+
 ### T1, the menus run the original's code
 
 Today the top-down path walks the 12 front-end screens with 59 stand-in and 32 under-stand-in rows in
@@ -203,16 +216,23 @@ above, the ledger notes, `re/orchestrator/UNCERTAIN_REGISTER.md`. Full detail wi
 
 | # | Item | Row id | Ledger stage |
 |---|---|---|---|
-| 1 | **Top item that is not `0x0043dfd0` runtime work:** font read chain 3 (`0x00427880` to `0x00554390` and the rest of the chain, stand-ins `0x004d8480` and `0x00553e80`); acceptance `0x00555830` gets a non-zero `DAT_0067d838` | `HUDINIT-C` | open, not staffed |
-| 2 | Strict draw parity on the core frame route: 42 of 82 menu draws match only under `--tol-anim 8`; align the jitter counter, target 80/82 then 82/82 strict | `RWC-FRAME-JITTER-STRICT` | open |
-| 3 | Check the phase-ladder stand-in against the original (original-side write watch of `0x0067eca4` / `0x0067eca8`), the evidence the L-168 exception rests on | `RWC-FRAME-LADDER-CHECK` | open |
-| 4 | First live `+0x60` consumer `0x00555ff0` on the RW core, image function `0x004cdd60` (C2 79.2%), U-9803 depth | `RASTER-555FF0` | open |
-| 5 | Swap `0x00403160`, FastSqrt, Vec2Length now that the core fills `0x007d3ff8` (default-OFF knob + PREREG) | `PORT-UNBLOCK-RWGLOBALS` | open |
-| 6 | Remove the 10 null-guards on routed RW Destroy bindings | `RWC-NULL-DESTROY-GUARD` | open |
-| 7 | Name the destroyer of `Bomb.dff` (1 clump alive at `RwEngineStop`) | `RWC-FRAME-BOMB-DESTROY` | open |
-| 8 | Ledger stage of the core bring-up vs the merged `RWC-FRAME-*` rows | `RWC-CORE-RUN` | blocked (note ends at run 38) |
-| 9 | 21 DirectShow renderer methods behind `0x00494c80`; re-pick when the movie path is needed | `BIND-D3D-REST` | blocked (Mariano 2026-11-12, option c) |
-| 10 | `0x0043dfd0` body: raise the match, then the knob-ON boot and the nav walk | `MATCH-43DFD0-RAISE` (working), `PORT-TOP-BODY-43DFD0` (handoff), `PORT-TOP-BODY-43DFD0-AV`, `NAVDEMO-KNOBPATH`, `NAVDEMO-KNOBPATH-FADE` (blocked by L-168) | per row |
+Refreshed 2026-12-01 (`ROADMAP-T1-REFRESH`) against the ledger and each RESULT. RESULT paths are under `verify/` in the main
+checkout (the folder is not tracked in worktrees). "Done" means ledger stage `merged` or `done`.
+
+| # | Item | Row id | State 2026-12-01, with RESULT |
+|---|---|---|---|
+| 1 | Font read chain 3; acceptance `0x00555830` gets a non-zero `DAT_0067d838` | `HUDINIT-C` | **done** (run 51, merged): non-zero on both builds, `0x00555830` runs matched `RwCore_00555830`, rc 0 after 600 frames, self-test PASS. `verify/hudinit_20261116/RESULT_HUDINIT-C.md` |
+| 2 | Strict draw parity on the core frame route, target 80/82 then 82/82 | `RWC-FRAME-JITTER-STRICT` | **done** (run 51, merged): 82 / 82 strict per frame on both builds. `verify/rwcframejitter_20261116/RESULT_RWC-FRAME-JITTER-STRICT.md` |
+| 3 | Phase-ladder stand-in against the original (the L-168 evidence) | `RWC-FRAME-LADDER-CHECK` | **done** (run 51, merged): 0 mismatches of 49 calls on the ladder; one mismatch filed, the `0x0043d2a0(DAT_0067ecac, 0)` screen build. `verify/rwcframeladder_20261116/RESULT_RWC-FRAME-LADDER-CHECK.md` |
+| 4 | First live `+0x60` consumer `0x00555ff0` on the RW core | `RASTER-555FF0` | **blocked**: no reachable consumer on the frame route (only caller `0x00555910` stores it once into `0x00913100` at `0x005554b0`, no reader). Test: `UNCERTAIN_REGISTER.md` line `RASTER-555FF0-ORIG-REACH`. RESULT `verify/raster555ff0_20261116/RESULT_RASTER-555FF0.md` is on branch `orch/RASTER-555FF0` @ 861b4d988 only, not in the main checkout |
+| 5 | Swap `0x00403160`, FastSqrt, Vec2Length (default-OFF knob + PREREG) | `PORT-UNBLOCK-RWGLOBALS` | **done** (run 52, merged): matched bodies run behind `MASHED_RWC_RWGSWAP`, self-test PASS (0 of 34 failed) on both builds. `verify/portunblock_20261116/RESULT_PORT-UNBLOCK-RWGLOBALS.md` |
+| 6 | Remove the 10 null-guards on routed RW Destroy bindings | `RWC-NULL-DESTROY-GUARD` | **blocked**: the original passes 0 nulls (4 runs); the port's nulls come from stand-ins `0x00402240` / `0x00402590` (`PORT-TOP-04H`, 130), `PORT-TOP-04E` Panel init (12) and the hand piece `0x00496e40` (2). RESULT on branch `orch/RWC-NULL-DESTROY-GUARD` @ ca6e55d06 only (`verify/rwcnulldestroy_20261116/RESULT_RWC-NULL-DESTROY-GUARD.md`, not in the main checkout). Open until those stand-ins are removed |
+| 7 | Name the destroyer of `Bomb.dff` | `RWC-FRAME-BOMB-DESTROY` | **done** (run 52, merged): `verify/rwcbombdestroy_20261116/RESULT_RWC-FRAME-BOMB-DESTROY.md` |
+| 8 | Ledger stage of the core bring-up | `RWC-CORE-RUN` | **done**: stage corrected to `done`, met through the merged `RWC-FRAME-*` rows. `verify/rwccorerun_20261111/RESULT_RWC-CORE-RUN.md` (its first section is the run 38 RED) |
+| 9 | 21 DirectShow renderer methods behind `0x00494c80` | `BIND-D3D-REST` | **blocked**, unchanged (Mariano 2026-11-12, option c); re-pick when the movie path is needed. Ledger note cites `RESULT_PORT-OT-BIND-D3D.md` |
+| 10 | `0x0043dfd0` body: raise the match, then the knob-ON boot and the nav walk | `MATCH-43DFD0-RAISE` (**merged**, R3: 51.5%, `verify/match_20261116/RESULT_MATCH-43DFD0-RAISE-R3.md`), `PORT-TOP-BODY-43DFD0` (blocked, parked 2026-12-01, last match 52.3%, `verify/porttopbody43dfd0_20261114/RESULT_PORT-TOP-BODY-43DFD0.md`), `PORT-TOP-BODY-43DFD0-AV` and `NAVDEMO-KNOBPATH-FADE` (blocked by L-168), `NAVDEMO-KNOBPATH` (blocked: OFF walk 12/12 rc 0, ON stalls after capture 1, `verify/navdemoknobpath_20261115/RESULT_NAVDEMO-KNOBPATH.md`), `NAVDEMO-KNOBPATH-INPUT` (blocked, RED: ON 1/12, the stop is the phase-1 fade of `0x0043dfd0`, `DAT_0067eca8` stays 0) | per row |
+
+Open T1 items after this refresh: 4, 6, 9 and 10. Items 1, 2, 3, 5, 7 and 8 are closed.
 
 Parked in `UNCERTAIN_REGISTER.md`, promoted only if they block T1: `RWC-IMGREAD-DEPTH`, `RWC-FRAME-CROSSFADE-PHASE`,
 `RWC-FRAME-MOVIE-TEARDOWN`. Superseded by L-124, not staffed: `PORT-BIND-RWCORE-2`, `PORT-OT-BIND-41DEF0`,
@@ -334,10 +354,16 @@ unfreeze any of them by name, for example to fix a defect in a LAN release.
 - **Swap lanes into hand code:** `PORT-UTIL-01`, `PORT-GAMEPLAY-01`, `PORT-VEH-01`, `PORT-AI-01`, `PORT-FRONT-FE-01`,
   `PORT-FRONT-RENDER-01`, `PORT-FRONT-SIM-01`, `MATCH-S09-FU2`, `MATCH-S11-FU-VEHBASE`, `MATCH-S12-FU-RFXDEF`,
   `MATCH-S19-FU-MATHSAFE`, `MATCH-S19-FU-RASTER-SELFTEST`, `MATCH-RECORDS-SWAP-46DBE0`.
-- **Dual-copy burn-down on the hand path:** `D4-DC-77b0`, the seven `D4-DC-INC-*` rows, `D4-DC-4d20-GRID-FLIP`,
-  `D3-CF-D11079`, `PORT-AITICK-ONEBODY`.
-- **Hand-path behaviour:** `D3-CF-MODEXIT`, `D3-CF-D11078`, `D3-CF-R7INPUT`, `D4-ST5LEG2-MODE7`, `D4-FLIP-ST5-LEG2`,
+- **Dual-copy burn-down on the hand path:** `D4-DC-77b0`, the seven `D4-DC-INC-*` rows,
+  `D3-CF-D11079`, `PORT-AITICK-ONEBODY`. **Closed 2026-12-01:** `D4-DC-4d20-GRID-FLIP` was a duplicate of `D4-DC-4d20-FLIP`
+  (ledger note, added by mistake 2026-10-26); the work is merged under `D4-DC-4d20-FLIP`
+  (`verify/dc4d20flip_20261025/RESULT_D4-DC-4d20-FLIP.md`), so the row leaves the freeze list.
+- **Hand-path behaviour:** `D3-CF-MODEXIT`, `D3-CF-D11078`, `D4-ST5LEG2-MODE7`, `D4-FLIP-ST5-LEG2`,
   `D4-UNC-PHYS-3`, `D4-SAVE-U3560`, `MATCH-PAUSE-OVERLAY`, `PORT-COLOURSEL-LAUNCHSTORES`, `HB-COLOURSEL-DRAWORDER`.
+  **Closed 2026-12-01:** `D3-CF-R7INPUT` (the `MASHED_R7_INPUT` writer, default OFF, merged earlier,
+  `verify/r7input_20261025/RESULT_D3-CF-R7INPUT.md`); its continuation `D3-CF-R7JOYPAD` is merged
+  (`verify/r7joypad_20261025/RESULT_D3-CF-R7JOYPAD.md`). Both leave the freeze list. The ledger stage of `D3-CF-R7INPUT` and
+  `D4-DC-4d20-GRID-FLIP` is still `blocked` with the FROZEN note; closing them in the ledger is a separate step.
 - **Hand-path state at original addresses:** `PORT-STATE-04`, `PORT-STATE-05`.
 - **`D4-SDONE`** is replaced by T3's exit.
 
