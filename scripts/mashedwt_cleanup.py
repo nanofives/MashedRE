@@ -13,7 +13,10 @@ Rules (memory mashedwt-junction-roots-check-targets-before-delete):
   * never rmdir /s or rmtree through a junction: every reparse point inside original\\ is unlinked alone first.
 prep_root() is the root-prep copy with original\\hook_dual_install.log left out (45 MB log, 447 copies = 19.6 GB).
 """
+import calendar
+import json
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -176,6 +179,206 @@ def cleanup_for_step(step, base=None, min_age_days=MIN_AGE_DAYS, dry_run=False, 
     return res
 
 
+# ---- HB-MASHEDWT-DATA-RETENTION (2026-12-01, run policy 12) -------------------------------------------------
+# Data retention under BASE. DRY RUN BY DEFAULT: nothing is deleted unless apply=True (CLI --apply).
+#  A. <step>_data* of a row whose ledger stage is "merged" for >= RETAIN_DAYS: drop *.bmp (captures; RESULT keeps hashes).
+#  B. mtrain_data\<pass>\ older than RETAIN_DAYS: keep logs and result files only (KEEP_EXT / KEEP_NAME), drop the rest
+#     (bmp, *.step.csv, *.gates.csv, *.ptrace.log, .msd, captures and any other raw arm data).
+#  Protected, never scanned: names starting RO-REF-, PROV-INSITU-REF1, d2ref, REPLAY-ORACLE- (case-insensitive).
+#  Reparse points are never followed or deleted: the walk skips linked dirs and linked files.
+RETAIN_DAYS = 7.0
+PROTECT_PREFIX = ("ro-ref-", "prov-insitu-ref1", "d2ref", "replay-oracle-")
+KEEP_EXT = (".log", ".txt", ".md", ".tsv", ".json", ".out", ".pid", ".hash", ".sha256")
+KEEP_NAME = ("result", "report", "summary", "verdict")
+RAW_LOG = (".ptrace.log",)
+LEDGER = os.environ.get("MASHEDWT_LEDGER", r"C:\Users\maria\Desktop\Proyectos\Mashed\log\orch\roadmap.json")
+
+
+def is_protected(name):
+    n = name.lower()
+    return any(n.startswith(p) for p in PROTECT_PREFIX)
+
+
+def keep_file(name):
+    n = name.lower()
+    if n.endswith(RAW_LOG):
+        return False
+    return n.endswith(KEEP_EXT) or any(k in n for k in KEEP_NAME)
+
+
+def merged_ages(ledger_path, now=None):
+    """{row id: age in days since it went merged} from the live ledger (stage merged only); None if unreadable."""
+    now = now or time.time()
+    out = {}
+    try:
+        rows = json.load(open(ledger_path, encoding="utf-8"))["rows"]
+    except (OSError, ValueError, KeyError):
+        return None
+    for r in rows:
+        if r.get("stage") != "merged":
+            continue
+        try:
+            t = calendar.timegm(time.strptime(r["updated"], "%Y-%m-%dT%H:%M:%SZ"))
+        except (KeyError, ValueError):
+            continue
+        out[r["id"]] = (now - t) / 86400
+    return out
+
+
+def _walk_files(top, pred):
+    """(path, size) of files under top matching pred, never entering or counting reparse points."""
+    for dp, dn, fn in os.walk(top):
+        dn[:] = [d for d in dn if not is_reparse(os.path.join(dp, d))]
+        for f in fn:
+            fp = os.path.join(dp, f)
+            if is_reparse(fp) or not pred(f):
+                continue
+            try:
+                yield fp, os.lstat(fp).st_size
+            except OSError:
+                pass
+
+
+def retention(base=None, ledger=None, days=RETAIN_DAYS, apply=False, now=None):
+    """Plan (and with apply=True carry out) the retention drops. Categories: merged_data_bmp, mtrain_pass_raw."""
+    base = base or BASE
+    now = now or time.time()
+    res = {"cat": {"merged_data_bmp": [0, 0], "mtrain_pass_raw": [0, 0]}, "protected": [], "files": [], "errors": [],
+           "skipped_unmerged": 0, "skipped_young": 0, "skipped_links": 0}
+    if not os.path.isdir(base):
+        res["errors"].append("base missing: " + base)
+        return res
+    ages = merged_ages(ledger or LEDGER, now)
+    if ages is None:
+        res["errors"].append("ledger unreadable, category A skipped")
+        ages = {}
+    for d in sorted(os.listdir(base)):
+        dp = os.path.join(base, d)
+        if not os.path.isdir(dp):
+            continue
+        if is_protected(d):
+            res["protected"].append(d)
+            continue
+        if is_reparse(dp):
+            res["skipped_links"] += 1
+            continue
+        m = re.match(r"^(.+?)_data", d)
+        if not m or d == "mtrain_data":
+            continue
+        age = ages.get(m.group(1))
+        if age is None:
+            res["skipped_unmerged"] += 1
+            continue
+        if age < days:
+            res["skipped_young"] += 1
+            continue
+        for fp, sz in _walk_files(dp, lambda f: f.lower().endswith(".bmp")):
+            res["files"].append((fp, sz, "merged_data_bmp"))
+    mt = os.path.join(base, "mtrain_data")
+    if os.path.isdir(mt) and not is_reparse(mt):
+        for d in sorted(os.listdir(mt)):
+            dp = os.path.join(mt, d)
+            if not os.path.isdir(dp) or is_reparse(dp):
+                continue
+            try:
+                age = (now - os.path.getmtime(dp)) / 86400
+            except OSError:
+                continue
+            if age < days:
+                res["skipped_young"] += 1
+                continue
+            for fp, sz in _walk_files(dp, lambda f: not keep_file(f)):
+                res["files"].append((fp, sz, "mtrain_pass_raw"))
+    for fp, sz, cat in res["files"]:
+        res["cat"][cat][0] += 1
+        res["cat"][cat][1] += sz
+    if apply:
+        for fp, sz, cat in res["files"]:
+            if is_reparse(fp):
+                continue
+            try:
+                os.chmod(fp, stat.S_IWRITE)
+                os.unlink(fp)
+            except OSError as e:
+                res["errors"].append(f"{fp}: {e}")
+    return res
+
+
+def print_retention(res, apply):
+    print("retention " + ("APPLY" if apply else "DRY RUN (nothing deleted)"))
+    for cat, (n, b) in res["cat"].items():
+        print(f"  {cat}: {n} files, {b / 2**30:.2f} GB")
+    print(f"  total: {sum(b for _, b in res['cat'].values()) / 2**30:.2f} GB")
+    print(f"  protected names skipped ({len(res['protected'])}): " + ", ".join(res["protected"]))
+    print(f"  skipped: {res['skipped_unmerged']} _data dirs of unmerged/unknown rows, "
+          f"{res['skipped_young']} younger than {RETAIN_DAYS:g} d, {res['skipped_links']} linked dirs")
+    for e in res["errors"][:20]:
+        print("  error: " + e)
+
+
+def selftest():
+    """Fake base: protected names, a junction, a young pass, an unmerged row, a merged-old row. Never touches BASE."""
+    import tempfile
+    t = tempfile.mkdtemp(prefix="mwt_ret_")
+    fails = []
+
+    def mk(path, size=10):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        open(path, "wb").write(b"x" * size)
+
+    def chk(ok, msg):
+        print(("PASS " if ok else "FAIL ") + msg)
+        if not ok:
+            fails.append(msg)
+    now = time.time()
+    old = now - 10 * 86400
+    iso = lambda ts: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(ts))
+    rows = [{"id": "OLD-ROW", "stage": "merged", "updated": iso(old)},
+            {"id": "NEW-ROW", "stage": "merged", "updated": iso(now - 86400)},
+            {"id": "WIP-ROW", "stage": "working", "updated": iso(old)},
+            {"id": "RO-REF-X", "stage": "merged", "updated": iso(old)}]
+    led = os.path.join(t, "roadmap.json")
+    json.dump({"rows": rows}, open(led, "w"))
+    b = os.path.join(t, "MashedWT")
+    j = lambda *p: os.path.join(b, *p)
+    mk(j("OLD-ROW_data", "a.bmp"), 100)
+    mk(j("OLD-ROW_data", "r.log"), 5)
+    mk(j("NEW-ROW_data", "a.bmp"), 100)
+    mk(j("WIP-ROW_data", "a.bmp"), 100)
+    mk(j("RO-REF-X_data", "a.bmp"), 100)
+    mk(j("d2ref_data", "a.bmp"), 100)
+    mk(j("mtrain_data", "oldpass", "arms", "H.step.csv"), 1000)
+    mk(j("mtrain_data", "oldpass", "arms", "H.ptrace.log"), 500)
+    mk(j("mtrain_data", "oldpass", "arms", "H.log"), 7)
+    mk(j("mtrain_data", "oldpass", "REPORT.txt"), 7)
+    mk(j("mtrain_data", "newpass", "arms", "H.step.csv"), 1000)
+    os.utime(j("mtrain_data", "oldpass"), (old, old))
+    link = j("OLD-ROW_data", "lnk")
+    r = subprocess.run(["cmd", "/c", "mklink", "/J", link, j("d2ref_data")], capture_output=True, text=True)
+    chk(r.returncode == 0, "junction created for the test")
+    dry = retention(b, led, apply=False, now=now)
+    chk(dry["cat"]["merged_data_bmp"] == [1, 100], f"dry: merged_data_bmp = {dry['cat']['merged_data_bmp']} (want [1, 100])")
+    chk(dry["cat"]["mtrain_pass_raw"] == [2, 1500], f"dry: mtrain_pass_raw = {dry['cat']['mtrain_pass_raw']} (want [2, 1500])")
+    chk(os.path.exists(j("OLD-ROW_data", "a.bmp")), "dry run deleted nothing")
+    chk(sorted(dry["protected"]) == ["RO-REF-X_data", "d2ref_data"], f"protected skipped = {dry['protected']}")
+    retention(b, led, apply=True, now=now)
+    chk(not os.path.exists(j("OLD-ROW_data", "a.bmp")), "apply: old merged bmp deleted")
+    chk(os.path.exists(j("OLD-ROW_data", "r.log")), "apply: log kept")
+    chk(os.path.exists(j("NEW-ROW_data", "a.bmp")), "apply: young merged row kept")
+    chk(os.path.exists(j("WIP-ROW_data", "a.bmp")), "apply: unmerged row kept")
+    chk(os.path.exists(j("d2ref_data", "a.bmp")), "apply: protected d2ref bmp kept (junction not followed)")
+    chk(os.path.exists(j("RO-REF-X_data", "a.bmp")), "apply: protected RO-REF kept")
+    chk(not os.path.exists(j("mtrain_data", "oldpass", "arms", "H.step.csv")), "apply: old pass step.csv dropped")
+    chk(not os.path.exists(j("mtrain_data", "oldpass", "arms", "H.ptrace.log")), "apply: old pass ptrace.log dropped")
+    chk(os.path.exists(j("mtrain_data", "oldpass", "arms", "H.log")), "apply: old pass .log kept")
+    chk(os.path.exists(j("mtrain_data", "oldpass", "REPORT.txt")), "apply: old pass REPORT kept")
+    chk(os.path.exists(j("mtrain_data", "newpass", "arms", "H.step.csv")), "apply: young pass kept")
+    _unlink_link(link)
+    shutil.rmtree(t, onerror=_rm_ro)
+    print("SELFTEST " + ("FAIL %d" % len(fails) if fails else "PASS"))
+    return 1 if fails else 0
+
+
 def prep_root(src, dst):
     """Root-prep copy: robocopy src to dst\\original without hook_dual_install.log (no /MIR, nothing deleted)."""
     cmd = ["robocopy", src, os.path.join(dst, "original"), "/E", "/NFL", "/NDL", "/NJH", "/NJS", "/NP",
@@ -191,5 +394,12 @@ if __name__ == "__main__":
         for r in cleanup_for_step(a[1], dry_run="--dry-run" in a):
             print(r)
         sys.exit(0)
-    print("usage: mashedwt_cleanup.py prep <original_dir> <root_dir> | clean <step> [--dry-run]")
+    if a[:1] == ["retention"]:
+        ap = "--apply" in a
+        print_retention(retention(apply=ap), ap)
+        sys.exit(0)
+    if a[:1] == ["selftest"]:
+        sys.exit(selftest())
+    print("usage: mashedwt_cleanup.py prep <original_dir> <root_dir> | clean <step> [--dry-run] | "
+          "retention [--apply] (dry run by default) | selftest")
     sys.exit(2)
