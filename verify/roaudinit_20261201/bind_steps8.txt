@@ -65,3 +65,26 @@ updated 1 added 1
 updated 0 added 0 (dry run)
 == refs
 0 files changed
+== after merge of 63c871e4d (orch/integration a41e9603c): regenerate
+== write audio
+Counter({'bind': 469, 'reuse': 91, 'stop': 70}) Counter({'match': 368, 'provisional': 61, 'admitted': 22, 'replay': 18})
+wrote 469 bind files + 70 stops; 0 files changed
+== sync audio
+rsp - 0
+allowlist - 0
+rsp + 0
+allowlist + 0
+== bindings audio --dry
+updated 0 added 0 (dry run)
+== write bulk
+Counter({'reuse': 215, 'stop': 187, 'bind': 97}) Counter({'match': 96, 'replay': 1})
+wrote 97 bind files + 187 stops; 0 files changed
+== sync bulk
+rsp - 0
+allowlist - 0
+rsp + 0
+allowlist + 0
+== bindings bulk --dry
+updated 0 added 0 (dry run)
+== refs raceload
+0 files changed
