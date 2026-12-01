@@ -1,0 +1,22 @@
+PASS junction created for the test
+PASS dry: cited_kept = [3, 500] (want [3, 500])
+PASS dry: candidates = 6 (want 6)
+PASS dry: merged_data_bmp = [1, 100] (want [1, 100])
+PASS dry: mtrain_pass_raw = [2, 1500] (want [2, 1500])
+PASS dry run deleted nothing
+PASS protected skipped = ['RO-REF-X_data', 'd2ref_data']
+PASS apply: bmp cited by exact path in log/orch/*.md kept
+PASS apply: bmp cited with JSON-escaped path kept
+PASS apply: pass file cited (case differs) kept
+PASS apply: old merged bmp deleted
+PASS apply: log kept
+PASS apply: young merged row kept
+PASS apply: unmerged row kept
+PASS apply: protected d2ref bmp kept (junction not followed)
+PASS apply: protected RO-REF kept
+PASS apply: old pass step.csv dropped
+PASS apply: old pass ptrace.log dropped
+PASS apply: old pass .log kept
+PASS apply: old pass REPORT kept
+PASS apply: young pass kept
+SELFTEST PASS

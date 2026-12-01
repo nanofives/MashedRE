@@ -1,0 +1,7 @@
+FAIL dry: cited_kept = [0, 0] (want [3, 500])
+FAIL dry: merged_data_bmp = [3, 300] (want [1, 100])
+FAIL dry: mtrain_pass_raw = [3, 1800] (want [2, 1500])
+FAIL apply: bmp cited by exact path in log/orch/*.md kept
+FAIL apply: bmp cited with JSON-escaped path kept
+FAIL apply: pass file cited (case differs) kept
+SELFTEST FAIL 6

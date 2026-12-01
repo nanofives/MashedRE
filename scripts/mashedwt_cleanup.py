@@ -259,12 +259,12 @@ def _walk_files(top, pred):
                 pass
 
 
-def retention(base=None, ledger=None, days=RETAIN_DAYS, apply=False, now=None):
+def retention(base=None, ledger=None, days=RETAIN_DAYS, apply=False, now=None, repo=None, cited=None):
     """Plan (and with apply=True carry out) the retention drops. Categories: merged_data_bmp, mtrain_pass_raw."""
     base = base or BASE
     now = now or time.time()
     res = {"cat": {"merged_data_bmp": [0, 0], "mtrain_pass_raw": [0, 0]}, "protected": [], "files": [], "errors": [],
-           "skipped_unmerged": 0, "skipped_young": 0, "skipped_links": 0}
+           "skipped_unmerged": 0, "skipped_young": 0, "skipped_links": 0, "candidates": 0, "cited_kept": [0, 0]}
     if not os.path.isdir(base):
         res["errors"].append("base missing: " + base)
         return res
@@ -309,6 +309,18 @@ def retention(base=None, ledger=None, days=RETAIN_DAYS, apply=False, now=None):
                 continue
             for fp, sz in _walk_files(dp, lambda f: not keep_file(f)):
                 res["files"].append((fp, sz, "mtrain_pass_raw"))
+    res["candidates"] = len(res["files"])
+    if res["files"]:
+        if cited is None:
+            cited = cited_paths(repo, base)
+        keep = []
+        for f in res["files"]:
+            if is_cited(f[0], base, cited):
+                res["cited_kept"][0] += 1
+                res["cited_kept"][1] += f[1]
+            else:
+                keep.append(f)
+        res["files"] = keep
     for fp, sz, cat in res["files"]:
         res["cat"][cat][0] += 1
         res["cat"][cat][1] += sz
@@ -324,10 +336,53 @@ def retention(base=None, ledger=None, days=RETAIN_DAYS, apply=False, now=None):
     return res
 
 
+# Cited-keep (HB-MASHEDWT-RETENTION-CITED-KEEP, 2026-12-01): a candidate whose exact path is written in repo text
+# (git grep over tracked text plus log/orch/*.md) is kept, because a RESULT / SHA256SUMS list names it as evidence.
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_CITE_RE = re.compile(r"MashedWT[\\/]+[^\s\"'<>|*?`,;()\[\]{}]+", re.I)
+
+
+def _cite_norm(p):
+    """Lowercase, forward slashes, runs collapsed (JSON-escaped backslashes included), trailing dots/colons cut."""
+    return re.sub(r"[\\/]+", "/", p).lower().rstrip(".:")
+
+
+def cited_paths(repo=None, base=None):
+    """Set of normalized 'mashedwt/<rel path>' strings cited in tracked text (git grep) and log/orch/*.md."""
+    repo = repo or REPO
+    texts = []
+    try:
+        r = subprocess.run(["git", "-C", repo, "grep", "-I", "-h", "-o", "-i", "-E", r"MashedWT[^[:space:]\"'<>|*?`]+"],
+                           capture_output=True, text=True, errors="replace", timeout=600)
+        texts.append(r.stdout)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    od = os.path.join(repo, "log", "orch")
+    if os.path.isdir(od):
+        for f in os.listdir(od):
+            if f.lower().endswith(".md"):
+                try:
+                    texts.append(open(os.path.join(od, f), encoding="utf-8", errors="replace").read())
+                except OSError:
+                    pass
+    out = set()
+    for t in texts:
+        for m in _CITE_RE.finditer(t):
+            out.add(_cite_norm(m.group(0)))
+    return out
+
+
+def is_cited(fp, base, cited):
+    rel = _cite_norm(os.path.relpath(fp, os.path.dirname(os.path.abspath(base))))
+    return rel in cited or ("mashedwt/" + _cite_norm(os.path.relpath(fp, base))) in cited
+
+
 def print_retention(res, apply):
     print("retention " + ("APPLY" if apply else "DRY RUN (nothing deleted)"))
     for cat, (n, b) in res["cat"].items():
         print(f"  {cat}: {n} files, {b / 2**30:.2f} GB")
+    print(f"  candidates: {res['candidates']}; kept as cited in repo text: {res['cited_kept'][0]} "
+          f"({res['cited_kept'][1] / 2**30:.2f} GB); would delete: {len(res['files'])}")
     print(f"  total: {sum(b for _, b in res['cat'].values()) / 2**30:.2f} GB")
     print(f"  protected names skipped ({len(res['protected'])}): " + ", ".join(res["protected"]))
     print(f"  skipped: {res['skipped_unmerged']} _data dirs of unmerged/unknown rows, "
@@ -372,16 +427,30 @@ def selftest():
     mk(j("mtrain_data", "oldpass", "arms", "H.log"), 7)
     mk(j("mtrain_data", "oldpass", "REPORT.txt"), 7)
     mk(j("mtrain_data", "newpass", "arms", "H.step.csv"), 1000)
+    mk(j("OLD-ROW_data", "cited.bmp"), 100)
+    mk(j("OLD-ROW_data", "cited_json.bmp"), 100)
+    mk(j("mtrain_data", "oldpass", "arms", "C.step.csv"), 300)
+    NL = chr(10)
+    repo = os.path.join(t, "repo")
+    os.makedirs(os.path.join(repo, "log", "orch"))
+    open(os.path.join(repo, "log", "orch", "x.md"), "w").write(
+        "evidence " + j("OLD-ROW_data", "cited.bmp") + " and " + j("mtrain_data", "oldpass", "arms", "C.step.csv").upper() + NL
+        + json.dumps({"p": j("OLD-ROW_data", "cited_json.bmp")}) + NL)
     os.utime(j("mtrain_data", "oldpass"), (old, old))
     link = j("OLD-ROW_data", "lnk")
     r = subprocess.run(["cmd", "/c", "mklink", "/J", link, j("d2ref_data")], capture_output=True, text=True)
     chk(r.returncode == 0, "junction created for the test")
-    dry = retention(b, led, apply=False, now=now)
+    dry = retention(b, led, apply=False, now=now, repo=repo)
+    chk(dry["cited_kept"] == [3, 500], f"dry: cited_kept = {dry['cited_kept']} (want [3, 500])")
+    chk(dry["candidates"] == 6, f"dry: candidates = {dry['candidates']} (want 6)")
     chk(dry["cat"]["merged_data_bmp"] == [1, 100], f"dry: merged_data_bmp = {dry['cat']['merged_data_bmp']} (want [1, 100])")
     chk(dry["cat"]["mtrain_pass_raw"] == [2, 1500], f"dry: mtrain_pass_raw = {dry['cat']['mtrain_pass_raw']} (want [2, 1500])")
     chk(os.path.exists(j("OLD-ROW_data", "a.bmp")), "dry run deleted nothing")
     chk(sorted(dry["protected"]) == ["RO-REF-X_data", "d2ref_data"], f"protected skipped = {dry['protected']}")
-    retention(b, led, apply=True, now=now)
+    retention(b, led, apply=True, now=now, repo=repo)
+    chk(os.path.exists(j("OLD-ROW_data", "cited.bmp")), "apply: bmp cited by exact path in log/orch/*.md kept")
+    chk(os.path.exists(j("OLD-ROW_data", "cited_json.bmp")), "apply: bmp cited with JSON-escaped path kept")
+    chk(os.path.exists(j("mtrain_data", "oldpass", "arms", "C.step.csv")), "apply: pass file cited (case differs) kept")
     chk(not os.path.exists(j("OLD-ROW_data", "a.bmp")), "apply: old merged bmp deleted")
     chk(os.path.exists(j("OLD-ROW_data", "r.log")), "apply: log kept")
     chk(os.path.exists(j("NEW-ROW_data", "a.bmp")), "apply: young merged row kept")
