@@ -9,6 +9,35 @@ was merged in (merge commit 86c0efc35). The branch already held six merge commit
 rebasing. Every generated file was then regenerated on the merged tree. `git diff orch/integration HEAD -- re/tools/bind/porttop_bind.py`
 is empty (RULE 1).
 
+## 0. Drain 5 bounce and fix (RULE 19: selftest on the post-apply tree)
+
+Drain 5 bounced 7e1e8b489. The train applies the six promotion TSVs first, then runs the binder selftest. On that tree it found
+2 NEW failures (D:\MashedWT\mtrain_data\20261201_142531\merge_train.log): the raceload plan was DIFFERENT, with 1 wrapper, and the bulk
+listing had "FAIL 4 unnamed". My earlier selftest ran with the promotions still pending, so under RULE 19 it does not count.
+
+Fix: merged orch/integration 7d98d0f8e into the branch. In the branch worktree, as a throwaway state, I applied the six TSVs the
+way the train does: `c4_reclass.py batch --tsv <t> --result <RESULT> --apply --strict`, then `git mv` to re/promotions/applied/.
+Result: 22 pass, 0 refused (`postapply_promotions.txt`). On that tree I regenerated, re-ran the selftest, then restored hooks.csv,
+CHANGELOG.md and the TSV locations from HEAD. **None of the applied tracker state is committed.**
+
+- Selftest on the post-apply tree, before the fix (`selftest_postapply_before.txt`): FAIL 6, the same two NEW items as the train.
+  - (a) raceload 0x0045de80: `['bind', ..., 'provisional'] -> ['bind', ..., 'replay']`. Once hooks.csv carries c4=frida-replay,
+    the planner takes the replay route before `prov_bind`. Only the header comment of `PortTop_0045de80.cpp` changes
+    (`L-126 provisional ... not C4` -> `hooks.csv C4 c4=frida-replay (L-128)`). No linked code changes. BINDINGS row unchanged.
+  - (b) **The 4 unnamed bulk lines:** 0x004222f0, 0x00535700, 0x0053d460, 0x0055b940. The `moved.tsv` line text carries the
+    hooks.csv confidence column. I wrote those lines with the promotions pending (`- / C2 / C2 / C3`), and after the apply the
+    listing reads `C4`, so the lines no longer match. The other 7 of my 11 lines were C4 already (re-earned rows). **Verdict:**
+    a moved.tsv naming problem of this row, written on the wrong tree, not a fault of the last_plan.txt comparison.
+    Regenerated on the post-apply tree, the 12 lines (11 + totals) name them, and `last_plan.txt` was not touched.
+- Fix: the 12 RACE-LOAD-WALLS-REBIND lines in bulk/moved.tsv replaced, via `moved --profile bulk --rva ...` on the post-apply
+  tree (my own lines only). All profiles rewritten: 1 file changed (`PortTop_0045de80.cpp`, comment only) plus raceload plan.json.
+- **Selftest on the post-apply tree after the fix (`selftest_postapply.txt`): PASS**, 0 failures, every profile. raceload, audio,
+  bulk (listing: 85 moved, all named), raceframe, renderframe and gates IDENTICAL. BINDINGS from the audio and bulk plans IDENTICAL.
+- On the committed (pre-apply) branch tree the selftest no longer passes: those lines now carry C4. That is expected, since under
+  RULE 19 only the post-apply tree counts.
+- No rebuild: the regenerated outputs change no linked code (one comment line). The builds, ddkobj check and knob boot of
+  section 5 stand.
+
 ## 1. Merges (stacking order of the brief)
 
 | # | branch | result |
