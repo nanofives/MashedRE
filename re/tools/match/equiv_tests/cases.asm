@@ -9,6 +9,7 @@
 .model flat
 EXTERN FUN_0040bb30:PROC
 EXTERN FUN_0048cee0:PROC
+EXTERN __chkstk:PROC
 G1 EQU 006A0000h
 G2 EQU 006A0004h
 G3 EQU 006A0008h
@@ -1096,4 +1097,107 @@ neg_stosv_stack_b PROC
     pop edi
     ret
 neg_stosv_stack_b ENDP
+
+; ------------------------------------------------------------------ CHKSTK: two __chkstk events of one size
+; EQUIV-CHKSTK-EVENT-EQ: the event used to be a fresh tuple per side, compared by identity, so equal events never
+; matched (0x005646c0, call-sequence at ('chkstk', 0x2ad8) | ('chkstk', 0x2ad8)).
+chk_same_a PROC
+    mov eax, 2000h
+    call __chkstk
+    mov ecx, [esp+2004h]
+    mov dword ptr ds:[G1], ecx
+    add esp, 2000h
+    ret
+chk_same_a ENDP
+chk_same_b PROC
+    mov eax, 2000h
+    call __chkstk
+    mov ecx, [esp+2004h]
+    mov dword ptr ds:[G1], ecx
+    add esp, 2000h
+    ret
+chk_same_b ENDP
+
+neg_chk_size_a PROC
+    mov eax, 2000h
+    call __chkstk
+    mov ecx, [esp+2004h]
+    mov dword ptr ds:[G1], ecx
+    add esp, 2000h
+    ret
+neg_chk_size_a ENDP
+neg_chk_size_b PROC
+    mov eax, 2004h
+    call __chkstk
+    mov ecx, [esp+2008h]
+    mov dword ptr ds:[G1], ecx
+    add esp, 2004h
+    ret
+neg_chk_size_b ENDP
+
+; ------------------------------------------------------------------ PARTREG: a mask over a partial-register write
+; EQUIV-CHKSTK-EVENT-EQ (0x00565260 at 0x00565384): a 16-bit load into a register whose upper half is stale, then a mask
+; inside the low 16 bits, equals a zero-extended load under the same mask. A mask with a bit above 16 does not.
+partreg_a PROC
+    mov ecx, [esp+4]
+    mov cx, word ptr ds:[G1]
+    and ecx, 3FFh
+    mov dword ptr ds:[G2], ecx
+    ret
+partreg_a ENDP
+partreg_b PROC
+    movzx ecx, word ptr ds:[G1]
+    and ecx, 3FFh
+    mov dword ptr ds:[G2], ecx
+    ret
+partreg_b ENDP
+
+neg_partreg_a PROC
+    mov ecx, [esp+4]
+    mov cx, word ptr ds:[G1]
+    and ecx, 1FFFFh
+    mov dword ptr ds:[G2], ecx
+    ret
+neg_partreg_a ENDP
+neg_partreg_b PROC
+    movzx ecx, word ptr ds:[G1]
+    and ecx, 1FFFFh
+    mov dword ptr ds:[G2], ecx
+    ret
+neg_partreg_b ENDP
+
+; zx rules (0x00565260 at 0x005653d4): a mask over a zero-extended value that covers all of it is no mask, and a
+; zero-extension of the low half of a value whose upper half is zero is that value. A value with bits above 16 is not.
+zxmask_a PROC
+    movzx ecx, word ptr ds:[G1]
+    and ecx, 0FFFFh
+    mov dword ptr ds:[G2], ecx
+    movzx edx, word ptr ds:[G3]
+    and edx, 3FFh
+    movzx edx, dx
+    mov dword ptr ds:[G1], edx
+    ret
+zxmask_a ENDP
+zxmask_b PROC
+    movzx ecx, word ptr ds:[G1]
+    mov dword ptr ds:[G2], ecx
+    movzx edx, word ptr ds:[G3]
+    and edx, 3FFh
+    mov dword ptr ds:[G1], edx
+    ret
+zxmask_b ENDP
+
+neg_zxmask_a PROC
+    mov edx, dword ptr ds:[G3]
+    and edx, 3FFFFh
+    movzx edx, dx
+    mov dword ptr ds:[G1], edx
+    ret
+neg_zxmask_a ENDP
+neg_zxmask_b PROC
+    mov edx, dword ptr ds:[G3]
+    and edx, 3FFFFh
+    mov dword ptr ds:[G1], edx
+    ret
+neg_zxmask_b ENDP
 END

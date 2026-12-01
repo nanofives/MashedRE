@@ -1,0 +1,3 @@
+NOT-PROVEN branch-condition None None
+region ours +0x50 / orig 0x00565384: P1('eq',ext16(ld32(M00(),(esp0+0x8)),0),ext16(and32(zx32(ld16(st0(st0(...,...,...,4),(...+0x8),(...+...*2+...*20+0x9820),4),(ld32(...,...)+and32(...,...)*4+0x881e))),0x3ff),0)) | P1('eq',ext16(and32(zx32(ld16(st0(st0(...,...,...,4),(...+-0x4),(...+...*2+...*20+0x9820),4),(ld32(...,...)+and32(...,...)*4+0x881e))),0x3ff),0),ext16(ld32(M00(),(esp0+0x8)),0))
+a stack address is joined at (195, 5657603)

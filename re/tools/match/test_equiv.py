@@ -87,6 +87,14 @@ CASES = {
     "stosv": ("EQUIV", None),
     "neg_stosv_val": ("NOT-PROVEN", None),
     "neg_stosv_stack": ("NOT-PROVEN", "unsupported"),
+    # EQUIV-CHKSTK-EVENT-EQ: equal __chkstk events match, a different size does not
+    "chk_same": ("EQUIV", None),
+    "neg_chk_size": ("NOT-PROVEN", "call-sequence"),
+    # EQUIV-CHKSTK-EVENT-EQ: a mask that clears every stale bit of a partial-register write
+    "partreg": ("EQUIV", None),
+    "neg_partreg": ("NOT-PROVEN", "ret-memory"),
+    "zxmask": ("EQUIV", None),
+    "neg_zxmask": ("NOT-PROVEN", "ret-memory"),
 }
 
 # A6 rules a case must (True) or must not (False) report
