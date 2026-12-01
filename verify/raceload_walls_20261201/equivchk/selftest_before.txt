@@ -1,0 +1,6 @@
+HEAD chk_same FAIL NOT-PROVEN call-sequence
+HEAD neg_chk_size PASS NOT-PROVEN call-sequence
+HEAD partreg FAIL NOT-PROVEN ret-memory
+HEAD neg_partreg PASS NOT-PROVEN ret-memory
+HEAD zxmask FAIL NOT-PROVEN ret-memory
+HEAD neg_zxmask PASS NOT-PROVEN ret-memory

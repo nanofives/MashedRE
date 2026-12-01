@@ -1,0 +1,51 @@
+exe C:/Users/maria/Desktop/Proyectos/Mashed/.worktrees/T2-COURSE-STATE-OWNER/mashedmod/build/ddkobj/mashed_re_ddk.exe
+map mashedmod/build/ddkobj/mashed_re_ddk.map preferred base 0x00010000
+symbol ?Load@TrackRenderer@D3d9Render@mashed_re@@QAE_NPAUIDirect3DDevice9@@PBD1@Z va 0x000cc290
+symbol ?Ai_BridgeLoad@?A0xac63e7fa@D3d9Render@mashed_re@@YA_NHPBD@Z va 0x000c5300
+symbol ?CourseTableState_OnCourseLoad@Track@mashed_re@@YAXH@Z va 0x000b3b40
+symbol ?GameModeState_OnCourseLoad@Race@mashed_re@@YAXH@Z va 0x00101e80
+symbol ?RunLapData@?A0xefdf28d3@Race@mashed_re@@YAXPBDI@Z va 0x00200590
+symbol ?RunTrackPowerupsScript@Save@mashed_re@@YAHQAEPBDIPAH@Z va 0x001bab40
+symbol _PortTop_Bound_0047b9b0 va 0x0004c0e0
+symbol _PortTop_Bound_00426e10 va 0x0004b950
+symbol _TrackNodeRecordScan va 0x00011000
+symbol _PortTop_Bound_0047a020 va 0x0027fbf0
+symbol _PortTop_Bound_0047a0f0 va 0x0004c080
+symbol _PortTop_Bound_0047a130 va 0x0004f100
+symbol _PortTop_Bound_00478660 va 0x0027eba0
+symbol _Orig_0045bae0 va 0x00025190
+symbol _PortTop_Bound_004235b0 va 0x0004b6e0
+symbol _PortTop_Bound_00423630 va 0x0004b760
+symbol _PortTop_Bound_0047a180 va 0x00071150
+env MASHED_DETERMINISTIC=1
+env MASHED_DET_FRAMES=600
+env MASHED_ORIG_TOP=1
+env MASHED_OT_RACELOAD=1
+env MASHED_PORTSTATE_IMAGE=1
+env MASHED_REPLAY=C:\Users\maria\Desktop\Proyectos\Mashed\.worktrees\T2-COURSE-STATE-OWNER\verify\replayoracle_20261113\replay_trace.json
+env MASHED_REPLAY_TRACE=D:\MashedWT\T2-COURSE-STATE-OWNER_data\arms\RO_ROLOADRWC-c1
+env MASHED_REPLAY_TRACE_CKPT=1,150,299,301,450,600
+env MASHED_ROOT=D:/MashedWT/T2-COURSE-STATE-OWNER_root
+env MASHED_RWC_CORE=1
+env MASHED_RWC_FRAME=1
+env MASHED_RWC_FRAME_N=100000
+env MASHED_WIN_POS=primary-bl
+module mashed_re_ddk.exe base 0x10000
+ended after 6.0 s: detach reason process-terminated
+COUNT ?Load@TrackRenderer@D3d9Render@mashed_re@@QAE_NPAUIDirect3DDevice9@@PBD1@Z 0
+COUNT ?Ai_BridgeLoad@?A0xac63e7fa@D3d9Render@mashed_re@@YA_NHPBD@Z 0
+COUNT ?CourseTableState_OnCourseLoad@Track@mashed_re@@YAXH@Z 0
+COUNT ?GameModeState_OnCourseLoad@Race@mashed_re@@YAXH@Z 0
+COUNT ?RunLapData@?A0xefdf28d3@Race@mashed_re@@YAXPBDI@Z 0
+COUNT ?RunTrackPowerupsScript@Save@mashed_re@@YAHQAEPBDIPAH@Z 1
+COUNT _PortTop_Bound_0047b9b0 2
+COUNT _PortTop_Bound_00426e10 1
+COUNT _TrackNodeRecordScan 1
+COUNT _PortTop_Bound_0047a020 1
+COUNT _PortTop_Bound_0047a0f0 1
+COUNT _PortTop_Bound_0047a130 0
+COUNT _PortTop_Bound_00478660 1
+COUNT _Orig_0045bae0 1
+COUNT _PortTop_Bound_004235b0 0
+COUNT _PortTop_Bound_00423630 0
+COUNT _PortTop_Bound_0047a180 1

@@ -1,0 +1,127 @@
+exe C:/Users/maria/Desktop/Proyectos/Mashed/.worktrees/T2-COURSE-STATE-OWNER/mashedmod/build/ddkobj/mashed_re_ddk.exe
+map mashedmod/build/ddkobj/mashed_re_ddk.map preferred base 0x00010000, 44512 symbols
+watch 0x005f2770 (4 bytes, write)
+watch 0x005f2570 (4 bytes, write)
+watch 0x0066d6d8 (4 bytes, write)
+watch 0x0067f17c (4 bytes, write)
+env MASHED_DETERMINISTIC=1
+env MASHED_DET_FRAMES=600
+env MASHED_ORIG_TOP=1
+env MASHED_OT_RACELOAD=1
+env MASHED_PORTSTATE_IMAGE=1
+env MASHED_REPLAY=C:\Users\maria\Desktop\Proyectos\Mashed\.worktrees\T2-COURSE-STATE-OWNER\verify\replayoracle_20261113\replay_trace.json
+env MASHED_REPLAY_TRACE=D:\MashedWT\T2-COURSE-STATE-OWNER_data\arms\RO_ROLOADRWC-f2
+env MASHED_REPLAY_TRACE_CKPT=1,150,299,301,450,600
+env MASHED_ROOT=D:/MashedWT/T2-COURSE-STATE-OWNER_root
+env MASHED_RWC_CORE=1
+env MASHED_RWC_FRAME=1
+env MASHED_RWC_FRAME_N=100000
+env MASHED_WIN_POS=primary-bl
+detached after 6 s: process-terminated crash=None
+module mashed_re_ddk.exe base 0x10000 threads 4 main 13016 
+watches set: 4 [0, 0, 0, 0]
+hits 11
+pc 0x003134fe CopyUpLargeMov+0x9 vals 00000000 0000001e 00000000 00000000
+    bt 0x00000002 ?
+    bt 0x001deed0 ?PortStateImage_Apply@Compat@mashed_re@@YA_NXZ+0x3ef
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x77b03820 $R000000+0x769a179f
+    bt 0x77b02339 $R000000+0x769a02b8
+    bt 0x77aad1fa $R000000+0x7694b179
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+pc 0x003134fe CopyUpLargeMov+0x9 vals 00000000 0000001e 00000000 00000000
+    bt 0x00000002 ?
+    bt 0x001deed0 ?PortStateImage_Apply@Compat@mashed_re@@YA_NXZ+0x3ef
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x77b03820 $R000000+0x769a179f
+    bt 0x77b02339 $R000000+0x769a02b8
+    bt 0x77aad1fa $R000000+0x7694b179
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+pc 0x003134fe CopyUpLargeMov+0x9 vals 00000000 0000001e 00000000 00000000
+    bt 0x00000002 ?
+    bt 0x001deed0 ?PortStateImage_Apply@Compat@mashed_re@@YA_NXZ+0x3ef
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x77b03820 $R000000+0x769a179f
+    bt 0x77b02339 $R000000+0x769a02b8
+    bt 0x77aad1fa $R000000+0x7694b179
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+pc 0x003134fe CopyUpLargeMov+0x9 vals 00000000 0000001e 00000000 00000000
+    bt 0x00000002 ?
+    bt 0x001deed0 ?PortStateImage_Apply@Compat@mashed_re@@YA_NXZ+0x3ef
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x77b03820 $R000000+0x769a179f
+    bt 0x77b02339 $R000000+0x769a02b8
+    bt 0x77aad1fa $R000000+0x7694b179
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+pc 0x003134fe CopyUpLargeMov+0x9 vals 00000028 0000001e 00000000 00000000
+    bt 0x00000002 ?
+    bt 0x001deed0 ?PortStateImage_Apply@Compat@mashed_re@@YA_NXZ+0x3ef
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x77b03820 $R000000+0x769a179f
+    bt 0x77b02339 $R000000+0x769a02b8
+    bt 0x77aad1fa $R000000+0x7694b179
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+pc 0x003134fe CopyUpLargeMov+0x9 vals 00002728 0000001e 00000000 00000000
+    bt 0x00000002 ?
+    bt 0x001deed0 ?PortStateImage_Apply@Compat@mashed_re@@YA_NXZ+0x3ef
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x77b03820 $R000000+0x769a179f
+    bt 0x77b02339 $R000000+0x769a02b8
+    bt 0x77aad1fa $R000000+0x7694b179
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+pc 0x003134fe CopyUpLargeMov+0x9 vals 005f2728 0000001e 00000000 00000000
+    bt 0x00000002 ?
+    bt 0x001deed0 ?PortStateImage_Apply@Compat@mashed_re@@YA_NXZ+0x3ef
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x77b03820 $R000000+0x769a179f
+    bt 0x77b02339 $R000000+0x769a02b8
+    bt 0x77aad1fa $R000000+0x7694b179
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+pc 0x003134fe CopyUpLargeMov+0x9 vals 005f2728 0000001e 00000000 00000000
+    bt 0x00000002 ?
+    bt 0x001deed0 ?PortStateImage_Apply@Compat@mashed_re@@YA_NXZ+0x3ef
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+    bt 0x77b03820 $R000000+0x769a179f
+    bt 0x77b02339 $R000000+0x769a02b8
+    bt 0x77aad1fa $R000000+0x7694b179
+    bt 0x0006a0e0 _PortTop_Bound_004270f0+0x13f
+pc 0x001f58d5 ?Replay_QPC@?A0x39956982@@YGHPAT_LARGE_INTEGER@@@Z+0xe4 vals 005f2728 0000001e 00000000 00000000
+    bt 0x0000012c ___guard_flags+0x2b
+    bt 0x00018cce _RwCore_004950b0+0x1d
+    bt 0x00018ef7 _PortTop_Body_00493390+0x6
+    bt 0x001f31fb _PortTop_Bound_00493390+0xa
+    bt 0x001f6605 _PortTop_Replay_00493390+0x144
+    bt 0x00018e35 _FpsDiscretise+0x4
+    bt 0x001ede60 _PortTop_Timer_00493480+0x9f
+    bt 0x000138d7 _Orig_00492290+0x36
+pc 0x0021c412 _MemsetInline+0x41 vals 005f2728 0000001e 00000000 00000000
+    bt 0x01a0e80c $R000000+0x8ac78b
+    bt 0x00023321 _Orig_004b6520+0x10
+    bt 0x0004c0a0 _PortTop_Bound_0047a0f0+0x1f
+    bt 0x0004ba9f _PortTop_Bound_00426e10+0x14e
+    bt 0x001f2745 _PortTop_RL_00426e10+0x54
+    bt 0x00016863 _Orig_0040d020+0x12
+    bt 0x00016715 _Orig_0040d270+0x84
+    bt 0x001f2469 _PortTop_Bound_0040d270+0xa8
+pc 0x0027ebdc _PortTop_Bound_00478660+0x3b vals 005f2728 0000001e 0000001e 00000000
+    bt 0x003869a4 ??_C@_0BB@NOGKBIID@loading?5courseG?6@+0x13
+    bt 0x77b05c5e $R000000+0x769a3bdd
+    bt 0x77ab1dcf $R000000+0x7694fd4e
+    bt 0x77b05c5e $R000000+0x769a3bdd
+    bt 0x77ab1dcf $R000000+0x7694fd4e
+    bt 0x77ab29e6 $R000000+0x76950965
+    bt 0x77b03820 $R000000+0x769a179f
+    bt 0x77aad1fa $R000000+0x7694b179
+-- writers (function: trap count)
+writer ?Replay_QPC@?A0x39956982@@YGHPAT_LARGE_INTEGER@@@Z 1
+writer CopyUpLargeMov 8
+writer _MemsetInline 1
+writer _PortTop_Bound_00478660 1

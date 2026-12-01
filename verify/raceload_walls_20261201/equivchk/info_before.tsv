@@ -1,0 +1,2 @@
+0x005646c0	D:\MashedWT\EQUIV-CHKSTK-EVENT-EQ_data\005646c0.c	-	NOT-PROVEN	call-sequence	region ours +0x0 / orig 0x005646c0: ('chkstk', 0x2ad8) | ('chkstk', 0x2ad8)
+0x00565260	D:\MashedWT\EQUIV-CHKSTK-EVENT-EQ_data\00565260.c	-	NOT-PROVEN	branch-condition	region ours +0x50 / orig 0x00565384: P1('eq',ext16(arg32(8),0),ext16(and32(ins32(and32(ins32(and32(...,...),ld16(...,...),0),0x3ff),ld16(Mc0(call0(...,(ld32(M00(),(arg32(4)+0xc010)), and32(arg32(8),0x
