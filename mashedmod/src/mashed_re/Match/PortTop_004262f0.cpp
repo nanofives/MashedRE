@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_004262f0 PortTop_Bound_004262f0
 #define FUN_00425b70 SlotFieldSetter   // exe body (Match/MatchS05_00425b70.cpp)
-#define FUN_00425bf0 PortTop_RLStop_00425bf0   // named stop
+#define FUN_00425bf0 PortTop_Bound_00425bf0
 #define FUN_00425c00 PortTop_Bound_00425c00
 #define FUN_004952f0 PortTop_PizFs_Unmount_004952f0   // exe body (Match/PortTop_00402750_Pieces.cpp)
 extern "C" {
