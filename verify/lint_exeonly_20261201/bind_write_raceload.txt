@@ -1,0 +1,8 @@
+Counter({'bind': 354, 'reuse': 170, 'stop': 49}) Counter({'match': 323, 'provisional': 19, 'replay': 12})
+refs 135 bound bodies with no bound caller -> mashedmod/src/mashed_re/Match/PortTop_BulkRefs.cpp
+wrote 354 bind files + 49 stops; 5 files changed
+CHANGED mashedmod/src/mashed_re/Match/PortTop_0041a400.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_0047bc90.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_0047bcc0.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_RaceLoadStops.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_BulkRefs.cpp

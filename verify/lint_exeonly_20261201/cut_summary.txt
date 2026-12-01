@@ -1,0 +1,10 @@
+0x0047b8d0:enter {'seq': 0, 'n': 175, 'tick': 0, 'tid': 26020, 'err': None}
+0x00426e10:enter {'seq': 1, 'n': 3532, 'tick': 300, 'tid': 26020, 'err': None}
+0x0047a020:enter {'seq': 2, 'n': 3537, 'tick': 300, 'tid': 26020, 'err': None}
+instrumented 6445 race_load (anchor - warp > 0) 1179 cut (0 at 0x0047a020:enter , > 0 at anchor) 303
+bound	273	45450 B
+c4_unbound	13	3266 B
+source_not_c4	11	6730 B
+no_source	6	1726 B
+no_row	0	0 B
+CUT walls (not bound): 30 functions, 11722 B

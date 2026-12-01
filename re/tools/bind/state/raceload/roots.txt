@@ -257,3 +257,7 @@
 0055f800
 0055f520
 0055f670
+# LINT-EXEONLY-ASI-CLASS (run 58): the 3 walls RACE-LOAD-BIND-C4-WALLS rev 2 unbound for D4; rva-lint class ORIGTOP-HELD-ASI covers their dual copies
+0041a400
+0047bc90
+0047bcc0
