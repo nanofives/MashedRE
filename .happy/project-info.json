@@ -1,39 +1,29 @@
 {
   "title": "Mashed RE",
-  "updatedAt": "2026-12-01T11:00:00Z",
+  "updatedAt": "2026-12-01T19:55:00Z",
   "sections": [
     {
       "heading": "Roadmap loop",
       "fields": [
         {
           "label": "Last closed run",
-          "value": "Run 57 (2026-11-28): 10 rows merged, gates unchanged, head b93e68f23, LAN b93e68f23 (2026-12-01). G1 not met (stop 0x004E99B0 -> 0x0055F800, walls 108 -> 82), G2 met, G3 2 of 3 met, G4 met. Report log/orch/RUN57_REPORT.md",
+          "value": "Run 58 (2026-12-01): 21 rows merged in 9 drains, gates unchanged, head 3b5f3e347, LAN 20d1f9a18. G1 not met (stop 0x0055F800 -> 0x00574920, walls 82 -> 29, full stop map: 7 stops left), G2 met (audio closure no longer stops), G3 met, G4 2 of 3. Report log/orch/RUN58_REPORT.md",
           "kind": "text"
         },
         {
           "label": "Current",
-          "value": "No run live. Ready for run 58: log/orch/KICKOFF_run58.md (rewritten 2026-12-01). No open decision blocks it.",
+          "value": "No run live. Ready for run 59: log/orch/KICKOFF_run59.md. For Mariano: retention_apply (would delete 18.5 GB on D:).",
           "kind": "text"
         },
         {
-          "label": "Pre-run audit 2026-12-01",
+          "label": "Run 58 numbers",
           "value": [
-            "187 decisions re-checked: 4 wrong (P0-4, L-72, L-98, L-119, all already reversed) plus L-186, now superseded",
-            "L-187 answered (a): 0x0055F800 body released for the race load",
-            "L-188: a gate the race load reaches is released without a decision row (class P4); technical decisions are made by Claude and reported",
-            "New board (5800X, 48 GB, RTX 3070): default gates unchanged, G-CTRL 8284be46/67931834/31fe043e, B 1d5bf4f9 x3",
-            "Run 58 goal: race load length above 3 (ref1 108); walls on the cut 82 (50 only need binding)",
-            "Disk: C: 183 GB free, D: 591 GB free; D:\\MashedWT 216 GB, retention row HB-MASHEDWT-DATA-RETENTION"
-          ],
-          "kind": "list"
-        },
-        {
-          "label": "Before run 57",
-          "value": [
-            "Pre-run check 2026-11-27 15:40 local: nothing broken. Head c880ab12e, merge queue 0, C: 82 GB free, 8 of 8 test slots free",
-            "Goals: G1 race load past 0x004E99B0 (L-184), G2 audio record-0 compare (REACH-6), G3 binder (BULK-DRIFT first), G4 meta",
-            "Corrected: REACH-5 bounced on a duplicate PROVISIONAL.tsv key 0x004ccef0, not on disjoint rows",
-            "Next token-leak reboot warning expected near 2026-11-29 08:00"
+            "C4 4757 -> 4773 (match 3412, libid 1128, frida-replay 147)",
+            "Object build IDENTICAL 2521/2648, DIFFERENT 89",
+            "Race-load walls 29: 13 c4_unbound, 10 source_not_c4, 6 no_source",
+            "Console locked 08:29-11:53 held every boot; drain 1 INFRA",
+            "RULE 19: binder selftest with promotions applied",
+            "C: 157 GB free, D: 584 GB free"
           ],
           "kind": "list"
         },
