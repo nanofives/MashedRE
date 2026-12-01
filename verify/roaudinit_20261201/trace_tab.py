@@ -37,6 +37,11 @@ Object.keys(A).forEach(function (k) {
     }
   }});
 });
+// a named STOP / code-trap stop ends with ExitProcess(<rva>): report the counts there
+Interceptor.attach(Process.getModuleByName('kernel32.dll').getExportByName('ExitProcess'), { onEnter: function (args) {
+  send({type: 'exit', code: '0x' + (args[0].toUInt32() >>> 0).toString(16), cnt: cnt});
+  Thread.sleep(0.5);   // let the message reach the host before the process ends
+}});
 Process.setExceptionHandler(function (d) {
   if (d.type === 'system') return false;
   var c = d.context, st = [];
@@ -67,7 +72,14 @@ def main():
     sc.load()
     dev.resume(pid)
     t0 = time.time()
-    while time.time() - t0 < float(tmo) and not any(g.get('type') == 'access-violation' for g in got if isinstance(g, dict)):
+    # end on the ExitProcess message or when the process is gone: an armed code trap runs its own AV / breakpoint probes
+    # at boot (handled by its VEH), so an exception alone is not the end
+    while time.time() - t0 < float(tmo) and not any(g.get('type') == 'exit' for g in got if isinstance(g, dict)):
+        try:
+            if pid not in [p.pid for p in dev.enumerate_processes()]:
+                break
+        except Exception:
+            pass
         time.sleep(0.2)
     time.sleep(1.0)
     out = os.path.join(D, 'trace_%s.json' % label)

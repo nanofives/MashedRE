@@ -1,12 +1,10 @@
-# RESULT RO-AUDIOINIT-45D460-REACH-7 (run 58, G2): met on round 1, the knob-on audio-tick stop moved from 0x005C70D0 to 0x005C7700 (both builds); HANDOFF-pending-boot: rounds 2-4 (0x005c7700 + 3 carried code pointers bound by byte match, the code trap armed on the pad part of its range) are built and statically green, their boots did not run (console locked since 08:30, CreateDevice hr=0x8876086C)
+# RESULT RO-AUDIOINIT-45D460-REACH-7 (run 58, G2): met. The knob-on audio-tick stop moved from 0x005C70D0 to 0x005C7700 (round 1) and, on the committed tree 62f9875ae (round 4), from 0x005C7700 to the named stop 0x0045D7A0 (both builds); G2 holds (0x00604604 = 4 at record 0); the code trap arms and its self-test passes 6/6
 
-## Handoff (pending boot, lead's instruction 08:50)
+## Handoff resolved (round 4 measured)
 
-The lead (AUDIO-G3, run 58) asked for the static legs only and a HANDOFF report, and to re-run the boots only on its
-"console unlocked" message. Boots not run on the committed tree (rounds 2 to 4): the two knob-on boots and the RO arm.
-Re-run command and checks: section 7, first item. What to expect: with the code trap now armed (section 10), the knob-on
-boots should end in one `[code-trap] execute original 0x<va> slot 0x<slot> ...` line naming the next unbound target
-instead of a raw AV; 0x005c7700 and the 6 slots of section 3 / 11 are bound, so it is not 0x005c7700. Not measured.
+The console was locked from 08:30 (HANDOFF-pending-boot at 62f9875ae). On the lead's "console unlocked" (11:53) the knob-on
+boots, the RO arm, the `--watch-write` leg and the code-trap self-test ran on 62f9875ae's builds (round 4, `buildr7e_*`).
+Results: section 13. The new stop 0x0045D7A0 is left as an open row (not worked here, per the lead).
 
 Branch `orch/RO-AUDIOINIT-45D460-REACH-7` on orch/integration 9151b7651. Worktree `.worktrees/RO-AUDIOINIT-45D460-REACH-7`.
 Worker on claude3, Opus 5.5 high (moved from claude2 at pickup). Row kind: race-path / top-down (audio closure). It ran both
@@ -131,10 +129,11 @@ No G-CTRL, no B, no 12 captures.
 - The first NEW block 0x00898c00 at record 17: not this row's RVAs (frontend / HUD record table), not worked.
 - The 4 CRT internals under the reused malloc (0x004a4554, 0x004a45cf, 0x004a59bf, 0x004a5984): not bound, still not reached
   by a bound body (0x004a45fb is reused as `MashedCrt_malloc_004a45fb`).
-- REACH-5's `--watch-write` leg on +0xc: not run. It is a runtime leg (a boot under the watch harness), blocked by the
-  locked console like the arms.
-- The code trap: fixed statically (section 10), not run.
+- REACH-5's `--watch-write` leg on +0xc: run in round 4 (section 13); one [UNCERTAIN] left (read vs write, heap copy).
+- The code trap: fixed (section 10), armed and self-test PASS in round 4 (section 13).
 - 0x005c7330 and 0x005a9280: named stops, not bound.
+- The new stop 0x0045D7A0 (round 4): open row, not worked (section 13).
+- (The first item of this list, the round-2 boots, ran in round 4 on the committed tree: section 13.)
 - [UNCERTAIN] the P3 bodies 0x005c70d0 / 0x005c6b60 (reading, unknown ECX callers): one line in
   re/orchestrator/UNCERTAIN_REGISTER.md.
 
@@ -217,4 +216,59 @@ Raw (`D:/MashedWT/RO-AUDIOINIT-45D460-REACH-7_data/`, full sha256 in `sha256.txt
 | RULE 9 (sources included by TUs this branch changes) | **match 5** (0x005c7700, 0x005bb800, 0x005bb750, 0x005c8050 new; 0x005c6cc0 already C4), **replay-C4 0**, admitted 0, **provisional 2** (0x005c70d0, 0x005c6b60) |
 | c4_reclass.py batch --tsv (dry run) | 4 pass, 0 refused |
 | PROVISIONAL.tsv uniq -d | prints nothing |
-| knob-on boots, RO arm, watch-write leg, code-trap self-test | **not run** (console locked; lead: re-run only on "console unlocked") |
+| knob-on boots, RO arm, watch-write leg, code-trap self-test | run after the unlock: section 13 |
+
+## 13. Round 4 measured (62f9875ae, after the console unlock)
+
+All runs: test-slot outside, mashed_lock inside (it queued behind CRT-MATH-FINAL-FORM's hold once), root
+`D:/MashedWT/RO-AUDIOINIT-45D460-REACH-7_root`.
+
+**Knob-on boots** (`knob_a4_summary.txt`): vs_init_audio and ddk_init_audio both exit with code **0x0045D7A0** after 2.1 / 2.0 s
+on `[ORIG_TOP] [OT_TIMER] STOP: the matched 0x00000000 called original 0x0045D7A0 (DAT_006904e8 = 1, DAT_006904ec = 1); the exe
+has no body for it`. Return address `PortTop_Bound_00466b50+0x50` (VS2022 map). 0x0045d7a0 is a named stop of the audio
+profile (BINDINGS.tsv `missing PortTop_AStop_0045d7a0`, caller 0x00466b50), hooks.csv C2, source re/match/s10/0045d7a0.c
+52.6%. No run-58 task, UNCERTAIN_REGISTER line or VERDICTS table names it, and no ledger row has it. **Open row, not worked.**
+
+**Proof that the run passed 0x005c7700** (`trace_tab.py`, VS2022 exe, `trace_vs4.json`, counts at the STOP's ExitProcess):
+`PortTop_Bound_005c70d0` 28 calls, `PortTop_Bound_005a6d90` 1 call whose table entry (p2 = 1, heap table 0xa17ea74) now holds
+fn **0x286f30 = `PortTop_Bound_005c7700`** (was the original 0x005c7700 in round 1), `PortTop_Bound_005c7700` **1** call,
+`PortTop_Bound_00466b50` 1 call, then ExitProcess(0x45d7a0). `PortTop_Bound_005c78c0` 1 call. 0x005c6b60, 0x005bb800,
+0x005bb750 and 0x005c8050 ran 0 times in this boot.
+
+**Code trap** (both knob boots): `partial: 0x00401000..0x0041DFFF (29 pages) is exe image below the B17 pad 0x0041DDA0, not
+trapped`, `armed: 0x0041E000..0x005CBFFF (430 pages)`, **self-test PASS (0 of 6 checks failed)**: pages PAGE_NOACCESS
+430/430, read / write / execute (0x0041E000) / execute-null probes and the breakpoint probe all ok. No `[code-trap] execute`
+report in either boot: the stop was the named STOP, not a trapped call.
+
+**RO arm RO_ROAUDINIT-pr1, object build** (`ro_a4_selftests.txt`): exit 0, 600 ticks, 7 s. Self-tests: portstate-image PASS 0/8,
+OT_CODEPTR PASS **0/383** (6 more checks than round 1, the 6 new image slots), [REPLAY] init 66 checks 0 failed, OT_AUDIOINIT
+PASS 0/12, OT_TIMER PASS 0/5990, [TRACE] PASS 0/33294, [REPLAY] PASS 0/666.
+- G2: `[0x00604604]` at record 0 = 0x00000004 on ref1 and on the run (`dword_00604604_a4.txt`).
+- Block compare vs ref1 (`firstdiv_a4.md`, no `--exe-map`): first divergent record 0, 104 counted blocks (round 1: 103; the
+  6 new image slots hold exe addresses now), 78 raw words. NEW blocks **IDENTICAL-FOR-N 17 of 600, first 0x00898c00 at record
+  17**, unchanged (not this row's RVAs).
+
+**`--watch-write` leg** (REACH-5 [UNCERTAIN]: which slot of the record family feeds the 0x005a6d60 / 0x005a6d90 table).
+`watch_slot.py` / `watch_driver.py`: one boot per slot, one hardware watchpoint (read+write, 4 B) on every thread, hits counted
+per pc (the pc after the access), first hit of each pc with 4 return addresses; names from `map_sym.py` (`watch_syms.txt`,
+`watch_vs_<slot>.json`). Every boot ends in ExitProcess(0x45d7a0).
+
+| slot | boot-time accesses | runtime accesses |
+|---|---|---|
+| 0x006350cc | PortStateImage_Apply +0x384 / +0x4dc, CopyUpLargeMov, PortTopCodePtr_Apply (3) | `PortTop_Bound_005aa200`+0x98 (from `005b9ea0`), **`PortTop_Bound_005ad0b0`+0x132** (from `005a6b70`+0x81, from `005a71f0`) |
+| 0x00636024 | the same three | `PortTop_Bound_005aa200`+0x98 (from `005c7a00`) |
+| 0x006350fc | the same three | `PortTop_Bound_005aa200`+0xf4 (from `005b9ea0`), **`PortTop_Bound_005ad0b0`+0x1c6** (same chain) |
+| 0x00635eec | the same three | `PortTop_Bound_005aa200`+0xf4 (from `005c6c20`) |
+
+So in this boot only the 0x006350c0 / 0x006350f0 records are accessed by 0x005ad0b0, the path through 0x005a6b70 / 0x005a71f0
+that builds the heap object the table call reads. The 0x00636024 / 0x00635eec records are accessed only by 0x005aa200.
+[UNCERTAIN] read or write: the watch is read+write and a hit does not say which, and the values were not captured. That
+0x005ad0b0 copies the fn word into the heap table rests on reading the call chain, not on a write watch of the heap entry.
+Test: a read-only watch (`'r'`) on the two slots plus a write watch on the heap entry `tab + 8` in the same boot.
+
+**Frida:** frida-<hash> folders in %LOCALAPPDATA%\Temp: 0 before the first run of this round, 0 after the last, deleted 0.
+
+Raw, first 16 hex (full in `sha256.txt`): a4/arms_knob.out dc83e0be10055260, a4/roarm.out 961cf3f35c1ef0d5, a4/vs_init_audio.log
+42d58bbeea9fbb49, a4/ddk_init_audio.log ecd5e997a16e9f89, a4/ro/RO_ROAUDINIT-pr1.log 35880d494f3d9894, meta.json
+bce3a62bbc9d5cd3, ticks.bin 6074a95db5ae37c9, ckpt00.data.bin 5fcc6e96d955b0c8, a4/fd_ref1_pr1.json 878bb344e382b6ca,
+a4/legs2.out f9416dcaf2c8d1e9, a4/watch3.out f7e0746226fd97f5.
