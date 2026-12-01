@@ -1,4 +1,5 @@
 // FLAGS: /O2 /Ob1 /G5
+/* RACE-LOAD-WALLS-PHYS-CRT 2026-12-01: rewritten from the disassembly (0x0055b940..0x0055ba88). The raw body below passed &local_1c to FUN_0055bbf0, which writes 7 floats (inertia + axes quaternion), while the compiler laid the 7 scalars out freely: the replay CRASH in verify/provinsitu_ref1_20261121/VERDICTS.tsv (eip 0, no body address on the stack). Struct locals now. */
 /* MATCH-RWL05 0x0055b940: hand-matched (h3). 23.4% (nosize). float10 return, x87-heavy. Raw form with PTR_DAT_005ceabc retyped as float so it compiles. class (b), not worked. */
 /* ---- MATCH-S11 preamble (same text in every re/match/s11 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
@@ -22,77 +23,56 @@ typedef unsigned char bool;
 #endif
 #endif
 /* ---- end preamble ---- */
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef long double float10;
-MGLOBAL(float, DAT_005d757c, 0x005d757c);
-MGLOBAL(float, PTR_DAT_005ceabc, 0x005ceabc);
-MGLOBAL(undefined1, DAT_005ceac0, 0x005ceac0);
-float10 FUN_0055bbf0(float * p0, int p1, float * p2);
-MGLOBAL(int, _DAT_005ceac0, 0x005ceac0);
+typedef struct { float x, y, z; } V3;
+typedef struct { V3 imag; float real; } Quat;
+typedef struct { V3 inertia; Quat axes; } Principal;   /* filled by FUN_0055bbf0 through its second argument */
+typedef struct {
+  void *shape;          /* +0x00 passed to FUN_0055bbf0 */
+  V3 com;               /* +0x04 */
+  float mass;           /* +0x10 */
+  V3 inertia;           /* +0x14 */
+  Quat axes;            /* +0x20 */
+  float maxInertia;     /* +0x30 */
+  int pad[5];           /* +0x34 */
+  unsigned int flags;   /* +0x48 bit 1: full tensor */
+} MassBody;
+float FUN_0055bbf0(void *b, Principal *q, V3 *out);
 // MATCH: 0x0055b940 FUN_0055b940
-float10 FUN_0055b940(undefined4 *param_1,float param_2,int param_3)
-
+float FUN_0055b940(MassBody *p, float mass, int full)
 {
-  float puVar1;
-  uint uVar2;
-  float10 fVar3;
-  undefined4 local_28;
-  undefined4 local_24;
-  undefined4 local_20;
-  float local_1c;
-  float local_18;
-  float local_14;
-  undefined4 local_10;
-  undefined4 local_c;
-  undefined4 local_8;
-  undefined4 local_4;
-  
-  fVar3 = (float10)FUN_0055bbf0((float *)*param_1,(int)&local_1c,(float *)&local_28);
-  puVar1 = PTR_DAT_005ceabc;
-  if (param_2 < DAT_005d757c) {
-    param_2 = (float)-((float10)param_2 * fVar3);
+  V3 com;
+  Principal pr;
+  float vol;
+  float m;
+
+  vol = FUN_0055bbf0(p->shape, &pr, &com);                   /* 0x0055b955 */
+  if (mass < 0.0f) {                                         /* 0x0055b95e: 0.0f at 0x005d757c */
+    mass = -(mass * vol);
   }
-  param_1[4] = param_2;
-  param_1[1] = local_28;
-  param_1[2] = local_24;
-  param_1[3] = local_20;
-  if (param_3 == 0) {
-    if (param_2 <= puVar1) goto LAB_0055ba67;
-    if (local_18 <= local_1c) {
-      if (local_1c < local_14) goto LAB_0055ba4e;
+  p->mass = mass;
+  p->com = com;
+  if (full != 0) {
+    if (mass > 1.17549435e-38f) {                            /* 0x0055b986: FLT_MIN at 0x005ceabc */
+      pr.inertia.x *= mass;
+      pr.inertia.y *= mass;
+      pr.inertia.z *= mass;
     }
-    else {
-      local_1c = local_18;
-      if (local_18 <= local_14) {
-LAB_0055ba4e:
-        local_1c = local_14;
+    p->inertia = pr.inertia;
+    p->axes = pr.axes;
+    p->flags |= 2;
+  } else {
+    if (mass > 1.17549435e-38f) {
+      if (pr.inertia.x < pr.inertia.y) {
+        m = (pr.inertia.z < pr.inertia.y) ? pr.inertia.y : pr.inertia.z;
+      } else {
+        m = (pr.inertia.x < pr.inertia.z) ? pr.inertia.z : pr.inertia.x;
       }
+      p->maxInertia = m * mass;
+      p->flags &= ~2u;
     }
-    uVar2 = param_1[0x12] & 0xfffffffd;
-    param_1[0xc] = local_1c * param_2;
   }
-  else {
-    if (puVar1 < param_2) {
-      local_1c = local_1c * param_2;
-      local_18 = local_18 * param_2;
-      local_14 = local_14 * param_2;
-    }
-    param_1[5] = local_1c;
-    param_1[6] = local_18;
-    param_1[7] = local_14;
-    param_1[8] = local_10;
-    param_1[9] = local_c;
-    param_1[10] = local_8;
-    uVar2 = param_1[0x12] | 2;
-    param_1[0xb] = local_4;
+  if (vol < 1.17549435e-38f) {                               /* 0x0055ba67 */
+    return 3.402823466e+38f;                                 /* FLT_MAX at 0x005ceac0 */
   }
-  param_1[0x12] = uVar2;
-LAB_0055ba67:
-  if ((float10)PTR_DAT_005ceabc <= fVar3) {
-    return (float10)param_2 / fVar3;
-  }
-  return (float10)_DAT_005ceac0;
+  return mass / vol;
 }

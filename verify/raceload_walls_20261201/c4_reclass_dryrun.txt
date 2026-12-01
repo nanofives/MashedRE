@@ -1,0 +1,6 @@
+[1/2] 0x0055b940 match PASS byte-identical 329 B, relocheck OK (5/0)
+[2/2] 0x004bcfc0 match PASS byte-identical 31 B, relocheck OK (2/0)
+batch: 2 pass, 0 refused, 0 skipped (already C4), 2 rows  [by route: match=2]
+dry run: nothing written. CHANGELOG lines that --apply would prepend:
+  2026-12-01  0x0055b940  PhysicsBodySetMass  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl05/0055b940.c; evidence: <RESULT>
+  2026-12-01  0x004bcfc0  FUN_004bcfc0  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/walls58/004bcfc0.c; evidence: <RESULT>
