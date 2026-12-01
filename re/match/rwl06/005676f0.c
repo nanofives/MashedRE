@@ -1,3 +1,4 @@
+// TOOLCHAIN rw9044
 // FLAGS: /O2 /Ob1 /G5
 /* RACE-LOAD-SRC-005676F0 2026-12-01: rewritten from the raw g2s body (4.0%). Block sizes are aligned to 16
    (add 0xf / and ~0xf), the total is a sum of struct members (members keep the 32-term add chain unfolded,
@@ -41,8 +42,8 @@ void FUN_005676f0(Arena76f0 *arena, Set2_76f0 *s2, Set3_76f0 *s3, int *base, int
   int sz6x48 = ALIGN16_76F0(n6 * 48);
   int sz5x4 = ALIGN16_76F0(n5 * 4);
   int szq = ALIGN16_76F0((n5 / 4) * 16);
-  int sz7x4 = ALIGN16_76F0(n7 * 4);
   int sz8x4 = ALIGN16_76F0(n8 * 4);
+  int sz7x4 = ALIGN16_76F0(n7 * 4);
   int sz7x64 = ALIGN16_76F0(n7 * 64);
   int sz5x64 = ALIGN16_76F0(n5 * 64);
   int third = n5 / 3;
@@ -95,9 +96,9 @@ void FUN_005676f0(Arena76f0 *arena, Set2_76f0 *s2, Set3_76f0 *s3, int *base, int
   CARVE_76F0(s2->d[0].data, szq);
   CARVE_76F0(s2->d[7].data, sz8x4);
   CARVE_76F0(s2->d[8].data, sz8x4);
+  s2->d[3].n = ALIGN16_76F0(n5);
   s2->d[4].n = n6;
   s2->d[6].n = n7;
-  s2->d[3].n = ALIGN16_76F0(n5);
   s2->d[2].n = ALIGN16_76F0(n5);
   s2->d[1].n = ALIGN16_76F0(n5);
   s2->d[0].n = ALIGN16_76F0(n5);
