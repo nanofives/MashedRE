@@ -1,0 +1,4 @@
+"vswhere.exe" no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+005646c0.c
+== re/match/rwps/005646c0.c rc=0

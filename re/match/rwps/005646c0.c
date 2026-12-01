@@ -1,8 +1,12 @@
 // FLAGS: /O2 /Ob1 /G5
-/* RACE-LOAD-WALLS-PHYS-SRC-2 2026-12-01 0x005646c0: written from the disassembly and checked against it block by block;
-   NOT byte-identical (match.py 89.7%, ops 99.2%, 389/390 ins: the outer-loop counter sp is carried in EBP here and in EAX in
-   the original, 0x005646f5..0x005646ff, which also drops the original's `mov ebp, eax`; and `mov [esp+0x18], 0xff` is
-   scheduled one x87 instruction earlier than 0x00564898). Frame 0x2ad8 (__chkstk call 0x005646c5). Walks the grid at
+/* RACE-LOAD-WALLS-PHYS-SRC-2 2026-12-01 0x005646c0: written from the disassembly and checked against it block by block.
+   RACE-LOAD-WALLS-PHYS-SRC-3 2026-12-01: 89.7% -> 99.7% (390/390 ins, 16 differing bytes). Levers, each measured:
+   cur = boxes[sp] before cell = stk[sp] with cell an unsigned short (sp in EAX and the `mov ebp, eax` copy at 0x005646ff,
+   `mov ax` + `and eax, 0xffff` at 0x00564701..0x0056470a); j2 named before j (the dead initializer `j2 = -1`), so the
+   visit-exit reloads come in the original's order, `mov ecx, [esp+0x14]` before `mov edx, [esp+0x10]` (0x00564b2e).
+   NOT byte-identical: `mov [esp+0x18], 0xff` is scheduled after `fstp [esp+0x3c]` / `fld` / `fmul` in the original
+   (0x00564898) and before the fstp in this build; about 90 variants (source position, aliasing, types, scope,
+   constant forms, if-forms) leave it there. Frame 0x2ad8 (__chkstk call 0x005646c5). Walks the grid at
    param_1 from the root box param_1+0x7fe0 with an explicit stack (word stk[320] at esp+0x68, 8-float boxes[320] at
    esp+0x2e8; root pushed 0x005646d5..0x005646e9):
    - pop: cell = stk[sp] (0x00564701), node list head = low 10 bits of the word param_1+(cell*5+0x2607)*4 (0x0056471d),
@@ -77,13 +81,13 @@ void FUN_00563e70(int param_1,unsigned int param_2,unsigned int param_3);
 void FUN_005646c0(int p,B5641b0 *box,unsigned short id)
 {
   int sp;
-  unsigned int cell;
+  unsigned short cell;
   unsigned short node;
   unsigned short k;
   int t;
   int mask;
   int j;
-  int j2;
+  int j2 = -1;
   unsigned short w;
   float *fp;
   B5641b0 m;
@@ -96,9 +100,9 @@ void FUN_005646c0(int p,B5641b0 *box,unsigned short id)
   sp = 1;
   do {
     sp--;
+    cur = boxes[sp];
     cell = stk[sp];
     node = *(unsigned short *)(p + (cell * 5 + 0x2607) * 4) & 0x3ff;
-    cur = boxes[sp];
     VISIT_LIST();
     mask = 0xff;
     m.b.x = cur.b.x * 0.6f;

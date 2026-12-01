@@ -1,0 +1,16 @@
+## match.py --bytes re/match/rwps/005646c0.c
+0x005646c0 _FUN_005646c0: 99.7% (regs 99.7%, ops 99.7%)  390/390 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   ! mov dword ptr [esp + 0x18], 0xff             | 
+   !                                              | mov dword ptr [esp + 0x18], 0xff
+   bytes: 1465 B whole symbol, 16 differing unmasked bytes (first at +0x1ca)
+
+## match.py --bytes re/match/rwps/00565260.c (unchanged)
+0x00565260 _FUN_00565260: 29.5% (regs 54.2%, ops 71.1%)  185/190 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 703 B whole symbol, 618 differing unmasked bytes (first at +0x35)
+
+## relocheck.py re/match/rwps/005646c0.c
+0x005646c0	BAD	checked=22	unchecked=1	005646c0.c	+0x1dc const __real@3ecccccc: ours cccccc3e vs orig@0x000000ff   unchecked: __chkstk
+
+## relocheck.py re/match/rwps/00565260.c
+0x00565260	OK	checked=1	unchecked=0	00565260.c	
+
