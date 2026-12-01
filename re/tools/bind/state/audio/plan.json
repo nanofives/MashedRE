@@ -4482,11 +4482,9 @@
 "stop"
 ],
 "005bc750": [
-"bind",
-"re/match/s27/005bc750.c",
-"match",
-[],
-[]
+"reuse",
+"PortTop_BootPatch_005bc750",
+"Match/PortTop_BootPatchAudioCom.cpp"
 ],
 "005aeb90": [
 "bind",

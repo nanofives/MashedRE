@@ -88,3 +88,24 @@ allowlist + 0
 updated 0 added 0 (dry run)
 == refs raceload
 0 files changed
+== round 4 (alias 005bc750 -> PortTop_BootPatch_005bc750, skip_audio_com contract)
+Counter({'bind': 468, 'reuse': 92, 'stop': 70}) Counter({'match': 367, 'provisional': 61, 'admitted': 22, 'replay': 18})
+005bc750 reuse PortTop_BootPatch_005bc750 C4
+== write
+Counter({'bind': 468, 'reuse': 92, 'stop': 70}) Counter({'match': 367, 'provisional': 61, 'admitted': 22, 'replay': 18})
+wrote 468 bind files + 70 stops; 1 files changed
+CHANGED mashedmod/src/mashed_re/Match/PortTop_005ba7f0.cpp
+== samesrc
+total 4
+== externs
+sources with unguarded extern data: 0
+== sync
+rsp - 1
+allowlist - 0
+rsp + 0
+allowlist + 0
+== bindings
+updated 1 added 0 
+updated 0 added 0 (dry run)
+== refs
+0 files changed

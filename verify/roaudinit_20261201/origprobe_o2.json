@@ -1,0 +1,74 @@
+{
+ "label": "o2",
+ "exe": "D:/MashedWT/RO-AUDIOINIT-45D460-REACH-8_root\\original\\MASHED.exe",
+ "secs": 20.0,
+ "detached": [],
+ "rec": null,
+ "msgs": [
+  {
+   "type": "error",
+   "description": "Error: unable to intercept function at 005BC750; please file a bug",
+   "stack": "Error: unable to intercept function at 005BC750; please file a bug\n    at value (/frida/runtime/core.js:374)\n    at <eval> (/script1.js:17)",
+   "fileName": "/frida/runtime/core.js",
+   "lineNumber": 374,
+   "columnNumber": 1
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  },
+  {
+   "get-error": "unable to find method 'get'"
+  }
+ ]
+}

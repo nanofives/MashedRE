@@ -9,7 +9,7 @@
 #define FUN_005ba7f0 PortTop_Bound_005ba7f0
 #define FUN_005aab70 PortTop_Bound_005aab70
 #define FUN_005baa60 PortTop_AStop_005baa60   // named stop
-#define FUN_005bc750 PortTop_Bound_005bc750
+#define FUN_005bc750 PortTop_BootPatch_005bc750   // exe body (Match/PortTop_BootPatchAudioCom.cpp)
 extern "C" {
 #include "../../../../re/match/s27/005ba7f0.c"
 }

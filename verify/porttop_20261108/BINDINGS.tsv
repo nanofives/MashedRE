@@ -2229,7 +2229,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x005bb750	FUN_005bb750	matched	PortTop_Bound_005bb750	RO-AUDIOINIT-45D460-REACH-7: re/match/s27/005bb750.c (c4=match), Match/PortTop_005bb750.cpp	3	
 0x005bb800	FUN_005bb800	matched	PortTop_Bound_005bb800	RO-AUDIOINIT-45D460-REACH-7: re/match/s27/005bb800.c (c4=match), Match/PortTop_005bb800.cpp	3	
 0x005c8050	FUN_005c8050	matched	PortTop_Bound_005c8050	RO-AUDIOINIT-45D460-REACH-7: re/match/s28/005c8050.c (c4=match), Match/PortTop_005c8050.cpp	3	
-0x005bc750	FUN_005bc750	matched	PortTop_Bound_005bc750	RO-AUDIOINIT-45D460-REACH-8: re/match/s27/005bc750.c (c4=match), Match/PortTop_005bc750.cpp	3	
+0x005bc750	FUN_005bc750	matched	PortTop_BootPatch_005bc750	RO-AUDIOINIT-45D460-REACH-8: existing exe body Match/PortTop_BootPatchAudioCom.cpp	3	
 0x00404e00	FUN_00404e00	matched	IdxPtr404e00	RACE-LOAD-BIND-C4-WALLS: existing exe body Vehicle/CarMaterialTables.cpp	2	0x0040cea0
 0x00404e20	FUN_00404e20	matched	IdxPtr404e20	RACE-LOAD-BIND-C4-WALLS: existing exe body Vehicle/CarMaterialTables.cpp	2	0x0040cea0
 0x004053d0	FUN_004053d0	matched	Orig_004053d0	RACE-LOAD-BIND-C4-WALLS: existing exe body Match/PortTop_00405400.cpp	2	0x00426e10

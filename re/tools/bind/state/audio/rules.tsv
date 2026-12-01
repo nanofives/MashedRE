@@ -101,3 +101,5 @@ prov_bind	0045d7a0
 prov_bind	0045dd60
 # RO-AUDIOINIT-45D460-REACH-8: 0x005ba7f0, the +0x30 code pointer of 0x005b9f30 called by 0x005aab70 (next knob-on stop after 0x004a3907); source rewritten from the listing, equiv NOT-PROVEN, PROVISIONAL.tsv class P3
 prov_bind	005ba7f0
+# RO-AUDIOINIT-45D460-REACH-8: 0x005bc750 binds to the skip_audio_com boot-patch contract of the patched reference (XOR EAX,EAX; RET at entry, re/analysis/BOOT_PATCHES.md:14), not to its byte-matched body: the knob-on audio tick reaches it from 0x005ba7f0 with [p+0xa8] NULL, the fault the patch removes (verify/roaudinit_20261201/av_vs8c2.json)
+alias	005bc750	PortTop_BootPatch_005bc750	Match/PortTop_BootPatchAudioCom.cpp
