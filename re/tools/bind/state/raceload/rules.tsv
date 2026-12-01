@@ -299,6 +299,11 @@ extra_pre	0055f800	typedef unsigned short word; typedef unsigned int dword; type
 extra_pre	0055f800	#define MGLOBAL(T, n, a) enum { mglobal_##n }   // the name is a #define at its original address below
 extra_pre	0055f800	#define MGLOBALA(T, n, N, a) enum { mglobala_##n }
 extra_pre	0055f800	#define _DAT_005cc56c (*(float *)0x005cc56cu)   // MGLOBAL re/match/rwl05/0055f800.c:47
+# LINT-EXEONLY-ASI-CLASS (run 58): 0x0041a400 provisional (re/match/PROVISIONAL.tsv row 0x0041a400, 76.4% NOT-PROVEN call-args), replay IDENTICAL-FOR-600 (VERDICTS.tsv); knob path only
+prov_bind	0041a400
+# LINT-EXEONLY-ASI-CLASS: re/match/s13/0047bc90.c and 0047bcc0.c carry the same file as 0047bf70.c: 0x0047be80 is #ifndef MATCH_PORT there too
+not_local	0047bc90	0047be80
+not_local	0047bcc0	0047be80
 # RACE-LOAD-CRT-LIBID-BIND (run 58): the 9 CRT libid walls stay named stops, reason per rva
 stop_reason	004a5aaf	libcmt cvt.obj __shift (libid identical), file-static in cvt.obj (no external symbol); callers 0x004a5acc 0x004a5bee are CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)
 stop_reason	004a5bee	libcmt cvt.obj __cftof2 (libid identical), file-static in cvt.obj; callers 0x004a5c8a 0x004a5cf2 are cvt.obj __cftof / __cftog, which differ from libcmt at +0x5; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)

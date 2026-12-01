@@ -1,0 +1,203 @@
+0x0047bc90 _FUN_0047bc90: 100.0% (regs 100.0%, ops 100.0%)  15/15 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 36 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0047bcc0 _FUN_0047bcc0: 98.7% (regs 98.7%, ops 98.7%)  155/153 ins  flags=/O2 /GS /Ob1 tc=ddk
+   ! add esp, 0x10                                | 
+   ! ret                                          | 
+   bytes: 434 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0047bf70 _FUN_0047bf70: 100.0% (regs 100.0%, ops 100.0%)  102/102 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 309 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0041a4a0 _FUN_0041a4a0: 100.0% (regs 100.0%, ops 100.0%)  33/33 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 92 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0041a500 _FUN_0041a500: 100.0% (regs 100.0%, ops 100.0%)  18/18 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 71 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0041a550 _FUN_0041a550: 100.0% (regs 100.0%, ops 100.0%)  21/21 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 86 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0041a840 _FUN_0041a840: 100.0% (regs 100.0%, ops 100.0%)  42/42 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 102 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0041a400 _FUN_0041a400: 76.4% (regs 76.4%, ops 96.4%)  53/55 ins  flags=/O2 /GS /Ob1 tc=ddk
+   !                                              | push ecx
+   ! mov esi, dword ptr [esp + 0x10]              | mov esi, dword ptr [esp + 0x14]
+   ! mov byte ptr [esp + 0x1c], al                | mov byte ptr [esp + 0x18], al
+   ! mov byte ptr [esp + 0x1d], al                | mov byte ptr [esp + 0x19], al
+   ! mov byte ptr [esp + 0x1e], al                | mov byte ptr [esp + 0x1a], al
+   ! mov byte ptr [esp + 0x1f], 0x80              | mov byte ptr [esp + 0x1b], 0x80
+   ! mov eax, dword ptr [esp + 0x20]              | mov eax, dword ptr [esp + 0x24]
+   ! mov ebx, dword ptr [esp + 0x38]              | mov ebx, dword ptr [esp + 0x3c]
+   ! jne 0x6e                                     | jne 0x41a46f
+   ! lea ebx, [esp + 0x14]                        | lea ebx, [esp + 0x10]
+   ! je 0x8f                                      | je 0x41a490
+   ! jne 0x75                                     | jne 0x41a476
+   !                                              | pop ecx
+   bytes: 154 B whole symbol, 120 differing unmasked bytes (first at +0x0)
+0x0041a8d0 _FUN_0041a8d0: 100.0% (regs 100.0%, ops 100.0%)  51/51 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 135 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0041a9d0 _FUN_0041a9d0: 73.0% (regs 83.8%, ops 97.3%)  74/73 ins  flags=/O2 /GS /Ob1 tc=ddk
+   ! xor ebp, ebp                                 | xor ebx, ebx
+   ! mov ebx, dword ptr [eax + ebp*4]             | mov ebp, dword ptr [eax + ebx*4]
+   ! fld dword ptr [ebx + 0x30]                   | fld dword ptr [ebp + 0x30]
+   ! fstp dword ptr [esp + 0x14]                  | fst dword ptr [esp + 0x14]
+   ! fld dword ptr [ebx + 0x34]                   | fld dword ptr [ebp + 0x34]
+   ! fld dword ptr [ebx + 0x38]                   | fld dword ptr [ebp + 0x38]
+   ! fld dword ptr [esp + 0x14]                   | 
+   ! jp 0x7a                                      | jp 0x41aa46
+   ! jp 0x7a                                      | jp 0x41aa46
+   ! jp 0x7a                                      | jp 0x41aa46
+   ! jmp 0xa8                                     | jmp 0x41aa75
+   ! fld dword ptr [esp + 0x20]                   | fld dword ptr [ebp + 4]
+   ! fmul dword ptr [ebx + 4]                     | fmul dword ptr [esp + 0x20]
+   ! fmul dword ptr [ebx]                         | fmul dword ptr [ebp]
+   ! fld dword ptr [esp + 0x1c]                   | fld dword ptr [ebp + 8]
+   ! fmul dword ptr [ebx + 8]                     | fmul dword ptr [esp + 0x1c]
+   ! fld dword ptr [0]                            | fld dword ptr [esp + 0x10]
+   ! push ebp                                     | push ebx
+   ! fmul dword ptr [esp + 0x18]                  | fmul dword ptr [0x5cd188]
+   ! inc ebp                                      | inc ebx
+   bytes: 235 B whole symbol, 148 differing unmasked bytes (first at +0x8)
+0x0041aac0 _FUN_0041aac0: 29.2% (regs 32.5%, ops 77.5%)  113/120 ins  flags=/O2 /GS /Ob1 tc=ddk
+   ! sub esp, 0x10                                | sub esp, 0x18
+   !                                              | mov dword ptr [esp + 0x10], 0x63c7c0
+   ! mov eax, dword ptr [esp + 0x24]              | jmp 0x41aae0
+   !                                              | lea ecx, [ecx]
+   !                                              | mov eax, dword ptr [esp + 0x2c]
+   ! fsub dword ptr [esi - 4]                     | fsub dword ptr [ebx - 4]
+   ! fstp dword ptr [esp + 0x14]                  | fst dword ptr [esp + 0x1c]
+   ! fsub dword ptr [esi]                         | fsub dword ptr [ebx]
+   ! fstp dword ptr [esp + 0x18]                  | fstp dword ptr [esp + 0x20]
+   ! fsub dword ptr [esi + 4]                     | fsub dword ptr [ebx + 4]
+   ! fstp dword ptr [esp + 0x1c]                  | fstp dword ptr [esp + 0x24]
+   ! fld dword ptr [esp + 0x14]                   | 
+   ! jp 0x7a                                      | jp 0x41ab43
+   !                                              | fld dword ptr [esp + 0x20]
+   !                                              | fcomp dword ptr [0x5d757c]
+   !                                              | fnstsw ax
+   !                                              | test ah, 0x44
+   !                                              | jp 0x41ab43
+   !                                              | fld dword ptr [esp + 0x24]
+   !                                              | fcomp dword ptr [0x5d757c]
+   !                                              | fnstsw ax
+   !                                              | test ah, 0x44
+   !                                              | jp 0x41ab43
+   !                                              | fld dword ptr [0x5d757c]
+   !                                              | mov dword ptr [esp + 0x14], 0
+   !                                              | jmp 0x41ab72
+   !                                              | lea ecx, [esp + 0x1c]
+   !                                              | push ecx
+   !                                              | lea edx, [esp + 0x20]
+   !                                              | push edx
+   !                                              | call 0x4c39b0
+   !                                              | fld dword ptr [edi + 0x24]
+   !                                              | fmul dword ptr [esp + 0x28]
+   !                                              | add esp, 8
+   !                                              | fld dword ptr [edi + 0x20]
+   !                                              | fmul dword ptr [esp + 0x1c]
+   !                                              | faddp st(1)
+   !                                              | fld dword ptr [edi + 0x28]
+   !                                              | fmul dword ptr [esp + 0x24]
+   !                                              | faddp st(1)
+   !                                              | fstp dword ptr [esp + 0x14]
+   !                                              | fmul dword ptr [esp + 0x14]
+   !                                              | fmul dword ptr [0x5ccac4]
+   !                                              | fld st(0)
+   !                                              | fadd dword ptr [esi - 4]
+   !                                              | fst dword ptr [esp + 0x18]
+   !                                              | fstp dword ptr [esi - 4]
+   ! test ah, 0x44                                | test ah, 1
+   ! jp 0x7a                                      | jne 0x41aba6
+   ! fld dword ptr [esp + 0x1c]                   | fld dword ptr [esp + 0x18]
+   !                                              | fsub dword ptr [0x5ccac4]
+   !                                              | fstp dword ptr [esi - 4]
+   !                                              | fld st(0)
+   !                                              | fadd dword ptr [esi]
+   !                                              | fst dword ptr [esp + 0x18]
+   !                                              | fstp dword ptr [esi]
+   !                                              | fld dword ptr [esp + 0x18]
+   ! test ah, 0x44                                | test ah, 1
+   ! jp 0x7a                                      | jne 0x41abcd
+   ! fld dword ptr [0]                            | fld dword ptr [esp + 0x18]
+   ! mov dword ptr [esp + 0x10], 0                | fsub dword ptr [0x5ccac4]
+   ! jmp 0xa9                                     | fstp dword ptr [esi]
+   ! lea ecx, [esp + 0x14]                        | 
+   ! push ecx                                     | 
+   ! lea edx, [esp + 0x18]                        | 
+   ! push edx                                     | 
+   ! call 0x89                                    | 
+   ! fld dword ptr [esp + 0x20]                   | 
+   ! fmul dword ptr [edi + 0x24]                  | 
+   ! add esp, 8                                   | 
+   ! fld dword ptr [esp + 0x14]                   | 
+   ! fmul dword ptr [edi + 0x20]                  | 
+   ! faddp st(1)                                  | 
+   ! fld dword ptr [esp + 0x1c]                   | 
+   ! fmul dword ptr [edi + 0x28]                  | 
+   ! faddp st(1)                                  | 
+   ! fstp dword ptr [esp + 0x10]                  | 
+   ! fmul dword ptr [0]                           | 
+   ! lea ecx, [ebx - 8]                           | 
+   ! fmul dword ptr [esp + 0x10]                  | 
+   ! fadd dword ptr [ecx]                         | fadd dword ptr [esi + 4]
+   ! fcom dword ptr [0]                           | fst dword ptr [esp + 0x18]
+   ! fst dword ptr [ecx]                          | fstp dword ptr [esi + 4]
+   !                                              | fld dword ptr [esp + 0x18]
+   !                                              | fcomp dword ptr [0x5ccac4]
+   ! jne 0xd3                                     | jne 0x41abf7
+   !                                              | fld dword ptr [esp + 0x18]
+   ! fstp dword ptr [ecx]                         | fstp dword ptr [esi + 4]
+   ! jmp 0xd5                                     | fadd dword ptr [esi + 8]
+   ! fstp st(0)                                   | fst dword ptr [esp + 0x18]
+   ! fld st(0)                                    | fstp dword ptr [esi + 8]
+   ! fadd dword ptr [ebx - 4]                     | fld dword ptr [esp + 0x18]
+   ! fcom dword ptr [0]                           | fcomp dword ptr [0x5ccac4]
+   ! fst dword ptr [ebx - 4]                      | 
+   ! jne 0xf5                                     | jne 0x41ac1f
+   !                                              | fld dword ptr [esp + 0x18]
+   ! fstp dword ptr [ebx - 4]                     | fstp dword ptr [esi + 8]
+   ! jmp 0xf7                                     | mov eax, dword ptr [esp + 0x10]
+   ! fstp st(0)                                   | push eax
+   ! fld st(0)                                    | 
+   ! fadd dword ptr [ebx]                         | 
+   ! fcom dword ptr [0]                           | 
+   ! fst dword ptr [ebx]                          | 
+   ! fnstsw ax                                    | 
+   ! test ah, 1                                   | 
+   ! jne 0x114                                    | 
+   ! fsub dword ptr [0]                           | 
+   ! fstp dword ptr [ebx]                         | 
+   ! jmp 0x116                                    | 
+   ! fstp st(0)                                   | 
+   ! fadd dword ptr [ebx + 4]                     | 
+   ! fcom dword ptr [0]                           | 
+   ! fst dword ptr [ebx + 4]                      | 
+   ! fnstsw ax                                    | 
+   ! test ah, 1                                   | 
+   ! jne 0x134                                    | 
+   ! fsub dword ptr [0]                           | 
+   ! fstp dword ptr [ebx + 4]                     | 
+   ! jmp 0x136                                    | 
+   ! fstp st(0)                                   | 
+   ! push ecx                                     | 
+   !                                              | mov ecx, dword ptr [esp + 0x18]
+   ! add esi, 0x40                                | add esi, 0x10
+   !                                              | add ecx, 0x10
+   ! add ebx, 0x10                                | add ebx, 0x40
+   ! jl 0x13                                      | mov dword ptr [esp + 0x10], ecx
+   !                                              | jl 0x41aae0
+   ! add esp, 0x10                                | 
+   ! ret                                          | 
+   bytes: 347 B whole symbol, 254 differing unmasked bytes (first at +0x2)
+0x0041ac60 _FUN_0041ac60: 79.2% (regs 79.2%, ops 89.6%)  48/48 ins  flags=/O2 /GS /Ob1 tc=ddk
+   ! fld dword ptr [esp + 0x44]                   | fld dword ptr [eax + 0x30]
+   ! fsub dword ptr [eax + 0x30]                  | 
+   !                                              | fsubr dword ptr [esp + 0x44]
+   ! fld dword ptr [esp + 0x4c]                   | fld dword ptr [eax + 0x34]
+   ! fsub dword ptr [eax + 0x34]                  | fsubr dword ptr [esp + 0x4c]
+   ! fld dword ptr [esp + 0x50]                   | fld dword ptr [eax + 0x38]
+   ! fsub dword ptr [eax + 0x38]                  | fsubr dword ptr [esp + 0x50]
+   ! jnp 0x7c                                     | jnp 0x41acf3
+   ! je 0x84                                      | je 0x41acda
+   ! jmp 0x84                                     | 
+   ! mov dword ptr [esp + 4], 0x3f000000          | 
+   !                                              | mov dword ptr [esp + 4], 0x3f000000
+   !                                              | jmp 0x41acda
+   bytes: 161 B whole symbol, 56 differing unmasked bytes (first at +0x19)
+0x0041ad00 _FUN_0041ad00: 100.0% (regs 100.0%, ops 100.0%)  35/35 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 93 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
