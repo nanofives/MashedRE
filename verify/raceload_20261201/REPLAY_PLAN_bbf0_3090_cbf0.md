@@ -1,4 +1,4 @@
-# Replay plan: 0x0055bbf0, 0x00563090, 0x0055cbf0 (PROV-INSITU ref1 form), prep only (RULE 12)
+# Replay plan: 0x0055bbf0, 0x00563090, 0x0055cbf0, 0x00567350 (PROV-INSITU ref1 form), prep only (RULE 12)
 
 Scope added by L0 after the 2026-12-01 18:08 reboot. Bodies are those of orch/RACE-LOAD-STOP-0055BBF0 @ 845d447fe (queued
 for the drain). Their replays count only once that branch merges. Nothing below has run: L0 HOLD (RULE 23), the console is
@@ -15,7 +15,8 @@ re/tools/prov/provlink.py, and restored with `git checkout HEAD --` / removed (`
 | 0x0055bbf0 | re/match/rwl05/0055bbf0.c | OK | 384 B | w=0/0/4 | D:/MashedWT/RACE-LOAD-STOP-00574920_data/bodies_0055bbf0.json |
 | 0x00563090 | re/match/rwl06/00563090.c | OK | 176 B | w=0/0/2 | D:/MashedWT/RACE-LOAD-STOP-00574920_data/bodies_00563090.json |
 | 0x0055cbf0 | re/match/rwl05/0055cbf0.c | OK | 336 B | w=0/0/1 | D:/MashedWT/RACE-LOAD-STOP-00574920_data/bodies_0055cbf0.json |
-| all three | | OK x3 | | | D:/MashedWT/RACE-LOAD-STOP-00574920_data/bodies_bbf0_3090_cbf0.json |
+| 0x00567350 (added by L0, decided (Claude)) | re/match/rwl06/00567350.c @ orch/RACE-LOAD-SRC-00567350 73b308812 (match.py 83.2%, tc rw9044) | OK | 640 B | w=0/0/30 | D:/MashedWT/RACE-LOAD-STOP-00574920_data/bodies_00567350.json |
+| all three (bbf0/3090/cbf0) | | OK x3 | | | D:/MashedWT/RACE-LOAD-STOP-00574920_data/bodies_bbf0_3090_cbf0.json |
 
 (the % column provlink prints is its stale measure table, not the tip's match.py score)
 
@@ -26,7 +27,7 @@ FIX-0055F800-CRASH c0/c1). Lock status line is logged by run_arm.py before each 
 
 ```
 D=D:/MashedWT/RACE-LOAD-STOP-00574920_data
-test-slot bash -c "py -3.12 verify/raceload_20261201/run_arm.py b1 --prov $D/bodies_0055bbf0.json --prov-rvas 0x0055bbf0; py -3.12 verify/raceload_20261201/run_arm.py b2 --prov $D/bodies_0055bbf0.json --prov-rvas 0x0055bbf0; py -3.12 verify/raceload_20261201/run_arm.py s1 --prov $D/bodies_00563090.json --prov-rvas 0x00563090; py -3.12 verify/raceload_20261201/run_arm.py s2 --prov $D/bodies_00563090.json --prov-rvas 0x00563090; py -3.12 verify/raceload_20261201/run_arm.py k1 --prov $D/bodies_0055cbf0.json --prov-rvas 0x0055cbf0; py -3.12 verify/raceload_20261201/run_arm.py k2 --prov $D/bodies_0055cbf0.json --prov-rvas 0x0055cbf0"
+test-slot bash -c "py -3.12 verify/raceload_20261201/run_arm.py b1 --prov $D/bodies_0055bbf0.json --prov-rvas 0x0055bbf0; py -3.12 verify/raceload_20261201/run_arm.py b2 --prov $D/bodies_0055bbf0.json --prov-rvas 0x0055bbf0; py -3.12 verify/raceload_20261201/run_arm.py s1 --prov $D/bodies_00563090.json --prov-rvas 0x00563090; py -3.12 verify/raceload_20261201/run_arm.py s2 --prov $D/bodies_00563090.json --prov-rvas 0x00563090; py -3.12 verify/raceload_20261201/run_arm.py k1 --prov $D/bodies_0055cbf0.json --prov-rvas 0x0055cbf0; py -3.12 verify/raceload_20261201/run_arm.py k2 --prov $D/bodies_0055cbf0.json --prov-rvas 0x0055cbf0; py -3.12 verify/raceload_20261201/run_arm.py p1 --prov $D/bodies_00567350.json --prov-rvas 0x00567350; py -3.12 verify/raceload_20261201/run_arm.py p2 --prov $D/bodies_00567350.json --prov-rvas 0x00567350"
 ```
 (background, timeout 7200000; run_arm.py takes the game lock itself, test-slot outside)
 
