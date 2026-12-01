@@ -26,6 +26,8 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-01  0x0055cbf0  FUN_0055cbf0  (none)->C1  added (RACE-LOAD-X87-SLOTS): x87 table slot: DATA ref at 0x005e4ff0 (.rdata table 0x005e4fd8 +0x18); reached via call [edx+0x10] at 0x0055bdca in 0x0055bd80 on the race load (FIX-0055F800-CRASH-2 stop map item 6); no Ghidra function object (decomp_pc --create); extent 335 B to the ret at 0x0055cd3e; evidence: verify/race-load-x87-slots_20261201/RESULT_RACE-LOAD-X87-SLOTS.md
+2026-12-01  0x00563090  FUN_00563090  (none)->C1  added (RACE-LOAD-X87-SLOTS): x87 table slot: DATA ref at 0x005e5348 (.rdata table 0x005e5330 +0x18); reached via call [edx+0x10] at 0x0055bdca in 0x0055bd80 on the race load (FIX-0055F800-CRASH-2 stop map item 5); no Ghidra function object (decomp_pc --create); extent 169 B to the ret at 0x00563138; evidence: verify/race-load-x87-slots_20261201/RESULT_RACE-LOAD-X87-SLOTS.md
 2026-12-01  0x0053e6d0  FUN_0053e6d0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl03/0053e6d0.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-RW.md
 2026-12-01  0x0053e430  FUN_0053e430  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl03/0053e430.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-RW.md
 2026-12-01  0x004222f0  FUN_004222f0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s05/004222f0.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-RW.md

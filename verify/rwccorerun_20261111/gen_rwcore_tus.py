@@ -194,6 +194,10 @@ EXE_BODY = {
     # RACE-LOAD-004E99B0 (run 57, L-184): the race load reaches 0x005518f0 from RwCore_005515a0 after Lake.dff; its C4 match body is
     # the raceload C unit (re/match/rwtb/005518f0.c, BIND-CUNCLEAN-AS-C), so the core callers bind to it instead of a missing stop
     '005518f0': ('PortTop_Bound_005518f0', 'Match/PortTop_005518f0.c'),
+    # RACE-LOAD-X87-SLOTS (run 59): 0x0057c590 is the 5-byte thunk e9 8b fe ff ff = jmp 0x0057c420 (same stack, so the
+    # same signature); the .data slot 0x00624054 holds it. Alias to 0x0057c420's exe body (re/match/rwl06/0057c420.c,
+    # C4 c4=match, Match/PortTop_0057c420.cpp) instead of the RwCoreMissing_0057c590 stop the race load reached
+    '0057c590': ('PortTop_Bound_0057c420', 'Match/PortTop_0057c420.cpp'),
 }
 # RWC-BIND-4C5890 (L-129 b): RW-band RVAs whose callers in other TUs bind to an exe binding entry instead of the body.
 # The body is still generated as RwCore_<rva> from its source; every top-down caller (RW core and game) reaches the

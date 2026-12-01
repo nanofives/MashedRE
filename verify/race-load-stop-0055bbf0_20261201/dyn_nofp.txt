@@ -1,0 +1,6 @@
+[1/1] 0x0055cbf0 DIFFERS same=0 inc=0 diff=32 differs: eax 0x503f6a68 | 0x501adfcc
+fp slot index (as FPREGS order) -> runs differing: {5: 31, 6: 23} FPREGS: [82, 83, 84, 85, 86, 87, 88, 89]
+[1/1] 0x0055bbf0 SAME same=32 inc=0 diff=0 
+fp slot index (as FPREGS order) -> runs differing: {6: 15, 7: 15} FPREGS: [82, 83, 84, 85, 86, 87, 88, 89]
+[1/1] 0x00563090 DIFFERS same=0 inc=0 diff=32 differs: eax 0x503f6a68 | 0x501adfcc
+fp slot index (as FPREGS order) -> runs differing: {} FPREGS: [82, 83, 84, 85, 86, 87, 88, 89]
