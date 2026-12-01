@@ -2312,6 +2312,13 @@
 "0047bf70"
 ]
 ],
+"00574920": [
+"bind",
+"re/match/rwl06/00574920.c",
+"provisional",
+[],
+[]
+],
 "004053d0": [
 "reuse",
 "Orig_004053d0",
@@ -3386,10 +3393,9 @@
 "stop"
 ],
 "004a3a90": [
-"stop"
-],
-"00574920": [
-"stop"
+"reuse",
+"MashedCrt_strncmp_004a3a90",
+"Match/PortTop_CrtString.cpp"
 ],
 "0047be80": [
 "stop"

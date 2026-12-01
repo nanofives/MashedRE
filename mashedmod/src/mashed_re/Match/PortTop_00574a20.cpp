@@ -6,8 +6,8 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_00574a20 PortTop_Bound_00574a20
-#define FUN_004a3a90 PortTop_RLStop_004a3a90   // named stop
-#define FUN_00574920 PortTop_RLStop_00574920   // named stop
+#define FUN_004a3a90 MashedCrt_strncmp_004a3a90   // exe body (Match/PortTop_CrtString.cpp)
+#define FUN_00574920 PortTop_Bound_00574920
 #define FUN_005749b0 PortTop_Bound_005749b0
 extern "C" {
 #include "../../../../re/match/rwl06/00574a20.c"
