@@ -1,0 +1,6 @@
+retention DRY RUN (nothing deleted)
+  merged_data_bmp: 13689 files, 11.74 GB
+  mtrain_pass_raw: 9652 files, 6.77 GB
+  total: 18.51 GB
+  protected names skipped (14): PROV-INSITU-REF1-WS2_data, PROV-INSITU-REF1_data, PROV-INSITU-REF1_root, REPLAY-ORACLE-DESIGN_data, REPLAY-ORACLE-DESIGN_root, RO-REF-CONTROL-NOISE_data, RO-REF-CONTROL-NOISE_root, RO-REF-FIXED-LOAD_data, RO-REF-FIXED-LOAD_root, RO-REF-NAME_data, d2ref_data, d2ref_root, d2ref_root13, d2ref_root2
+  skipped: 110 _data dirs of unmerged/unknown rows, 36 younger than 7 d, 0 linked dirs
