@@ -28,12 +28,11 @@ typedef unsigned int undefined4;
 typedef unsigned int uint;
 typedef unsigned char byte;
 typedef int code();
-MGLOBAL(undefined1, FUN_005697f0, 0x005697f0);
-MGLOBAL(undefined1, DAT_005cc56c, 0x005cc56c);
-MGLOBAL(undefined1, FUN_0056b310, 0x0056b310);
-MGLOBAL(undefined1, FUN_0056a450, 0x0056a450);
-MGLOBAL(undefined1, FUN_0056adb0, 0x0056adb0);
-MGLOBAL(undefined1, FUN_00569140, 0x00569140);
+int FUN_005697f0(void);
+int FUN_0056b310(void);
+int FUN_0056a450(void);
+int FUN_0056adb0(void);
+int FUN_00569140(void);
 void FUN_0055f480(int p0, int p1, int p2);
 uint FUN_0055f520(uint * p0);
 int FUN_0055f670(uint * p0);
@@ -41,11 +40,11 @@ void FUN_00564100(undefined4 * p0, undefined1 p1, uint p2);
 undefined4 FUN_00564130(int p0, uint p1, uint p2);
 void FUN_00567350(uint p0, int * p1, uint * p2, uint * p3, int p4, int p5, int p6);
 void FUN_005676f0(int p0, int * p1, int * p2, uint * p3, int p4, int p5, int p6, int p7);
-char FUN_00567c40(void);
+undefined4 FUN_00567c40(void);
 void FUN_00568860(int p0, uint * p1, undefined4 p2, int p3);
 void FUN_00568c80(int p0, uint * p1, int p2, int p3, int p4);
 uint * FUN_00568d20(int p0, uint p1);
-MGLOBAL(int, _DAT_005cc56c, 0x005cc56c);
+MGLOBAL(float, _DAT_005cc56c, 0x005cc56c);
 // MATCH: 0x0055f800 FUN_0055f800
 /* [C1 2026-05-19] **Top-level solver-context initializer.** Sets up a 0x424-byte (1060-byte)
    physics-solver context for a body-system
@@ -231,13 +230,13 @@ int FUN_0055f800(int param_1,undefined4 param_2,uint *param_3,float param_4)
   *(uint *)(param_1 + 0x44) = param_3[0xb];
   *(uint *)(param_1 + 0x48) = param_3[10];
   *(undefined4 *)(param_1 + 100) = 0;
-  *(code **)(param_1 + 0x404) = FUN_0056b310;
+  *(code **)(param_1 + 0x404) = (code *)FUN_0056b310;
   if (*(int *)(param_1 + 0x58) != 2) {
-    *(code **)(param_1 + 0xf4) = FUN_00569140;
-    *(code **)(param_1 + 0xf8) = FUN_005697f0;
+    *(code **)(param_1 + 0xf4) = (code *)FUN_00569140;
+    *(code **)(param_1 + 0xf8) = (code *)FUN_005697f0;
     return param_1;
   }
-  *(code **)(param_1 + 0xf4) = FUN_0056a450;
-  *(code **)(param_1 + 0xf8) = FUN_0056adb0;
+  *(code **)(param_1 + 0xf4) = (code *)FUN_0056a450;
+  *(code **)(param_1 + 0xf8) = (code *)FUN_0056adb0;
   return param_1;
 }
