@@ -26,6 +26,8 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-01  0x0055b940  PhysicsBodySetMass  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl05/0055b940.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-PHYS-CRT.md
+2026-12-01  0x004bcfc0  FUN_004bcfc0  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/walls58/004bcfc0.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-PHYS-CRT.md
 2026-12-01  0x0055ded0  FUN_0055ded0  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl05/0055ded0.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-PHYS-CRT-2.md
 2026-12-01  0x004bb7a0  FUN_004bb7a0  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/walls58/004bb7a0.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-PHYS-CRT-2.md
 2026-12-01  0x00559c40  PhysicsSceneBodyRegister  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl05/00559c40.c; evidence: verify/raceload_walls_20261201/RESULT_RACE-LOAD-WALLS-PHYS-CRT-2.md
