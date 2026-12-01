@@ -1,0 +1,2 @@
+[1/1] 0x0045d7a0 DIFFERS same=0 inc=0 diff=32 differs: ecx 0x00000034 | 0x00000000
+[1/1] 0x0045d7a0 DIFFERS same=0 inc=0 diff=32 differs: ecx 0x00000034 | 0x00000000

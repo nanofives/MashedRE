@@ -566,11 +566,11 @@ rva	name	kind	exe_symbol	note	level	caller
 0x00432290	FUN_00432290	matched	PortTop_Bound_00432290	PORT-TOP-AUDIOTICK-STOPS: re/match/s08/00432290.c (c4=match), Match/PortTop_00432290.cpp	3	0x00466b50
 0x0045c480	FUN_0045c480	matched	PortTop_Bound_0045c480	PORT-TOP-AUDIOTICK-STOPS: re/match/s10/0045c480.c (L-126 admitted, re/match/ADMITTED.tsv), Match/PortTop_0045c480.cpp	3	0x00466b50
 0x0045d3a0	FUN_0045d3a0	matched	PortTop_Bound_0045d3a0	PORT-TOP-AUDIOTICK-STOPS: re/match/s10/0045d3a0.c (c4=match), Match/PortTop_0045d3a0.cpp	3	0x00466b50
-0x0045d7a0	FUN_0045d7a0	missing	PortTop_AStop_0045d7a0	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	0x00466b50
+0x0045d7a0	FUN_0045d7a0	near-match	PortTop_Bound_0045d7a0	RO-AUDIOINIT-45D460-REACH-8: re/match/s10/0045d7a0.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_0045d7a0.cpp	3	0x00466b50
 0x0045db50	FUN_0045db50	matched	FloatSliderStep	PORT-TOP-AUDIOTICK-STOPS: existing exe body Match/MatchS10_0045db50.cpp	3	0x00466b50
 0x0045dbe0	FUN_0045dbe0	matched	PortTop_Bound_0045dbe0	PORT-TOP-AUDIOTICK-STOPS: re/match/s10/0045dbe0.c (c4=match), Match/PortTop_0045dbe0.cpp	3	0x00466b50
 0x0045dc80	FUN_0045dc80	matched	PortTop_Bound_0045dc80	PORT-TOP-AUDIOTICK-STOPS: re/match/s10/0045dc80.c (c4=match), Match/PortTop_0045dc80.cpp	3	0x00466b50
-0x0045dd60	FUN_0045dd60	missing	PortTop_AStop_0045dd60	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	0x00466b50
+0x0045dd60	FUN_0045dd60	near-match	PortTop_Bound_0045dd60	RO-AUDIOINIT-45D460-REACH-8: re/match/s10/0045dd60.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_0045dd60.cpp	3	0x00466b50
 0x0045df70	FUN_0045df70	matched	PortTop_Bound_0045df70	PORT-TOP-AUDIOTICK-STOPS: re/match/s10/0045df70.c (c4=match), Match/PortTop_0045df70.cpp	3	0x00466b50
 0x0045dfc0	FUN_0045dfc0	matched	PortTop_Bound_0045dfc0	PORT-TOP-AUDIOTICK-STOPS: re/match/s10/0045dfc0.c (c4=match), Match/PortTop_0045dfc0.cpp	3	0x00466b50
 0x0045e460	FUN_0045e460	matched	PortTop_Bound_0045e460	PORT-TOP-AUDIOTICK-STOPS: re/match/s10/0045e460.c (c4=match), Match/PortTop_0045e460.cpp	3	0x00466b50

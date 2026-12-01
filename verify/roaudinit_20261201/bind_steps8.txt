@@ -1,0 +1,27 @@
+== write
+Counter({'bind': 467, 'reuse': 91, 'stop': 71}) Counter({'match': 367, 'provisional': 60, 'admitted': 22, 'replay': 18})
+wrote 467 bind files + 71 stops; 4 files changed
+CHANGED mashedmod/src/mashed_re/Match/PortTop_0045d7a0.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_0045dd60.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_00466b50.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_AudioStops.cpp
+== samesrc
+00407600 re/match/s01/00407600.c Match/MatchS01.cpp PlayerPositionPtr
+00411350 re/match/s02/00411350.c Match/MatchS02_00411350.cpp ReplayTimeFormat
+0044b000 re/match/s08/0044b000.c Match/MatchS08_0044b000.cpp SlotRecordPositionPtr
+0047d150 re/match/s13/0047d150.c Match/MatchS13_0047d150.cpp SlotObjectField8
+total 4
+== externs
+sources with unguarded extern data: 0
+== sync
+rsp - 0
+allowlist - 0
+rsp + 2
+allowlist + 0
+== bindings
+updated 2 added 0 
+updated 0 added 0 (dry run)
+== refs
+refs 122 bound bodies with no bound caller: 0x004074a0 0x0040cea0 0x00411750 0x00411d90 0x0041a8d0 0x0041f120 0x00420230 0x00420420 0x004218b0 0x004218d0 0x00421a90 0x00421ba0 0x004220d0 0x004223b0 0x004224d0 0x0045bfd0 0x00472330 0x00487e20 0x00489ce0 0x00489da0 0x00495fe0 0x00496100 0x00496530 0x0
+CHANGED mashedmod/src/mashed_re/Match/PortTop_BulkRefs.cpp
+1 files changed
