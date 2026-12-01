@@ -21,7 +21,7 @@
 #define FUN_004c0ed0 RwCore_004c0ed0   // exe body (RwCore/RwCore_004c0ed0.cpp)
 #define FUN_004c1b40 PortTop_Bound_004c1b40
 #define FUN_004e6100 RwCore_004e6100   // exe body (RwCore/RwCore_004e6100.cpp)
-#define FUN_0057c210 PortTop_RFStop_0057c210   // named stop
+#define FUN_0057c210 PortTop_Bound_0057c210   // exe body (Match/PortTop_0057c210.cpp)
 extern "C" {
 #include "../../../../re/match/s13/00481a30.c"
 }

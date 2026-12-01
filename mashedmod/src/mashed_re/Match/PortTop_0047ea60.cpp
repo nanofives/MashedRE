@@ -9,9 +9,9 @@
 #define FUN_004c0e50 RwCore_004c0e50   // exe body (RwCore/RwCore_004c0e50.cpp)
 #define FUN_004c3df0 RwV3dTransformPoints   // exe body (Match/MatchS19_004c3df0.cpp)
 #define FUN_004c51a0 RwCore_004c51a0   // exe body (RwCore/RwCore_004c51a0.cpp)
-#define FUN_0055ac00 PortTop_RFStop_0055ac00   // named stop
-#define FUN_0055dff0 PortTop_RFStop_0055dff0   // named stop
-#define FUN_0057c210 PortTop_RFStop_0057c210   // named stop
+#define FUN_0055ac00 PortTop_Bound_0055ac00   // exe body (Match/PortTop_0055ac00.cpp)
+#define FUN_0055dff0 PortTop_Bound_0055dff0   // exe body (Match/PortTop_0055dff0.cpp)
+#define FUN_0057c210 PortTop_Bound_0057c210   // exe body (Match/PortTop_0057c210.cpp)
 extern "C" {
 #include "../../../../re/match/s13/0047ea60.c"
 }

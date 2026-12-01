@@ -11,7 +11,7 @@
 #define FUN_0047d080 PortTop_Bound_0047d080   // exe body (Match/PortTop_0047d080.cpp)
 #define FUN_0047d100 PortTop_Bound_0047d100   // exe body (Match/PortTop_0047d100.cpp)
 #define FUN_0048a4e0 PortTop_Bound_0048a4e0
-#define FUN_0057c210 PortTop_RFStop_0057c210   // named stop
+#define FUN_0057c210 PortTop_Bound_0057c210   // exe body (Match/PortTop_0057c210.cpp)
 extern "C" {
 #include "../../../../re/match/s13/004818d0.c"
 }

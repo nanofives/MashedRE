@@ -1,0 +1,13 @@
+00423480 re/match/s05/00423480.c Match/MatchS05_00423480.cpp AiFilenameBuild
+00425c00 re/match/s05/00425c00.c Match/MatchS05_00425c00.cpp CopterClumpRegister
+004262f0 re/match/s06/004262f0.c Match/MatchS06_004262f0.cpp FUN_004262f0
+0042a470 re/match/s06/0042a470.c Match/MatchS06_0042a470.cpp FUN_0042a470
+0042a530 re/match/s06/0042a530.c Match/MatchS06_0042a530.cpp FUN_0042a530
+0042a5d0 re/match/s06/0042a5d0.c Match/MatchS06_0042a5d0.cpp FUN_0042a5d0
+0042a640 re/match/s06/0042a640.c Match/MatchS06_0042a640.cpp PathBuilderLoad
+0042a6b0 re/match/s06/0042a6b0.c Match/MatchS06_0042a6b0.cpp FUN_0042a6b0
+0042a740 re/match/s06/0042a740.c Match/MatchS06_0042a740.cpp FUN_0042a740
+0042a7f0 re/match/s06/0042a7f0.c Match/MatchS06_0042a7f0.cpp FUN_0042a7f0
+0042a860 re/match/s06/0042a860.c Match/MatchS06_0042a860.cpp FUN_0042a860
+0042a8d0 re/match/s06/0042a8d0.c Match/MatchS06_0042a8d0.cpp FUN_0042a8d0
+total 12

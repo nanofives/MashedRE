@@ -240,3 +240,16 @@
 00574ac0
 0057c210
 005c229b
+# RACE-LOAD-WALLS-REBIND (run 58): walls given a byte-identical source by RACE-LOAD-WALLS-RW/-RW-2/-RW-3, -PHYS-CRT, -PHYS-CRT-2 (branch promotion TSVs, route match), plus 0x0045de80 (c4=frida-replay, RACE-LOAD-WALLS-RW-3, prov_bind)
+004222f0
+00535700
+0053d460
+0053e430
+0053e6d0
+004bb7a0
+004bcfc0
+00559c40
+0055b940
+0055ded0
+00568d20
+0045de80

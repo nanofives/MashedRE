@@ -275,3 +275,5 @@ alias	0053d820	RwCore_0053d820	RwCore/RwCore_0053d820.cpp
 extra_def	00564310	#define _rand PortTop_RLStop_005c229b   // the libcmt rand 0x005c229b: named stop (C4 libid, no exe body); source calls it as _rand
 # RACE-LOAD-BIND-C4-WALLS: libid C4 (verify/c4rlibid_20261107/lua.tsv: identical lcode.obj _luaK_kstr), Lua 4.0 symbol with one non-static definition
 lib	004bf0f0	lua-4.0	luaK_kstr
+# RACE-LOAD-WALLS-REBIND (run 58): 0x0045de80 c4=frida-replay in re/promotions/RACE-LOAD-WALLS-RW-3.tsv (not yet in hooks.csv), binds from its PROVISIONAL.tsv source re/match/s10/0045de80.c, identical to the replay-verified 13f42d38e:re/match/s10/0045de80.c (RULE 13)
+prov_bind	0045de80

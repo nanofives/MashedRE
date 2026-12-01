@@ -298,7 +298,9 @@
 "Match/PortTop_00533840.c"
 ],
 "00563e70": [
-"stop"
+"reuse",
+"PortTop_Bound_00563e70",
+"Match/PortTop_00563e70.cpp"
 ],
 "005444a0": [
 "reuse",
@@ -604,7 +606,9 @@
 []
 ],
 "005641b0": [
-"stop"
+"reuse",
+"PortTop_Bound_005641b0",
+"Match/PortTop_005641b0.cpp"
 ],
 "004bccc0": [
 "stop"
@@ -810,10 +814,14 @@
 []
 ],
 "00565120": [
-"stop"
+"reuse",
+"PortTop_Bound_00565120",
+"Match/PortTop_00565120.cpp"
 ],
 "005651b0": [
-"stop"
+"reuse",
+"PortTop_Bound_005651b0",
+"Match/PortTop_005651b0.cpp"
 ],
 "005401d0": [
 "bind",
@@ -1084,7 +1092,9 @@
 []
 ],
 "00563f60": [
-"stop"
+"reuse",
+"PortTop_Bound_00563f60",
+"Match/PortTop_00563f60.cpp"
 ],
 "004a5aaf": [
 "stop"
@@ -2343,7 +2353,9 @@
 "outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s17/004a7800.c"
 ],
 "0055b940": [
-"stop"
+"reuse",
+"PortTop_Bound_0055b940",
+"Match/PortTop_0055b940.cpp"
 ],
 "0055c4a0": [
 "reuse",
@@ -2381,7 +2393,9 @@
 "Match/PortTop_0057c550.cpp"
 ],
 "0057c210": [
-"stop"
+"reuse",
+"PortTop_Bound_0057c210",
+"Match/PortTop_0057c210.cpp"
 ],
 "004522d0": [
 "reuse",
@@ -2389,7 +2403,9 @@
 "RwCore/RwCore_004522d0.cpp"
 ],
 "0053d460": [
-"stop"
+"reuse",
+"PortTop_Bound_0053d460",
+"Match/PortTop_0053d460.cpp"
 ],
 "004aac76": [
 "stop"
@@ -2436,7 +2452,9 @@
 "RwCore/RwCore_004e5fc0.cpp"
 ],
 "0055dff0": [
-"stop"
+"reuse",
+"PortTop_Bound_0055dff0",
+"Match/PortTop_0055dff0.cpp"
 ],
 "004b67a0": [
 "reuse",
@@ -2454,7 +2472,9 @@
 "RwCore/RwCore_004c3ac0.cpp"
 ],
 "004222f0": [
-"stop"
+"reuse",
+"PortTop_Bound_004222f0",
+"Match/PortTop_004222f0.cpp"
 ],
 "004e66d0": [
 "reuse",
@@ -2612,7 +2632,9 @@
 "Match/PortTop_0047a130.cpp"
 ],
 "00535700": [
-"stop"
+"reuse",
+"PortTop_Bound_00535700",
+"Match/PortTop_00535700.cpp"
 ],
 "005ab040": [
 "reuse",

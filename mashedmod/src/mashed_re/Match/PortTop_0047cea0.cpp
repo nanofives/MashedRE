@@ -6,11 +6,11 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_0047cea0 PortTop_Bound_0047cea0
-#define FUN_0055ac00 PortTop_RFStop_0055ac00   // named stop
+#define FUN_0055ac00 PortTop_Bound_0055ac00   // exe body (Match/PortTop_0055ac00.cpp)
 #define FUN_0055ac50 PortTop_Bound_0055ac50
 #define FUN_0055ad30 PortTop_Bound_0055ad30
 #define FUN_0055b650 PortTop_Bound_0055b650
-#define FUN_0057c210 PortTop_RFStop_0057c210   // named stop
+#define FUN_0057c210 PortTop_Bound_0057c210   // exe body (Match/PortTop_0057c210.cpp)
 extern "C" {
 #include "../../../../re/match/s13/0047cea0.c"
 }

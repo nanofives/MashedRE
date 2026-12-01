@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_00462950 PortTop_Bound_00462950
 #define FUN_0041e980 PortTop_Bound_0041e980
-#define FUN_0045de80 PortTop_RLStop_0045de80   // named stop
+#define FUN_0045de80 PortTop_Bound_0045de80
 #define FUN_0045e160 PortTop_Bound_0045e160
 #define FUN_0045e2a0 PortTop_Bound_0045e2a0
 #define FUN_004a2b60 MashedCrt_sprintf_004a2b60   // exe body (Match/PortTop_CrtStdio.cpp)

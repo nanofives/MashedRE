@@ -11,12 +11,12 @@
 #define FUN_00487280 PortTop_RLStop_00487280   // named stop
 #define FUN_004c0e50 RwCore_004c0e50   // exe body (RwCore/RwCore_004c0e50.cpp)
 #define FUN_004c45f0 RwCore_004c45f0   // exe body (RwCore/RwCore_004c45f0.cpp)
-#define FUN_0055ab30 PortTop_RLStop_0055ab30   // named stop
-#define FUN_0055ac00 PortTop_RLStop_0055ac00   // named stop
+#define FUN_0055ab30 PortTop_Bound_0055ab30
+#define FUN_0055ac00 PortTop_Bound_0055ac00
 #define FUN_0055ade0 PortTop_Bound_0055ade0
 #define FUN_0055bd80 PortTop_Bound_0055bd80
-#define FUN_0055dff0 PortTop_RLStop_0055dff0   // named stop
-#define FUN_0057c210 PortTop_RLStop_0057c210   // named stop
+#define FUN_0055dff0 PortTop_Bound_0055dff0
+#define FUN_0057c210 PortTop_Bound_0057c210
 #define FUN_0057c420 PortTop_Bound_0057c420
 extern "C" {
 #include "../../../../re/match/s13/00480100.c"

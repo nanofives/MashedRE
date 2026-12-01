@@ -38,10 +38,6 @@ int PortTop_BulkStop_0041a8d0(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
 int PortTop_BulkStop_00420290(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00420290u, "0x00420420", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00420290u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004222f0: declared int by 0x004223b0; no matched or admitted source
-int PortTop_BulkStop_004222f0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x004222f0u, "0x004223b0", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x004222f0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 004299d0: declared void by 0x00411d90; outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s06/004299d0.c
 int PortTop_BulkStop_004299d0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x004299d0u, "0x00411d90", n, _ReturnAddress(), ex);
@@ -714,14 +710,6 @@ int PortTop_BulkStop_0052bf20(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
 int PortTop_BulkStop_0052c660(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x0052c660u, "0x0052b820", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x0052c660u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00535700: declared int / return by 0x00487e20; no matched or admitted source
-int PortTop_BulkStop_00535700(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00535700u, "0x00487e20", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00535700u, 0u, _ReturnAddress()); return 0; }
-// stop rva 0053d460: declared int by 0x0053d400; no matched or admitted source
-int PortTop_BulkStop_0053d460(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x0053d460u, "0x0053d400", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x0053d460u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00544a70: declared void by 0x00420420; no matched or admitted source
 int PortTop_BulkStop_00544a70(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00544a70u, "0x00420420", n, _ReturnAddress(), ex);
@@ -730,40 +718,10 @@ int PortTop_BulkStop_00544a70(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
 int PortTop_BulkStop_00544ad0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00544ad0u, "0x00420420", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00544ad0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 0055b940: declared float by 0x004218b0; no matched or admitted source
-int PortTop_BulkStop_0055b940(void) { BulkStopLog(0x0055b940u, "0x004218b0", 1u, _ReturnAddress(), 1); PortTop_AudioCalleeStop(0x0055b940u, 0u, _ReturnAddress()); return 0; }
-// stop rva 0055dff0: declared void by 0x00421a90; no matched or admitted source
-int PortTop_BulkStop_0055dff0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x0055dff0u, "0x00421a90", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x0055dff0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00563e70: declared (none found) by ; no matched or admitted source
-int PortTop_BulkStop_00563e70(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00563e70u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00563e70u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00563f60: declared (none found) by ; no matched or admitted source
-int PortTop_BulkStop_00563f60(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00563f60u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00563f60u, 0u, _ReturnAddress()); return 0; }
-// stop rva 005641b0: declared (none found) by ; no matched or admitted source
-int PortTop_BulkStop_005641b0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x005641b0u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x005641b0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 005646c0: declared (none found) by ; no matched or admitted source
 int PortTop_BulkStop_005646c0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x005646c0u, "", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x005646c0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00565120: declared (none found) by ; no matched or admitted source
-int PortTop_BulkStop_00565120(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00565120u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00565120u, 0u, _ReturnAddress()); return 0; }
-// stop rva 005651b0: declared (none found) by ; no matched or admitted source
-int PortTop_BulkStop_005651b0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x005651b0u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x005651b0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 0057c210: declared (none found) by ; no matched or admitted source
-int PortTop_BulkStop_0057c210(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x0057c210u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x0057c210u, 0u, _ReturnAddress()); return 0; }
 // stop rva 005c1f1c: declared (none found) by ; no matched or admitted source
 int PortTop_BulkStop_005c1f1c(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x005c1f1cu, "", n, _ReturnAddress(), ex);
