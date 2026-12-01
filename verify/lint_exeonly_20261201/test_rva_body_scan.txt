@@ -1,0 +1,16 @@
+rva_body_scan anchoring self-test
+  PASS  the MISSED shape is anchored (header comment far above the definition)
+  PASS  an unresolved re/match/ or .inc include is recorded, not skipped
+  PASS  the classic shape still anchors
+  PASS  BOTH bodies are seen, so the duplicate is detectable
+  PASS  NEG 1: an RVA in call prose anchors nothing
+  PASS  NEG 2: one name, two RVAs -> refuse
+  PASS  NEG 3: a data-range RVA stays excluded
+  PASS  NEG 4: a declaration is not a body
+  PASS  a one-line body ending in `);` still anchors
+  PASS  HAND-LIFT lines anchor at their own line (rva, symbol, line)
+  PASS  a HAND line anchors at its own line (rva, symbol, line)
+  PASS  NEG 5: HANDLE / data-range rva / marker after code anchor nothing
+  PASS  a HAND line does not replace a first-pass body of the same rva
+
+OK -- 13/13

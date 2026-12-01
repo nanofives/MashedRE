@@ -121,3 +121,22 @@ the RW core / render-frame owners, outside the race load.
 `RAW_SHA256_crash2.txt` (D:/MashedWT/FIX-0055F800-CRASH_data: PROV arms, builds, kb2, every arm log, the four kept mapping
 exes and the map of exe 5). Committed here: this RESULT, mapping_patch.py, callscan.py, disasm_at.py, fsize.py, mapsym.py,
 plan_listing_2.txt, binder_selftest_2.txt, frida_before3.txt, verify/savelink_20261023/stacks/ROLOADRWCCA.txt.
+
+## 6. Merge of orch/integration cef3acd91 (LINT-EXEONLY-ASI-CLASS and RACE-LOAD-CRT-LIBID-BIND merged, drain 8)
+
+ into orch/FIX-0055F800-CRASH-2. Conflicts only in generated files
+(re/tools/bind/state/raceload/plan.json, Match/PortTop_RaceLoadStops.cpp); per-RVA state (rules.tsv, roots.txt,
+PROVISIONAL.tsv) merged cleanly. Regenerated with the tool (RULE 3):  (bind 355 reuse 170 stop 50),  (0),
+ (rsp +0, allowlist +0),  (134 caller-less, 0 files changed),  (dry: - 0).  not run (RULE 14):
+BINDINGS.tsv equals cef3acd91. Against this branch before the merge the regenerated stop file differs in comments only (the
+head's libid / caller text); against cef3acd91 it differs by this row's bind of 0x00574a20 (stop 0x00574a20 -> stops
+0x00574920 and 0x004a3a90). The stop map (section 2) is unchanged.
+
+| check | result |
+|---|---|
+| binder selftest, every profile | **PASS** (raceload roots 231: bind 355 reuse 170 stop 50) (); no promotion TSV pending on the head or the branch |
+| rva-lint | 707 findings, allowlisted 707, **NEW 0**, D4 burn-down **2** () |
+| rebuild | yes: code moved beyond comments (the merge brings LINT's three exe-only wrappers 0x0041a400 / 0x0047bc90 / 0x0047bcc0 and CRT-LIBID's bindings, which no build had combined with this row's 0x00574a20 bind) |
+| VS2022 build | Build OK (build3_vs.log) |
+| object build + ddkobj | Build OK: IDENTICAL 2521/2648, DIFFERENT 89; head cef3acd91 (train D:\MashedWT\mtrain_data61201_155257) IDENTICAL 2521/2648, DIFFERENT 89, **lists identical**; units linked 2511/2810 -> 2511/2811, provisional kept VS2022 282 -> 283 units: the new unit is 0x00574a20 (provisional) |
+| PROVISIONAL.tsv one row per RVA |  prints nothing |

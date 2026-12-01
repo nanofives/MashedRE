@@ -2570,3 +2570,6 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0055bbf0	FUN_0055bbf0	missing	PortTop_RLStop_0055bbf0	RACE-LOAD-WALLS-REBIND: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	5	0x0055b940
 0x00565160	FUN_00565160	missing	PortTop_RLStop_00565160	RACE-LOAD-WALLS-REBIND: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	6	0x00564c80
 0x00568d20	FUN_00568d20	matched	PortTop_Bound_00568d20	RACE-LOAD-WALLS-REBIND: re/match/rwl06/00568d20.c (c4=match), Match/PortTop_00568d20.cpp	9	0x0055f800
+0x0041a400	FUN_0041a400	near-match	PortTop_Bound_0041a400	LINT-EXEONLY-ASI-CLASS: re/match/s03/h1_0041a4a0.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_0041a400.cpp	3	
+0x0047bc90	FUN_0047bc90	matched	PortTop_Bound_0047bc90	LINT-EXEONLY-ASI-CLASS: re/match/s13/0047bf70.c (c4=match), Match/PortTop_0047bc90.cpp	3	
+0x0047bcc0	FUN_0047bcc0	matched	PortTop_Bound_0047bcc0	LINT-EXEONLY-ASI-CLASS: re/match/s13/0047bf70.c (c4=match), Match/PortTop_0047bcc0.cpp	3	

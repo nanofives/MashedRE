@@ -1,0 +1,13 @@
+0x0047bc90	OK	checked=0	unchecked=0	0047bf70.c	
+0x0047bcc0	OK	checked=4	unchecked=0	0047bf70.c	
+0x0047bf70	OK	checked=8	unchecked=0	0047bf70.c	
+0x0041a4a0	OK	checked=1	unchecked=0	h1_0041a4a0.c	
+0x0041a500	OK	checked=1	unchecked=0	h1_0041a4a0.c	
+0x0041a550	OK	checked=1	unchecked=0	h1_0041a4a0.c	
+0x0041a840	OK	checked=1	unchecked=0	h1_0041a4a0.c	
+0x0041a400	BAD	checked=5	unchecked=0	h1_0041a4a0.c	+0x12 _DAT_0063c630: ours 0x0063c630 vs orig 0x63c630c6; +0x2e _FUN_004b6520: ours 0x004b6520 vs orig 0x0a02921a; +0x5b _FUN_004b51d0: ours 0x004b51d0 vs orig 0x09ef1547; +0x81 _FUN_004b52f0: ours 0x004b52f0 vs orig 0x09f00f6d; +0x88 _FUN_004b5260: ours 0x004b5260 vs orig 0x09ef7874
+0x0041a8d0	OK	checked=6	unchecked=0	h1_0041a4a0.c	
+0x0041a9d0	BAD	checked=10	unchecked=0	h1_0041a4a0.c	+0x3d _DAT_005d757c: ours 0x005d757c vs orig 0xc4f6e0df; +0x4e _DAT_005d757c: ours 0x005d757c vs orig 0xc4f6e0df; +0x5f _DAT_005d757c: ours 0x005d757c vs orig 0xc4f6e0df; +0x6c _DAT_005d757c: ours 0x005d757c vs orig 0x102444c7; +0x85 _FUN_004c39b0: ours 0x004c39b0 vs orig 0xd845f032; +0xaa _DAT_005cd188: ours 0x005cd188 vs orig 0xc753c9d8; +0xc9 _FUN_0041a500: ours 0x0041a500 vs orig 0x09062e9c; +0xd9 _DAT_0063c7f8: ours 0x0063c8ac vs orig 0x338c0f00
+0x0041aac0	BAD	checked=18	unchecked=0	h1_0041a4a0.c	+0xa _DAT_0063c7c0: ours 0x0063c7c8 vs orig 0xc0102444; +0xf _DAT_0063c7f8: ours 0x0063c82c vs orig 0x2cbb0063; +0x3d _DAT_005d757c: ours 0x005d757c vs orig 0xd90463d8; +0x4e _DAT_005d757c: ours 0x005d757c vs orig 0xd9327a44; +0x5f _DAT_005d757c: ours 0x005d757c vs orig 0xd9217a44; +0x6c _DAT_005d757c: ours 0x005d757c vs orig 0xc4f6e0df; +0x85 _FUN_004c39b0: ours 0x004c39b0 vs orig 0x8d92c76d; +0xab _DAT_005ccac4: ours 0x005ccac4 vs orig 0xd9c1de24; +0xbc _DAT_005ccac4: ours 0x005ccac4 vs orig 0x46d8c0d9; +0xcb _DAT_005ccac4: ours 0x005ccac4 vs orig 0xc41dd818; +0xdc _DAT_005ccac4: ours 0x005ccac4 vs orig 0xc425d818; +0xec _DAT_005ccac4: ours 0x005ccac4 vs orig 0x1ed91824; +0xfd _DAT_005ccac4: ours 0x005ccac4 vs orig 0x0c7501c4; +0x10c _DAT_005ccac4: ours 0x005ccac4 vs orig 0xd8c0d91e; +0x11b _DAT_005ccac4: ours 0x005ccac4 vs orig 0x1dd81824; +0x12b _DAT_005ccac4: ours 0x005ccac4 vs orig 0xd8182444; +0x139 _FUN_0041a550: ours 0x0041a550 vs orig 0x24968505; +0x149 _DAT_0063c7f8: ours 0x0063c8ac vs orig 0xe0df005c
+0x0041ac60	BAD	checked=6	unchecked=0	h1_0041a4a0.c	+0x8b _FUN_0041a5b0: ours 0x0041a5b0 vs orig 0x5ec928f1
+0x0041ad00	OK	checked=7	unchecked=0	h1_0041a4a0.c	

@@ -1826,28 +1826,36 @@
 []
 ],
 "004a5aaf": [
-"stop"
+"stop",
+"libcmt cvt.obj __shift (libid identical), file-static in cvt.obj (no external symbol); callers 0x004a5acc 0x004a5bee are CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)"
 ],
 "004a5bee": [
-"stop"
+"stop",
+"libcmt cvt.obj __cftof2 (libid identical), file-static in cvt.obj; callers 0x004a5c8a 0x004a5cf2 are cvt.obj __cftof / __cftog, which differ from libcmt at +0x5; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)"
 ],
 "004a5d92": [
-"stop"
+"stop",
+"libcmt cvt.obj __cfltcvt (libid identical); only reference is the _cfltcvt_tab store at 0x004a2bf8 (0x004a2bf7), read by the original printf, which the port runs as MashedCrt_sprintf_004a2b60 (VS2022); no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)"
 ],
 "004a842d": [
-"stop"
+"stop",
+"libcmt fpexcept.obj __set_errno (libid identical); the object build already links it as _ddkcrt__set_errno inside the CRT-MATH-FINAL-FORM closure; callers 0x004a8482 0x004a85d2 0x004a8690 0x004ae17b are CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)"
 ],
 "004ac953": [
-"stop"
+"stop",
+"libcmt intrncvt.obj __ZeroTail (libid identical); caller 0x004ac9d2 is CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)"
 ],
 "004ac985": [
-"stop"
+"stop",
+"libcmt intrncvt.obj __IncMan (libid identical); caller 0x004ac9d2 is CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)"
 ],
 "004ad0b4": [
-"stop"
+"stop",
+"libcmt cfout.obj ___dtold (libid identical); caller 0x004ad16e is CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)"
 ],
 "004b04f8": [
-"stop"
+"stop",
+"libcmt mantold.obj ___shr_12 (libid identical); callers 0x004b0a43 0x004b2bdd are CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)"
 ],
 "004bf0f0": [
 "reuse",
@@ -2069,7 +2077,8 @@
 []
 ],
 "005c229b": [
-"stop"
+"stop",
+"libcmt rand.obj _rand (libid identical); rand.obj needs __getptd (libcmt per-thread data, not in the VS2022 CRT); callers 0x00564310 and 0x004c03b4 (no pc_funcs / hooks.csv row); no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member (verify/raceload_crtlibid_20261201)"
 ],
 "004222f0": [
 "bind",
@@ -2242,6 +2251,66 @@
 "005749b0"
 ],
 []
+],
+"0041a400": [
+"bind",
+"re/match/s03/h1_0041a4a0.c",
+"provisional",
+[
+"0041a5b0",
+"0041a5d0",
+"0041f260",
+"0042a5d0",
+"004b51d0",
+"004b5260",
+"004b52f0",
+"004b6520",
+"004c39b0",
+"004c3ac0"
+],
+[
+"0041a4a0",
+"0041a500",
+"0041a550",
+"0041a840",
+"0041a8d0",
+"0041a9d0",
+"0041aac0",
+"0041ac60",
+"0041ad00"
+]
+],
+"0047bc90": [
+"bind",
+"re/match/s13/0047bf70.c",
+"match",
+[
+"0047be80",
+"004b53b0",
+"004c0ed0",
+"004c39b0",
+"004c3d90"
+],
+[
+"0047bcc0",
+"0047bf70"
+]
+],
+"0047bcc0": [
+"bind",
+"re/match/s13/0047bf70.c",
+"match",
+[
+"0047be80",
+"004b53b0",
+"004c0ed0",
+"004c39b0",
+"004c3d90"
+],
+[
+"0047bc90",
+"0047bf70"
+]
 ],
 "004053d0": [
 "reuse",
@@ -3322,6 +3391,9 @@
 "00574920": [
 "stop"
 ],
+"0047be80": [
+"stop"
+],
 "0047cdc0": [
 "bind",
 "re/match/s13/0047cdc0.c",
@@ -4259,9 +4331,6 @@
 "004b7480"
 ],
 []
-],
-"0047be80": [
-"stop"
 ],
 "0047f4c0": [
 "bind",

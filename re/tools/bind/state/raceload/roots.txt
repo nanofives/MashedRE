@@ -259,3 +259,7 @@
 0055f670
 # FIX-0055F800-CRASH-2 (run 58): stop 0x00574a20 (caller 0x00567c40, provisional)
 00574a20
+# LINT-EXEONLY-ASI-CLASS (run 58): the 3 walls RACE-LOAD-BIND-C4-WALLS rev 2 unbound for D4; rva-lint class ORIGTOP-HELD-ASI covers their dual copies
+0041a400
+0047bc90
+0047bcc0

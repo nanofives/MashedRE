@@ -1,4 +1,4 @@
-Counter({'bind': 352, 'reuse': 170, 'stop': 50}) Counter({'match': 321, 'provisional': 19, 'replay': 12})
+Counter({'bind': 355, 'reuse': 170, 'stop': 50}) Counter({'match': 323, 'provisional': 20, 'replay': 12})
 00404e00 reuse IdxPtr404e00 C4 IdxPtr404e00
 00404e20 reuse IdxPtr404e20 C4 IdxPtr404e20
 004053d0 reuse Orig_004053d0 C4 TrackDataSlotSet
@@ -11,6 +11,7 @@ Counter({'bind': 352, 'reuse': 170, 'stop': 50}) Counter({'match': 321, 'provisi
 00409710 reuse PortTop_Bound_00409710 C4 FUN_00409710
 0040cea0 bind re/match/s02/0040cea0.c C4 FUN_0040cea0
 00412050 bind re/match/s02/00412050.c C4 FUN_00412050
+0041a400 bind re/match/s03/h1_0041a4a0.c C4 FUN_0041a400
 0041a5b0 bind re/match/s03/raw_0041a5b0.c C4 GhostSlotSet63c6ec
 0041a5d0 bind re/match/s03/h3_0041a5d0.c C4 FUN_0041a5d0
 0041a8d0 bind re/match/s03/h1_0041a4a0.c C4 FUN_0041a8d0
@@ -167,6 +168,8 @@ Counter({'bind': 352, 'reuse': 170, 'stop': 50}) Counter({'match': 321, 'provisi
 0047b8d0 bind re/match/s13/0047b8d0.c C4 FUN_0047b8d0
 0047b980 bind re/match/s13/0047b980.c C4 RegisterScriptCommand
 0047b9b0 bind re/match/s13/0047b9b0.c C4 FUN_0047b9b0
+0047bc90 bind re/match/s13/0047bf70.c C4 FUN_0047bc90
+0047bcc0 bind re/match/s13/0047bf70.c C4 TriEdgePairsBuild
 0047be80 stop  C4 FUN_0047be80
 0047bf70 bind re/match/s13/0047bf70.c C4 FUN_0047bf70
 0047c0b0 bind re/match/s13/0047c0b0.c C4 ClearColl47c0b0
@@ -224,15 +227,15 @@ Counter({'bind': 352, 'reuse': 170, 'stop': 50}) Counter({'match': 321, 'provisi
 004a4368 reuse MashedCrt_fclose_004a4368 C4 FUN_004a4368
 004a4541 reuse MashedCrt_fopen_004a4541 C2 FsopenSafe
 004a49cf reuse MashedCrt_fread_004a49cf C2 FUN_004a49cf
-004a5aaf stop  C4 FUN_004a5aaf
-004a5bee stop  C4 FUN_004a5bee
-004a5d92 stop  C4 FUN_004a5d92
-004a842d stop  C4 FUN_004a842d
-004ac953 stop  C4 FUN_004ac953
-004ac985 stop  C4 FUN_004ac985
-004ad0b4 stop  C4 FUN_004ad0b4
+004a5aaf stop libcmt cvt.obj __shift (libid identical), file-static in cvt.obj (no external symbol); callers 0x004a5acc 0x004a5bee are CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201) C4 FUN_004a5aaf
+004a5bee stop libcmt cvt.obj __cftof2 (libid identical), file-static in cvt.obj; callers 0x004a5c8a 0x004a5cf2 are cvt.obj __cftof / __cftog, which differ from libcmt at +0x5; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201) C4 FUN_004a5bee
+004a5d92 stop libcmt cvt.obj __cfltcvt (libid identical); only reference is the _cfltcvt_tab store at 0x004a2bf8 (0x004a2bf7), read by the original printf, which the port runs as MashedCrt_sprintf_004a2b60 (VS2022); no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201) C4 FUN_004a5d92
+004a842d stop libcmt fpexcept.obj __set_errno (libid identical); the object build already links it as _ddkcrt__set_errno inside the CRT-MATH-FINAL-FORM closure; callers 0x004a8482 0x004a85d2 0x004a8690 0x004ae17b are CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201) C4 FUN_004a842d
+004ac953 stop libcmt intrncvt.obj __ZeroTail (libid identical); caller 0x004ac9d2 is CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201) C4 FUN_004ac953
+004ac985 stop libcmt intrncvt.obj __IncMan (libid identical); caller 0x004ac9d2 is CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201) C4 FUN_004ac985
+004ad0b4 stop libcmt cfout.obj ___dtold (libid identical); caller 0x004ad16e is CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201) C4 FUN_004ad0b4
 004b0068 stop  C4 FUN_004b0068
-004b04f8 stop  C4 FUN_004b04f8
+004b04f8 stop libcmt mantold.obj ___shr_12 (libid identical); callers 0x004b0a43 0x004b2bdd are CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201) C4 FUN_004b04f8
 004b302f reuse PortTop_PizCrt_stricmp_004b302f C4 __stricmp
 004b3bf0 reuse Orig_004b3bf0 C4 FUN_004b3bf0
 004b3c60 bind re/match/s18/004b3c60.c C4 FUN_004b3c60
@@ -563,7 +566,7 @@ Counter({'bind': 352, 'reuse': 170, 'stop': 50}) Counter({'match': 321, 'provisi
 005a7af0 reuse PortTop_Bound_005a7af0 C4 FUN_005a7af0
 005a7b60 reuse PortTop_Bound_005a7b60 C4 FUN_005a7b60
 005c1d63 stop  C4 _fseek
-005c229b stop  C4 _rand
+005c229b stop libcmt rand.obj _rand (libid identical); rand.obj needs __getptd (libcmt per-thread data, not in the VS2022 CRT); callers 0x00564310 and 0x004c03b4 (no pc_funcs / hooks.csv row); no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member (verify/raceload_crtlibid_20261201) C4 _rand
 005c4ad0 reuse RwCore_005c4ad0 C4 FUN_005c4ad0
 005c4bb0 reuse RwCore_005c4bb0 C4 FUN_005c4bb0
 005c4d20 bind re/match/s28/005c4d20.c C4 FUN_005c4d20

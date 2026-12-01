@@ -1,0 +1,6 @@
+rsp - 0
+allowlist - 0
+rsp + 0
+allowlist + 0
+UNTAGGABLE ORIGTOP-HELD-ASI CROSS-TARGET:004773f0:Match/MatchS12_004773f0.cpp,Match/PortTop_00477730.cpp,Match/PortTop_004777d0.cpp   # exe-only Match/PortTop_00477730.cpp, Match/PortTop_004777d0.cpp  vs  asi-only Match/MatchS12_004773f0.cpp
+UNTAGGABLE ORIGTOP-HELD-ASI CROSS-TARGET:004d5480:RwCore/RwCore_004d5480.cpp,RwCore/RwCore_004d5bc0.cpp,RwCore/RwCore_004d7480.cpp,Util/PromoLoop_sessionB.cpp   # exe-only RwCore/RwCore_004d5480.cpp, RwCore/RwCore_004d5bc0.cpp, RwCore/RwCore_004d7480.cpp  vs  a
