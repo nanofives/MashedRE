@@ -1,0 +1,1 @@
+sources with unguarded extern data: 0

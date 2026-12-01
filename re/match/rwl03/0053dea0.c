@@ -1,5 +1,16 @@
 // TOOLCHAIN rw9044
 // FLAGS: /O2 /Ob1 /G5
+/* RACE-LOAD-WALLS-RW-3 (run 58, 2026-12-01): 76.6% -> 88.8% rw9044 (regs 93.2%, 473/474 ins). Not 100%, not promoted.
+   The original keeps two axis values: bestAxis in the search loop (frame +0x38, `mov [esp+0x38], ebp` at 0x0053e1e7) and a
+   second one at frame +0x10 that the success branch copies from it before the classification loop (`mov edx, [esp+0x38]`
+   at 0x0053e231, `mov [esp+0x10], edx` at 0x0053e23b) and the else branch sets to 0 (`mov dword ptr [esp+0x10], 0`, 0x0053e2d9);
+   FUN_0053e760 and both child GETCOORD stores read +0x10. Written as `axis = bestAxis;` / `axis = 0;` reusing the loop
+   variable (a new splitAxis variable scored 88.4-88.6): 76.6 -> 88.6. match_permute.py (3270 compiles, seed 583) moved
+   `axis = 0;` above the split2 stores: 88.8. Residual: the bestValue store `mov [esp+0x24], 0` is scheduled before the
+   size[1] fld here (the original stores it at 0x0053df9d, after `fld [ebx+0x18]` at 0x0053df97), the base/index operand
+   order of two stores (0x0053df12, 0x0053df2e), and the median-block register choice (0x0053e04a..0x0053e08a). equiv.py
+   (1ed7ceb1a): NOT-PROVEN x87-motion at orig 0x0053df7c (the bestValue store). Tried without gain: index types, pointer forms, statement orders of the
+   initialisers and the median block (11 variants, D:/MashedWT/RACE-LOAD-WALLS-RW-3_data/v_dea0b.json). */
 /* MATCH-RWC-NEAR-D (2026-11-12): 71.9% -> 76.6% rw9044 (regs 82.9, 473/474 ins). Not 100%, not promoted.
    Kept edits: the second FUN_0053e690 argument is GETCOORD(size, maxAxis) with no maxSize pointer variable (the
    original loads it with fld/fstp at 0x0053dfec, a pointer variable gave mov/push; 71.9 -> 74.7); both leaf-count
@@ -213,9 +224,10 @@ void *FUN_0053dea0(BuildParam *p)
   }
   if (DAT_005ceac0 > bestScore) {
     unsigned int k;
+    axis = bestAxis;
     for (k = 0; k < p->numSorted; k++) {
       float d;
-      d = GETCOORD(*p->sorted[k]->pos, bestAxis) - bestValue;
+      d = GETCOORD(*p->sorted[k]->pos, axis) - bestValue;
       p->sorted[k]->flags = 0;
       if (d <= DAT_005d757c) {
         p->sorted[k]->flags |= 1;
@@ -224,27 +236,27 @@ void *FUN_0053dea0(BuildParam *p)
         p->sorted[k]->flags |= 2;
       }
     }
-    FUN_0053e430(p, bestAxis, bestValue, &split2);
+    FUN_0053e430(p, axis, bestValue, &split2);
     FUN_0053e6f0(p);
   } else {
     n = p->numTris;
     if (n <= 0xef) {
       return FUN_0053e730(n, p->firstTri);
     }
+    axis = 0;
     split2.leftValue = p->sup.x;
     split2.rightValue = p->inf.x;
-    bestAxis = 0;
     split2.numLeft = n >> 1;
     split2.numRight = n - split2.numLeft;
   }
   p->depth++;
-  node = FUN_0053e760(bestAxis, split2.leftValue, split2.rightValue);
+  node = FUN_0053e760(axis, split2.leftValue, split2.rightValue);
   if (!node) {
     return 0;
   }
   child = *p;
   child.numTris = split2.numLeft;
-  GETCOORD(child.sup, bestAxis) = split2.leftValue;
+  GETCOORD(child.sup, axis) = split2.leftValue;
   node->left = FUN_0053dea0(&child);
   if (!node->left) {
     RwFree(node);
@@ -253,7 +265,7 @@ void *FUN_0053dea0(BuildParam *p)
   child = *p;
   child.numTris = split2.numRight;
   child.firstTri = p->firstTri + split2.numLeft;
-  GETCOORD(child.inf, bestAxis) = split2.rightValue;
+  GETCOORD(child.inf, axis) = split2.rightValue;
   node->right = FUN_0053dea0(&child);
   if (!node->right) {
     FUN_0053de50(node);

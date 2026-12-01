@@ -1,4 +1,8 @@
+// TOOLCHAIN rw9044
 // FLAGS: /O2 /Ob1 /G5
+/* RACE-LOAD-WALLS-PHYS-CRT-2 2026-12-01: 100% BYTE-IDENTICAL under rw9044 (also ddk: see RESULT). Was 51.4%. Typed arena (cursor at
+   +8) and a 16-byte header {buckets, nbuckets, count, entries}; the esi/edi swap went away once the cursor is aligned
+   and stored before h is taken from it (0x00568d2c..0x00568d47). */
 /* MATCH-RWL06 h3 0x00568d20: best 51.4% (regs 87.1%, ops 92.9%), class (b). double align (+0x1f) found; original keeps param_1 in esi and the new record in edi, ours swaps them; loop index forms and declaration order tried. */
 /* ---- MATCH-S11 preamble (same text in every re/match/s11 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
@@ -22,44 +26,33 @@ typedef unsigned char bool;
 #endif
 #endif
 /* ---- end preamble ---- */
-typedef unsigned char undefined1;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-void FUN_00564100(undefined4 p0, undefined1 p1, uint p2);
+typedef struct Arena8d20 { int f0; int f4; unsigned int cur; } Arena8d20;          /* cur at +8 */
+typedef struct Hash8d20 { unsigned int *buckets; unsigned int nbuckets; unsigned int count; void *entries; } Hash8d20;
+void FUN_00564100(void *dst, int val, unsigned int size);
+#define ALIGN16(x) (((x) + 0xf) & ~0xfU)
 // MATCH: 0x00568d20 FUN_00568d20
-uint * FUN_00568d20(int param_1,uint param_2)
-
+Hash8d20 *FUN_00568d20(Arena8d20 *ar, unsigned int n)
 {
-  uint uVar1;
-  uint *puVar2;
-  
-  puVar2 = (uint *)(*(int *)(param_1 + 8) + 0xfU & 0xfffffff0);
-  *(uint *)(param_1 + 8) = (uint)(puVar2 + 4) + 0xfU & 0xfffffff0;
-  puVar2[3] = *(uint *)(param_1 + 8);
-  FUN_00564100(*(undefined4 *)(param_1 + 8),0,param_2 * 0x28);
-  uVar1 = 1;
-  *(uint *)(param_1 + 8) = param_2 * 0x28 + 0xf + *(int *)(param_1 + 8) & 0xfffffff0;
-  puVar2[2] = param_2;
-  param_2 = param_2 >> 1;
-  puVar2[1] = 1;
-  if (param_2 != 0) {
-    do {
-      uVar1 = uVar1 * 2;
-      param_2 = param_2 >> 1;
-    } while (param_2 != 0);
-    puVar2[1] = uVar1;
+  Hash8d20 *h;
+  unsigned int i;
+
+  ar->cur = ALIGN16(ar->cur);
+  h = (Hash8d20 *)ar->cur;
+  ar->cur = ALIGN16(ar->cur + sizeof(Hash8d20));
+  h->entries = (void *)ar->cur;
+  FUN_00564100((void *)ar->cur, 0, n * 0x28);
+  ar->cur = ALIGN16(ar->cur + n * 0x28);
+  h->count = n;
+  h->nbuckets = 1;
+  while (n >>= 1) {
+    h->nbuckets <<= 1;
   }
-  uVar1 = *(int *)(param_1 + 8) + 0xfU & 0xfffffff0;
-  *(uint *)(param_1 + 8) = uVar1;
-  *puVar2 = uVar1;
-  FUN_00564100(*(undefined4 *)(param_1 + 8),0,puVar2[1] << 2);
-  uVar1 = 0;
-  *(uint *)(param_1 + 8) = *(int *)(param_1 + 8) + 0xf + puVar2[1] * 4 & 0xfffffff0;
-  if (puVar2[1] > 0) {
-    do {
-      uVar1 = uVar1 + 1;
-      *(undefined4 *)((*puVar2 - 4) + uVar1 * 4) = 0;
-    } while (uVar1 < puVar2[1]);
+  ar->cur = ALIGN16(ar->cur);
+  h->buckets = (unsigned int *)ar->cur;
+  FUN_00564100((void *)ar->cur, 0, h->nbuckets * 4);
+  ar->cur = ALIGN16(ar->cur + h->nbuckets * 4);
+  for (i = 0; i < h->nbuckets; i++) {
+    h->buckets[i] = 0;
   }
-  return puVar2;
+  return h;
 }

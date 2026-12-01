@@ -66,7 +66,12 @@ void FUN_0045de80(char *param_1,int param_2)
 
   t = (&PTR_DAT_00612f30)[param_2];
   for (i = 0; i < 150; i++) {
-    memset(DAT_0068d558[i].name, (int)"", 16);
+    /* RACE-LOAD-WALLS-RW (run 58): the fill value is the integer 0x005cc4de (mov ecx, 0x5cc4de at 0x0045dea0,
+       the address of the empty string at 0x005cc4de), so each name byte is 0xde. `(int)""` compiled to fill 0x00
+       under the DDK (mov cl, 0) and to the low byte of VS2022's own "" in the port: the replay DIVERGED@300 in
+       the record blocks 0x0068d400..0x0068e800 (verify/provinsitu_ref1_20261121/VERDICTS.tsv). Semantics over
+       score: 52.9% -> 43.0% (the DDK folds the constant into one dword splat). */
+    memset(DAT_0068d558[i].name, 0x005cc4de, 16);
     DAT_0068d558[i].f14 = 0;
     DAT_0068d558[i].f18 = 0;
     DAT_0068d558[i].f20 = 0;

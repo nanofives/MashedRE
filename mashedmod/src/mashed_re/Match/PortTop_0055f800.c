@@ -18,7 +18,7 @@
 #define FUN_00567c40 PortTop_Bound_00567c40
 #define FUN_00568860 PortTop_Bound_00568860
 #define FUN_00568c80 PortTop_Bound_00568c80
-#define FUN_00568d20 PortTop_RLStop_00568d20   // named stop
+#define FUN_00568d20 PortTop_Bound_00568d20
 #define FUN_00569140 PortTop_RLStop_00569140   // named stop
 #define FUN_005697f0 PortTop_RLStop_005697f0   // named stop
 #define FUN_0056a450 PortTop_RLStop_0056a450   // named stop

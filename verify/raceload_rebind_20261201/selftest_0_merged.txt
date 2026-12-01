@@ -1,0 +1,100 @@
+[selftest] lib kind: 1 lib roots, 11 profile x rva lib bindings resolve, 0 fail (unit test: re/tools/bind/test_porttop_bind_lib.py)
+[selftest] raceload roots 212: plan DIFFERENT (bind 336 reuse 171 stop 38), wrappers+stops DIFFERENT 15 (337 checked)
+   plan 00559c40 ['stop'] -> ['stop', 'not bound here (--roots-only): matched source re/match/rwl05/00559c40.c']
+   plan 0055ab30 ['stop'] -> ['bind', 're/match/rwps/0055ab30.c', 'match']
+   plan 0055ac00 ['stop'] -> ['bind', 're/match/rwps/0055ac00.c', 'match']
+   plan 0055b800 - -> ['stop']
+   plan 0055b940 ['stop'] -> ['stop', 'not bound here (--roots-only): matched source re/match/rwl05/0055b940.c']
+   plan 0055ded0 ['stop'] -> ['stop', 'not bound here (--roots-only): matched source re/match/rwl05/0055ded0.c']
+   plan 0055dff0 ['stop'] -> ['bind', 're/match/rwps/0055dff0.c', 'match']
+   plan 00563e70 ['stop'] -> ['bind', 're/match/rwps/00563e70.c', 'match']
+   plan 00563f60 ['stop'] -> ['bind', 're/match/rwps/00563f60.c', 'match']
+   plan 005641b0 ['stop'] -> ['bind', 're/match/rwps/005641b0.c', 'match']
+   plan 00564c80 ['stop'] -> ['bind', 're/match/rwps/00564c80.c', 'match']
+   plan 00565120 ['stop'] -> ['bind', 're/match/rwps/00565120.c', 'match']
+   plan 00565160 - -> ['reuse', 'FUN_00565160', 'Collision/RwpSolverLeaves1.cpp']
+   plan 005651b0 ['stop'] -> ['bind', 're/match/rwps/005651b0.c', 'match']
+   plan 0057c210 ['stop'] -> ['bind', 're/match/rwps/0057c210.c', 'match']
+   file mashedmod/src/mashed_re/Match/PortTop_0047d080.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_00480100.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_0055ab30.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_0055ac00.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_0055dff0.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_00563e70.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_00563f60.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_005641b0.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_00564310.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_00564c80.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_00565120.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_005651b0.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_0057c210.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_0057c220.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_RaceLoadStops.cpp
+[selftest] raceload refs: 139 caller-less bound bodies, Match/PortTop_BulkRefs.cpp DIFFERENT, 0x0040cea0 (own) drops out with a bound caller 0x00405780; 0x004074a0 (foreign) drops out with a bound caller 0x00405780 (own 51, foreign 88)
+[selftest] C emit: 58 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] C emit of the 1 held rvas (c_hold.txt, not bound): 1 compile, 0 fail
+[selftest] audio roots 84: plan DIFFERENT (bind 459 reuse 88 stop 72), wrappers+stops DIFFERENT 2 (460 checked)
+   plan 0057c210 ['stop'] -> ['reuse', 'RwpBodyTableLookup', 'Collision/RwpIntegrator.cpp']
+   file mashedmod/src/mashed_re/Match/PortTop_0047d150.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_AudioStops.cpp
+[selftest] bulk roots 363: plan DIFFERENT (bind 97 reuse 220 stop 182), wrappers+stops DIFFERENT 1 (98 checked)
+   plan 004222f0 ['stop'] -> ['stop', 'outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s05/004222f0.c']
+   plan 00535700 ['stop'] -> ['stop', 'outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/rwl03/00535700.c']
+   plan 0053d460 ['stop'] -> ['stop', 'outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/rwl03/0053d460.c']
+   plan 0055b940 ['stop'] -> ['stop', 'outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/rwl05/0055b940.c']
+   plan 0055dff0 ['stop'] -> ['stop', 'outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/rwps/0055dff0.c']
+   plan 00563e70 ['stop'] -> ['reuse', 'FUN_00563e70', 'Collision/RwpSolverLeaves1.cpp']
+   plan 00563f60 ['stop'] -> ['reuse', 'FUN_00563f60', 'Collision/RwpSolverLeaves1.cpp']
+   plan 005641b0 ['stop'] -> ['reuse', 'FUN_005641b0', 'Collision/RwpSolverLeaves1.cpp']
+   plan 00565120 ['stop'] -> ['reuse', 'FUN_00565120', 'Collision/RwpSolverLeaves1.cpp']
+   plan 005651b0 ['stop'] -> ['reuse', 'FUN_005651b0', 'Collision/RwpSolverLeaves1.cpp']
+   plan 0057c210 ['stop'] -> ['reuse', 'RwpBodyTableLookup', 'Collision/RwpIntegrator.cpp']
+   file mashedmod/src/mashed_re/Match/PortTop_BulkStops.cpp
+   moved, not named: 004222f0 | 004222f0 stop  -  -> 004222f0 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s05/004222f0.c C1 FUN_004222f0
+   moved, not named: 00535700 | 00535700 stop  C2 FUN_00535700 -> 00535700 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/rwl03/00535700.c C2 FUN_00535700
+   moved, not named: 0053d460 | 0053d460 stop  C2 FUN_0053d460 -> 0053d460 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/rwl03/0053d460.c C2 FUN_0053d460
+   moved, not named: 0055b940 | 0055b940 stop  C3 PhysicsBodySetMass -> 0055b940 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/rwl05/0055b940.c C3 PhysicsBodySetMass
+   moved, not named: 0055dff0 | 0055dff0 stop  C4 RwpBodyRefreshGate -> 0055dff0 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/rwps/0055dff0.c C4 RwpBodyRefreshGate
+   moved, not named: 00563e70 | 00563e70 stop  C4 FUN_00563e70 -> 00563e70 reuse FUN_00563e70 C4 FUN_00563e70
+   moved, not named: 00563f60 | 00563f60 stop  C4 FUN_00563f60 -> 00563f60 reuse FUN_00563f60 C4 FUN_00563f60
+   moved, not named: 005641b0 | 005641b0 stop  C4 FUN_005641b0 -> 005641b0 reuse FUN_005641b0 C4 FUN_005641b0
+   moved, not named: 00565120 | 00565120 stop  C4 FUN_00565120 -> 00565120 reuse FUN_00565120 C4 FUN_00565120
+   moved, not named: 005651b0 | 005651b0 stop  C4 FUN_005651b0 -> 005651b0 reuse FUN_005651b0 C4 FUN_005651b0
+   moved, not named: 0057c210 | 0057c210 stop  C4 RwpBodyTableLookup -> 0057c210 reuse RwpBodyTableLookup C4 RwpBodyTableLookup
+   moved, not named: totals | Counter({'stop': 227, 'reuse': 181, 'bind': 97}) Counter({'match': 96, 'replay': 1}) -> Counter({'reuse': 220, 'stop': 182, 'bind': 97}) Counter({'match': 96, 'replay': 1})
+[selftest] bulk listing vs verify/bindbulk_20261121/tools/last_plan.txt: 84 lines moved, FAIL 12 unnamed, 0 stale
+[selftest] C emit: 0 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] raceframe roots 1: plan DIFFERENT (bind 270 reuse 161 stop 121), wrappers+stops DIFFERENT 13 (271 checked)
+   plan 00535700 ['stop'] -> ['bind', 're/match/rwl03/00535700.c', 'match']
+   plan 00559c40 ['stop'] -> ['stop', 'owned by RACE rows (run 53, race_owned.txt)']
+   plan 0055ab30 ['stop'] -> ['stop', 'owned by RACE rows (run 53, race_owned.txt)']
+   plan 0055ac00 ['stop'] -> ['reuse', 'RwpShapeActiveBitSet', 'Collision/RwpIntegrator.cpp']
+   plan 0055dff0 ['stop'] -> ['stop', 'owned by RACE rows (run 53, race_owned.txt)']
+   plan 00564c80 ['stop'] -> ['stop', 'owned by RACE rows (run 53, race_owned.txt)']
+   plan 0057c210 ['stop'] -> ['reuse', 'RwpBodyTableLookup', 'Collision/RwpIntegrator.cpp']
+   file mashedmod/src/mashed_re/Match/PortTop_00421750.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_00476df0.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_0047cea0.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_0047d180.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_0047ea60.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_0047f1e0.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_00480720.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_00481750.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_00481780.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_004818d0.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_00481a30.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_00535700.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_RaceFrameStops.cpp
+[selftest] C emit: 0 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] renderframe roots 2: plan IDENTICAL (bind 100 reuse 116 stop 45), wrappers+stops IDENTICAL (101 checked)
+[selftest] C emit: 0 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] gates roots 3: plan IDENTICAL (bind 3 reuse 35 stop 9), wrappers+stops IDENTICAL (4 checked)
+[selftest] C emit: 1 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] BINDINGS.tsv from the audio plan: IDENTICAL (updated 0 added 0)
+[selftest] BINDINGS.tsv from the bulk plan: IDENTICAL (updated 0 added 0)
+[selftest] FAIL 48

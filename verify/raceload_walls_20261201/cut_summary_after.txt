@@ -1,0 +1,8 @@
+0x0047a020:enter {'seq': 2, 'n': 3537, 'tick': 300, 'tid': 26020, 'err': None}
+instrumented 6445 race_load (anchor - warp > 0) 1179 cut (0 at 0x0047a020:enter , > 0 at anchor) 303
+bound	221	33106 B
+c4_unbound	52	10280 B
+source_not_c4	21	11560 B
+no_source	8	2045 B
+no_row	1	181 B
+CUT walls (not bound): 82 functions, 24066 B

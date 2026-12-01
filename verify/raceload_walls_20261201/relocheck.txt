@@ -1,0 +1,10 @@
+0x0055ab30	OK	checked=2	unchecked=0	0055ab30.c	
+0x0055ac00	OK	checked=0	unchecked=0	0055ac00.c	
+0x0055dff0	OK	checked=1	unchecked=0	0055dff0.c	
+0x00563e70	OK	checked=0	unchecked=0	00563e70.c	
+0x00563f60	OK	checked=0	unchecked=0	00563f60.c	
+0x005641b0	OK	checked=12	unchecked=0	005641b0.c	
+0x00565120	OK	checked=0	unchecked=0	00565120.c	
+0x005651b0	OK	checked=0	unchecked=0	005651b0.c	
+0x00565260	OK	checked=1	unchecked=0	00565260.c	
+0x0057c210	OK	checked=1	unchecked=0	0057c210.c	

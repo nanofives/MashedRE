@@ -8,7 +8,7 @@
 #define FUN_0053d400 PortTop_Bound_0053d400
 #define FUN_004522d0 RwCore_004522d0   // exe body (RwCore/RwCore_004522d0.cpp)
 #define FUN_0053d040 PortTop_Bound_0053d040
-#define FUN_0053d460 PortTop_BulkStop_0053d460   // named stop
+#define FUN_0053d460 PortTop_Bound_0053d460   // exe body (Match/PortTop_0053d460.cpp)
 extern "C" {
 #include "../../../../re/match/rwl03/0053d400.c"
 }

@@ -6,7 +6,7 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_004223b0 PortTop_Bound_004223b0
-#define FUN_004222f0 PortTop_BulkStop_004222f0   // named stop
+#define FUN_004222f0 PortTop_Bound_004222f0   // exe body (Match/PortTop_004222f0.cpp)
 #define FUN_004e66d0 RwCore_004e66d0   // exe body (RwCore/RwCore_004e66d0.cpp)
 extern "C" {
 #include "../../../../re/match/s05/004223b0.c"

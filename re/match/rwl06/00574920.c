@@ -1,4 +1,5 @@
 // FLAGS: /O2 /Ob1 /G5
+/* RACE-LOAD-WALLS-PHYS-CRT 2026-12-01: rewritten from the disassembly (0x00574920..0x0057497d): __try around an inline-asm CPUID. The raw body below called a Ghidra pseudo-intrinsic cpuid_basic_info (no such function). A body that is only inline __asm inside a C frame is not C4 by match (re/CONFIDENCE.md, SimGolf G26). */
 /* MATCH-RWL06 h3 0x00574920: best 12.5% (regs 25.0%, ops 37.5%), class (c). C++ EH frame plus inline cpuid; needs __asm/try which the brief forbids; cpuid_basic_info stands in for the asm. */
 /* ---- MATCH-S11 preamble (same text in every re/match/s11 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
@@ -22,26 +23,22 @@ typedef unsigned char bool;
 #endif
 #endif
 /* ---- end preamble ---- */
-typedef unsigned int undefined4;
-typedef unsigned char byte;
 // MATCH: 0x00574920 FUN_00574920
-/* [C1 2026-05-20] Signature recovered: `int FUN_00574920(undefined4 *out12)` — writes the 12-byte
-   CPU vendor string into
- */
-
-int cpuid_basic_info(int);
-undefined4 FUN_00574920(undefined4 *param_1)
-
+int FUN_00574920(char *vendor)
 {
-  int iVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  
-  iVar1 = cpuid_basic_info(0);
-  uVar3 = *(undefined4 *)(iVar1 + 8);
-  uVar2 = *(undefined4 *)(iVar1 + 0xc);
-  *param_1 = *(undefined4 *)(iVar1 + 4);
-  param_1[1] = uVar3;
-  param_1[2] = uVar2;
+  __try {                                                 /* SEH frame: scope table 0x005e5948, handler 0x004ac660 */
+    __asm {                                               /* 0x0057494d..0x0057495e: CPUID leaf 0 vendor string */
+      mov eax, 0
+      push ebx
+      cpuid
+      mov eax, vendor
+      mov [eax], ebx
+      pop ebx
+      mov [eax + 4], edx
+      mov [eax + 8], ecx
+    }
+  } __except (1) {
+    return 0;
+  }
   return 1;
 }
