@@ -1,0 +1,27 @@
+rva	src	exe_symbol	comdat	referencing_sections	kept_refs	cause
+0x00405420	re/match/s01/004053d0.c	_Orig_00405420	yes	-	0	opt-ref
+0x00405430	re/match/s01/004053d0.c	_Orig_00405430	yes	-	0	opt-ref
+0x004103a0	re/match/s02/004103a0.c	___ddkreg_004103a0	yes	ddk_s02_004103a0_PortTop_004103a0.obj:_FUN_004103a0_caller__ddk004103a0; ddk_s02_004103a0_PortTop_004103a0.obj:_PortTop_Bound_004103a0	0	opt-ref
+0x0041a4a0	re/match/s03/h1_0041a4a0.c	_PortTop_Local_0041a8d0_0041a4a0	yes	ddk_s03_h1_0041a4a0_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041ad00; vs_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041ad00__vs	0	opt-ref
+0x0041a500	re/match/s03/h1_0041a4a0.c	_PortTop_Local_0041a8d0_0041a500	yes	ddk_s03_h1_0041a4a0_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041a9d0; vs_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041a9d0__vs	0	opt-ref
+0x0041a550	re/match/s03/h1_0041a4a0.c	_PortTop_Local_0041a8d0_0041a550	yes	ddk_s03_h1_0041a4a0_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041aac0; vs_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041aac0__vs	0	opt-ref
+0x0041a5b0	re/match/s03/raw_0041a5b0.c	_PortTop_Bound_0041a5b0	yes	ddk_s03_h1_0041a4a0_PortTop_0041a8d0.obj:___ddkreg_0041ac60; vs_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041ac60__vs	0	opt-ref
+0x0041a5d0	re/match/s03/h3_0041a5d0.c	_PortTop_Bound_0041a5d0	yes	ddk_s03_h1_0041a4a0_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041ad00; vs_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041ad00__vs	0	opt-ref
+0x0041a840	re/match/s03/h1_0041a4a0.c	_PortTop_Local_0041a8d0_0041a840	yes	-	0	opt-ref
+0x0041a9d0	re/match/s03/h1_0041a4a0.c	_PortTop_Local_0041a8d0_0041a9d0	yes	ddk_s03_h1_0041a4a0_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041ad00; vs_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041ad00__vs	0	opt-ref
+0x0041aac0	re/match/s03/h1_0041a4a0.c	_PortTop_Local_0041a8d0_0041aac0	yes	ddk_s03_h1_0041a4a0_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041ad00; vs_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041ad00__vs	0	opt-ref
+0x0041ac60	re/match/s03/h1_0041a4a0.c	___ddkreg_0041ac60	yes	ddk_s03_h1_0041a4a0_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041ac60; ddk_s03_h1_0041a4a0_PortTop_0041a8d0.obj:_PortTop_Local_0041a8d0_0041ad00	0	opt-ref
+0x0041ad00	re/match/s03/h1_0041a4a0.c	_PortTop_Local_0041a8d0_0041ad00	yes	-	0	opt-ref
+0x0041cb10	re/match/s04/0041c320.c	_FUN_0041cb10	yes	-	0	opt-ref
+0x0041d6e0	re/match/s04/0041cd20.c	_FUN_0041d6e0	yes	-	0	opt-ref
+0x004215e0	re/match/s05/00420de0.c	_PortTop_Local_004215c0_004215e0	yes	-	0	opt-ref
+0x00427680	re/match/s06/00427680.c	___ddkreg_00427680_RwCore_00427680	yes	ddk_s06_00427680_RwCore_00427680.obj:_FUN_00427680_caller__ddkx00427680; ddk_s06_00427680_RwCore_00427680.obj:_RwCore_00427680	0	opt-ref
+0x004277a0	re/match/s06/004277a0.c	___ddkreg_004277a0_RwCore_004277a0	yes	ddk_s06_004277a0_RwCore_004277a0.obj:_FUN_004277a0_standin__ddkx004277a0; ddk_s06_004277a0_RwCore_004277a0.obj:_RwCore_004277a0	0	opt-ref
+0x00427840	re/match/s06/00427840.c	___ddkreg_00427840_PortTop_00427840	yes	ddk_s06_00427840_PortTop_00427840.obj:_FUN_00427840_standin__ddkx00427840; ddk_s06_00427840_PortTop_00427840.obj:_PortTop_Bound_00427840	0	opt-ref
+0x00458080	re/match/s09/00458360.c	___ddkreg_00458080	yes	ddk_s09_00458360_PortTop_00458360.obj:_FUN_00458080; ddk_s09_00458360_PortTop_00458360.obj:_FUN_004582f0__ddk00457ba0	0	opt-ref
+0x00472740	re/match/s11/00472740.c	_PortTop_Bound_00472740	yes	ddk_racepath_0048aff0_PortTop_0048b440.obj:_PortTop_Local_0048b440_0048b230; vs_PortTop_0048b440.obj:_PortTop_Local_0048b440_0048b230__vs	0	opt-ref
+0x0048aff0	re/match/racepath/0048aff0.c	_PortTop_Local_0048b440_0048aff0	yes	ddk_racepath_0048aff0_PortTop_0048b440.obj:_PortTop_Local_0048b440_0048b230; vs_PortTop_0048b440.obj:_PortTop_Local_0048b440_0048b230__vs	0	opt-ref
+0x0048b230	re/match/racepath/0048aff0.c	_PortTop_Local_0048b440_0048b230	yes	-	0	opt-ref
+0x0048cee0	re/match/s14/0048cee0.c	___ddkreg_0048cee0	yes	ddk_s14_0048cee0_PortTop_0048cee0.obj:_Orig_0048cee0; ddk_s14_0048cee0_PortTop_0048cee0.obj:_Standin_0048e820__ddk0048cee0	0	opt-ref
+0x004cbad0	re/match/s20/004cbad0.c	_RwCore_004cbad0	yes	RwCore_Lifted_04.obj:_RwCoreLift_004f8980	0	opt-ref
+0x005555b0	re/match/s24/005555b0.c	_RwCore_005555b0	yes	-	0	opt-ref

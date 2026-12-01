@@ -517,7 +517,22 @@ def main_build(a):
     ddkcrt_dir = out / "ddkcrt"
     if ddkcrt_dir.exists():
         shutil.rmtree(ddkcrt_dir)
-    ddkcrt_members, ddkcrt_defs, ddkcrt_left, ddkcrt_objs = DCR.build(ddkcrt_dir, DCR.MATH_MEMBERS, None, True)
+    ddkcrt_members, ddkcrt_defs, ddkcrt_left, ddkcrt_objs = DCR.build(ddkcrt_dir, DCR.MATH_MEMBERS, None, True,
+                                                                      extra=DCR.EXTRA_DATA)
+    # CRT-MATH-FINAL-FORM (L-190 (1)): a DDK object's reference to an original CRT math entry point by its address name
+    # (`FUN_004a3090` = _floor) binds to the renamed DDK body, only when crtmath_identity.py finds that body byte-identical
+    # to the original at the rva now (relocation fields masked). The DDK object's call site is byte-checked by `check`,
+    # so caller and callee are both the original's bytes. Other rows keep their wrapper binding.
+    import crtmath_identity as CMI  # noqa: E402
+    crtrva, crtrva_rows = {}, []
+    for _r in CMI.load_table():
+        _v, _at, _n = CMI.compare(CMI.extract(_r["member"], out / "ddkcrt_identity"), _r["symbol"], _r["rva"])
+        _ok = _v == "IDENTICAL" and _r["symbol"] in ddkcrt_defs
+        crtrva_rows.append({"rva": f"0x{_r['rva']:08x}", "symbol": _r["symbol"], "member": _r["member"], "verdict": _v,
+                            "bytes": _n, "first_diff": _at, "bound": _ok})
+        if _ok:
+            crtrva[f"FUN_{_r['rva']:08x}"] = DCR.PREFIX + _r["symbol"]
+    crtrva_used = collections.Counter()
     ddkcrt_seh = []
     for _p in ddkcrt_objs:
         _co = CE.Coff.load(_p)
@@ -810,7 +825,12 @@ def main_build(a):
             # body's address, as in the VS2022 build, not the original code address (`__ddkabs_<rva>`)
             fn_addr = (s.value == 0 and not s.is_func and plain not in info["globals"] and _FNADDR_RE.match(plain)
                        and dv and not dv.startswith("@") and re.match(r"^[A-Za-z_]\w*$", dv))
-            if fn_addr:
+            crt_hit = crtrva.get(plain)
+            if crt_hit is not None:
+                crtrva_used[plain] += 1
+                s.name = crt_hit
+                cls = "ddkcrt-rva"
+            elif fn_addr:
                 hit = fnaddr_target(defmap, dv)
                 if hit is not None:
                     s.name = hit
@@ -1078,7 +1098,8 @@ def main_build(a):
     report["ddkcrt"] = {"members": ddkcrt_members, "renamed_definitions": len(ddkcrt_defs),
                         "externals_left": sorted(ddkcrt_left), "objs": [str(p) for p in ddkcrt_objs],
                         "seh_unmarked": ddkcrt_seh, "referenced_by_ddk_objects": dict(ddkcrt_used),
-                        "crt_math_still_vs2022": dict(math_other)}
+                        "crt_math_still_vs2022": dict(math_other), "rva_table": crtrva_rows,
+                        "rva_bound_refs": dict(crtrva_used)}
     if ddkcrt_seh:
         print(f"[ddkobj] FATAL ddkcrt objects register SEH handlers (unmarked SafeSEH): {ddkcrt_seh}")
         (out / "ddkobj_build.json").write_text(json.dumps(report, indent=1, default=str))
@@ -1086,6 +1107,8 @@ def main_build(a):
     lines += [str(p) for p in ddkcrt_objs]
     print(f"[ddkobj] ddkcrt: {len(ddkcrt_defs)} renamed definitions in {len(ddkcrt_objs)} objects, referenced by DDK "
           f"objects: {dict(ddkcrt_used) or 'none'}; crt math left on VS2022: {dict(math_other) or 'none'}")
+    print(f"[ddkobj] ddkcrt rva table: {sum(r['bound'] for r in crtrva_rows)} of {len(crtrva_rows)} rows bindable "
+          f"(IDENTICAL); references bound: {dict(crtrva_used) or 'none'}")
     (out / "link_ddk.rsp").write_text("\n".join('"' + l + '"' for l in lines) + "\n")
     report["n_units"] = len(units)
     report["n_ddk_objs"] = len(ddk_objs)
@@ -1632,6 +1655,11 @@ _ST_SRC = {
     # are renamed to the renamed DDK libc objects (_ddkcrt__CIsin ...), not left to the VS2022 CRT
     "math": ("0x004000a0", "double sin(double);\ndouble cos(double);\n#pragma function(sin, cos)\ndouble FUN_004000a0(double x)\n{\n    return sin(x) + cos(x);\n}\n",
              "#define FUN_004000a0 DdkSt_Math\n"),
+    # CRT-MATH-FINAL-FORM: a DDK object that calls an original CRT math entry by its address name (FUN_004a3090 = _floor,
+    # crtmath_bind.tsv) binds to the renamed DDK body _ddkcrt_floor, class ddkcrt-rva
+    "mathrva": ("0x004000d0", "double FUN_004a3090(double x);\ndouble FUN_004000d0(double x)\n{\n"
+                              "    return FUN_004a3090(x) + 1.0;\n}\n",
+                "#define FUN_004000d0 DdkSt_MathRva\n"),
     # DDKOBJ-PROV-MIXED-UNIT: one unit, a linked function (0x004000b0) that calls a provisional one (0x004000c0, listed
     # through DDKOBJ_EXTRA_PROVISIONAL by the selftest): only 0x004000b0 is defined by the DDK object, the provisional
     # copy goes dead and the call binds to the exe name DdkSt_ProvB (the VS2022 body)
@@ -1863,6 +1891,24 @@ def main_selftest(a):
         check(not left, f"no un-renamed sin/cos reference left in the DDK object ({left})")
         check(bool(rep.get("ddkcrt", {}).get("referenced_by_ddk_objects")),
               f"build json counts the references ({rep.get('ddkcrt', {}).get('referenced_by_ddk_objects')})")
+        # CRT-MATH-FINAL-FORM
+        rc, rep, by = run(["mathrva"], "mathrva")
+        m = by.get("mathrva", {})
+        hit = [x for x in m.get("undef", []) if x["orig"] == "FUN_004a3090"]
+        check(m.get("status") == "ok" and len(hit) == 1 and hit[0]["class"] == "ddkcrt-rva" and
+              hit[0]["name"] == "_ddkcrt_floor",
+              f"FUN_004a3090 reference -> ddkcrt-rva, renamed to _ddkcrt_floor ({m.get('status')}: {hit})")
+        rt = {r["rva"]: r for r in rep.get("ddkcrt", {}).get("rva_table", [])}
+        check(rt.get("0x004a3090", {}).get("bound") is True and rt.get("0x004a371d", {}).get("bound") is False,
+              f"rva table: 0x004a3090 bound (IDENTICAL), 0x004a371d not bound (DIFFERENT) "
+              f"({rt.get('0x004a3090', {}).get('verdict')}, {rt.get('0x004a371d', {}).get('verdict')})")
+        dobj = [x for x in rep.get("ddkcrt", {}).get("objs", []) if x.endswith("ddkcrt_data.obj")]
+        dco = CE.Coff.load(dobj[0]) if dobj else None
+        dsyms = {x.name: x for x in dco.syms} if dco else {}
+        flag = (int.from_bytes(dco.sections[0].data[dsyms["_ddkcrt___use_sse2_mathfcns"].value:][:4], "little")
+                if "_ddkcrt___use_sse2_mathfcns" in dsyms else None)
+        check(flag == 1 and bool(dco.sections[0].flags & 0x80000000),
+              f"ddkcrt_data.obj defines _ddkcrt___use_sse2_mathfcns = 1 in a writable section (got {flag})")
         # DDKOBJ-REGCONV
         rc, rep, by = run(["reg"], "reg")
         r = by.get("reg", {})
