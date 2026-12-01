@@ -1,3 +1,5 @@
+not met: 0x005676f0 4.0% -> 95.8%, not 100% (no promotion TSV); equiv.py NOT-PROVEN (and al,0xf0 vs and reg,0xfffffff0), PROVISIONAL line replaced
+
 # RESULT RACE-LOAD-SRC-005676F0 (run 59, MATCH section, G1b)
 
 **0x005676f0: 4.0% -> 95.8% (rw9044; 95.4% ddk), 454/454 instructions. Not 100%, so no promotion TSV. equiv.py NOT-PROVEN;
