@@ -1,0 +1,35 @@
+[selftest] lib kind: 1 lib roots, 10 profile x rva lib bindings resolve, 0 fail (unit test: re/tools/bind/test_porttop_bind_lib.py)
+[selftest] raceload roots 215: plan IDENTICAL (bind 329 reuse 169 stop 48), wrappers+stops IDENTICAL (330 checked)
+[selftest] raceload refs: 143 caller-less bound bodies, Match/PortTop_BulkRefs.cpp IDENTICAL, 0x004095a0 (own) drops out with a bound caller 0x00405780; 0x004074a0 (foreign) drops out with a bound caller 0x00405780 (own 55, foreign 88)
+[selftest] C emit: 58 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] C emit of the 1 held rvas (c_hold.txt, not bound): 1 compile, 0 fail
+[selftest] audio roots 84: plan IDENTICAL (bind 459 reuse 87 stop 73), wrappers+stops IDENTICAL (460 checked)
+[selftest] bulk roots 363: plan DIFFERENT (bind 97 reuse 214 stop 188), wrappers+stops DIFFERENT 1 (98 checked)
+   plan 0041f330 ['stop', 'file-local copy of this rva in the source of 0x00420230 (one body per RVA)'] -> ['reuse', 'PortTop_Bound_0041f330', 'Match/PortTop_0041f330.cpp']
+   plan 0041fe10 ['stop', 'file-local copy of this rva in the source of 0x00420420 (one body per RVA)'] -> ['reuse', 'PortTop_Bound_0041fe10', 'Match/PortTop_0041fe10.cpp']
+   file mashedmod/src/mashed_re/Match/PortTop_BulkStops.cpp
+   moved, not named: 0041f330 | 0041f330 stop file-local copy of this rva in the source of 0x00420230 (one body per RVA) C4 FUN_0041f330 -> 0041f330 reuse PortTop_Bound_0041f330 C4 FUN_0041f330
+   moved, not named: 0041fe10 | 0041fe10 bind re/match/s05/0041fe10.c C4 FUN_0041fe10 -> 0041fe10 reuse PortTop_Bound_0041fe10 C4 FUN_0041fe10
+   moved, not named: totals | Counter({'stop': 227, 'reuse': 181, 'bind': 97}) Counter({'match': 96, 'replay': 1}) -> Counter({'reuse': 214, 'stop': 188, 'bind': 97}) Counter({'match': 96, 'replay': 1})
+[selftest] bulk listing vs verify/bindbulk_20261121/tools/last_plan.txt: 73 lines moved, FAIL 3 unnamed, 0 stale
+[selftest] C emit: 0 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] raceframe roots 1: plan DIFFERENT (bind 269 reuse 159 stop 124), wrappers+stops DIFFERENT 2 (270 checked)
+   plan 00546b10 ['stop', 'owned by RACE rows (run 53, race_owned.txt)'] -> ['reuse', 'PortTop_Bound_00546b10', 'Match/PortTop_00546b10.cpp']
+   file mashedmod/src/mashed_re/Match/PortTop_004829d0.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_RaceFrameStops.cpp
+[selftest] C emit: 0 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] renderframe roots 2: plan IDENTICAL (bind 100 reuse 116 stop 45), wrappers+stops IDENTICAL (101 checked)
+[selftest] C emit: 0 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] gates roots 3: plan DIFFERENT (bind 3 reuse 35 stop 9), wrappers+stops DIFFERENT 2 (4 checked)
+   plan 004095a0 ['stop', 'outside the gate roots (RVA ownership, BIND-GATES-ALLKNOBS binds only its roots), source re/match/s01/004095a0.c'] -> ['reuse', 'PortTop_Bound_004095a0', 'Match/PortTop_004095a0.cpp']
+   file mashedmod/src/mashed_re/Match/PortTop_00409710.c
+   file mashedmod/src/mashed_re/Match/PortTop_GatesStops.cpp
+[selftest] C emit: 1 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] BINDINGS.tsv from the audio plan: IDENTICAL (updated 0 added 0)
+[selftest] BINDINGS.tsv from the bulk plan: IDENTICAL (updated 0 added 0)
+[selftest] FAIL 11

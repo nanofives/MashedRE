@@ -69,8 +69,9 @@
 []
 ],
 "004095a0": [
-"stop",
-"outside the gate roots (RVA ownership, BIND-GATES-ALLKNOBS binds only its roots), source re/match/s01/004095a0.c"
+"reuse",
+"PortTop_Bound_004095a0",
+"Match/PortTop_004095a0.cpp"
 ],
 "00495280": [
 "reuse",

@@ -8,7 +8,7 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_00409710 PortTop_Bound_00409710
-#define FUN_004095a0 PortTop_GTStop_004095a0   // named stop
+#define FUN_004095a0 PortTop_Bound_004095a0   // exe body (Match/PortTop_004095a0.cpp)
 #define FUN_00495280 PortTop_PizFs_Mount_00495280   // exe body (Match/PortTop_00402750_Pieces.cpp)
 #define FUN_004952f0 PortTop_PizFs_Unmount_004952f0   // exe body (Match/PortTop_00402750_Pieces.cpp)
 #define FUN_004cbd30 RwCore_004cbd30   // exe body (RwCore/RwCore_004cbd30.cpp)

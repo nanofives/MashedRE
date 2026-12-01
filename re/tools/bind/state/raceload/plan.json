@@ -1768,14 +1768,321 @@
 [],
 []
 ],
+"004095a0": [
+"bind",
+"re/match/s01/004095a0.c",
+"match",
+[
+"00426c00",
+"004a2b60"
+],
+[]
+],
+"00409680": [
+"bind",
+"re/match/s01/raw/00409680.c",
+"match",
+[],
+[]
+],
+"0041a400": [
+"bind",
+"re/match/s03/h1_0041a4a0.c",
+"provisional",
+[
+"0041a5b0",
+"0041a5d0",
+"0041f260",
+"0042a5d0",
+"004b51d0",
+"004b5260",
+"004b52f0",
+"004b6520",
+"004c39b0",
+"004c3ac0"
+],
+[
+"0041a4a0",
+"0041a500",
+"0041a550",
+"0041a840",
+"0041a8d0",
+"0041a9d0",
+"0041aac0",
+"0041ac60",
+"0041ad00"
+]
+],
+"0041f330": [
+"bind",
+"re/match/s04/0041f330.c",
+"match",
+[],
+[]
+],
+"0041f360": [
+"bind",
+"re/match/s04/0041f360.c",
+"match",
+[],
+[]
+],
+"0041fe10": [
+"bind",
+"re/match/s05/0041fe10.c",
+"match",
+[
+"00420420",
+"004223b0",
+"004b3fc0",
+"004b5190",
+"004e5fc0",
+"004e6920",
+"004e6ab0",
+"004e6e00",
+"004e6fb0"
+],
+[]
+],
+"00425bf0": [
+"bind",
+"re/match/s05/00425bf0.c",
+"match",
+[
+"00495280"
+],
+[]
+],
+"0047bc90": [
+"bind",
+"re/match/s13/0047bf70.c",
+"match",
+[
+"0047be80",
+"004b53b0",
+"004c0ed0",
+"004c39b0",
+"004c3d90"
+],
+[
+"0047bcc0",
+"0047bf70"
+]
+],
+"0047bcc0": [
+"bind",
+"re/match/s13/0047bf70.c",
+"match",
+[
+"0047be80",
+"004b53b0",
+"004c0ed0",
+"004c39b0",
+"004c3d90"
+],
+[
+"0047bc90",
+"0047bf70"
+]
+],
+"004a5aaf": [
+"stop"
+],
+"004a5bee": [
+"stop"
+],
+"004a5d92": [
+"stop"
+],
+"004a842d": [
+"stop"
+],
+"004ac953": [
+"stop"
+],
+"004ac985": [
+"stop"
+],
+"004ad0b4": [
+"stop"
+],
+"004b04f8": [
+"stop"
+],
+"004bf0f0": [
+"reuse",
+"luaK_kstr",
+"lib:lua-4.0:src/lcode.c:97"
+],
+"004bf180": [
+"stop"
+],
+"004e4c30": [
+"reuse",
+"RpLightStreamRead",
+"RwCore/RwCore_004e4c30.cpp"
+],
+"0053d820": [
+"reuse",
+"RwCore_0053d820",
+"RwCore/RwCore_0053d820.cpp"
+],
+"0053e5d0": [
+"bind",
+"re/match/rwl03/0053e5d0.c",
+"replay",
+[],
+[]
+],
+"00546b10": [
+"bind",
+"re/match/s24/00546b10.c",
+"match",
+[
+"004c3b30",
+"00546bf0",
+"00546c50",
+"00546cb0"
+],
+[]
+],
+"0055ab30": [
+"stop"
+],
+"0055ac00": [
+"stop"
+],
+"0055dff0": [
+"stop"
+],
+"0055f480": [
+"bind",
+"re/match/rwl05/0055f480.c",
+"match",
+[],
+[]
+],
+"00563e70": [
+"stop"
+],
+"00563f60": [
+"stop"
+],
+"005641b0": [
+"stop"
+],
+"00564310": [
+"bind",
+"re/match/rwl05/00564310.c",
+"replay",
+[],
+[]
+],
+"005646c0": [
+"stop"
+],
+"00564c80": [
+"stop"
+],
+"00565120": [
+"stop"
+],
+"005651b0": [
+"stop"
+],
+"00565260": [
+"stop"
+],
+"005672c0": [
+"bind",
+"re/match/rwl06/005672c0.c",
+"replay",
+[],
+[]
+],
+"00567630": [
+"bind",
+"re/match/rwl06/00567630.c",
+"match",
+[],
+[]
+],
+"00567c40": [
+"bind",
+"re/match/rwl06/00567c40.c",
+"match",
+[
+"00574a20",
+"00574ac0"
+],
+[]
+],
+"005687a0": [
+"bind",
+"re/match/rwl06/005687a0.c",
+"match",
+[],
+[]
+],
+"005687d0": [
+"bind",
+"re/match/rwl06/005687d0.c",
+"match",
+[],
+[]
+],
+"00568860": [
+"bind",
+"re/match/rwl06/00568860.c",
+"match",
+[],
+[]
+],
+"00568c40": [
+"bind",
+"re/match/rwl06/00568c40.c",
+"match",
+[],
+[]
+],
+"00568c80": [
+"bind",
+"re/match/rwl06/00568c80.c",
+"match",
+[],
+[]
+],
+"00568cf0": [
+"bind",
+"re/match/rwl06/00568cf0.c",
+"match",
+[],
+[]
+],
+"005749b0": [
+"bind",
+"re/match/rwl06/005749b0.c",
+"replay",
+[],
+[]
+],
+"00574ac0": [
+"bind",
+"re/match/rwl06/00574ac0.c",
+"match",
+[],
+[]
+],
+"0057c210": [
+"stop"
+],
+"005c229b": [
+"stop"
+],
 "004053d0": [
 "reuse",
 "Orig_004053d0",
 "Match/PortTop_00405400.cpp"
-],
-"00409680": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
 ],
 "00409710": [
 "reuse",
@@ -2700,6 +3007,84 @@
 "RwCore_004e55d0",
 "RwCore/RwCore_004e55d0.cpp"
 ],
+"00426c00": [
+"reuse",
+"GameStateFlagGet",
+"Match/MatchS06_00426c00.cpp"
+],
+"00420420": [
+"reuse",
+"PortTop_Bound_00420420",
+"Match/PortTop_00420420.cpp"
+],
+"004223b0": [
+"reuse",
+"PortTop_Bound_004223b0",
+"Match/PortTop_004223b0.cpp"
+],
+"004e5fc0": [
+"reuse",
+"RwCore_004e5fc0",
+"RwCore/RwCore_004e5fc0.cpp"
+],
+"004e6920": [
+"reuse",
+"RwCore_004e6920",
+"RwCore/RwCore_004e6920.cpp"
+],
+"004e6ab0": [
+"reuse",
+"RwCore_004e6ab0",
+"RwCore/RwCore_004e6ab0.cpp"
+],
+"004e6fb0": [
+"reuse",
+"PortTop_Bound_004e6fb0",
+"Match/PortTop_004e6fb0.cpp"
+],
+"0047be80": [
+"stop"
+],
+"004c0ed0": [
+"reuse",
+"RwCore_004c0ed0",
+"RwCore/RwCore_004c0ed0.cpp"
+],
+"004c3d90": [
+"reuse",
+"RwCoreLift_004c3d90",
+"RwCore/RwCore_Lifted_00.cpp"
+],
+"00546bf0": [
+"bind",
+"re/match/rwl04/00546bf0.c",
+"match",
+[
+"004c3b30"
+],
+[]
+],
+"00546c50": [
+"bind",
+"re/match/rwl04/00546c50.c",
+"match",
+[
+"004c3b30"
+],
+[]
+],
+"00546cb0": [
+"bind",
+"re/match/rwl04/00546cb0.c",
+"match",
+[
+"004c3b30"
+],
+[]
+],
+"00574a20": [
+"stop"
+],
 "0047cdc0": [
 "bind",
 "re/match/s13/0047cdc0.c",
@@ -2755,10 +3140,6 @@
 "reuse",
 "SlotFieldSetter",
 "Match/MatchS05_00425b70.cpp"
-],
-"00425bf0": [
-"stop",
-"cpp-unclean: C2664 'void PortTop_PizFs_Mount_00495280(undefined4)': el argumento 1 no puede convertirse de 'const char [28]' a 'u"
 ],
 "00425c00": [
 "bind",
@@ -2854,11 +3235,6 @@
 "004e5c70"
 ],
 []
-],
-"004c3d90": [
-"reuse",
-"RwCoreLift_004c3d90",
-"RwCore/RwCore_Lifted_00.cpp"
 ],
 "004c45f0": [
 "reuse",
@@ -3463,11 +3839,6 @@
 ],
 []
 ],
-"00426c00": [
-"reuse",
-"GameStateFlagGet",
-"Match/MatchS06_00426c00.cpp"
-],
 "00425b90": [
 "bind",
 "re/match/s05/00425b90.c",
@@ -3619,11 +3990,6 @@
 "RwCore_004c0c20",
 "RwCore/RwCore_004c0c20.cpp"
 ],
-"004e5fc0": [
-"reuse",
-"RwCore_004e5fc0",
-"RwCore/RwCore_004e5fc0.cpp"
-],
 "00451730": [
 "stop",
 "cpp-unclean: C2664 'float *RwCore_004c1740(float *,float *,int)': el argumento 1 no puede convertirse de 'undefined4' a 'float *'"
@@ -3675,14 +4041,6 @@
 "004b7480"
 ],
 []
-],
-"0047be80": [
-"stop"
-],
-"004c0ed0": [
-"reuse",
-"RwCore_004c0ed0",
-"RwCore/RwCore_004c0ed0.cpp"
 ],
 "0047f4c0": [
 "bind",
@@ -3813,12 +4171,6 @@
 "00487280": [
 "stop"
 ],
-"0055ab30": [
-"stop"
-],
-"0055ac00": [
-"stop"
-],
 "0055ade0": [
 "bind",
 "re/match/rwl05/0055ade0.c",
@@ -3834,12 +4186,6 @@
 "004c4600"
 ],
 []
-],
-"0055dff0": [
-"stop"
-],
-"0057c210": [
-"stop"
 ],
 "0057c420": [
 "bind",
