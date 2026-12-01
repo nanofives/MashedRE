@@ -1,0 +1,7 @@
+# RACE-LOAD-STOP-00574920 race-load arm on the committed object build: ROLOADRWC (named stops exit, no count mode) with the
+# ROAUDINIT knobs (RULE 21: without them the load faults in 0x005a7ee0 on the NULL list head 0x007dca7c, FIX-0055F800-CRASH-2).
+@ROLOADRWC
+MASHED_OT_AUDIOINIT=1
+MASHED_OT_AUDIOTHREAD_STANDIN=1
+MASHED_ORIG_TOP_RWMOD=1
+MASHED_OT_CODEPTR=1
