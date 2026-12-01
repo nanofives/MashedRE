@@ -1,0 +1,61 @@
+[portstate-image] per-address seeds skipped (PortStateSeed, RdataSeed, DInputSeed bytes, CP_SEED); self-test PASS (0 of 8 checks failed)
+[OT_CODEPTR] applied: 188 slots (31 bound to an exe body, 157 to a stop thunk), 72 data seeds (288 B), 0 outside the pad (table: 188 slots, 72 seeds); self-test PASS (0 of 383 checks failed)
+[OT_CODEPTR] image slots (IMG-4, CODEPTR_IMAGE.tsv): image loaded; 123 written (123 bound to an exe body, 0 to a stop thunk), 0 refused (image dword != list), table 123
+  0x00400000 +0x00005000  COMMIT  IMAGE   protect=0x008
+  0x00405000 +0x00002000  COMMIT  IMAGE   protect=0x004
+  0x00407000 +0x00018000  COMMIT  IMAGE   protect=0x008
+  0x0041F000 +0x00001000  COMMIT  IMAGE   protect=0x004
+  0x00420000 +0x001AC000  COMMIT  IMAGE   protect=0x008
+  0x005CC000 +0x0006B000  COMMIT  IMAGE   protect=0x004
+  0x00637000 +0x002DE000  COMMIT  IMAGE   protect=0x008
+  0x00915000 +0x00001000  COMMIT  IMAGE   protect=0x004
+  0x00916000 +0x0050A000  COMMIT  IMAGE   protect=0x008
+[ORIG_TOP] rdata seed: skipped, MASHED_PORTSTATE_IMAGE loaded the image
+[ORIG_TOP] [REPLAY] init self-test: 66 checks, 0 failed (RW ring 822 draws, rand 8, input dispatcher)
+  0x00400000 +0x00001000  COMMIT  IMAGE   protect=0x008
+  0x00401000 +0x00001000  COMMIT  IMAGE   protect=0x004
+  0x00402000 +0x00003000  COMMIT  IMAGE   protect=0x008
+  0x00405000 +0x00003000  COMMIT  IMAGE   protect=0x004
+  0x00408000 +0x00014000  COMMIT  IMAGE   protect=0x008
+  0x0041C000 +0x00002000  COMMIT  IMAGE   protect=0x004
+  0x0041E000 +0x00001000  COMMIT  IMAGE   protect=0x008
+  0x0041F000 +0x00002000  COMMIT  IMAGE   protect=0x004
+  0x00421000 +0x001AB000  COMMIT  IMAGE   protect=0x008
+  0x005CC000 +0x0006B000  COMMIT  IMAGE   protect=0x004
+  0x00637000 +0x0013A000  COMMIT  IMAGE   protect=0x008
+  0x00771000 +0x00003000  COMMIT  IMAGE   protect=0x004
+  0x00774000 +0x0005F000  COMMIT  IMAGE   protect=0x008
+  0x007D3000 +0x00001000  COMMIT  IMAGE   protect=0x004
+  0x007D4000 +0x00008000  COMMIT  IMAGE   protect=0x008
+  0x007DC000 +0x00001000  COMMIT  IMAGE   protect=0x004
+  0x007DD000 +0x0000C000  COMMIT  IMAGE   protect=0x008
+  0x007E9000 +0x00001000  COMMIT  IMAGE   protect=0x004
+  0x007EA000 +0x0012B000  COMMIT  IMAGE   protect=0x008
+  0x00915000 +0x00001000  COMMIT  IMAGE   protect=0x004
+  0x00916000 +0x0050A000  COMMIT  IMAGE   protect=0x008
+  0x00400000 +0x00001000  COMMIT  IMAGE   protect=0x008
+  0x00401000 +0x00001000  COMMIT  IMAGE   protect=0x004
+  0x00402000 +0x00003000  COMMIT  IMAGE   protect=0x008
+  0x00405000 +0x00003000  COMMIT  IMAGE   protect=0x004
+  0x00408000 +0x00014000  COMMIT  IMAGE   protect=0x008
+  0x0041C000 +0x00002000  COMMIT  IMAGE   protect=0x004
+  0x0041E000 +0x00001000  COMMIT  IMAGE   protect=0x008
+  0x0041F000 +0x00002000  COMMIT  IMAGE   protect=0x004
+  0x00421000 +0x001AB000  COMMIT  IMAGE   protect=0x008
+  0x005CC000 +0x0006B000  COMMIT  IMAGE   protect=0x004
+  0x00637000 +0x0013A000  COMMIT  IMAGE   protect=0x008
+  0x00771000 +0x00003000  COMMIT  IMAGE   protect=0x004
+  0x00774000 +0x0005F000  COMMIT  IMAGE   protect=0x008
+  0x007D3000 +0x00001000  COMMIT  IMAGE   protect=0x004
+  0x007D4000 +0x00008000  COMMIT  IMAGE   protect=0x008
+  0x007DC000 +0x00001000  COMMIT  IMAGE   protect=0x004
+  0x007DD000 +0x0000C000  COMMIT  IMAGE   protect=0x008
+  0x007E9000 +0x00001000  COMMIT  IMAGE   protect=0x004
+  0x007EA000 +0x0012B000  COMMIT  IMAGE   protect=0x008
+  0x00915000 +0x00001000  COMMIT  IMAGE   protect=0x004
+  0x00916000 +0x0050A000  COMMIT  IMAGE   protect=0x008
+[ORIG_TOP] [OT_AUDIOINIT] 0x0045d460 returned: DAT_0068fc88=43 DAT_0068fc84=139 DAT_0088e674=139 DAT_0069047c=0x099CC628 DAT_00604604=0x00000004
+[ORIG_TOP] [OT_AUDIOINIT] self-test PASS (0 of 12 checks failed)
+[ORIG_TOP] [OT_TIMER] self-test PASS (0 of 5990 checks failed), 0x00493480 calls 600, 0x004926c0 calls 0, audio branch 0, DAT_007f1010 in the VS2022 double-rounding form 0, calls skipped for the repla
+[ORIG_TOP] [TRACE] self-test PASS (0 of 33294 checks failed): records 600 (dropped 0 over cap 6000), checkpoints 7, pages not readable at some tick 0 of 812, page map changes 0, warp ran at tick 300, 
+[ORIG_TOP] [REPLAY] self-test PASS (0 of 666 checks failed): ticks 600 (0x00493480 calls 600), per-tick clock checks 600 failed 0, wrapped QPC reads 1800 (boot 4), passed through 30, T 16787416; warp 
