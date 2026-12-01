@@ -1,0 +1,166 @@
+== 0047b9b0 UNCERTAIN_REGISTER.md
+== 0047b9b0 VERDICTS tables
+verify/c4rmatchbatch2_20261107/verdicts.tsv:1330:0x0047b9b0	match	re/match/s13/0047b9b0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch3_20261107/verdicts.tsv:1330:0x0047b9b0	match	re/match/s13/0047b9b0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch4_20261108/verdicts.tsv:1330:0x0047b9b0	match	re/match/s13/0047b9b0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts.tsv:1330:0x0047b9b0	match	re/match/s13/0047b9b0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts_apply.tsv:1330:0x0047b9b0	match	re/match/s13/0047b9b0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch_20261107/verdicts.tsv:1330:0x0047b9b0	match	re/match/s13/0047b9b0.c	PASS	byte-identical 39 B, relocheck OK (3/0)
+== 00426e10 UNCERTAIN_REGISTER.md
+93:| BIND-GATES-ALLKNOBS (gate bodies not executed) | the three bound units are reached only from bound callers on the race-load / race-frame paths (0x00426e10, 0x004111c0, 0x0040d470); the 3000-frame knob boots stay in the menu, so none of the three ran; rests on the static plan | knob-on boot that
+== 00426e10 VERDICTS tables
+verify/c4rmatchbatch2_20261107/verdicts.tsv:580:0x00426e10	match	re/match/s06/00426e10.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch3_20261107/verdicts.tsv:580:0x00426e10	match	re/match/s06/00426e10.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch4_20261108/verdicts.tsv:580:0x00426e10	match	re/match/s06/00426e10.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts.tsv:580:0x00426e10	match	re/match/s06/00426e10.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts_apply.tsv:580:0x00426e10	match	re/match/s06/00426e10.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch_20261107/verdicts.tsv:580:0x00426e10	match	re/match/s06/00426e10.c	PASS	byte-identical 723 B, relocheck OK (89/2)
+== 0041e870 UNCERTAIN_REGISTER.md
+== 0041e870 VERDICTS tables
+scripts/ghidra/call_targets_verdicts.json:17460:  "addr": "0x0041e870",
+scripts/ghidra/call_targets_verdicts.json:17462:  "fn": "FUN_0041e870",
+scripts/ghidra/call_targets_verdicts.json:17468:  "snippet": "RH_ScopedInstall(TrackNodeRecordScan, 0x0041e870);  // re-enabled 2026-05-24 c3-render-a"
+verify/c4rmatchbatch2_20261107/verdicts.tsv:367:0x0041e870	match	re/match/s04/0041e870.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch3_20261107/verdicts.tsv:367:0x0041e870	match	re/match/s04/0041e870.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch4_20261108/verdicts.tsv:367:0x0041e870	match	re/match/s04/0041e870.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts.tsv:367:0x0041e870	match	re/match/s04/0041e870.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts_apply.tsv:367:0x0041e870	match	re/match/s04/0041e870.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch_20261107/verdicts.tsv:367:0x0041e870	match	re/match/s04/0041e870.c	PASS	byte-identical 49 B, relocheck OK (4/0)
+== 0047a0f0 UNCERTAIN_REGISTER.md
+== 0047a0f0 VERDICTS tables
+verify/c4rmatchbatch2_20261107/verdicts.tsv:1264:0x0047a0f0	match	re/match/s12/0047a0f0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch3_20261107/verdicts.tsv:1264:0x0047a0f0	match	re/match/s12/0047a0f0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch4_20261108/verdicts.tsv:1264:0x0047a0f0	match	re/match/s12/0047a0f0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts.tsv:1264:0x0047a0f0	match	re/match/s12/0047a0f0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts_apply.tsv:1264:0x0047a0f0	match	re/match/s12/0047a0f0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch_20261107/verdicts.tsv:1264:0x0047a0f0	match	re/match/s12/0047a0f0.c	PASS	byte-identical 59 B, relocheck OK (5/0)
+== 0047a020 UNCERTAIN_REGISTER.md
+50:| RACE-COURSELUA-BODIES | equiv.py (1ed7ceb1a) on re/match/s12/0047a020.c does not end (60 min default; 1500 s with --max-steps 20000 --max-terms 100000); --trace stops after the pair at orig 0x0047a0ca; whether the 196 B Ghidra extent (real end 199 B) is the cause is not tested | equiv.py with a
+== 0047a020 VERDICTS tables
+verify/provinsitu_ref1_20261121/VERDICTS.tsv:288:0x0047a020	FUN_0047a020	C2	game	vehicle	92.2	92.2	re/match/s12/0047a020.c	True	1	1	4	b1_023950_016_4	not-covered		IDENTICAL-FOR-600	
+== 004235b0 UNCERTAIN_REGISTER.md
+== 004235b0 VERDICTS tables
+scripts/ghidra/call_targets_verdicts.json:16657:  "addr": "0x004235b0",
+scripts/ghidra/call_targets_verdicts.json:16659:  "fn": "FUN_004235b0",
+scripts/ghidra/call_targets_verdicts.json:16665:  "snippet": "// MASS-DISABLED 2026-05-24 needs-canonical-piz-state: RH_ScopedInstall(AiPizLoad, 0x004235b0);"
+verify/c4rmatchbatch2_20261107/verdicts.tsv:496:0x004235b0	match	re/match/s05/004235b0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch3_20261107/verdicts.tsv:496:0x004235b0	match	re/match/s05/004235b0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch4_20261108/verdicts.tsv:496:0x004235b0	match	re/match/s05/004235b0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts.tsv:496:0x004235b0	match	re/match/s05/004235b0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts_apply.tsv:496:0x004235b0	match	re/match/s05/004235b0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch_20261107/verdicts.tsv:496:0x004235b0	match	re/match/s05/004235b0.c	PASS	byte-identical 117 B, relocheck OK (10/0)
+== 00423630 UNCERTAIN_REGISTER.md
+== 00423630 VERDICTS tables
+scripts/ghidra/call_targets_verdicts.json:16635:  "addr": "0x00423630",
+scripts/ghidra/call_targets_verdicts.json:16637:  "fn": "FUN_00423630",
+scripts/ghidra/call_targets_verdicts.json:16643:  "snippet": "RH_ScopedInstall(AiDataBufInit, 0x00423630);  // re-enabled 2026-05-24 c3-render-a"
+verify/c4rmatchbatch2_20261107/verdicts.tsv:497:0x00423630	match	re/match/s05/00423630.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch3_20261107/verdicts.tsv:497:0x00423630	match	re/match/s05/00423630.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch4_20261108/verdicts.tsv:497:0x00423630	match	re/match/s05/00423630.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts.tsv:497:0x00423630	match	re/match/s05/00423630.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts_apply.tsv:497:0x00423630	match	re/match/s05/00423630.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch_20261107/verdicts.tsv:497:0x00423630	match	re/match/s05/00423630.c	PASS	byte-identical 53 B, relocheck OK (5/0)
+== 00479330 UNCERTAIN_REGISTER.md
+51:| RACE-COURSELUA-BODIES | relocheck BAD for 0x00462950 (+0x252), 0x00479330 (+0x95f), 0x00478660 (+0x1b3) is the code shift after the first differing byte, not a wrong relocation target: read from the offsets and the source only (0x0088e670 and 0x00690478 both occur in re/match/s10/00462950.c) | 
+== 00479330 VERDICTS tables
+verify/provinsitu_ref1_20261121/VERDICTS.tsv:287:0x00479330	FUN_00479330	C2	game	track	97.2	35.6	re/match/s12/00479330.c	True	1	1	1	b3_060610_101_1	not-covered		IDENTICAL-FOR-600	
+== 00478660 UNCERTAIN_REGISTER.md
+51:| RACE-COURSELUA-BODIES | relocheck BAD for 0x00462950 (+0x252), 0x00479330 (+0x95f), 0x00478660 (+0x1b3) is the code shift after the first differing byte, not a wrong relocation target: read from the offsets and the source only (0x0088e670 and 0x00690478 both occur in re/match/s10/00462950.c) | 
+== 00478660 VERDICTS tables
+verify/provinsitu_ref1_20261121/VERDICTS.tsv:286:0x00478660	FUN_00478660	C2	game	ai	79.1	22.6	re/match/s12/00478660.c	True	1	1	2	b3_060610_099_2	not-covered		IDENTICAL-FOR-600	
+== 0040d270 UNCERTAIN_REGISTER.md
+== 0040d270 VERDICTS tables
+== 00426c00 UNCERTAIN_REGISTER.md
+== 00426c00 VERDICTS tables
+scripts/ghidra/call_targets_verdicts.json:7252:  "addr": "0x00426c00",
+scripts/ghidra/call_targets_verdicts.json:7254:  "fn": "FUN_00426c00",
+scripts/ghidra/call_targets_verdicts.json:7260:  "snippet": "if (reinterpret_cast<int (__cdecl*)(void)>(0x00426c00)() == 0x21) ++g_postGate1;"
+scripts/ghidra/call_targets_verdicts.json:9089:  "addr": "0x00426c00",
+scripts/ghidra/call_targets_verdicts.json:9091:  "fn": "FUN_00426c00",
+scripts/ghidra/call_targets_verdicts.json:9097:  "snippet": "RH_ScopedInstall(GameStateFlagGet, 0x00426c00);  // re-enabled 2026-05-24 phase-a2 GREEN read_global"
+scripts/ghidra/call_targets_verdicts.json:15029:  "addr": "0x00426c00",
+scripts/ghidra/call_targets_verdicts.json:15031:  "fn": "FUN_00426c00",
+scripts/ghidra/call_targets_verdicts.json:15037:  "snippet": "reinterpret_cast<int(__cdecl*)(void)>(0x00426c00);"
+scripts/ghidra/call_targets_verdicts.json:23796:  "addr": "0x00426c00",
+scripts/ghidra/call_targets_verdicts.json:23798:  "fn": "FUN_00426c00",
+scripts/ghidra/call_targets_verdicts.json:23804:  "snippet": "constexpr std::uintptr_t kFn_FUN_00426c00 = 0x00426c00;  // player-ID getter"
+verify/c4rmatchbatch2_20261107/verdicts.tsv:563:0x00426c00	match	re/match/s06/00426c00.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch3_20261107/verdicts.tsv:563:0x00426c00	match	re/match/s06/00426c00.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch4_20261108/verdicts.tsv:563:0x00426c00	match	re/match/s06/00426c00.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts.tsv:563:0x00426c00	match	re/match/s06/00426c00.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts_apply.tsv:563:0x00426c00	match	re/match/s06/00426c00.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch_20261107/verdicts.tsv:563:0x00426c00	match	re/match/s06/00426c00.c	PASS	byte-identical 6 B, relocheck OK (1/0)
+== 0045bae0 UNCERTAIN_REGISTER.md
+46:| RWC-FRAME-BOMB-DESTROY | slots-off control on the run-52 tree leaves 109 clumps alive at RwEngineStop where run 45 had 103; which 6 clumps the current tree adds is not identified | diff the census pointer lists of vs_frameT_s18off against the 0x0045bae0 / builder log lines | verify/rwcbombdestr
+== 0045bae0 VERDICTS tables
+verify/c4rmatchbatch2_20261107/verdicts.tsv:977:0x0045ba10	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch2_20261107/verdicts.tsv:979:0x0045bac0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch2_20261107/verdicts.tsv:980:0x0045bae0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch2_20261107/verdicts.tsv:981:0x0045bba0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch2_20261107/verdicts.tsv:984:0x0045bf30	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch3_20261107/verdicts.tsv:977:0x0045ba10	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch3_20261107/verdicts.tsv:979:0x0045bac0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch3_20261107/verdicts.tsv:980:0x0045bae0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch3_20261107/verdicts.tsv:981:0x0045bba0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch3_20261107/verdicts.tsv:984:0x0045bf30	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch4_20261108/verdicts.tsv:977:0x0045ba10	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch4_20261108/verdicts.tsv:979:0x0045bac0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch4_20261108/verdicts.tsv:980:0x0045bae0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch4_20261108/verdicts.tsv:981:0x0045bba0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch4_20261108/verdicts.tsv:984:0x0045bf30	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts.tsv:977:0x0045ba10	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts.tsv:979:0x0045bac0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts.tsv:980:0x0045bae0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts.tsv:981:0x0045bba0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts.tsv:984:0x0045bf30	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts_apply.tsv:977:0x0045ba10	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts_apply.tsv:979:0x0045bac0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts_apply.tsv:980:0x0045bae0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts_apply.tsv:981:0x0045bba0	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch5_20261108/verdicts_apply.tsv:984:0x0045bf30	match	re/match/s10/0045bae0.c	SKIP	already C4 (no write)
+verify/c4rmatchbatch_20261107/verdicts.tsv:977:0x0045ba10	match	re/match/s10/0045bae0.c	PASS	byte-identical 140 B, relocheck OK (1/0)
+verify/c4rmatchbatch_20261107/verdicts.tsv:979:0x0045bac0	match	re/match/s10/0045bae0.c	PASS	byte-identical 28 B, relocheck OK (0/0)
+verify/c4rmatchbatch_20261107/verdicts.tsv:980:0x0045bae0	match	re/match/s10/0045bae0.c	PASS	byte-identical 181 B, relocheck OK (19/0)
+verify/c4rmatchbatch_20261107/verdicts.tsv:981:0x0045bba0	match	re/match/s10/0045bae0.c	PASS	byte-identical 738 B, relocheck OK (33/0)
+verify/c4rmatchbatch_20261107/verdicts.tsv:984:0x0045bf30	match	re/match/s10/0045bae0.c	PASS	byte-identical 98 B, relocheck OK (8/0)
+== 0047a180 UNCERTAIN_REGISTER.md
+107:| RACE-LOAD-LUA-2 (object build registers original callback addresses) | in the object build the DDK object of 0x00440bc0 refers to the 65 script callbacks as data absolutes (ddkobj_build.json unit 0x00440bc0 undef `__ddkabs_0047a180` ... class data-abs), so RegisterScriptCommand would receive t
+112:| ~~RACE-LOAD-LUA-2 (object build registers original callback addresses)~~ SETTLED at link level 2026-11-27 by DDKOBJ-ADDR-REGISTERED (verify/ddkobj_addrreg_20261127/RESULT_DDKOBJ-ADDR-REGISTERED.md): ddkobj binds each `&FUN_x` the wrapper #defines to an exe function (class fn-addr); `ddkobj.py 
+== 0047a180 VERDICTS tables
+verify/c4rmatchbatch_20261107/verdicts.tsv:1266:0x0047a180	match	re/match/s12/0047a180.c	PASS	byte-identical 38 B, relocheck OK (3/1)
+verify/provcrash_20261112/CRASH_VERDICTS.tsv:6:0x00440bc0	CRASH	c_440bc0	AV exec 0x56	0x00000056	call [ebx] at 0x004b793b (ret 0x004b793d), original code	624	main	SOURCE	code symbols declared as one byte, passed by value (66 handlers)	FUN_0047b980("Course_Id", FUN_0047a180) .. registers handler addr
+== 004785e0 UNCERTAIN_REGISTER.md
+== 004785e0 VERDICTS tables
+verify/provinsitu_ref1_20261121/VERDICTS.tsv:205:0x004785e0	FUN_004785e0	C2	game	util	97.8	97.8	re/match/s12/004785e0.c	True	30	30	6	b1_023950_012_6	empty		IDENTICAL-FOR-600	
+== 004c39b0 UNCERTAIN_REGISTER.md
+== 004c39b0 VERDICTS tables
+scripts/ghidra/call_targets_verdicts.json:15744:  "addr": "0x004c39b0",
+scripts/ghidra/call_targets_verdicts.json:15746:  "fn": "FUN_004c39b0",
+scripts/ghidra/call_targets_verdicts.json:15752:  "snippet": "RH_ScopedInstall(RwV3dNormalize, 0x004c39b0);"
+verify/provinsitu_ref1_20261121/VERDICTS.tsv:6:0x004c39b0	RwV3dNormalize	C2	game	render	69.9	69.9	re/match/s19/004c39b0.c	True	408232	408232	3	b2_035802_001_3	empty		IDENTICAL-FOR-600	
+== 0055f800 UNCERTAIN_REGISTER.md
+44:| PORT-OT-RACE (checkpoint 2) | on the count-mode arm RO_ROLOADC-pr1 the exe faults (0xC0000005) after the race-load stops under 0x00480340 returned 0 (last logged 0x0055f800, caller 0x0055f450); the faulting instruction is not captured, so which read faults is unknown | a crash-address catch on 
+== 0055f800 VERDICTS tables
+re/analysis/c2gen/_evidence/batchB/verdict.tsv:592:0x0055f800	FUN_0055f800	third-party-library[RenderWare-Physics-3.7]	PASS	0 callee misses, lint clean	1	Mashed_pool0
+verify/provinsitu_ref1_20261121/VERDICTS.tsv:296:0x0055f800	FUN_0055f800	C3	RW-Physics	third-party-library[RenderWare-Physics-3.7]	65.3	65.3	re/match/rwl05/0055f800.c			1	1	b2_035802_054_1	not-covered		CRASH	confirmed 2 of 2; ; rep_054328_008_1: read 0x55 at eip 0x55 (no body address on the stack), 
+== 0047a130 UNCERTAIN_REGISTER.md
+== 0047a130 VERDICTS tables
+verify/c4rmatchbatch_20261107/verdicts.tsv:1265:0x0047a130	match	re/match/s12/0047a130.c	PASS	byte-identical 65 B, relocheck OK (6/0)
+== 004b6520 UNCERTAIN_REGISTER.md
+== 004b6520 VERDICTS tables
+scripts/ghidra/call_targets_verdicts.json:13808:  "addr": "0x004b6520",
+scripts/ghidra/call_targets_verdicts.json:13810:  "fn": "FUN_004b6520",
+scripts/ghidra/call_targets_verdicts.json:13816:  "snippet": "reinterpret_cast<void(__cdecl*)(void*, std::uint32_t)>(0x004b6520);"
+scripts/ghidra/call_targets_verdicts.json:21706:  "addr": "0x004b6520",
+scripts/ghidra/call_targets_verdicts.json:21708:  "fn": "FUN_004b6520",
+scripts/ghidra/call_targets_verdicts.json:21714:  "snippet": "// installed in Util/TimerSlot.cpp:33 (RH_ScopedInstall(ZeroFillWrapper, 0x004b6520);"
+scripts/ghidra/call_targets_verdicts.json:22333:  "addr": "0x004b6520",
+scripts/ghidra/call_targets_verdicts.json:22335:  "fn": "FUN_004b6520",
+scripts/ghidra/call_targets_verdicts.json:22341:  "snippet": "RH_ScopedInstall(ZeroFillWrapper, 0x004b6520);  // re-enabled 2026-05-24 phase-a2-strict GREEN bytes_inplace"
+scripts/ghidra/call_targets_verdicts.json:22850:  "addr": "0x004b6520",
+scripts/ghidra/call_targets_verdicts.json:22852:  "fn": "FUN_004b6520",
+scripts/ghidra/call_targets_verdicts.json:22858:  "snippet": "constexpr std::uintptr_t kFn_004b6520    = 0x004b6520;  // ZeroFillWrapper(ptr, count)"
+verify/c4rmatchbatch2_20261107/verdicts.tsv:1813:0x004b6520	match	re/match/s18/004b6520.c	PASS	byte-identical 21 B, relocheck OK (1/0)
+== 004270f0 UNCERTAIN_REGISTER.md
+== 004270f0 VERDICTS tables
+verify/c4rmatchbatch_20261107/verdicts.tsv:581:0x004270f0	match	re/match/s06/004270f0.c	PASS	byte-identical 712 B, relocheck OK (59/0)

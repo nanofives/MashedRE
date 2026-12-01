@@ -269,3 +269,9 @@ prov_bind	004b4eb0
 alias	004c3d90	RwCoreLift_004c3d90	RwCore/RwCore_Lifted_00.cpp
 # RACE-LOAD-005595D0 (run 57, L-186): stop 0x005595d0 (caller 0x00559b50), RenderWare-Physics arena carve, source rewritten from the disassembly, NOT-PROVEN (equiv.py), re/match/PROVISIONAL.tsv, knob path only
 prov_bind	005595d0
+# RACE-LOAD-BIND-C4-WALLS: wall rvas whose matched source an RwCore TU already compiles under the same name (samesrc, DUP-IN-TARGET): bind to the one exe copy
+alias	004e4c30	RpLightStreamRead	RwCore/RwCore_004e4c30.cpp
+alias	0053d820	RwCore_0053d820	RwCore/RwCore_0053d820.cpp
+extra_def	00564310	#define _rand PortTop_RLStop_005c229b   // the libcmt rand 0x005c229b: named stop (C4 libid, no exe body); source calls it as _rand
+# RACE-LOAD-BIND-C4-WALLS: libid C4 (verify/c4rlibid_20261107/lua.tsv: identical lcode.obj _luaK_kstr), Lua 4.0 symbol with one non-static definition
+lib	004bf0f0	lua-4.0	luaK_kstr

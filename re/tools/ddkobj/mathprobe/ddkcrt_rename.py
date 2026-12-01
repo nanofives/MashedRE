@@ -1,4 +1,4 @@
-"""L-120 (b): extract the XP DDK libc.lib objects behind sin/cos (and their libc closure) and rename every
+"""L-120 (b): extract the XP DDK libc objects (libcmt.lib since CRT-MATH-FINAL-FORM) behind sin/cos (and their libc closure) and rename every
 symbol they define to `<prefix><name>`, references included, so a VS2022 exe can link them beside its own CRT and call
 the DDK bodies under the new names only.
 
@@ -23,15 +23,32 @@ import coffedit as CE  # noqa: E402
 
 DDK = pathlib.Path(r"C:\Users\maria\Desktop\Proyectos\Mashed\tools\vc7ddk")
 LIBC = DDK / "lib" / "wxp" / "i386" / "libc.lib"
+# CRT-MATH-FINAL-FORM: the original links the multithread libcmt (libid: its __set_errno, __handle_qnan1/2, __umatherr
+# at 0x004a842d / 0x004a8520 / 0x004a8573 / 0x004a8482 are identical to libcmt.lib fpexcept.obj, verify/libidentity_20261030);
+# the single-thread libc versions are not in the image (crtmath_identity.py --locate). The members come from libcmt.lib.
+LIBNAME = "libcmt.lib"
 PREFIX = "_ddkcrt"
 MATH_MEMBERS = ["sin.obj", "cos.obj", "87disp.obj", "common.obj", "genexcep.obj", "87except.obj", "fpctrl.obj"]
+# CRT-MATH-FINAL-FORM (L-190 (1)): the members behind the original's CRT math entry points that a DDK object can call
+# (crtmath_bind.tsv, byte identity by crtmath_identity.py) and their libc closure, cut at errno / _matherr / __fastflag /
+# __fltused (VS2022, libcmt's errno is the _errno() function) and at the SSE2 dispatch flags (EXTRA_DATA below). 26 members.
+MATH_MEMBERS += ["pow.obj", "pow_pentium4.obj", "powhlp.obj", "floor_pentium4.obj", "floor.obj", "frnd.obj", "acos.obj",
+                 "asin.obj", "atan.obj", "atan_pentium4.obj", "atan_table.obj", "ieeemisc.obj", "hypot.obj", "sqrt.obj",
+                 "ldexp.obj", "util.obj", "87tran.obj", "fpexcept.obj", "libm_error.obj"]
+# Names the members reference but no member defines, renamed like the definitions and defined by `<out>/ddkcrt_data.obj`
+# (writable). The original's CRT initializer 0x004a60a6 (table entry 0x005ea048) sets 0x008aa6a8 (___sse2_available) and
+# 0x008aa6a4 (___use_sse2_mathfcns) to 1 (0x004a60eb..0x004a60f6) when CPUID.1:EDX bit 26 is set (test at 0x004a60da)
+# and 0x004a6071 (_has_osfxsr_set) returns nonzero. The DDK libc's ___sse2_available_init (cpu_disp.obj) sets only
+# ___sse2_available, so it is not linked. The exe is built /arch:SSE2 (mashedmod/build.bat), so on every CPU that runs it
+# the original's init stores 1: the value is fixed at 1.
+EXTRA_DATA = {"___use_sse2_mathfcns": 1, "___sse2_available": 1}
 
 
-def build(out, start, mp=None, fixed=True, ddk=DDK):
+def build(out, start, mp=None, fixed=True, ddk=DDK, extra=None):
     """Extract `start` (libc members) into `out`, rename what they define to PREFIX+name. Returns
     (members, defined names (undecorated by nothing: raw COFF names), externals left, objs paths)."""
     out = pathlib.Path(out)
-    libc = ddk / "lib" / "wxp" / "i386" / "libc.lib"
+    libc = ddk / "lib" / "wxp" / "i386" / LIBNAME
     out.mkdir(parents=True, exist_ok=True)
     sym2mem = {}
     if mp is not None:
@@ -64,12 +81,20 @@ def build(out, start, mp=None, fixed=True, ddk=DDK):
     remaining = set()
     for dst, co in have.values():
         for s in co.syms:
-            if s.cls == CE.IMAGE_SYM_CLASS_EXTERNAL and s.name in defined:
+            if s.cls == CE.IMAGE_SYM_CLASS_EXTERNAL and (s.name in defined or (extra and s.name in extra)):
                 s.name = PREFIX + s.name
             elif s.cls == CE.IMAGE_SYM_CLASS_EXTERNAL and s.sec == 0 and s.value == 0:
                 remaining.add(s.name)
         co.save(dst)
     objs = [d for d, _c in have.values()]
+    if extra:
+        used = {s.name for _d, co in have.values() for s in co.syms if s.name.startswith(PREFIX)}
+        items = {PREFIX + n: v.to_bytes(4, "little") for n, v in extra.items() if PREFIX + n in used}
+        if items:
+            dobj = out / "ddkcrt_data.obj"
+            CE.build_data_obj(dobj, items, writable=True)
+            objs.append(dobj)
+            defined |= set(extra)
     (out / "objs.rsp").write_text("\n".join('"' + str(d) + '"' for d in objs) + "\n")
     return sorted(have), defined, remaining, objs
 

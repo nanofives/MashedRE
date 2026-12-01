@@ -216,6 +216,21 @@ function Cleanup-Step([string]$branch, [string]$intBranch) {
   if ($script:GITRC -ne 0) { Say "  cleanup $branch`: git branch --delete refused, branch kept: $(($o | Select-Object -First 1))" }
   else { Say "  cleanup $branch`: worktree and branch removed" }
 }
+# HB-MASHEDWT-DATA-RETENTION (run policy 12): merged row + 7 d drops the .bmp of its _data, mtrain_data passes older than
+# 7 d keep logs and result files only (scripts\mashedwt_cleanup.py retention). DRY RUN unless merge_train.json has
+# "retention_apply": true. Never touches RO-REF-*, PROV-INSITU-REF1*, d2ref*, REPLAY-ORACLE-*. A failure is logged, never fatal.
+function Invoke-DataRetention {
+  if ($SelfTest -or $Gate) { return }
+  $py = Join-Path $MAIN 'scripts\mashedwt_cleanup.py'
+  if (-not (Test-Path -LiteralPath $py)) { Say "retention: $py not present yet, skipped"; return }
+  $apply = [bool]($CFG.PSObject.Properties['retention_apply'] -and $CFG.retention_apply)
+  try {
+    $a = @('-3.12', $py, 'retention'); if ($apply) { $a += '--apply' }
+    $o = @(& py.exe @a 2>&1 | ForEach-Object { "$_" })
+    Say "retention ($(if ($apply) { 'apply' } else { 'dry run' })) rc=$LASTEXITCODE"
+    foreach ($l in ($o | Select-Object -First 12)) { Say "  $l" }
+  } catch { Say "WARN retention failed: $($_.Exception.Message)" }
+}
 # ---- HB-TRAIN-MATCH-TEXTONLY: re/match/** is text-only unless the build references it ---------------------------
 # Match pilots write re/match/<slice>/<rva>.c; only some are compiled into the exe/.asi, through an #include from a
 # mashedmod TU (e.g. mashedmod/src/mashed_re/Match/MatchS01.cpp -> re/match/s01/00401340.c) or an .rsp entry. A
@@ -1900,6 +1915,7 @@ if ($merged.Count) {
   }
   Remove-Temp $wt
   foreach ($br in @($merged | ForEach-Object { $_.branch } | Select-Object -Unique)) { Cleanup-Step $br $INT }
+  Invoke-DataRetention
 }
 if (-not $merged.Count -and $bounced.Count) {
   $gl = (@($bounced) | ForEach-Object { $_.gates } | Select-Object -Unique) -join ' | '

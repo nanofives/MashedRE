@@ -1,0 +1,16 @@
+# CRT-MATH-FINAL-FORM (L-190 (1)): original CRT math entry points -> XP DDK libc.lib member symbol. ddkobj.py build binds a
+# DDK object reference FUN_<rva> to _ddkcrt<symbol> only when crtmath_identity.py finds the body IDENTICAL at build time.
+rva	symbol	member	note
+0x004a2d30	_pow	pow.obj	pow stack entry (re/match/s16/00495080.c:46); libid pow.obj identical
+0x004a3090	_floor	floor_pentium4.obj	floor/ceil share masked bytes; the jump target 0x004a767c is floor.obj __floor_default (IDENTICAL, ceil.obj __ceil_default differs at +0x50)
+0x004a767c	__floor_default	floor.obj	x87 body behind 0x004a3090
+0x004a3384	_acos	acos.obj	acos (Match/PortTop_CrtMath.cpp exe body for VS2022 callers)
+0x004a3620	__CIatan	atan.obj	atan/pow __CI entries share masked bytes; the jump target 0x004a7940 is atan_pentium4.obj __CIatan_pentium4 (IDENTICAL, __CIpow_pentium4 differs at +0x5)
+0x004a7940	__CIatan_pentium4	atan_pentium4.obj	SSE2 thunk behind 0x004a3620
+0x004a371d	__CIsin	sin.obj	no DDK libc member is identical (crtmath_identity.py --scan)
+0x004a37cd	__CIcos	cos.obj	no DDK libc member is identical (crtmath_identity.py --scan)
+0x004a3907	__finite	ieeemisc.obj	_finite (re/match/s11/00472820.c:27)
+0x004a39d4	_asin	asin.obj	asin (re/match/s12/00475770.c:68), not compared by libid 2026-10-30
+0x004a70d5	__fload_withFB	common.obj	common.obj helper
+0x004a7118	__checkTOS_withFB	common.obj	common.obj helper (re/match/s28/005c2f70.c:30)
+0x005c1cb7	__hypot	hypot.obj	hypot (re/match/s13/004820e0.c:39)

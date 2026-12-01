@@ -1,0 +1,14 @@
+rva	symbol	member	verdict	bytes	first_diff
+0x004a2d30	_pow	pow.obj	IDENTICAL	64	
+0x004a3090	_floor	floor_pentium4.obj	IDENTICAL	64	
+0x004a767c	__floor_default	floor.obj	IDENTICAL	209	
+0x004a3384	_acos	acos.obj	IDENTICAL	183	
+0x004a3620	__CIatan	atan.obj	IDENTICAL	59	
+0x004a7940	__CIatan_pentium4	atan_pentium4.obj	IDENTICAL	24	
+0x004a371d	__CIsin	sin.obj	DIFFERENT	20	0x0
+0x004a37cd	__CIcos	cos.obj	DIFFERENT	20	0x0
+0x004a3907	__finite	ieeemisc.obj	IDENTICAL	21	
+0x004a39d4	_asin	asin.obj	IDENTICAL	183	
+0x004a70d5	__fload_withFB	common.obj	IDENTICAL	67	
+0x004a7118	__checkTOS_withFB	common.obj	IDENTICAL	22	
+0x005c1cb7	__hypot	hypot.obj	IDENTICAL	29	

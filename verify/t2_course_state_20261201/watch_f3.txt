@@ -1,0 +1,102 @@
+exe C:/Users/maria/Desktop/Proyectos/Mashed/.worktrees/T2-COURSE-STATE-OWNER/mashedmod/build/ddkobj/mashed_re_ddk.exe
+map mashedmod/build/ddkobj/mashed_re_ddk.map preferred base 0x00010000, 44512 symbols
+watch 0x00644158 (4 bytes, write)
+watch 0x0063d7e4 (4 bytes, write)
+watch 0x00663658 (4 bytes, write)
+watch 0x0063ba7c (4 bytes, write)
+env MASHED_DETERMINISTIC=1
+env MASHED_DET_FRAMES=600
+env MASHED_ORIG_TOP=1
+env MASHED_OT_RACELOAD=1
+env MASHED_PORTSTATE_IMAGE=1
+env MASHED_REPLAY=C:\Users\maria\Desktop\Proyectos\Mashed\.worktrees\T2-COURSE-STATE-OWNER\verify\replayoracle_20261113\replay_trace.json
+env MASHED_REPLAY_TRACE=D:\MashedWT\T2-COURSE-STATE-OWNER_data\arms\RO_ROLOADRWC-f3
+env MASHED_REPLAY_TRACE_CKPT=1,150,299,301,450,600
+env MASHED_ROOT=D:/MashedWT/T2-COURSE-STATE-OWNER_root
+env MASHED_RWC_CORE=1
+env MASHED_RWC_FRAME=1
+env MASHED_RWC_FRAME_N=100000
+env MASHED_WIN_POS=primary-bl
+detached after 58 s: process-terminated crash=None
+module mashed_re_ddk.exe base 0x10000 threads 4 main 17604 
+watches set: 4 [0, 0, 0, 0]
+hits 8
+pc 0x001f58c9 ?Replay_QPC@?A0x39956982@@YGHPAT_LARGE_INTEGER@@@Z+0xd8 vals 00000000 00000000 00000000 00000000
+    bt 0x0000012c ___guard_flags+0x2b
+    bt 0x00018cce _RwCore_004950b0+0x1d
+    bt 0x00018ef7 _PortTop_Body_00493390+0x6
+    bt 0x001f31fb _PortTop_Bound_00493390+0xa
+    bt 0x001f6605 _PortTop_Replay_00493390+0x144
+    bt 0x00018e35 _FpsDiscretise+0x4
+    bt 0x001ede60 _PortTop_Timer_00493480+0x9f
+    bt 0x000138d7 _Orig_00492290+0x36
+pc 0x00011012 _TrackNodeRecordScan+0x11 vals 00000000 00000000 00000000 00000000
+    bt 0x0004b9f4 _PortTop_Bound_00426e10+0xa3
+    bt 0x676e696e $R000000+0x665848ed
+    bt 0x001f2745 _PortTop_RL_00426e10+0x54
+    bt 0x00016863 _Orig_0040d020+0x12
+    bt 0x00016715 _Orig_0040d270+0x84
+    bt 0x001f2469 _PortTop_Bound_0040d270+0xa8
+    bt 0x00016672 _Orig_0040d440+0x11
+    bt 0x000163bc _Orig_004929d0+0x9b
+pc 0x0001102a _TrackNodeRecordScan+0x29 vals 00000000 005f33f8 00000000 00000000
+    bt 0x0004b9f4 _PortTop_Bound_00426e10+0xa3
+    bt 0x676e696e $R000000+0x665848ed
+    bt 0x001f2745 _PortTop_RL_00426e10+0x54
+    bt 0x00016863 _Orig_0040d020+0x12
+    bt 0x00016715 _Orig_0040d270+0x84
+    bt 0x001f2469 _PortTop_Bound_0040d270+0xa8
+    bt 0x00016672 _Orig_0040d440+0x11
+    bt 0x000163bc _Orig_004929d0+0x9b
+pc 0x0021c412 _MemsetInline+0x41 vals 00000000 005f33f8 00000000 00000000
+    bt 0x00644378 __ddkabs_00644370+0x7
+    bt 0x00023321 _Orig_004b6520+0x10
+    bt 0x0027fc2f _PortTop_Bound_0047a020+0x3e
+    bt 0x0004ba6d _PortTop_Bound_00426e10+0x11c
+    bt 0x676e696e $R000000+0x665848ed
+    bt 0x001f2745 _PortTop_RL_00426e10+0x54
+    bt 0x00016863 _Orig_0040d020+0x12
+    bt 0x00016715 _Orig_0040d270+0x84
+pc 0x00071172 _PortTop_Bound_0047a180+0x21 vals 0000001e 005f33f8 00000000 00000000
+    bt 0x10b93e78 $R000000+0xfa31df7
+    bt 0x000764a0 _callCclosure+0x4f
+    bt 0x00076546 _luaD_call+0x85
+    bt 0x0007a3df _luaV_execute+0xce
+    bt 0x00076553 _luaD_call+0x92
+    bt 0x00076635 _f_call+0x14
+    bt 0x0007624b _luaD_runprotected+0x4a
+    bt 0x00076239 _luaD_runprotected+0x38
+pc 0x0021c412 _MemsetInline+0x41 vals 0000001e 005f33f8 00000000 00000000
+    bt 0x01a61814 $R000000+0x8ff793
+    bt 0x00023321 _Orig_004b6520+0x10
+    bt 0x0004c0a0 _PortTop_Bound_0047a0f0+0x1f
+    bt 0x0004ba9f _PortTop_Bound_00426e10+0x14e
+    bt 0x676e696e $R000000+0x665848ed
+    bt 0x001f2745 _PortTop_RL_00426e10+0x54
+    bt 0x00016863 _Orig_0040d020+0x12
+    bt 0x00016715 _Orig_0040d270+0x84
+pc 0x00016931 ___ddkreg_004785e0+0x40 vals 0000001e 005f33f8 3c548d0f 00000000
+    bt 0x00000000 ?
+    bt 0x00016982 _FUN_004785e0+0x11
+    bt 0x0027ed17 _PortTop_Bound_00478660+0x176
+    bt 0x77ab1dcf $R000000+0x7694fd4e
+    bt 0x77ab0670 $R000000+0x7694e5ef
+    bt 0x77b03820 $R000000+0x769a179f
+    bt 0x0032d25c __free_base+0x1b
+    bt 0x000788e3 _luaM_realloc+0x12
+pc 0x00265278 _RwCore_004c39b0+0xd7 vals 0000001e 005f33f8 3afbffad 00000000
+    bt 0x3e17c179 $R000000+0x3d01a0f8
+    bt 0x00016960 ___ddkreg_004785e0+0x6f
+    bt 0x00016982 _FUN_004785e0+0x11
+    bt 0x0027ed17 _PortTop_Bound_00478660+0x176
+    bt 0x77ab1dcf $R000000+0x7694fd4e
+    bt 0x77ab0670 $R000000+0x7694e5ef
+    bt 0x77b03820 $R000000+0x769a179f
+    bt 0x0032d25c __free_base+0x1b
+-- writers (function: trap count)
+writer ?Replay_QPC@?A0x39956982@@YGHPAT_LARGE_INTEGER@@@Z 1
+writer _MemsetInline 2
+writer _PortTop_Bound_0047a180 1
+writer _RwCore_004c39b0 1
+writer _TrackNodeRecordScan 2
+writer ___ddkreg_004785e0 1

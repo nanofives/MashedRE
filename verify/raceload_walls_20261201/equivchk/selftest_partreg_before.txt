@@ -1,0 +1,2 @@
+NOW partreg (False, {'addr': 4194304, 'verdict': 'NOT-PROVEN', 'kind': 'ret-memory', 'detail': 'region ours +0x0 / orig +0x0: st0(M00(),0x6a0004,and32(ins32(arg32(4),ld16(M00(),0x6a0000),0),0x3ff),4) | st0(M00(),0x6a0004,and32(zx32(ld16(M00(),0x6a0000)),0x3ff),4)'})
+NOW neg_partreg (True, {'addr': 4194304, 'verdict': 'NOT-PROVEN', 'kind': 'ret-memory', 'detail': 'region ours +0x0 / orig +0x0: st0(M00(),0x6a0004,and32(ins32(arg32(4),ld16(M00(),0x6a0000),0),0x1ffff),4) | st0(M00(),0x6a0004,and32(zx32(ld16(M00(),0x6a0000)),0x1ffff),4)'})

@@ -1,0 +1,25 @@
+[selftest] lib kind: 1 lib roots, 10 profile x rva lib bindings resolve, 0 fail (unit test: re/tools/bind/test_porttop_bind_lib.py)
+[selftest] raceload roots 215: plan IDENTICAL (bind 329 reuse 169 stop 48), wrappers+stops DIFFERENT 2 (330 checked)
+   file mashedmod/src/mashed_re/Match/PortTop_004095a0.cpp
+   file mashedmod/src/mashed_re/Match/PortTop_00546b10.cpp
+[selftest] raceload refs: 141 caller-less bound bodies, Match/PortTop_BulkRefs.cpp DIFFERENT, 0x0040cea0 (own) drops out with a bound caller 0x00405780; 0x004074a0 (foreign) drops out with a bound caller 0x00405780 (own 53, foreign 88)
+[selftest] C emit: 58 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] C emit of the 1 held rvas (c_hold.txt, not bound): 1 compile, 0 fail
+[selftest] audio roots 84: plan IDENTICAL (bind 459 reuse 87 stop 73), wrappers+stops IDENTICAL (460 checked)
+[selftest] bulk roots 363: plan IDENTICAL (bind 97 reuse 214 stop 188), wrappers+stops IDENTICAL (98 checked)
+[selftest] bulk listing vs verify/bindbulk_20261121/tools/last_plan.txt: 73 lines moved, all named in state/bulk/moved.tsv
+[selftest] C emit: 0 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] raceframe roots 1: plan IDENTICAL (bind 269 reuse 159 stop 124), wrappers+stops IDENTICAL (270 checked)
+[selftest] C emit: 0 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] renderframe roots 2: plan IDENTICAL (bind 100 reuse 116 stop 45), wrappers+stops IDENTICAL (101 checked)
+[selftest] C emit: 0 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] gates roots 3: plan IDENTICAL (bind 3 reuse 35 stop 9), wrappers+stops IDENTICAL (4 checked)
+[selftest] C emit: 1 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] BINDINGS.tsv from the audio plan: IDENTICAL (updated 0 added 0)
+[selftest] BINDINGS.tsv from the bulk plan: DIFFERENT (updated 2 added 0)
+[selftest] FAIL 4

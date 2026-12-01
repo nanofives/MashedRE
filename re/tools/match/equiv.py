@@ -219,7 +219,21 @@ def zx(t, w):
         return C(t.a[0], w)
     if t.op == "zx":
         return zx(t.a[0], w)
+    if t.op == "ext" and t.a[1] == 0 and t.a[0].w == w and hi_zero(t.a[0], t.w):
+        return t.a[0]           # the bits ext dropped were zero (EQUIV-CHKSTK-EVENT-EQ, 0x00565260)
     return mk("zx", w, t)
+
+
+def hi_zero(t, n):
+    """True when every bit of t at or above bit n is known zero: zx of an n-bit or narrower value, or an and with a
+    constant below 2**n."""
+    if t.op == "c":
+        return t.a[0] >> n == 0
+    if t.op == "zx":
+        return t.a[0].w <= n
+    if t.op == "and":
+        return any(x.op == "c" and x.a[0] >> n == 0 for x in t.a) or any(hi_zero(x, n) for x in t.a)
+    return False
 
 
 def sx(t, w):
@@ -335,6 +349,32 @@ def bop(op, w, a, b):
                 return C(MASK[w], w)
             if (op == "and" and k == MASK[w]) or (op in ("or", "xor") and k == 0):
                 k = None
+        if op == "and" and k is not None:
+            # A mask over a partial-register write (EQUIV-CHKSTK-EVENT-EQ, 0x00565260 at 0x00565384): ins(base, v, lo)
+            # under a constant whose set bits all lie inside [lo, lo+v.w) keeps only v's bits (for lo == 0, zx(v));
+            # set bits all outside that field keep only base's bits. The cleared bits are zero either way.
+            new, hit = [], False
+            for x in rest:
+                if x.op == "ins" and x.w == w:
+                    base, v, lo = x.a
+                    fld = MASK[v.w] << lo
+                    if lo == 0 and k & ~fld == 0:
+                        x, hit = zx(v, w), True
+                    elif k & fld == 0:
+                        x, hit = base, True
+                new.append(x)
+            if hit:
+                r = C(k, w)
+                for x in new:
+                    r = bop("and", w, r, x)
+                return r
+            # zx(v) under a constant: the bits above v.w are zero already, so only k & MASK[v.w] matters, and a mask
+            # covering all of v is no mask (0x00565260 at 0x005653d4: `and32(zx32(ld16(..)), 0xffff)` | `zx32(ld16(..))`)
+            if len(rest) == 1 and rest[0].op == "zx" and rest[0].w == w:
+                kv = k & MASK[rest[0].a[0].w]
+                if kv == MASK[rest[0].a[0].w]:
+                    return rest[0]
+                k = kv
         if not rest:
             return C(k or 0, w) if k is not None else C(MASK[w] if op == "and" else 0, w)
         args = sorted(rest, key=lambda t: t.id)
@@ -1608,7 +1648,9 @@ class Ctx:
             if sz.op != "c":
                 raise NotProven("unsupported", "__chkstk with a variable size")
             st.r["esp"] = add(st.r["esp"], C(-sz.a[0]))
-            region.events.append(("chkstk", sz))
+            # hash-consed like every call event (mk), so the identity compare in Pairing.run sees two equal sizes
+            # as one event; a plain tuple was a new object per side and never matched (EQUIV-CHKSTK-EVENT-EQ)
+            region.events.append(mk("chkstk", 0, sz))
             region.pops.append(None)
             return
         if info.get("indirect"):
@@ -2831,8 +2873,9 @@ class Explorer:
         return list(dict.fromkeys(out))
 
     def why_call(self, ea, eb, here):
-        if isinstance(ea, tuple) or isinstance(eb, tuple):
-            return "call-sequence", f"region {here}: {ea} | {eb}"
+        if ea.op != "call" or eb.op != "call":
+            ev = lambda e: f"('chkstk', {show(e.a[0])})" if e.op == "chkstk" else show(e.a[0])
+            return "call-sequence", f"region {here}: {ev(ea)} | {ev(eb)}"
         ta, aa, ra_, ma, xa = ea.a
         tb, ab, rb_, mb, xb = eb.a
         if ta is not tb:
