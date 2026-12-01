@@ -21,6 +21,12 @@ rows = [
      "@0x005d757c, > 1.0 is test ah,0x41 / jnz and < 0.0 is test ah,5 / jp (0x0045dde3 / 0x0045ddfe), so NaN passes through unclamped, "
      "as in the source. The equiv first difference is the x87 operand order of the gain product only. equiv_dyn 32 uniform + 32 seeded "
      "runs SAME. Class P3 (reading, no replay)"),
+    ("0x005ba7f0", "FUN_005ba7f0", "re/match/s27/005ba7f0.c", "/O2 /Ob1 /G5", "62.2", "equiv_005ba7f0.txt",
+     "source rewritten by RO-AUDIOINIT-45D460-REACH-8 from the listing 0x005ba7f0..0x005baa3e (verify/roaudinit_20261201/mk_005ba7f0.py): "
+     "the MATCH-S27 raw g2s body (18.9%) converted float values for the +0x48 flag tests and the loop copies, and called the stdcall "
+     "COM methods through an unprototyped cdecl type. Reached on the knob-on audio tick through the +0x30 code pointer that "
+     "0x005b9f30 stores (0x005ba176) and 0x005aab70 calls. equiv_dyn 32 uniform (19 same, 13 inconclusive) + 32 seeded (3 same, 29 "
+     "inconclusive), 0 differ. Class P3 (reading, no replay)"),
 ]
 p = Path("re/match/PROVISIONAL.tsv")
 s = p.read_bytes().decode("utf-8")

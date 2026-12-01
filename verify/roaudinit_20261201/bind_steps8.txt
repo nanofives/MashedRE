@@ -42,3 +42,26 @@ refs 122 bound bodies with no bound caller: 0x004074a0 0x0040cea0 0x00411750 0x0
 == bindings --profile bulk --dry
 updated 1 added 0 (dry run)
 updated 1 added 0 
+== round 3 (0x005ba7f0 prov_bind, source rewritten)
+== write
+Counter({'bind': 469, 'reuse': 91, 'stop': 70}) Counter({'match': 368, 'provisional': 61, 'admitted': 22, 'replay': 18})
+wrote 469 bind files + 70 stops; 4 files changed
+CHANGED mashedmod/src/mashed_re/Match/PortTop_005b9f30.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_005ba7f0.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_005bc750.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_AudioStops.cpp
+== samesrc
+0047d150 re/match/s13/0047d150.c Match/MatchS13_0047d150.cpp SlotObjectField8
+total 4
+== externs
+sources with unguarded extern data: 0
+== sync
+rsp - 0
+allowlist - 0
+rsp + 2
+allowlist + 0
+== bindings
+updated 1 added 1 
+updated 0 added 0 (dry run)
+== refs
+0 files changed

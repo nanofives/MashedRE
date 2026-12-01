@@ -99,3 +99,5 @@ prov_bind	005c6b60
 # RO-AUDIOINIT-45D460-REACH-8: the knob-on audio-tick stop 0x0045d7a0 (0x00466b50 at 0x00466b98) and the unconditional tail call 0x0045dd60 (0x00466b50), existing MATCH-S10 sources checked against the listings, equiv NOT-PROVEN, PROVISIONAL.tsv class P3
 prov_bind	0045d7a0
 prov_bind	0045dd60
+# RO-AUDIOINIT-45D460-REACH-8: 0x005ba7f0, the +0x30 code pointer of 0x005b9f30 called by 0x005aab70 (next knob-on stop after 0x004a3907); source rewritten from the listing, equiv NOT-PROVEN, PROVISIONAL.tsv class P3
+prov_bind	005ba7f0
