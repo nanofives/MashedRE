@@ -2505,7 +2505,11 @@
 "stop"
 ],
 "0046b1c0": [
-"stop"
+"bind",
+"re/match/s11/0046b1c0.c",
+"provisional",
+[],
+[]
 ],
 "0046c7b0": [
 "stop"
