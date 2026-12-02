@@ -43,7 +43,7 @@ lines (`sync` adds ORIGTOP-ONLY lines only). rva-lint OK, NEW 0. externs 0. self
 ## 3. Builds
 
 Object build of 96b99f69b (MASHED_DDKOBJ=1, also links the VS2022 exe): Build OK, IDENTICAL 2587/2734, DIFFERENT 93, B17 pad
-0x0042E2C0; against e6b1724cf (IDENTICAL 2592/2739): refusals 19 -> 20, the new one  (the unit that holds the 100% file-static copy of 0x0045ba10 with the ESI convention), so its 5 functions
+0x0042E2C0; against e6b1724cf (IDENTICAL 2592/2739): refusals 19 -> 20, the new one fail:externalized-static-register-convention on re/match/s10/0045bae0.c (the unit that holds the 100% file-static copy of 0x0045ba10 with the ESI convention), so its 5 functions
 run their VS2022 bodies in the object build (IDENTICAL -5).
 
 ## 4. Arms and L0 decision
