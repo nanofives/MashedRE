@@ -1,0 +1,27 @@
+{
+"kind": "prov",
+"stage": "end",
+"rows": [
+{
+"rva": "0x0045ba10",
+"calls_boot": 8,
+"calls_before_warp": 8,
+"calls_to_anchor": 8,
+"calls_total": 14
+}
+],
+"installed": [
+{
+"rva": "0x0045ba10",
+"site_before": "53 57 8b be b0",
+"site_after": "e9 eb 45 d9 3",
+"jmp_ok": true,
+"stub": "0x41f0000",
+"base": "0x41f0010",
+"entry": "0x41f0010",
+"size": 160
+}
+],
+"snaps": null,
+"fpmask": null
+}

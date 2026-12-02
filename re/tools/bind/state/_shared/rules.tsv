@@ -126,3 +126,5 @@ alias	0045b920	Orig_0045b810	Match/PortTop_0045b810.cpp
 alias	00454f70	Orig_00454e40	Match/PortTop_00454e40.cpp
 # RACE-TICK-SRC-00454A20: re/match/s09/00454a20.c names its body after the jump target (Ghidra thunk name)
 extra_pre	00454a20	#define thunk_FUN_004548a0 PortTop_Bound_00454a20   // re/match/s09/00454a20.c names its body after the jump target (Ghidra thunk name)
+# RACE-TICK-SRC-0045BA10: race-tick stop of 0x0045be90 (72.9%, record in ESI; EQUIV-IF-CALLERS-IGNORE(EDX,ECX) with readers; in-situ ref1 IDENTICAL-FOR-N 600 of 600 2 of 2; class P4)
+prov_bind	0045ba10
