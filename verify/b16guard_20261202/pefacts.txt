@@ -1,0 +1,35 @@
+D:\MashedWT\B16-GUARD-SECTION-CLASS_data\exes\vs_c2.exe: base 0x00010000 SizeOfImage 0x11A3000 DllCharacteristics 0x8100 NX_COMPAT 1
+  .text    0x00011000..0x0035FE00 chars 0x60000020 exec 1 write 0  
+  .rdata   0x00360000..0x003E8E00 chars 0x40000040 exec 0 write 0  
+  .data    0x003E9000..0x0117A3C8 chars 0xC0000040 exec 0 write 1  0x0042B8B0 0x0042B8C0 0x0042D5A0 0x00472C60 0x00472F40 0x004730B0
+  .fptable 0x0117B000..0x0117B200 chars 0xC0000040 exec 0 write 1  
+  .rsrc    0x0117C000..0x01184600 chars 0x40000040 exec 0 write 0  
+  .reloc   0x01185000..0x011B2C00 chars 0x42000040 exec 0 write 0  
+D:\MashedWT\B16-GUARD-SECTION-CLASS_data\exes\ddk_c2.exe: base 0x00010000 SizeOfImage 0x11A1000 DllCharacteristics 0x8100 NX_COMPAT 1
+  .text    0x00011000..0x0035D600 chars 0x60000020 exec 1 write 0  
+  .rdata   0x0035E000..0x003EA400 chars 0x40000040 exec 0 write 0  
+  .data    0x003EB000..0x0117C788 chars 0xC0000040 exec 0 write 1  0x0042B8B0 0x0042B8C0 0x0042D5A0 0x00472C60 0x00472F40 0x004730B0
+  .fptable 0x0117D000..0x0117D200 chars 0xC0000040 exec 0 write 1  
+  .rsrc    0x0117E000..0x01186600 chars 0x40000040 exec 0 write 0  
+  .reloc   0x01187000..0x011B0800 chars 0x42000040 exec 0 write 0  
+D:\MashedWT\B16-GUARD-SECTION-CLASS_data\exes\vs_h.exe: base 0x00010000 SizeOfImage 0x11A2000 DllCharacteristics 0x8100 NX_COMPAT 1
+  .text    0x00011000..0x0035EE00 chars 0x60000020 exec 1 write 0  
+  .rdata   0x0035F000..0x003E7E00 chars 0x40000040 exec 0 write 0  
+  .data    0x003E8000..0x011793A8 chars 0xC0000040 exec 0 write 1  0x0042B8B0 0x0042B8C0 0x0042D5A0 0x00472C60 0x00472F40 0x004730B0
+  .fptable 0x0117A000..0x0117A200 chars 0xC0000040 exec 0 write 1  
+  .rsrc    0x0117B000..0x01183600 chars 0x40000040 exec 0 write 0  
+  .reloc   0x01184000..0x011B1C00 chars 0x42000040 exec 0 write 0  
+D:\MashedWT\B16-GUARD-SECTION-CLASS_data\exes\ddk_h.exe: base 0x00010000 SizeOfImage 0x11A0000 DllCharacteristics 0x8100 NX_COMPAT 1
+  .text    0x00011000..0x0035C800 chars 0x60000020 exec 1 write 0  
+  .rdata   0x0035D000..0x003E9400 chars 0x40000040 exec 0 write 0  
+  .data    0x003EA000..0x0117B768 chars 0xC0000040 exec 0 write 1  0x0042B8B0 0x0042B8C0 0x0042D5A0 0x00472C60 0x00472F40 0x004730B0
+  .fptable 0x0117C000..0x0117C200 chars 0xC0000040 exec 0 write 1  
+  .rsrc    0x0117D000..0x01185600 chars 0x40000040 exec 0 write 0  
+  .reloc   0x01186000..0x011AF800 chars 0x42000040 exec 0 write 0  
+D:\MashedWT\B16-GUARD-SECTION-CLASS_data\exes\ddk_stack_bec7f83df.exe: base 0x00010000 SizeOfImage 0x119F000 DllCharacteristics 0x8100 NX_COMPAT 1
+  .text    0x00011000..0x0035CE00 chars 0x60000020 exec 1 write 0  
+  .rdata   0x0035D000..0x003E8E00 chars 0x40000040 exec 0 write 0  
+  .data    0x003E9000..0x0117A788 chars 0xC0000040 exec 0 write 1  0x0042B8B0 0x0042B8C0 0x0042D5A0 0x00472C60 0x00472F40 0x004730B0
+  .fptable 0x0117B000..0x0117B200 chars 0xC0000040 exec 0 write 1  
+  .rsrc    0x0117C000..0x01184600 chars 0x40000040 exec 0 write 0  
+  .reloc   0x01185000..0x011AE800 chars 0x42000040 exec 0 write 0  

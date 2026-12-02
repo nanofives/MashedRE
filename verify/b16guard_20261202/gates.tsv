@@ -1,0 +1,5 @@
+tree	H_DEF.step	H_DEF.gates	H_DEF.ptrace	B_DEF_K0	B_DEF_K1	B_DEF_K26	exe sha256
+combined 841d8a609	8284be46	67931834	31fe043e	1d5bf4f9	1d5bf4f9	1d5bf4f9	54f8dd5de9e1a46c
+combined 062472ae7	8284be46	67931834	31fe043e	1d5bf4f9	1d5bf4f9	1d5bf4f9	9194bc80c3219a3d
+head 459b2fc6f + fix (c80fd9610)	8284be46	67931834	31fe043e	1d5bf4f9	1d5bf4f9	1d5bf4f9	2f4e624ae4a33e04
+reference (re/orchestrator/merge_train.json): G-CTRL 8284be46/67931834/31fe043e, B 1d5bf4f9 x3
