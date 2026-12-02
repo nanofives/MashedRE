@@ -1,0 +1,4 @@
+# RACE-FRAME-WALL-00426030 mapping arm: RFWCC (race tick + render frame, named stops in count mode) plus the RW-core
+# missing bodies in count mode (MASHED_RWC_STOPS=count, PREREG above). Mapping only.
+@RFWCC
+MASHED_RWC_STOPS=count

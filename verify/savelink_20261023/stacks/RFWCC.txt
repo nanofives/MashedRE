@@ -1,0 +1,8 @@
+# RACE-FRAME-WALL-00426030 count-mode map (rule 26): the count-mode race-load arm with the ROAUDINIT knobs (ROLOADRWCCA)
+# plus the matched race tick (raceframe, 0x004111c0) and the matched render frame (renderframe, 0x00492e90), both in count mode:
+# every named stop logs its first call and returns 0, so the arm names every stop from the anchor to the first race ticks.
+@ROLOADRWCCA
+MASHED_OT_RACEFRAME=1
+MASHED_OT_RF_STOPS=count
+MASHED_OT_RENDERFRAME=1
+MASHED_OT_RR_STOPS=count
