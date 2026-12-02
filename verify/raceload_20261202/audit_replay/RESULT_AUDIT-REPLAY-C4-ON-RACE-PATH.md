@@ -1,4 +1,4 @@
-Verdict: 48 c4=frida-replay bodies are bound on raceload / raceframe and none of them is a byte match (best 98.9%, 26 under 90%, 40 DIFFERENT in ddkobj, 47 executed on ref1); proposed first three to raise: 0x00564310 (20.6%, 48,983 ref1 calls), 0x00420870 (72.1%, 10,876), 0x00425ca0 (86.5%, 21,752).
+Not met (partial): per-instruction diffs for the bodies under 90% not delivered (needs match.py on a C: worktree), ddkobj column from ca483c4af not the head. Verdict: 48 c4=frida-replay bodies are bound on raceload / raceframe and none of them is a byte match (best 98.9%, 26 under 90%, 40 DIFFERENT in ddkobj, 47 executed on ref1); proposed first three to raise: 0x00564310 (20.6%, 48,983 ref1 calls), 0x00420870 (72.1%, 10,876), 0x00425ca0 (86.5%, 21,752).
 
 # RESULT AUDIT-REPLAY-C4-ON-RACE-PATH (run 61, evidence row, text-only)
 
