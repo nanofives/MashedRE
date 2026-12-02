@@ -4534,7 +4534,27 @@
 []
 ],
 "00487280": [
-"stop"
+"bind",
+"re/match/racepath/00487280.c",
+"provisional",
+[
+"004260b0",
+"0045c030",
+"0045c110",
+"004726f0",
+"00487180",
+"004a3384",
+"004c0ed0",
+"004c39b0",
+"004c3df0",
+"004c45f0",
+"004c4dc0",
+"004c5010",
+"004c51a0",
+"00538c80",
+"00547230"
+],
+[]
 ],
 "0055ade0": [
 "bind",
@@ -4723,6 +4743,70 @@
 "Orig_004b5240",
 "Match/PortTop_004b5240.cpp"
 ],
+"004260b0": [
+"reuse",
+"GetDat0065743c",
+"Match/MatchS06_004260b0.cpp"
+],
+"0045c030": [
+"bind",
+"re/match/s10/0045c030.c",
+"replay",
+[
+"004c39b0",
+"004c45f0",
+"004c51a0"
+],
+[]
+],
+"0045c110": [
+"reuse",
+"PortTop_Bound_0045c110",
+"Match/PortTop_0045c110.cpp"
+],
+"004726f0": [
+"reuse",
+"PortTop_Bound_004726f0",
+"Match/PortTop_004726f0.cpp"
+],
+"00487180": [
+"bind",
+"re/match/racepath/00487180.c",
+"admitted",
+[
+"004e55d0"
+],
+[]
+],
+"004a3384": [
+"reuse",
+"MashedCrt_acos_004a3384",
+"Match/PortTop_CrtMath.cpp"
+],
+"004c3df0": [
+"reuse",
+"RwV3dTransformPoints",
+"Match/MatchS19_004c3df0.cpp"
+],
+"004c5010": [
+"reuse",
+"RwCore_004c5010",
+"RwCore/RwCore_004c5010.cpp"
+],
+"00538c80": [
+"bind",
+"re/match/rwl03/00538c80.c",
+"match",
+[
+"00538d60",
+"00539900",
+"00539ec0"
+],
+[]
+],
+"00547230": [
+"stop"
+],
 "00534870": [
 "reuse",
 "RwCore_00534870",
@@ -4751,6 +4835,15 @@
 "0055f450"
 ],
 []
+],
+"00538d60": [
+"stop"
+],
+"00539900": [
+"stop"
+],
+"00539ec0": [
+"stop"
 ],
 "00559b50": [
 "bind",

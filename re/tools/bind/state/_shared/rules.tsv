@@ -103,3 +103,5 @@ alias	004671a0	RwCore_004671a0	RwCore/RwCore_004671a0.cpp
 alias	004a2cbd	PortTop_Crt_004a2cbd	Match/PortTop_00493710.cpp
 # DSOUND ordinal 11 import thunk
 alias	005c1920	PortTop_Imp_005c1920	Match/PortTop_Imp_005c1920.cpp
+# RACE-TICK-SRC-00487280: race-tick count stop of 0x00480100 (58.7%, NOT-PROVEN x87-region at 0x004872c6; class P4, L-188)
+prov_bind	00487280
