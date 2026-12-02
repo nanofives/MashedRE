@@ -70,6 +70,10 @@ int PortTop_RLStop_0045ba10(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RLStop_004758f0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004758f0u, "0x00451280", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004758f0u, 0u, _ReturnAddress()); return 0; }
+// stop rva 00476710: declared void by 0x00476880; no matched or admitted source
+int PortTop_RLStop_00476710(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
+    if (n == 1 || ex) RlStopLog(0x00476710u, "0x00476880", n, _ReturnAddress(), ex);
+    if (ex) PortTop_AudioCalleeStop(0x00476710u, 0u, _ReturnAddress()); return 0; }
 // stop rva 0047be80: declared static void / void by 0x0047bc90 0x0047bcc0 0x0047bf70; no matched or admitted source
 int PortTop_RLStop_0047be80(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x0047be80u, "0x0047bc90 0x0047bcc0 0x0047bf70", n, _ReturnAddress(), ex);
@@ -142,6 +146,10 @@ int PortTop_RLStop_004b4430(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RLStop_004b4bb0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004b4bb0u, "0x004b4c80", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004b4bb0u, 0u, _ReturnAddress()); return 0; }
+// stop rva 004b5750: declared void by 0x00454b30; no matched or admitted source
+int PortTop_RLStop_004b5750(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
+    if (n == 1 || ex) RlStopLog(0x004b5750u, "0x00454b30", n, _ReturnAddress(), ex);
+    if (ex) PortTop_AudioCalleeStop(0x004b5750u, 0u, _ReturnAddress()); return 0; }
 // stop rva 004b7d20: declared void by 0x004bb7a0; no matched or admitted source
 int PortTop_RLStop_004b7d20(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004b7d20u, "0x004bb7a0", n, _ReturnAddress(), ex);

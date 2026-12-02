@@ -357,3 +357,5 @@ not_local	004194f0	00419100
 extra_pre	0041b4d0	#define RpClumpDestroy RwCore_004e6e00   // 0x0041b444 call 0x4e6e00
 # BIND-C-EMIT-MGLOBAL: re/match/s03/h2_00413a00.c's static FUN_004128f0 is a DDK stand-in (source lines 4-10, "not the original body"), now under #ifndef MATCH_PORT; the original calls 0x004128f0 at 0x00413a27 (MASHED.exe.unpatched), an external callee on the port (named stop, C2, no matched body)
 not_local	00413a00	004128f0
+# RACE-TICK-SRC-SLOT0038-6: 0x00455f50 PROVISIONAL (P4), ref1 replay IDENTICAL-FOR-N 600 of 600 2 of 2 (verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md)
+prov_bind	00455f50
