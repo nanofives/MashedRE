@@ -65,57 +65,61 @@ int FUN_00487280(int world, RwMatrix *obj, RwBBox *box, RwMatrix *m, Rec28 *rec)
   RwMatrix inv;
   Line1c line;
   Hit50 data;
-  RwV3d d;
-  RwV3d q;
-  RwV3d r;
-  RwV3d n;
+  struct { RwV3d q; RwV3d r; } qr;
+  RwV3d e;
   RwV3d c[8];
   RwV3d scale;
-  float t;
   float a;
   float b;
   float s;
   float w;
-  float minX, maxX, minY, maxY;
+  float w2;
+  float minX, minY;
+  float mx[2];
 
   cam = FUN_004260b0();
-  if (cam == 0 || world == 0) {
+  if (cam == 0) {
+    return 0;
+  }
+  if (world == 0) {
     return 0;
   }
   ltm = FUN_004c0ed0(*(int *)(cam + 4));
   FUN_004c4dc0(&inv, ltm);
   DAT_0070305c = ltm->at;
-  delta.x = DAT_005cf47c * DAT_0070305c.x;
+  delta.x = DAT_0070305c.x * (0, DAT_005cf47c);
   delta.y = DAT_0070305c.y * DAT_005cf47c;
   delta.z = DAT_0070305c.z * DAT_005cf47c;
   line.start = obj->pos;
+  line.end = delta;
   line.end.x = delta.x + obj->pos.x;
-  line.end.y = obj->pos.y + delta.y;
-  line.end.z = obj->pos.z + delta.z;
+  line.end.y = line.end.y + (0, obj->pos.y);
+  line.end.z = line.end.z + (0, obj->pos.z);
   line.type = 1;
   data.found = 0;
   if (rec != 0) {
+    float t;
     t = 0.0f;
     if (rec->f18 >= 0 && rec->v[0] != 0 && rec->v[1] != 0 && rec->v[2] != 0) {
       if (FUN_00547230(&line.start, &delta, rec->v[0], rec->v[1], rec->v[2], &t) != 0) {
-        r.x = line.end.x - line.start.x;
-        r.y = line.end.y - line.start.y;
-        r.z = line.end.z - line.start.z;
+        qr.r.x = line.end.x - line.start.x;
+        qr.r.y = line.end.y - line.start.y;
+        qr.r.z = line.end.z - line.start.z;
         data.a = rec->a;
-        r.x = r.x * t;
-        r.y = r.y * t;
-        r.z = r.z * t;
+        qr.r.x = qr.r.x * t;
+        qr.r.y = qr.r.y * t;
+        qr.r.z = qr.r.z * t;
         data.found = 1;
-        data.b.x = r.x + line.start.x;
-        data.b.y = r.y + line.start.y;
-        data.b.z = r.z + line.start.z;
-        n.x = rec->a.x * 0.02f;
-        n.y = rec->a.y * 0.02f;
-        n.z = rec->a.z * 0.02f;
-        n.y = n.y + 0.01f;
-        data.b.x = n.x + data.b.x;
-        data.b.y = n.y + data.b.y;
-        data.b.z = n.z + data.b.z;
+        data.b.x = qr.r.x + line.start.x;
+        data.b.y = qr.r.y + line.start.y;
+        data.b.z = qr.r.z + line.start.z;
+        e.x = rec->a.x * 0.02f;
+        e.y = rec->a.y * 0.02f;
+        e.z = rec->a.z * 0.02f;
+        e.y = e.y + 0.01f;
+        data.b.x = e.x + data.b.x;
+        data.b.y = e.y + data.b.y;
+        data.b.z = e.z + data.b.z;
         data.f4c = t * DAT_005cf47c;
         data.rec = *rec;
       }
@@ -123,7 +127,10 @@ int FUN_00487280(int world, RwMatrix *obj, RwBBox *box, RwMatrix *m, Rec28 *rec)
   }
   if (data.found == 0) {
     FUN_00538c80(world, &line, (void *)FUN_00487180, &data);
-    if (data.found == 0 || FUN_0045c110(data.f04) != 0) {
+    if (data.found == 0) {
+      return 0;
+    }
+    if (FUN_0045c110(data.f04) != 0) {
       return 0;
     }
     if (rec != 0) {
@@ -135,7 +142,6 @@ int FUN_00487280(int world, RwMatrix *obj, RwBBox *box, RwMatrix *m, Rec28 *rec)
       rec->v[2] = data.rec.v[2];
     }
   }
-  m->flags |= 0x20003;
   m->at.z = 1.0f;
   m->up.y = 1.0f;
   m->right.x = 1.0f;
@@ -148,35 +154,42 @@ int FUN_00487280(int world, RwMatrix *obj, RwBBox *box, RwMatrix *m, Rec28 *rec)
   m->pos.z = 0;
   m->pos.y = 0;
   m->pos.x = 0;
+  m->flags |= 0x20003;
   FUN_0045c030(m, &data.rec.a, 0);
-  q = data.b;
-  q.x = q.x + ltm->up.x;
-  q.y = q.y + ltm->up.y;
-  q.z = q.z + ltm->up.z;
-  d.x = data.rec.v[0]->x - q.x;
-  d.y = data.rec.v[0]->y - q.y;
-  d.z = data.rec.v[0]->z - q.z;
+  qr.q = data.b;
+  qr.q.x = qr.q.x + (0, ltm->up.x);
+  qr.q.y = qr.q.y + (0, ltm->up.y);
+  qr.q.z = qr.q.z + (0, ltm->up.z);
+  {
+  RwV3d d;
+  d.x = data.rec.v[0]->x - qr.q.x;
+  d.y = data.rec.v[0]->y - qr.q.y;
+  d.z = data.rec.v[0]->z - qr.q.z;
   a = FUN_004726f0(&data.rec.a, &d);
+  }
   b = FUN_004726f0(&data.rec.a, &DAT_0070305c);
   if (b == 0.0f) {
     b = 0.01f;
   }
   s = a / b;
-  r = q;
-  r.x = DAT_0070305c.x * s + r.x;
-  r.y = DAT_0070305c.y * s + r.y;
-  r.z = DAT_0070305c.z * s + r.z;
-  n.x = r.x - data.b.x;
-  n.y = r.y - data.b.y;
-  n.z = r.z - data.b.z;
+  qr.r = qr.q;
+  qr.r.x = DAT_0070305c.x * s + qr.r.x;
+  qr.r.y = DAT_0070305c.y * s + qr.r.y;
+  qr.r.z = DAT_0070305c.z * s + qr.r.z;
+  {
+  RwV3d n;
+  n.x = qr.r.x - data.b.x;
+  n.y = qr.r.y - data.b.y;
+  n.z = qr.r.z - data.b.z;
   FUN_004c39b0(&m->right, &n);
+  }
   m->up.x = m->at.y * m->right.z - m->at.z * m->right.y;
   m->up.y = m->at.z * m->right.x - m->at.x * m->right.z;
   m->up.z = m->at.x * m->right.y - m->at.y * m->right.x;
   FUN_004c45f0(m);
-  maxY = -1000.0f;
+  mx[0] = -1000.0f;
   minY = 1000.0f;
-  maxX = -1000.0f;
+  mx[1] = -1000.0f;
   minX = 1000.0f;
   c[0].x = box->inf.x; c[0].y = box->inf.y; c[0].z = box->inf.z;
   c[1].x = box->sup.x; c[1].y = box->inf.y; c[1].z = box->inf.z;
@@ -189,25 +202,25 @@ int FUN_00487280(int world, RwMatrix *obj, RwBBox *box, RwMatrix *m, Rec28 *rec)
   FUN_004c3df0(c, c, 8, obj);
   FUN_004c3df0(c, c, 8, &inv);
 #define MINMAX(i) \
-  if (c[i].y > maxY) maxY = c[i].y; \
+  if (c[i].y > mx[0]) mx[0] = c[i].y; \
   if (c[i].y < minY) minY = c[i].y; \
-  if (c[i].x > maxX) maxX = c[i].x; \
+  if (c[i].x > mx[1]) mx[1] = c[i].x; \
   if (c[i].x < minX) minX = c[i].x;
   MINMAX(0) MINMAX(1) MINMAX(2) MINMAX(3) MINMAX(4) MINMAX(5) MINMAX(6) MINMAX(7)
   w = DAT_0070305c.x * m->right.x + DAT_0070305c.y * m->right.y + DAT_0070305c.z * m->right.z;
-  maxY = maxY - minY;
-  w = (float)(maxY / tan(FUN_004a3384(w)));
-  scale.x = w;
-  scale.y = (maxX - minX) * 1.4f;
+  mx[0] = mx[0] - minY;
+  w2 = (float)(mx[0] / tan(FUN_004a3384(w)));
+  scale.x = w2;
+  scale.y = (mx[1] - minX) * 1.4f;
   scale.z = 1.0f;
   FUN_004c5010(m, &scale, 1);
-  w = w * 0.1f;
-  n.x = w * m->right.x;
-  n.y = w * m->right.y;
-  n.z = w * m->right.z;
-  data.b.x = data.b.x + n.x;
-  data.b.y = data.b.y + n.y;
-  data.b.z = data.b.z + n.z;
+  w2 = w2 * 0.1f;
+  e.x = w2 * m->right.x;
+  e.y = w2 * m->right.y;
+  e.z = w2 * m->right.z;
+  data.b.x = data.b.x + e.x;
+  data.b.y = data.b.y + e.y;
+  data.b.z = data.b.z + e.z;
   FUN_004c51a0(m, &data.b, 2);
   return 1;
 }
