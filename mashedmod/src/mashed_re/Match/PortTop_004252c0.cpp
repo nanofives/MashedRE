@@ -13,8 +13,8 @@
 #define FUN_00415860 PortTop_RFStop_00415860   // named stop
 #define FUN_004233e0 HeadingAtan2ToGameAngle   // exe body (Ai/HeadingAtan2.cpp)
 #define FUN_00426cc0 VehicleTable4cPtrGet   // exe body (Match/MatchS06_00426cc0.cpp)
-#define FUN_0046c7b0 PortTop_RFStop_0046c7b0   // named stop
-#define FUN_0046cbb0 PortTop_RFStop_0046cbb0   // named stop
+#define FUN_0046c7b0 PortTop_Bound_0046c7b0   // exe body (Match/PortTop_0046c7b0.cpp)
+#define FUN_0046cbb0 PortTop_Bound_0046cbb0   // exe body (Match/PortTop_0046cbb0.cpp)
 #define FUN_0046cc10 VehicleFloatFieldAsInt   // exe body (Match/MatchS11_0046cc10.cpp)
 #define FUN_0046d510 PortTop_Bound_0046d510
 #define FUN_004a3384 MashedCrt_acos_004a3384   // exe body (Match/PortTop_CrtMath.cpp)

@@ -10,7 +10,7 @@
 #define FUN_00417370 PortTop_RFStop_00417370   // named stop
 #define FUN_004219f0 PortTop_Bound_004219f0
 #define FUN_0044e0a0 PortTop_Bound_0044e0a0
-#define FUN_0046cbb0 PortTop_RFStop_0046cbb0   // named stop
+#define FUN_0046cbb0 PortTop_Bound_0046cbb0   // exe body (Match/PortTop_0046cbb0.cpp)
 #define FUN_0046cbe0 VehicleCarStateSet   // exe body (Match/MatchS11_0046cbe0.cpp)
 #define FUN_0047cea0 PortTop_Bound_0047cea0
 #define FUN_00480720 PortTop_Bound_00480720

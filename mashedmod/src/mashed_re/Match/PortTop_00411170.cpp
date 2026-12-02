@@ -10,9 +10,9 @@
 #define FUN_00410d10 PortTop_Bound_00410d10
 #define FUN_00411600 PortTop_Bound_00411600
 #define FUN_00411ae0 PortTop_Bound_00411ae0
-#define FUN_004194f0 PortTop_RFStop_004194f0   // named stop
+#define FUN_004194f0 PortTop_Bound_004194f0   // exe body (Match/PortTop_004194f0.c)
 #define FUN_00430290 PortTop_RFStop_00430290   // named stop
-#define thunk_FUN_004194f0 PortTop_RFStop_004194f0   // Ghidra thunk name of the jump to 0x004194f0: the port calls its exe body
+#define thunk_FUN_004194f0 PortTop_Bound_004194f0   // Ghidra thunk name of the jump to 0x004194f0: the port calls its exe body
 extern "C" {
 #include "../../../../re/match/s02/00411170.c"
 }

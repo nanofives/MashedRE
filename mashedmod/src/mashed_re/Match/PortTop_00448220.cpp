@@ -19,8 +19,8 @@
 #define FUN_00442e00 PortTop_GTStop_00442e00   // named stop
 #define FUN_00446520 PortTop_GTStop_00446520   // named stop
 #define FUN_0046b4f0 UtilTableRead46b4f0   // exe body (Match/MatchS11_0046b4f0.cpp)
-#define FUN_0046c7b0 PortTop_GTStop_0046c7b0   // named stop
-#define FUN_0046cbb0 PortTop_GTStop_0046cbb0   // named stop
+#define FUN_0046c7b0 PortTop_Bound_0046c7b0   // exe body (Match/PortTop_0046c7b0.cpp)
+#define FUN_0046cbb0 PortTop_Bound_0046cbb0   // exe body (Match/PortTop_0046cbb0.cpp)
 #define FUN_0046cc10 VehicleFloatFieldAsInt   // exe body (Match/MatchS11_0046cc10.cpp)
 #define FUN_0046d400 PortTop_Bound_0046d400   // exe body (Match/PortTop_0046d400.cpp)
 #define FUN_0046d4a0 PtrCompute881ec8   // exe body (Vehicle/VehicleRecordPtr.cpp)

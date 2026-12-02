@@ -19,8 +19,8 @@
 #define FUN_00458f80 PortTop_Bound_00458f80
 #define FUN_0045bed0 PortTop_RFStop_0045bed0   // named stop
 #define FUN_0045bf30 Orig_0045bf30   // exe body (Match/PortTop_0045bae0.cpp)
-#define FUN_0046c7b0 PortTop_RFStop_0046c7b0   // named stop
-#define FUN_0046cbb0 PortTop_RFStop_0046cbb0   // named stop
+#define FUN_0046c7b0 PortTop_Bound_0046c7b0   // exe body (Match/PortTop_0046c7b0.cpp)
+#define FUN_0046cbb0 PortTop_Bound_0046cbb0   // exe body (Match/PortTop_0046cbb0.cpp)
 extern "C" {
 #include "../../../../re/match/pilot/a5_00410510.c"
 }

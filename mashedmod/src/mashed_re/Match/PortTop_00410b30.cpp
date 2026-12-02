@@ -12,10 +12,10 @@
 #define FUN_0040bde0 PortTop_Bound_0040bde0
 #define FUN_0040e350 GetRenderSubMode   // exe body (Match/MatchS02_0040e350.cpp)
 #define FUN_00411ce0 PortTop_Bound_00411ce0
-#define FUN_00413a00 PortTop_RRStop_00413a00   // named stop
+#define FUN_00413a00 PortTop_Bound_00413a00   // exe body (Match/PortTop_00413a00.c)
 #define FUN_00413a40 PortTop_RRStop_00413a40   // named stop
 #define FUN_004189c0 PortTop_RRStop_004189c0   // named stop
-#define FUN_0041ebb0 PortTop_RRStop_0041ebb0   // named stop
+#define FUN_0041ebb0 PortTop_Bound_0041ebb0   // exe body (Match/PortTop_0041ebb0.c)
 #define FUN_00420050 PortTop_Bound_00420050
 #define FUN_004219c0 PortTop_Bound_004219c0
 #define FUN_00425e40 PortTop_Bound_00425e40
@@ -25,17 +25,17 @@
 #define FUN_00429e10 PortTop_Bound_00429e10
 #define FUN_00448730 PortTop_Bound_00448730
 #define FUN_0045b350 RwInitNullStub   // exe body (Match/MatchS09_0045b350.cpp)
-#define FUN_0045b990 PortTop_RRStop_0045b990   // named stop
+#define FUN_0045b990 PortTop_Bound_0045b990   // exe body (Match/PortTop_0045b990.c)
 #define FUN_004671a0 RwCore_004671a0   // exe body (RwCore/RwCore_004671a0.cpp)
-#define FUN_004725c0 PortTop_RRStop_004725c0   // named stop
+#define FUN_004725c0 PortTop_Bound_004725c0   // exe body (Match/PortTop_004725c0.c)
 #define FUN_00475d30 PortTop_Bound_00475d30
-#define FUN_00475e50 PortTop_RRStop_00475e50   // named stop
+#define FUN_00475e50 PortTop_Bound_00475e50   // exe body (Match/PortTop_00475e50.c)
 #define FUN_00477810 PortTop_Bound_00477810
 #define FUN_00477a10 PortTop_Bound_00477a10
 #define FUN_0047b9e0 PortTop_Bound_0047b9e0
-#define FUN_004891f0 PortTop_RRStop_004891f0   // named stop
-#define FUN_0048fd70 PortTop_RRStop_0048fd70   // named stop
-#define FUN_00490490 PortTop_RRStop_00490490   // named stop
+#define FUN_004891f0 PortTop_Bound_004891f0   // exe body (Match/PortTop_004891f0.c)
+#define FUN_0048fd70 PortTop_Bound_0048fd70   // exe body (Match/PortTop_0048fd70.c)
+#define FUN_00490490 PortTop_Bound_00490490   // exe body (Match/PortTop_00490490.c)
 extern "C" {
 #include "../../../../re/match/s02/00410b30.c"
 }
