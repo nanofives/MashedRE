@@ -1,0 +1,3 @@
+# RACE-FRAME-WALL-00426030 MAPPING stack: RFWA (race tick + render frame on, named stops exit) with the .text trap in mode 2.
+@RFWA
+MASHED_CODE_TRAP=2

@@ -304,6 +304,16 @@ def run(name, env, files, limit, exe, cwd_logs=('mashed_re.log', 'player_trace.l
         src = os.path.join(ROOT, c)
         if os.path.exists(src): shutil.copy2(src, os.path.join(OUT, name + ext))
     print(f'    exit={rc} self_exited={ok} secs={time.time() - t0:.0f}', flush=True)
+    if env.get('MASHED_CODE_TRAP') == '2':   # RACE-FRAME-WALL-00426030 (L0 guard): mark every mapping arm
+        print(f'    {stack_lint.MAPPING_NOTE}', flush=True)
+        for f in files:
+            if os.path.basename(f) == 'meta.json' and os.path.exists(f):
+                import json
+                with open(f, encoding='utf-8') as mf:
+                    mj = json.load(mf)
+                mj['mapping'] = stack_lint.MAPPING_NOTE
+                with open(f, 'w', encoding='utf-8') as mf:
+                    json.dump(mj, mf, indent=1)
     shas = []
     for f in files + [os.path.join(OUT, name + '.ptrace.log'), os.path.join(OUT, name + '.motion_diag.log')]:
         if os.path.exists(f):
@@ -313,7 +323,8 @@ def run(name, env, files, limit, exe, cwd_logs=('mashed_re.log', 'player_trace.l
     ks = ' '.join(f'{k}={v}' for k, v in sorted(env.items()) if k.startswith('MASHED_') and k != 'MASHED_ROOT')
     with open(os.path.join(OUT, 'RUNLOG.txt'), 'a') as lf:
         lf.write(f'{time.strftime("%Y-%m-%d %H:%M:%S")} {name} exe={sha8(exe)} pid={p.pid} exit={rc} '
-                 f'self_exited={ok} secs={time.time() - t0:.0f} | {ks} | {" ".join(shas)}\n')
+                 f'self_exited={ok} secs={time.time() - t0:.0f} | {ks} | {" ".join(shas)}'
+                 f'{" | " + stack_lint.MAPPING_NOTE if env.get("MASHED_CODE_TRAP") == "2" else ""}\n')
 
 
 def exe_for(tag):
@@ -560,6 +571,12 @@ def load_stack_files(stack, d):
 
 
 load_stack_files(STACK, STACK_DIR)
+# RACE-FRAME-WALL-00426030 (L0 guard): MASHED_CODE_TRAP=2 only in a stack whose tag contains MAP (stack_lint.py).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stack_lint  # noqa: E402
+_trap2_bad = stack_lint.trap2_violations(STACK)
+if _trap2_bad:
+    sys.exit('run_arms: MASHED_CODE_TRAP=2 in a non-mapping stack (tag without MAP): ' + ', '.join(_trap2_bad))
 for name in sys.argv[1:]:
     CUR['name'] = name
     if name.startswith('H_'):

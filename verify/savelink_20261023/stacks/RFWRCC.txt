@@ -1,0 +1,4 @@
+# RACE-FRAME-WALL-00426030 mapping arm: RFWRC plus the RW-core missing bodies in count mode (MASHED_RWC_STOPS=count,
+# PREREG verify/raceload_20261202/PREREG_RACE-FRAME-WALL-00426030.md). Mapping only, never a decision-B stack.
+@RFWRC
+MASHED_RWC_STOPS=count

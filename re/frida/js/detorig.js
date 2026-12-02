@@ -748,14 +748,17 @@ function provSnapInstall() {
   PV.snaps = {}; PV.snapSeq = 0;   // seq = order of the first calls across the snap RVAs
   for (const s of PROV.snap) {
     const key = s.rva + ':' + s.at;
-    let done = false, L = null;
+    let done = false, L = null, hits = 0;
+    // RACE-FRAME-WALL-00426030: at = enter#N / leave#N snaps at the N-th call (default the first), e.g. 0x004111c0:enter#2
+    // = the start of the second race tick, so the window anchor -> first race tick -> first render frame closes there.
+    const nth = parseInt((s.at.split('#')[1]) || '1', 10), atKind = s.at.split('#')[0];
     const take = () => {
-      if (done) return; done = true;
+      if (done) return; if (++hits < nth) return; done = true;
       if (L) { const l = L; setTimeout(() => l.detach(), 0); }   // no JS on later calls of this RVA (any thread)
       PV.snaps[key] = { seq: PV.snapSeq++, n: N(), tick: TK ? tickNow() : null, tid: Process.getCurrentThreadId(),
                         counts: Array.from(new Uint32Array(PV.cnt.readByteArray(PV.names.length * 4))) };
     };
-    const cb = s.at === 'leave' ? { onLeave() { take(); } } : { onEnter() { take(); } };
+    const cb = atKind === 'leave' ? { onLeave() { take(); } } : { onEnter() { take(); } };
     try { L = K(Interceptor.attach(ga(parseInt(s.rva, 16)), cb)); } catch (e) { PV.snaps[key] = { err: '' + e }; }
   }
 }

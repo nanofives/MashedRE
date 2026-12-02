@@ -1,0 +1,3 @@
+# RACE-FRAME-WALL-00426030 MAPPING stack: RFWCCC (named and RW-core stops in count mode) with the .text trap in mode 2.
+@RFWCCC
+MASHED_CODE_TRAP=2
