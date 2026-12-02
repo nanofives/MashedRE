@@ -7,7 +7,11 @@
    to a same-TU static callee, so its body is written `static` above (text of re/match/s14/00484280.c, which
    is 100% byte-identical; no MATCH line here, it is scored there). The indirect call at 0x00484392 is slot
    +0xe8 of DAT_007d3ff8 with two cdecl arguments (FUN_0055dec0(geometry), 0x005ceb8c), popped together with
-   the following calls by the add esp,0x2c at 0x004843ec. */
+   the following calls by the add esp,0x2c at 0x004843ec.
+   Layout lever: the first form `if (FUN_0047c270(v) || FUN_0047c2d0(...)) { append; return; }` scored 84.0%
+   (c2 sank the append block 0x0048441e..0x00484438 to the end); a join variable `vis` (or the append written
+   once per test) keeps it inline after `je 0x00484439` as in the original. The count test `> 0` gives the jbe
+   at 0x004843f7. 309 B whole symbol BYTE-IDENTICAL (verify/raceload_20261202/src_00484360/match_bytes.txt). */
 /* ---- MATCH-S07 preamble (same text in every re/match/s07 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
 #ifndef MATCH_PREAMBLE
@@ -81,8 +85,10 @@ int FUN_00484360(int atomic)
   v[1] = FUN_00543e00(geom, 1);
   v[2] = FUN_00543e00(geom, 2);
   v[3] = FUN_00543e00(geom, 3);
-  if (*(unsigned short *)(atomic + 0x84) != 0) {
-    if (FUN_0047c270(v) != 0 || FUN_0047c2d0(atomic + 0x60) != 0) {
+  if (*(unsigned short *)(atomic + 0x84) > 0) {
+    int vis = FUN_0047c270(v);
+    if (!vis) vis = FUN_0047c2d0(atomic + 0x60);
+    if (vis) {
       DAT_006cf888[DAT_006cfc90] = atomic;
       DAT_006cfc90++;
       return atomic;
@@ -91,9 +97,7 @@ int FUN_00484360(int atomic)
       FUN_004292d0(&DAT_0066d728, &DAT_006cfca0);
       FUN_004292c0(&DAT_0066d728, 0);
     }
-    if (DAT_006cfca0 != 0) {
-      return atomic;
-    }
+    if (DAT_006cfca0 != 0) return atomic;
     FUN_00484280((void *)atomic);
     DAT_006cf068 += *(unsigned short *)(atomic + 0x84);
   }
