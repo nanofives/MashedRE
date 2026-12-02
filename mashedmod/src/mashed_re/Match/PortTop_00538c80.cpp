@@ -8,7 +8,7 @@
 #define FUN_00538c80 PortTop_Bound_00538c80
 #define FUN_00538d60 PortTop_Bound_00538d60
 #define FUN_00539900 PortTop_RLStop_00539900   // named stop
-#define FUN_00539ec0 PortTop_RLStop_00539ec0   // named stop
+#define FUN_00539ec0 PortTop_Bound_00539ec0
 #define RpAtomicGetWorldBoundingSphere RwCore_004e6100   // exe body of 0x004e6100 (RwCore/RwCore_004e6100.cpp)
 extern "C" {
 #include "../../../../re/match/rwl03/00538c80.c"
