@@ -26,6 +26,11 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-02  0x00454b30  FUN_00454b30  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/00454b30.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md
+2026-12-02  0x00453690  FUN_00453690  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/00453690.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md
+2026-12-02  0x0045abb0  FUN_0045abb0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/0045abb0.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md
+2026-12-02  0x0045b300  FUN_0045b300  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/0045b300.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md
+2026-12-02  0x00457b70  FUN_00457b70  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/00457b70.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md
 2026-12-02  0x00457b70  FUN_00457b70  (none)->C1  added (RACE-TICK-SRC-SLOT0038-6): +0x38 slot target of slot table 0x005f99c0 (slot 0x005f9a78, class A, 2725 calls via 0x0045b9b0); Ghidra-missed, extent by transient create; calls 0x004770a0(&0x0068b090); evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md
 2026-12-02  0x0045b300  FUN_0045b300  (none)->C1  added (RACE-TICK-SRC-SLOT0038-6): +0x38 slot target of slot table 0x005f99c0 (class A, 2725 calls via 0x0045b9b0); Ghidra-missed, extent by transient create; object +0x48 slots; RwGlobals slot +0x20 (8,0)/(8,1); evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md
 2026-12-02  0x0045abb0  FUN_0045abb0  (none)->C1  added (RACE-TICK-SRC-SLOT0038-6): +0x38 slot target of slot table 0x005f99c0 (class A, 2725 calls via 0x0045b9b0); Ghidra-missed, extent by transient create; calls 0x00489910; RwGlobals slot +0x20 (8,0)/(8,1); evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md
