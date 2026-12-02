@@ -26,6 +26,9 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-02  0x0046c7b0  VehicleSlotGetter  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/s11/0046c7b0.c; evidence: verify/raceload_20261202/RESULT_BIND-C-EMIT-MGLOBAL.md
+2026-12-02  0x0046cbb0  VehicleCarStateRead  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/s11/0046cbb0.c; evidence: verify/raceload_20261202/RESULT_BIND-C-EMIT-MGLOBAL.md
+2026-12-02  0x00487df0  Set703058_0  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/s14/00487df0.c; evidence: verify/raceload_20261202/RESULT_BIND-C-EMIT-MGLOBAL.md
 2026-12-02  0x00426030  FUN_00426030  C4->C4  sha refresh (c4_reclass refresh): src sha256 92fcaf7fb80577d7 -> 095444e8e00bc4cc, re/match/s05/00426030.c still byte-identical + relocheck OK; evidence: verify/raceload_20261202/RESULT_RACE-FRAME-WALL-00426030.md
 2026-12-02  0x00451280  FUN_00451280  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/00451280.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
 2026-12-02  0x004511c0  FUN_004511c0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/004511c0.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
