@@ -8,7 +8,7 @@
 #define FUN_0055ae70 PortTop_Bound_0055ae70
 #define FUN_00564c80 PortTop_Bound_00564c80   // exe body (Match/PortTop_00564c80.cpp)
 #define FUN_00565200 PortTop_RFStop_00565200   // named stop
-#define FUN_00565260 PortTop_RFStop_00565260   // named stop
+#define FUN_00565260 PortTop_Bound_00565260   // exe body (Match/PortTop_00565260.cpp)
 #define FUN_00565570 PortTop_Bound_00565570
 extern "C" {
 #include "../../../../re/match/rwl05/0055ae70.c"

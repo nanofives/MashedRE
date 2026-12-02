@@ -1956,7 +1956,13 @@
 []
 ],
 "005646c0": [
-"stop"
+"bind",
+"re/match/rwps/005646c0.c",
+"provisional",
+[
+"00563e70"
+],
+[]
 ],
 "00564c80": [
 "bind",
@@ -1987,7 +1993,13 @@
 []
 ],
 "00565260": [
-"stop"
+"bind",
+"re/match/rwps/00565260.c",
+"provisional",
+[
+"00563f60"
+],
+[]
 ],
 "005672c0": [
 "bind",
@@ -2352,6 +2364,34 @@
 "0055cbf0": [
 "bind",
 "re/match/rwl05/0055cbf0.c",
+"provisional",
+[],
+[]
+],
+"0055c580": [
+"bind",
+"re/match/rwl05/0055c580.c",
+"match",
+[],
+[]
+],
+"0055cd40": [
+"bind",
+"re/match/rwl05/0055cd40.c",
+"match",
+[],
+[]
+],
+"00563020": [
+"bind",
+"re/match/rwl06/00563020.c",
+"provisional",
+[],
+[]
+],
+"0055c890": [
+"bind",
+"re/match/rwl05/0055c890.c",
 "provisional",
 [],
 []

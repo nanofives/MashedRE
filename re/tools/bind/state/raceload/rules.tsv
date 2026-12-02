@@ -329,3 +329,12 @@ prov_bind	0055bbf0
 prov_bind	00563090
 # 0x0055cbf0: .rdata table 0x005e4fd8 slot +0x18 (0x005e4ff0), same call site 0x0055bdca; re/match/rwl05/0055cbf0.c 55.3%, NOT-PROVEN x87-region (same RESULT)
 prov_bind	0055cbf0
+# RACE-LOAD-STOP-00563020 (run 59, class P4): class-A .rdata table-slot bodies of the race load (census arm s1), re/match/PROVISIONAL.tsv, knob path only, never C4 by this status (verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00563020.md)
+# 0x00563020: slot 0x005e5344 (table 0x005e5330 +0x14), called from 0x0055bbf0 (object-build stop); re/match/rwl06/00563020.c 94.1%, NOT-PROVEN x87-region, PROV-INSITU IDENTICAL-FOR-600 2 of 2
+prov_bind	00563020
+# 0x0055c890: slot 0x005e4fec (table 0x005e4fd8 +0x14); re/match/rwl05/0055c890.c 91.3%, NOT-PROVEN x87-region, PROV-INSITU IDENTICAL-FOR-600 2 of 2
+prov_bind	0055c890
+# 0x005646c0: race-load stop reached by RACE-LOAD-STOP-00563020's object-build arm b1 (caller 0x00564c80); re/match/rwps/005646c0.c 99.7%, PROVISIONAL (NOT-PROVEN on equiv.py 1ed7ceb1a, chkstk event compare), PROV-INSITU IDENTICAL-FOR-600 2 of 2, class P4
+prov_bind	005646c0
+# 0x00565260: race-load stop listed by RACE-LOAD-STOP-00563020's count-mode arm k1 (caller 0x0055ab30, after 0x005c229b _rand); re/match/rwps/00565260.c 29.5%, PROVISIONAL (NOT-PROVEN branch-condition), PROV-INSITU IDENTICAL-FOR-600 2 of 2 (the replay evidence L-168 asks for under 50%), class P4
+prov_bind	00565260

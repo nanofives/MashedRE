@@ -1589,7 +1589,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0055dff0	FUN_0055dff0	matched	PortTop_Bound_0055dff0	RACE-LOAD-WALLS-REBIND: existing exe body Match/PortTop_0055dff0.cpp	5	0x0047d180
 0x00564c80	FUN_00564c80	matched	PortTop_Bound_00564c80	RACE-LOAD-WALLS-REBIND: re/match/rwps/00564c80.c (c4=match), Match/PortTop_00564c80.cpp	6	0x0055ae70
 0x00565200	FUN_00565200	missing	PortTop_RFStop_00565200	PORT-TOP-06: named stop (log + exit code = rva, Match/PortTop_RaceFrameStops.cpp). No matched or admitted body	6	0x0055ae70
-0x00565260	FUN_00565260	missing	PortTop_RFStop_00565260	PORT-TOP-06: named stop (log + exit code = rva, Match/PortTop_RaceFrameStops.cpp). No matched or admitted body	6	0x0055ae70
+0x00565260	FUN_00565260	near-match	PortTop_Bound_00565260	PORT-OT-RACE: re/match/rwps/00565260.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_00565260.cpp	6	0x0055ae70
 0x00565570	FUN_00565570	matched	PortTop_Bound_00565570	PORT-TOP-06: re/match/rwl05/00565570.c (c4=match), Match/PortTop_00565570.cpp	6	0x0055ae70
 0x0057c420	FUN_0057c420	matched	PortTop_Bound_0057c420	PORT-TOP-06: existing exe body Match/PortTop_0057c420.cpp	5	0x0047d180
 0x004011f0	FUN_004011f0	matched	PortTop_Bound_004011f0	PORT-TOP-RENDERFRAME-492E90: re/match/s01/004011f0.c (c4=match), Match/PortTop_004011f0.cpp	6	0x004013f0
@@ -2199,7 +2199,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x00563e70	FUN_00563e70	matched	PortTop_Bound_00563e70	RACE-LOAD-WALLS-REBIND: existing exe body Match/PortTop_00563e70.cpp	1	
 0x00563f60	FUN_00563f60	matched	PortTop_Bound_00563f60	RACE-LOAD-WALLS-REBIND: existing exe body Match/PortTop_00563f60.cpp	1	
 0x005641b0	FUN_005641b0	matched	PortTop_Bound_005641b0	RACE-LOAD-WALLS-REBIND: existing exe body Match/PortTop_005641b0.cpp	1	
-0x005646c0	FUN_005646c0	missing	PortTop_BulkStop_005646c0	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
+0x005646c0	FUN_005646c0	near-match	PortTop_Bound_005646c0	PORT-OT-RACE: re/match/rwps/005646c0.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_005646c0.cpp	1	
 0x00565120	FUN_00565120	matched	PortTop_Bound_00565120	RACE-LOAD-WALLS-REBIND: existing exe body Match/PortTop_00565120.cpp	1	
 0x005651b0	FUN_005651b0	matched	PortTop_Bound_005651b0	RACE-LOAD-WALLS-REBIND: existing exe body Match/PortTop_005651b0.cpp	1	
 0x0057c220	FUN_0057c220	matched	PortTop_Bound_0057c220	RACE-BIND-C4-BULK: existing exe body Match/PortTop_0057c220.cpp	2	0x004218b0
@@ -2577,3 +2577,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x00563090	FUN_00563090	near-match	PortTop_Bound_00563090	RACE-LOAD-BINDPASS-59: re/match/rwl06/00563090.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_00563090.cpp	1	0x0040d270
 0x00567350	FUN_00567350	near-match	PortTop_Bound_00567350	RACE-LOAD-BINDPASS-59: re/match/rwl06/00567350.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_00567350.cpp	9	0x0055f800
 0x005676f0	FUN_005676f0	near-match	PortTop_Bound_005676f0	RACE-LOAD-BINDPASS-59: re/match/rwl06/005676f0.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_005676f0.cpp	9	0x0055f800
+0x0055c580	FUN_0055c580	matched	PortTop_Bound_0055c580	PORT-OT-RACE: re/match/rwl05/0055c580.c (c4=match), Match/PortTop_0055c580.cpp	1	0x0040d270
+0x0055c890	FUN_0055c890	near-match	PortTop_Bound_0055c890	PORT-OT-RACE: re/match/rwl05/0055c890.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_0055c890.cpp	1	0x0040d270
+0x0055cd40	FUN_0055cd40	matched	PortTop_Bound_0055cd40	PORT-OT-RACE: re/match/rwl05/0055cd40.c (c4=match), Match/PortTop_0055cd40.cpp	1	0x0040d270
+0x00563020	FUN_00563020	near-match	PortTop_Bound_00563020	PORT-OT-RACE: re/match/rwl06/00563020.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_00563020.cpp	1	0x0040d270

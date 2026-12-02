@@ -271,3 +271,13 @@
 0055bbf0
 00563090
 0055cbf0
+# RACE-LOAD-STOP-00563020 (run 59): .rdata table-slot bodies by byte match: 0x0055c580 (table 0x005e4f50, slot 0x005e4f5c, class A: 24 race-load calls; re/promotions/RACE-LOAD-STOP-00563020.tsv) and 0x0055cd40 (table 0x005e4fd8, slot 0x005e4ff4, C4 match, class B: race tick only)
+0055c580
+0055cd40
+# RACE-LOAD-STOP-00563020 (run 59): class-A slot bodies 0x00563020 (slot 0x005e5344) and 0x0055c890 (slot 0x005e4fec), provisional
+00563020
+0055c890
+# RACE-LOAD-STOP-00563020 (run 59): stop 0x005646c0 (caller 0x00564c80, provisional)
+005646c0
+# RACE-LOAD-STOP-00563020 (run 59): stop 0x00565260 (caller 0x0055ab30, provisional)
+00565260
