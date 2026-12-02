@@ -11,7 +11,7 @@
 #define FUN_00421d20 PortTop_Bound_00421d20
 #define FUN_00465c10 PortTop_Bound_00465c10
 #define FUN_004c1340 PortTop_Bound_004c1340   // exe body (Match/PortTop_004c1340.cpp)
-#define FUN_00559ee0 PortTop_RFStop_00559ee0   // named stop
+#define FUN_00559ee0 PortTop_Bound_00559ee0   // exe body (Match/PortTop_00559ee0.cpp)
 #define FUN_0055dec0 UtilDeref55dec0   // exe body (Util/UtilLeaves_ab6.cpp)
 #define FUN_00421980 PortTop_Local_004222d0_00421980   // file-local in this source
 #define FUN_004219a0 PortTop_Local_004222d0_004219a0   // file-local in this source
