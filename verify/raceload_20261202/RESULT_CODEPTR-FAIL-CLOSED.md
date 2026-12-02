@@ -76,9 +76,9 @@ build dependent (the frame-wall worker saw 0x00424100). What executes when a mat
 - 0x00401000..0x00424FFF: our own mashed_re.exe .text at that VA, which is unrelated code (a different function or the middle of
   one). Nothing traps, nothing is logged: wrong code runs silently. This is the silent branch.
 - the part of the page 0x00424000..0x00424FFF that lies in the pad (from 0x00424EA0 here): zero bytes, `00 00` = `add [eax], al`,
-  which runs until it faults far from the cause (the run 60 AV at exe+0x82E3F was this class through slot 0x005f341c ->
-  0x0045b350: 0x0045b350 is above 0x00425000, so there the trap did fire only because MASHED_CODE_TRAP was in the stack; it
-  was not in the stacks that crashed).
+  which runs until it faults far from the cause. The run 60 AV at exe+0x82E3F (slot 0x005f341c -> 0x0045b350) is the lead's
+  report of this fail-open class; 0x0045b350 is above 0x00425000 so the trap covers it, and it did not fire because
+  MASHED_CODE_TRAP was not in the stacks that crashed (lead's statement, not re-measured here).
 
 How the default makes it unreachable for data pointers: no unlisted slot keeps an original address after Apply, so a call
 through a table slot, a vtable or a hook slot cannot land anywhere in 0x00401000..0x005cbfff. It lands in a stop thunk that
@@ -97,7 +97,7 @@ seeded image reads; the two boots here show identical exit and identical stop (b
 
 | check | result |
 |---|---|
-| VS2022 build (`MASHED_NO_DEPLOY=1`, test-slot, mashed_lock free) | Build OK, exe sha256 FB28D98886C81A1B1F16C28F5EB6B69378288B2164D3AC56543FC34170FD8FA2 (hash taken with the object build not yet run; log C:\Users\maria\AppData\Local\Temp\cpfc_build_vs2.log) |
+| VS2022 build (`MASHED_NO_DEPLOY=1`, test-slot, mashed_lock free) | Build OK, exe sha256 FB28D98886C81A1B1F16C28F5EB6B69378288B2164D3AC56543FC34170FD8FA2 (logs in %TEMP%: cpfc_build_vs2.log, cpfc_build_obj2.log) |
 | object build (`MASHED_DDKOBJ=1`) | Build OK (cpfc_build_obj2.log) |
 | `ddkobj.py check` | IDENTICAL 2523/2650, DIFFERENT 89, not-in-map 38: equal to the head numbers (2523/2650, 89). The frame-wall branch's 2526/2653 is theirs |
 | `porttop_bind.py selftest --applied` | `[selftest] PASS` (second run after the neighbour rule) |
@@ -112,8 +112,8 @@ The boots stopped at `[OT_TIMER] STOP ... original 0x005AEF30` before the race l
 self-test, not a call through one of the 157 stops. No unlisted pointer is called on the reached path; the first call through one
 ends the process with its RVA by construction (planted case).
 
-Raw boot logs: D:/MashedWT/CODEPTR-FAIL-CLOSED_data/cpfc_boot0.log and cpfc_boot1.log (D:/MashedWT/CODEPTR-FAIL-CLOSED_root).
-cpfc_boot1.log sha256 F96B1C587F8728F81AA7006869E5058F63806E640EAAC2BF067C0EC157D55983 (first boot, 63-slot run; the 157-slot rerun overwrote the label with a new log, rerun hash not recorded).
+Raw boot logs: D:/MashedWT/CODEPTR-FAIL-CLOSED_data/cpfc_boot1.log (stop on, 157 slots) sha256 1df0c69e3d3ff25e68ed15603591200db2c6cca400ed794ed9b034d5a3fe22b5,
+cpfc_boot0.log (MASHED_OT_CODEPTR_STOP=0) sha256 6330e557f6e7ffa5db9d2eaeb32b8cd4a35032b9fab1702f06bf32e1b054f371; root D:/MashedWT/CODEPTR-FAIL-CLOSED_root.
 
 ## 6. Unfinished scope and process notes
 
