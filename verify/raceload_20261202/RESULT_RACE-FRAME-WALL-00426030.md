@@ -107,3 +107,66 @@ through the zero pad at 0x00451280 once in the load.
 [UNCERTAIN] Run 59's load numbers (anchor tick 300, dn_warp 3, 231 _rand by the anchor, IDENTICAL-FOR-N 1 of 283 / 1 of 300)
 were measured without the trap and include that pad run: one line in re/orchestrator/UNCERTAIN_REGISTER.md (test: re-measure
 with the trap once 0x00451280 has a body or a returning named stop).
+
+## 6. 0x00426030 renderframe binding (L0 condition 3)
+
+Committed **fec8e095e** once MAPPING arm RO_RFWCCCMAP-mp5 ran the bound 0x00426030 (slot 4 -> RwInitNullStub, no AV) and reached the
+named RW-core stop 0x004721e0 and later stops. Object build of that tree: IDENTICAL 2526/2653, DIFFERENT 89, list equal to the head's
+(0 newly DIFFERENT); 0x00426030, 0x0041e8f0, 0x0041ea10 IDENTICAL in BYTECHECK.tsv. Listed unit -> 100% neighbour that fell back to its
+VS2022 body: none. selftest --applied PASS (framewall/binder_selftest_applied.txt). Match vs replay-C4 (RULE 9): newly bound 3 by byte
+match (0x00426030 C4 by match, src refreshed; 0x0041e8f0, 0x0041ea10 C4 by match), 0 replay-C4, 0 PROVISIONAL.
+
+## 7. REPLAY-QPCWRAP-ADOPT (folded into this row, decided (Claude), L0)
+
+`git -c merge.autoStash=false merge` of orch/REPLAY-MENU-BLOCK-7F0C00-WRITER @ f469bc365 (merge commit **c2d1a5dc0**, clean), then
+MASHED_OT_AUDIOTICK=1 + MASHED_REPLAY_QPCWRAP=1 in verify/savelink_20261023/stacks/ROLOAD.txt as its own commit **42a65bd02**.
+
+Second re-measure, STOP REPORT (not a score under rule 28): RO_ROLOADRWCA-q1, object build ddk_d1 sha256 8bd29f28... (tree 42a65bd02,
+IDENTICAL 2523/2650, DIFFERENT 89 = head list): load exits at the trap on 0x00451280 (as r1), anchor not reached, race ticks 0.
+Full-run ref1 compare (framewall/fd_ref1_RO_ROLOADRWCA-q1.md): **IDENTICAL-FOR-N 16 of 283** (trap only: 1 of 283), first NEW block
+0x67e800 at record 16, first divergent record 0 (tick 1).
+
+## 8. MASHED_CODE_TRAP=2 guards and the mapping arms
+
+Guards (L0), commit **f85993372**: mode 2 only in a stack whose tag contains MAP (verify/savelink_20261023/stack_lint.py; run_arms.py
+calls it at stack load and refuses otherwise); every arm with MASHED_CODE_TRAP=2 prints "MAPPING ARM: unsourced calls returned 0" and
+writes it to RUNLOG.txt and meta.json. Check (framewall/stack_lint_check.txt): PASS on the tree (77 stacks, 3 MAP stacks ROLOADMAP,
+RFWAMAP, RFWCCCMAP, 0 violations); FAIL on a planted copy (PLANTED '@ROLOADMAP', PLANTED2 '@ROLOADRWCA + TRAP=2': 2 violations,
+rc 1); run_arms.py with a planted stacks/PLANTEDX.txt refuses ("MASHED_CODE_TRAP=2 in a non-mapping stack ...: PLANTEDX").
+
+CodeTrap decoder (mashedmod/src/mashed_re/Compat/CodeTrap.cpp, fec8e095e and 9290c5898): two forms so mode 2 can simulate the return
+of a slot call: E8 rel32 into a tail-jump thunk (`mov r,[abs]; jmp [r+disp8]`, slot named: 0x005F340C, 0x005F3414), and E8 rel32 into
+a chain of tail jumps (PortTop_Bound_00426640 -> slot-10 thunk; no slot named). Mode 1 behaviour is unchanged (it exits on the first
+trap either way).
+
+**MAPPING ARM: unsourced calls returned 0.** Every number in this paragraph is [UNCERTAIN] "measured past an unsourced stop", never a
+score, replay, PROVISIONAL or promotion evidence.
+- RO_ROLOADMAP-mp3 (ddk_e1 74a09fbc = tree fec8e095e minus nothing, ROLOADRWCA + TRAP=2): mode-2 returns logged: 0x00451280 (slot
+  0x005F340C); race anchor at tick 300 (warp + 0); DDK holdrand at the anchor 0xEA6BF8E1 (231 LCG steps from 0x12345678, run 59's
+  number; RACE-LOAD-RAND-COUNT-231 not merged into this tree); then RW-core stop 0x00426030 (MASHED_OT_RENDERFRAME off).
+- RO_RFWAMAP-mp4 (RFWA + TRAP=2): anchor tick 300, bound 0x004111c0 first call, exits at named stop 0x00487280.
+- RO_RFWCCCMAP-mp6 (ddk_f1 9e089d64 = tree 9290c5898, every stop kind in count mode + TRAP=2): the first race tick (bound 0x004111c0)
+  returns and the first render frame (bound 0x00492e90 closure, 0x00426030 bound) runs to 0x0040df20; 41 reached stops in call order
+  (framewall/reached_walls_mp6.tsv, commit d1c433b6d): 1 class L (0x00451280 slot 0), 39 class A (0x00487280; race-frame
+  0x0046b1c0, 0x00412190, 0x00487df0, 0x00413f20, 0x00414060, 0x0045be90, 0x00418990, 0x0041b4d0; render 0x004721e0, 0x00484360,
+  slot 2 0x00451460, 0x004914b0, 0x004725c0, 0x0041ebb0, slot 10 0x004514f0, 0x0048ad50, 0x00487de0, 0x00457610, 0x00486f50,
+  0x0048fce0, 0x0048fd40, 0x0048fd10, 0x00475e50, 0x0048fd70, 0x00490490, 0x0048baf0, 0x00413f50, 0x00421560, 0x00412100,
+  0x004891f0, 0x004189c0, 0x0045b990, 0x00413a00, 0x00413a40, 0x00406130, 0x00404320, 0x004c52f0, 0x0040df20), and the run ends at
+  the audio-tick callee stop `[OT_TIMER] STOP ... original 0x005A8680` (exit 0x005A8680), reached through MASHED_OT_AUDIOTICK once
+  DAT_006904ec = 1; 0x005a8680 was not in the census list.
+- mp5 (tree fec8e095e) is the same list up to slot 10 (framewall/reached_walls_mp5.tsv), where the one-level decoder stopped.
+Mode-2 returns logged in these arms: 0x00451280 (slot 0x005F340C), 0x00451460 (slot 0x005F3414), 0x004514F0 (tail-jump chain).
+
+## 9. End-of-run merges (L0 order)
+
+- orch/CODEPTR-FAIL-CLOSED: (pending: section 10).
+- orch/RACE-TICK-SRC-NOROW-A @ 515e6615b: merged (**3df2c9aca**). Conflicts: verify/savelink_20261023/stacks/ROLOAD.txt (kept this
+  branch's QPCWRAP/AUDIOTICK lines; their side of the hunk was empty), re/console/pc_funcs.csv (union, 0 duplicate entries),
+  CODEPTR_IMAGE.tsv / PortTopCodePtrImage.inc (generated: regenerated with codeptr_image.py --write on the merged CODEPTR_EXTRA.tsv,
+  15 rows, 0 duplicate slots; 0x005f340c now binds PortTop_Bound_00451280, CP_IMG_FIX 133).
+- orch/RACE-TICK-SRC-00487280 @ 4bad11b2d: merged (**a00a25c3d**). Conflict: re/tools/bind/state/raceload/newfiles.txt (generated:
+  regenerated with `porttop_bind.py write --profile raceload`, 0 wrapper files changed, bind 377 / reuse 183 / stop 46); `sync` of
+  raceload, raceframe, renderframe: rsp +0, allowlist +0. `bindings` not run (RULE 14).
+- selftest --applied on the merged tree: **PASS** (framewall/binder_selftest_applied_merged.txt, commit 0459cfaf2): NOROW-A's
+  promotion TSV applied on the copy (9 rows), overlay IDENTICAL; renderframe 103/116/44. No promotion line dropped.
+- PROVISIONAL.tsv duplicate keys on HEAD: none (`git show HEAD:re/match/PROVISIONAL.tsv | cut -f1 | sort | uniq -d` prints nothing).
