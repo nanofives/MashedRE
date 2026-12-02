@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_0046d400 PortTop_Bound_0046d400
 #define FUN_0046d3a0 PortTop_RFStop_0046d3a0   // named stop
-#define FUN_00538c80 PortTop_RFStop_00538c80   // named stop
+#define FUN_00538c80 PortTop_Bound_00538c80   // exe body (Match/PortTop_00538c80.cpp)
 extern "C" {
 #include "../../../../re/match/s11/0046d400.c"
 }
