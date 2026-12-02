@@ -8,13 +8,16 @@
 #   c4_unbound_compiles                     C4, not bound, no such stop_reason (no recorded compile block)
 #   source_not_c4 (pct)                     a re/match source, not C4; pct = match_ledger best_pct
 #   no_source / no_row                      hooks.csv row without source / no hooks.csv row and no source
-# label: "honest" up to and including the scored arm's last honestly reached stop (argv[2], an rva or "none"), "MAPPING" after.
-#   py -3.12 run61_staffing.py <out tsv> <last honest rva|none>
+# label: "honest" on the rows the scored arm actually reached (argv[2]: comma list of rvas, in the arm's own call order, the
+# last one being its stop), "MAPPING" on every other row (known only from the mapping arm mp6, past the honest stop).
+# The mp6 order and the arm's call order differ: the arm reaches appended row 42 (0x00538d60) inside row 2's call.
+#   py -3.12 run61_staffing.py <out tsv> <rva,rva,...|none>
 import csv, glob, json, os, re, sys
 
 W = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 FW = os.path.join(W, 'verify/raceload_20261202/framewall')
-out_tsv, last_honest = sys.argv[1], sys.argv[2].lower()
+out_tsv, honest_arg = sys.argv[1], sys.argv[2].lower()
+honest = [] if honest_arg == 'none' else honest_arg.split(',')
 
 
 def tsv(p):
@@ -102,15 +105,13 @@ def state(rva):
 
 
 out = [['order', 'rva', 'kind', 'caller_or_slot', 'ref1_class', 'ref1_window_calls', 'size_B', 'state', 'state_detail', 'label']]
-past = last_honest == 'none'
 for w in walls:
     st, det = state(w['rva'])
-    out.append([w['order'], w['rva'], w['kind'], w['caller'], w['cls'], w['calls'], size.get(w['rva'], '-'), st, det,
-                'MAPPING' if past else 'honest'])
-    if w['rva'] == last_honest:
-        past = True
+    lab = ('honest (arm step %d of %d%s)' % (honest.index(w['rva']) + 1, len(honest), ', its stop' if w['rva'] == honest[-1] else '')
+           if w['rva'] in honest else 'MAPPING')
+    out.append([w['order'], w['rva'], w['kind'], w['caller'], w['cls'], w['calls'], size.get(w['rva'], '-'), st, det, lab])
 open(out_tsv, 'w', newline='\n').write('# RESTACK-RUN60-END run-61 staffing (generator verify/raceload_20261202/restack/run61_staffing.py, '
-                                       'last honest stop %s)\n' % last_honest + '\n'.join('\t'.join(x) for x in out) + '\n')
+                                       'honest rvas %s)\n' % honest_arg + '\n'.join('\t'.join(x) for x in out) + '\n')
 from collections import Counter
 print(Counter(x[7].split(' (')[0] for x in out[1:]))
 for x in out[1:]:
