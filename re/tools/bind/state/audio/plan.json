@@ -3622,7 +3622,11 @@
 []
 ],
 "005a8680": [
-"stop"
+"bind",
+"re/match/racepath/005a8680.c",
+"match",
+[],
+[]
 ],
 "005aef30": [
 "stop"
