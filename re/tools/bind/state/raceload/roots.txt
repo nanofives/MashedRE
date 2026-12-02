@@ -279,3 +279,5 @@
 0055c890
 # RACE-LOAD-STOP-00563020 (run 59): stop 0x005646c0 (caller 0x00564c80, provisional)
 005646c0
+# RACE-LOAD-STOP-00563020 (run 59): stop 0x00565260 (caller 0x0055ab30, provisional)
+00565260

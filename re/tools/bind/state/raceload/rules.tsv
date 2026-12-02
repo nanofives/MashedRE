@@ -336,3 +336,5 @@ prov_bind	00563020
 prov_bind	0055c890
 # 0x005646c0: race-load stop reached by RACE-LOAD-STOP-00563020's object-build arm b1 (caller 0x00564c80); re/match/rwps/005646c0.c 99.7%, PROVISIONAL (NOT-PROVEN on equiv.py 1ed7ceb1a, chkstk event compare), PROV-INSITU IDENTICAL-FOR-600 2 of 2, class P4
 prov_bind	005646c0
+# 0x00565260: race-load stop listed by RACE-LOAD-STOP-00563020's count-mode arm k1 (caller 0x0055ab30, after 0x005c229b _rand); re/match/rwps/00565260.c 29.5%, PROVISIONAL (NOT-PROVEN branch-condition), PROV-INSITU IDENTICAL-FOR-600 2 of 2 (the replay evidence L-168 asks for under 50%), class P4
+prov_bind	00565260
