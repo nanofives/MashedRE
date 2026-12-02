@@ -281,3 +281,5 @@
 005646c0
 # RACE-LOAD-STOP-00563020 (run 59): stop 0x00565260 (caller 0x0055ab30, provisional)
 00565260
+# RACE-TICK-SRC-NOROW-A (run 60): TRAINING per-track hook record slot 0 (0x005f340c -> 0x00451280), class L (load) by the RACE-FRAME-WALL-00426030 census w3
+00451280
