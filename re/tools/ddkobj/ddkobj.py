@@ -1467,6 +1467,53 @@ def recompile_wrappers(wrappers, vsdir: pathlib.Path, out: pathlib.Path):
         raise SystemExit("wrapper recompile failed:" + NL + so[-3000:] + se[-2000:])
 
 
+LUA_STDIO_SRC = SRC / "Match" / "PortTop_DdkLuaStdio.c"
+LUA_STDIO_RENAME = {"_fprintf": "_ddklua_fprintf"}   # lstate.obj errormessage (deps/lua-4.0/src/lstate.c:36)
+
+
+def lua_stdio_lib(out: pathlib.Path) -> tuple[pathlib.Path, list[str]]:
+    """LUA-ERR-STDERR-IOB: a link-time copy of lua_4_0_ddk.lib whose stdio calls reach a working stream.
+
+    The DDK headers spell stderr `(&_iob[2])` (legacy 0x20-byte FILE), so the DDK lstate.obj passes `__iob + 0x40`; in this
+    link `__iob` is libucrt _file.obj's array of 0x38-byte __crt_stdio_stream_data, and UCRT _lock_file faults on that
+    address (every Lua error was an AV). Every member's external `_fprintf` is renamed `_ddklua_fprintf` (only the symbol a
+    relocation names changes, no code byte), defined by Match/PortTop_DdkLuaStdio.c, which maps `__iob + 0x20*k` to
+    __acrt_iob_func(k) and logs stdout / stderr text to mashed_re.log. Returns (lib, extra link inputs)."""
+    if str(HERE / "mathprobe") not in sys.path:
+        sys.path.insert(0, str(HERE / "mathprobe"))
+    import ddkcrt_rename as DCR  # noqa: E402
+    src_lib = MOD / "deps" / "lua-4.0" / "lua_4_0_ddk.lib"
+    work = out / "lua_stdio"
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+    env = {"PATH": str(DCR.DDK / "bin"), "SystemRoot": r"C:\Windows"}
+    libexe = str(DCR.DDK / "bin" / "lib.exe")
+    members = subprocess.run([libexe, "/nologo", "/LIST", str(src_lib)], capture_output=True, text=True,
+                             env=env).stdout.split()
+    objs, renamed = [], []
+    for mem in members:
+        dst = work / pathlib.PureWindowsPath(mem).name
+        subprocess.run([libexe, "/nologo", f"/EXTRACT:{mem}", f"/OUT:{dst}", str(src_lib)], capture_output=True,
+                       text=True, env=env, check=True)
+        co = CE.Coff.load(dst)
+        hit = False
+        for s in co.syms:
+            if s.cls == CE.IMAGE_SYM_CLASS_EXTERNAL and s.sec == 0 and s.name in LUA_STDIO_RENAME:
+                renamed.append(f"{dst.name}:{s.name}->{LUA_STDIO_RENAME[s.name]}")
+                s.name = LUA_STDIO_RENAME[s.name]
+                hit = True
+        if hit:
+            co.save(dst)
+        objs.append(dst)
+    lib = work / "lua_4_0_ddk_stdio.lib"
+    subprocess.run([libexe, "/nologo", f"/OUT:{lib}"] + [str(p) for p in objs], capture_output=True, text=True,
+                   env=env, check=True)
+    (work / "renamed.txt").write_text("\n".join(renamed) + "\n")
+    print(f"[ddkobj] lua stdio route: {len(members)} members, renamed {renamed}")
+    return lib, renamed
+
+
 def do_link(out: pathlib.Path):
     exe = out / "mashed_re_ddk.exe"
     mp = out / "mashed_re_ddk.map"
@@ -1475,8 +1522,14 @@ def do_link(out: pathlib.Path):
     extra = " ".join(q + str(o / n) + q for n in ("mashed_re.res", "QhullBridge_exe.obj", "RwBridge_exe.obj",
                                                   "RwRasterBridge_exe.obj", "RwSceneBuild_exe.obj",
                                                   "RwRaceSubmit_exe.obj", "RwRaceFx_exe.obj", "RwApiBind_exe.obj"))
+    lua_lib, lua_renamed = lua_stdio_lib(out)   # LUA-ERR-STDERR-IOB
+    lua_shim = out / "lua_stdio" / "PortTop_DdkLuaStdio.obj"
+    shim_cc = (f'cl /nologo /c /O2 /W3 /D_CRT_SECURE_NO_WARNINGS /Fo"{lua_shim}" "{LUA_STDIO_SRC}"\n'
+               "if errorlevel 1 (popd & exit /b 1)\n") if lua_renamed else ""
+    if lua_renamed:
+        extra += f' "{lua_shim}"'
     libs = f'user32.lib d3d9.lib gdi32.lib {os.environ.get("DDKOBJ_EXTRA_LIBS", "")} "{MOD / "deps" / "qhull-2002.1" / "qhull_2002_1.lib"}" ' \
-           f'"{MOD / "deps" / "librw" / "librw_d3d9.lib"}" "{MOD / "deps" / "lua-4.0" / "lua_4_0_ddk.lib"}" legacy_stdio_definitions.lib'
+           f'"{MOD / "deps" / "librw" / "librw_d3d9.lib"}" "{lua_lib}" legacy_stdio_definitions.lib'
     ddkcrt_lib = BUILD / "ddkcrt_exe" / "ddkcrt_exe.lib"   # BIND-DDKCRT-ROUTE: the default link's ddkcrt route members
     if ddkcrt_lib.exists():
         libs += f' "{ddkcrt_lib}"'
@@ -1485,7 +1538,7 @@ def do_link(out: pathlib.Path):
                f'/DELAYLOAD:d3d9.dll /DELAYLOAD:dinput8.dll /NODEFAULTLIB:libc.lib {libs}')
     bat = out / "link_ddk.bat"
     pre = "" if os.environ.get("VCINSTALLDIR") else f'call "{VCVARS}" >nul\n'
-    bat.write_text("@echo off\n" + pre + f'pushd "{SRC}"\n' + linkcmd + "\nset RC=%errorlevel%\npopd\nexit /b %RC%\n")
+    bat.write_text("@echo off\n" + pre + f'pushd "{SRC}"\n' + shim_cc + linkcmd +"\nset RC=%errorlevel%\npopd\nexit /b %RC%\n")
     r = subprocess.run(["cmd", "/c", str(bat)], capture_output=True, text=True)
     (out / "link_ddk.log").write_text(r.stdout + r.stderr)
     print(r.stdout[-6000:] + r.stderr[-2000:])
