@@ -1,0 +1,82 @@
+(first line pending: decision-B line written at the end of the row)
+
+# RESULT RACE-LOAD-STOP-00563020 (run 59, G1, race-path row)
+
+Worker claude-opus-5-5 high on PFB. Branch `orch/RACE-LOAD-STOP-00563020` from orch/integration 60ec99fee (contains
+RACE-LOAD-BINDPASS-59 bd53cf58b, merged by drain 3). Worktree `.worktrees\RACE-LOAD-STOP-00563020`.
+
+## 1. STEP 1: static wall table (Ghidra pool slot Mashed_pool11, MASHED.exe, read only)
+
+Method. Tables read from .rdata: 0x005e5330 (+0x08 = 3) and 0x005e4fd8 (+0x08 = 5) each hold 10 code pointers at +0x0c..+0x30
+(+0x0c = 0x004d8560 in both, bound as UtilReturnOne4d8560). Trap rows: `re/tools/image/CODEPTR_IMAGE.tsv` bind = trap (972 rows).
+Caller scan: every instruction of the 527 bind/reuse RVAs of `re/tools/bind/state/raceload/plan.json` (head e5330eb40), its
+references and scalar operands in .rdata/.data; a trap slot counts when a bound function references the slot itself or the
+nearest code-referenced address at or below it within 0x40 (the table base). Indirect `[reg+off]` slot reads are not visible
+statically (0x0055bbf0 reads 0x005e5344 through the object's table pointer). 60 slots, 7 tables. Size = flow-walk extent from
+the target (Ghidra has no function at most targets). hooks.csv column = confidence + status. Raw:
+`D:\MashedWT\RACE-LOAD-STOP-00563020_data\wall_table.tsv`, `trap_bound_readers.tsv`, `target_extent.tsv`.
+0x00563090 and 0x0055cbf0 are bound on the merged head through BINDPASS-59 (`CP_IMG_FIX` 0x005e5348 / 0x005e4ff0); 0x0052daf0
+is reused (plan `reuse`).
+
+| slot | target | size B | hooks.csv | source | PROVISIONAL % | raceload plan (head e5330eb40) | table-base readers (bound) |
+|---|---|---|---|---|---|---|---|
+| 0x005d8a74 | 0x004bfeb0 | 34 | C4 mapped | none | - | not in plan | 004c0510 (base 005d8a70) |
+| 0x005d8a7c | 0x004bfee0 | 40 | C4 mapped | none | - | not in plan | 004c0510 (base 005d8a70) |
+| 0x005d8a84 | 0x004bff10 | 40 | C4 mapped | none | - | not in plan | 004c0510 (base 005d8a70) |
+| 0x005d8a8c | 0x004bff40 | 42 | C4 mapped | none | - | not in plan | 004c0510 (base 005d8a70) |
+| 0x005d8a94 | 0x004bff70 | 43 | C4 mapped | none | - | not in plan | 004c0510 (base 005d8a70) |
+| 0x005d8a9c | 0x004bffa0 | 43 | C4 mapped | none | - | not in plan | 004c0510 (base 005d8a70) |
+| 0x005d8aa4 | 0x004bffd0 | 42 | C4 mapped | none | - | not in plan | 004c0510 (base 005d8a70) |
+| 0x005d8aac | 0x004c0000 | 67 | C4 mapped | none | - | not in plan | 004c0510 (base 005d8a70) |
+| 0x005e4f58 | 0x0055c560 | 25 | none | none | - | not in plan | 0055c540 (base 005e4f50) |
+| 0x005e4f5c | 0x0055c580 | 70 | none | none | - | not in plan | 0055c540 (base 005e4f50) |
+| 0x005e4f60 | 0x0055c5d0 | 156 | none | none | - | not in plan | 0055c540 (base 005e4f50) |
+| 0x005e4f64 | 0x0055c670 | 15 | none | none | - | not in plan | 0055c540 (base 005e4f50) |
+| 0x005e4f68 | 0x0055c680 | 60 | none | none | - | not in plan | 0055c540 (base 005e4f50) |
+| 0x005e4f70 | 0x0055c6c0 | 26 | none | none | - | not in plan | 0055c540 (base 005e4f50) |
+| 0x005e4f74 | 0x0057b9a0 | 7 | none | none | - | not in plan | 0055c540 (base 005e4f50) |
+| 0x005e4f78 | 0x0055c6e0 | 294 | none | none | - | not in plan | 0055c540 (base 005e4f50) |
+| 0x005e4fe8 | 0x0055c840 | 71 | none | none | - | not in plan | 0055c810 (base 005e4fe0) |
+| 0x005e4fec | 0x0055c890 | 850 | none | none | - | not in plan | 0055c810 (base 005e4fe0) |
+| 0x005e4ff0 | 0x0055cbf0 | 335 | C1 mapped | re/match/rwl05/0055cbf0.c | 55.3 provisional | not in plan | 0055c810 (base 005e4fe0) |
+| 0x005e4ff4 | 0x0055cd40 | 130 | C4 impl | re/match/rwl05/0055cd40.c | - | not in plan | 0055c810 (base 005e4fe0) |
+| 0x005e4ff8 | 0x0055cdd0 | 977 | none | none | - | not in plan | 0055c810 (base 005e4fe0) |
+| 0x005e4ffc | 0x0055d1b0 | 191 | none | none | - | not in plan | 0055c810 (base 005e4fe0) |
+| 0x005e5000 | 0x0055d2e0 | 65 | none | none | - | not in plan | 0055c810 (base 005e4fe0) |
+| 0x005e5004 | 0x0055d270 | 106 | none | none | - | not in plan | 0055c810 (base 005e4fe0) |
+| 0x005e5008 | 0x0055d330 | 2354 | none | none | - | not in plan | 0055c810 (base 005e4fe0) |
+| 0x005e51d0 | 0x0055e470 | 47 | none | none | - | not in plan | 0055e440 (base 005e51c8) |
+| 0x005e51d4 | 0x0055e4a0 | 107 | none | none | - | not in plan | 0055e440 (base 005e51c8) |
+| 0x005e51d8 | 0x0055e510 | 406 | none | none | - | not in plan | 0055e440 (base 005e51c8) |
+| 0x005e51dc | 0x0055e6b0 | 305 | none | none | - | not in plan | 0055e440 (base 005e51c8) |
+| 0x005e51e0 | 0x0055e7f0 | 915 | none | none | - | not in plan | 0055e440 (base 005e51c8) |
+| 0x005e51e8 | 0x0055ebc0 | 86 | none | none | - | not in plan | 0055e440 (base 005e51c8) |
+| 0x005e51ec | 0x0055eb90 | 33 | none | none | - | not in plan | 0055e440 (base 005e51c8) |
+| 0x005e51f0 | 0x0055ec20 | 2095 | none | none | - | not in plan | 0055e440 (base 005e51c8) |
+| 0x005e52ac | 0x00562640 | 17 | none | none | - | not in plan | 00562600 (base 005e52a8) |
+| 0x005e52b0 | 0x00562660 | 270 | C2 mapped | re/match/rwl05/00562660.c | - | not in plan | 00562600 (base 005e52a8) |
+| 0x005e52b4 | 0x00562770 | 299 | none | none | - | not in plan | 00562600 (base 005e52a8) |
+| 0x005e52b8 | 0x005628a0 | 353 | none | none | - | not in plan | 00562600 (base 005e52a8) |
+| 0x005e52bc | 0x00562a10 | 5 | none | none | - | not in plan | 00562600 (base 005e52a8) |
+| 0x005e52c8 | 0x00562a60 | 81 | none | none | - | not in plan | 00562600 (base 005e52a8) |
+| 0x005e52cc | 0x00562a20 | 56 | none | none | - | not in plan | 00562600 (base 005e52a8) |
+| 0x005e5340 | 0x00563000 | 28 | none | none | - | not in plan | 00562fd0 (base 005e5338) |
+| 0x005e5344 | 0x00563020 | 107 | none | none | - | not in plan | 00562fd0 (base 005e5338) |
+| 0x005e5348 | 0x00563090 | 169 | C1 mapped | re/match/rwl06/00563090.c | 53.3 provisional | not in plan | 00562fd0 (base 005e5338) |
+| 0x005e534c | 0x00563140 | 62 | none | none | - | not in plan | 00562fd0 (base 005e5338) |
+| 0x005e5350 | 0x00563180 | 226 | none | none | - | not in plan | 00562fd0 (base 005e5338) |
+| 0x005e5354 | 0x00563270 | 33 | none | none | - | not in plan | 00562fd0 (base 005e5338) |
+| 0x005e5358 | 0x005632a0 | 38 | none | none | - | not in plan | 00562fd0 (base 005e5338) |
+| 0x005e535c | 0x0057b9a0 | 7 | none | none | - | not in plan | 00562fd0 (base 005e5338) |
+| 0x005e5360 | 0x005632d0 | 1338 | none | none | - | not in plan | 00562fd0 (base 005e5338) |
+| 0x005e5e5c | 0x0057c1d0 | 50 | none | none | - | not in plan | 0057c1b0 (base 005e5e50) |
+| 0x005e5e74 | 0x0057b9a0 | 7 | none | none | - | not in plan | 0057c1b0 (base 005e5e50) |
+| 0x005f349c | 0x00448940 | 880 | C4 impl | re/match/s08/00448940.c | - | not in plan | 0041e870 (base 005f3488) |
+| 0x005f34a0 | 0x00448ef0 | 97 | C4 unmapped | re/match/s08/00448ef0.c | - | not in plan | 0041e870 (base 005f3488) |
+| 0x005f34a4 | 0x00449030 | 150 | none | none | - | not in plan | 0041e870 (base 005f3488) |
+| 0x005f34a8 | 0x00449010 | 21 | none | none | - | not in plan | 0041e870 (base 005f3488) |
+| 0x005f34ac | 0x004492b0 | 379 | C4 mapped | re/match/s08/004492b0.c | - | not in plan | 0041e870 (base 005f3488) |
+| 0x005f34b0 | 0x004490d0 | 262 | none | none | - | not in plan | 0041e870 (base 005f3488) |
+| 0x00623e08 | 0x00551d30 | 11 | none | none | - provisional | not in plan | 0042a740,00479330,005518f0 (base 00623df0) |
+| 0x00623e14 | 0x0052dda0 | 17 | none | none | - provisional | not in plan | 0042a740,00479330,005518f0 (base 00623df0) |
+| 0x00623e18 | 0x0052daf0 | 492 | C2 mapped | re/match/rwl03/0052daf0.c | 42.5 provisional | reuse | 0042a740,00479330,005518f0 (base 00623df0) |
