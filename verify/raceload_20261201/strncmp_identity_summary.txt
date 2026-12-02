@@ -1,0 +1,10 @@
+_strncmp va=0x004a3a90 obj=obj\i386\strncmp.obj span=0x004a3a90..0x004a3aca insns=31 lib_bytes=56 img_bytes=58 relocs=0
+  listing: raw_identical=False normalized_equal=False first_diff=6 ('jecxz @25', 'jecxz @24') inc/dec lib=2 img=0
+  cf insn#22: FAIL (control flow (ret) before a CF writer)
+  cf insn#23: FAIL (control flow (ret) before a CF writer)
+  differential: 4000 runs; image!=ddk exact 0; image sign!=C-standard 0; image sign!=ucrtbase sign 0; image==ucrtbase exact 4000/4000
+  image EAX values seen: [-1, 0, 1]
+  callers (E8 rel32 to 0x004a3a90 in .text): 20
+  listing (merged inc/dec runs): equal=True insns lib=30 img=30
+  rewritten site #22 (dec ecx x2 in lib, sub ecx, 2 in image): flags dead (ret, then at every caller: ['add esp, 0xc'])
+  VERDICT _strncmp: listing EQUIVALENT-DECPAIR-SUB + DIFF-RUN-CLEAN
