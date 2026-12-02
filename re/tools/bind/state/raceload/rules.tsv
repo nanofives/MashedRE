@@ -329,3 +329,8 @@ prov_bind	0055bbf0
 prov_bind	00563090
 # 0x0055cbf0: .rdata table 0x005e4fd8 slot +0x18 (0x005e4ff0), same call site 0x0055bdca; re/match/rwl05/0055cbf0.c 55.3%, NOT-PROVEN x87-region (same RESULT)
 prov_bind	0055cbf0
+# RACE-LOAD-STOP-00563020 (run 59, class P4): class-A .rdata table-slot bodies of the race load (census arm s1), re/match/PROVISIONAL.tsv, knob path only, never C4 by this status (verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00563020.md)
+# 0x00563020: slot 0x005e5344 (table 0x005e5330 +0x14), called from 0x0055bbf0 (object-build stop); re/match/rwl06/00563020.c 94.1%, NOT-PROVEN x87-region, PROV-INSITU IDENTICAL-FOR-600 2 of 2
+prov_bind	00563020
+# 0x0055c890: slot 0x005e4fec (table 0x005e4fd8 +0x14); re/match/rwl05/0055c890.c 91.3%, NOT-PROVEN x87-region, PROV-INSITU IDENTICAL-FOR-600 2 of 2
+prov_bind	0055c890
