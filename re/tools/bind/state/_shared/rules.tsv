@@ -124,3 +124,5 @@ alias	00455fd0	PortTop_Bound_00455030	Match/PortTop_00455030.cpp
 alias	004584d0	Orig_00458360	Match/PortTop_00458360.cpp
 alias	0045b920	Orig_0045b810	Match/PortTop_0045b810.cpp
 alias	00454f70	Orig_00454e40	Match/PortTop_00454e40.cpp
+# RACE-TICK-SRC-00454A20: re/match/s09/00454a20.c names its body after the jump target (Ghidra thunk name)
+extra_pre	00454a20	#define thunk_FUN_004548a0 PortTop_Bound_00454a20   // re/match/s09/00454a20.c names its body after the jump target (Ghidra thunk name)

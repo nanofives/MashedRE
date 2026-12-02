@@ -7,6 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_00454a20 PortTop_Bound_00454a20
 #define FUN_004548a0 Orig_004548a0   // exe body (Match/PortTop_004548a0.cpp)
+#define thunk_FUN_004548a0 PortTop_Bound_00454a20   // re/match/s09/00454a20.c names its body after the jump target (Ghidra thunk name)
 extern "C" {
 #include "../../../../re/match/s09/00454a20.c"
 }
