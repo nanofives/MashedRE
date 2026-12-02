@@ -51,7 +51,17 @@ re/tools/match/match.py lines 41-46).
   "PASS byte-identical 309 B, relocheck OK (29/0)" (verify/raceload_20261202/src_00484360/c4_reclass_dry.txt).
   Applied by the merge train, not on this branch.
 
-## 4. Not done yet (waits for a C: slot, L0 / G2)
+## 4. Binder dry run (plan only, nothing written)
+
+`py -3.12 re/tools/bind/porttop_bind.py plan --profile renderframe` on this branch (roots from
+state/renderframe/roots.txt; the pending promotion TSV is read as applied): 270 rvas, reuse 118 / bind 109 / stop 43
+(verify/raceload_20261202/src_00484360/renderframe_plan_dry.txt). Against the committed
+re/tools/bind/state/renderframe/plan.json the plan changes 8 rvas: 0x00484360 stop -> bind (its source), and its
+callee closure enters the plan: bind 0x0047c270, 0x0047c2d0, 0x00543e00, 0x00478030, 0x004780c0; reuse 0x00543dc0,
+0x00550bc0. 0x0047c270 / 0x0047c2d0 already have exe bodies (Match/MatchS13_0047c270.cpp, MatchS13_0047c2d0.cpp per
+hooks.csv), so the `samesrc` step must decide alias or a second copy at bind time.
+
+## 5. Not done yet (waits for a C: slot, L0 / G2)
 
 - Binding on renderframe (0x00484360 is a named stop in Match/PortTop_RenderFrameStops.cpp:125-128 and a `#define` in
   Match/PortTop_00484580.cpp:13), rule 32 (orch/RACE-BIND-61 or rebase on the merged head + regenerate).
