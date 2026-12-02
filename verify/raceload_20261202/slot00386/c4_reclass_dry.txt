@@ -1,0 +1,6 @@
+[1/5] 0x00454b30 match PASS byte-identical 154 B, relocheck OK (12/1)
+[2/5] 0x00453690 match PASS byte-identical 133 B, relocheck OK (10/0)
+[3/5] 0x0045abb0 match PASS byte-identical 101 B, relocheck OK (7/0)
+[4/5] 0x0045b300 match PASS byte-identical 79 B, relocheck OK (4/0)
+[5/5] 0x00457b70 match PASS byte-identical 39 B, relocheck OK (4/0)
+batch: 5 pass, 0 refused, 0 skipped (already C4), 5 rows  [by route: match=5]

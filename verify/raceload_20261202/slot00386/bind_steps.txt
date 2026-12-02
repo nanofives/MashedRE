@@ -1,0 +1,22 @@
+refs 153 bound bodies with no bound caller -> mashedmod/src/mashed_re/Match/PortTop_BulkRefs.cpp
+wrote 445 bind files + 54 stops; 8 files changed
+CHANGED mashedmod/src/mashed_re/Match/PortTop_00453690.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_00454b30.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_00455f50.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_00457b70.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_0045abb0.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_0045b300.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_RaceLoadStops.cpp
+CHANGED mashedmod/src/mashed_re/Match/PortTop_BulkRefs.cpp
+== samesrc
+total 13
+== externs
+sources with unguarded extern data: 0
+== sync
+allowlist - 0
+rsp + 6
+allowlist + 0
+== bindings
+updated 0 added 6 
+== codeptr
+wrote C:\Users\maria\Desktop\Proyectos\Mashed\.worktrees\RACE-TICK-SRC-SLOT0038-6\re\tools\image\CODEPTR_IMAGE.tsv and C:\Users\maria\Desktop\Proyectos\Mashed\.worktrees\RACE-TICK-SRC-SLOT0038-6\mashedmod\src\mashed_re\Compat\PortTopCodePtrImage.inc (155 CP_IMG_FIX, extern syms 79)

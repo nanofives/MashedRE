@@ -1,0 +1,8 @@
+p1 vs c1/c2: D:/MashedWT/RACE-TICK-SRC-SLOT0038-6_data/arms/p1: IDENTICAL-FOR-N 600 of 600 (allowed blocks 13, rc 0)
+p1 vs c1/c2:   segments [['menu', 0, 299], ['race', 300, 599]]  identical by segment {'menu': 300, 'race': 300}  run segments match True
+p2 vs c1/c2: D:/MashedWT/RACE-TICK-SRC-SLOT0038-6_data/arms/p2: IDENTICAL-FOR-N 600 of 600 (allowed blocks 13, rc 0)
+p2 vs c1/c2:   segments [['menu', 0, 299], ['race', 300, 599]]  identical by segment {'menu': 300, 'race': 300}  run segments match True
+p1 vs c2/c1: D:/MashedWT/RACE-TICK-SRC-SLOT0038-6_data/arms/p1: IDENTICAL-FOR-N 600 of 600 (allowed blocks 13, rc 0)
+p1 vs c2/c1:   segments [['menu', 0, 299], ['race', 300, 599]]  identical by segment {'menu': 300, 'race': 300}  run segments match True
+p2 vs c2/c1: D:/MashedWT/RACE-TICK-SRC-SLOT0038-6_data/arms/p2: IDENTICAL-FOR-N 600 of 600 (allowed blocks 13, rc 0)
+p2 vs c2/c1:   segments [['menu', 0, 299], ['race', 300, 599]]  identical by segment {'menu': 300, 'race': 300}  run segments match True
