@@ -362,10 +362,6 @@ int PortTop_RFStop_00484ac0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RFStop_00486630(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00486630u, "0x00486830", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00486630u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00487280: declared int by 0x00481a30; no matched or admitted source
-int PortTop_RFStop_00487280(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x00487280u, "0x00481a30", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00487280u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00487d00: declared void by 0x00481a30; no matched or admitted source
 int PortTop_RFStop_00487d00(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00487d00u, "0x00481a30", n, _ReturnAddress(), ex);
@@ -466,10 +462,6 @@ int PortTop_RFStop_004c52f0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RFStop_00532b80(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00532b80u, "0x004b47e0", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00532b80u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00538c80: declared int / void / void * by 0x00408610 0x0046d400 0x0048fe70 0x004b4a80; owned by RACE rows (run 53, race_owned.txt)
-int PortTop_RFStop_00538c80(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x00538c80u, "0x00408610 0x0046d400 0x0048fe70 0x004b4a80", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00538c80u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00544bf0: declared int / void by 0x00420870 0x0048b440 0x0048b960; no matched or admitted source
 int PortTop_RFStop_00544bf0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00544bf0u, "0x00420870 0x0048b440 0x0048b960", n, _ReturnAddress(), ex);

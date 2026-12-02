@@ -14,7 +14,7 @@
 #define FUN_0047cd50 PortTop_RFStop_0047cd50   // named stop
 #define FUN_004818d0 PortTop_Bound_004818d0
 #define FUN_00484cf0 PortTop_Bound_00484cf0
-#define FUN_00487280 PortTop_RFStop_00487280   // named stop
+#define FUN_00487280 PortTop_Bound_00487280   // exe body (Match/PortTop_00487280.cpp)
 #define FUN_00487d00 PortTop_RFStop_00487d00   // named stop
 #define FUN_00487d60 PortTop_RFStop_00487d60   // named stop
 #define FUN_004a3384 MashedCrt_acos_004a3384   // exe body (Match/PortTop_CrtMath.cpp)

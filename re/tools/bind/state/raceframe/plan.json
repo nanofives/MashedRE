@@ -2906,7 +2906,9 @@
 []
 ],
 "00487280": [
-"stop"
+"reuse",
+"PortTop_Bound_00487280",
+"Match/PortTop_00487280.cpp"
 ],
 "00487d00": [
 "stop"
@@ -3188,8 +3190,9 @@
 "stop"
 ],
 "00538c80": [
-"stop",
-"owned by RACE rows (run 53, race_owned.txt)"
+"reuse",
+"PortTop_Bound_00538c80",
+"Match/PortTop_00538c80.cpp"
 ],
 "0041f260": [
 "bind",
