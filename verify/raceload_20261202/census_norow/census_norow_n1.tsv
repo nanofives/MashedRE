@@ -1,0 +1,7 @@
+# RACE-TICK-CENSUS-NOROW-WEAK arm n1 (norow_census.py, original MASHED.exe, ref1 recipe, 600 ticks); snap 0x004111c0:enter#2 {'seq': 5, 'n': 3644, 'tick': 301}
+rva	calls_boot	calls_before_warp	calls_to_anchor	calls_at_window_end	calls_total	window_calls	class
+0x00451460	0	0	0	1	2725	1	A
+0x004514f0	0	0	0	1	2725	1	A
+0x00484360	0	0	0	24	50879	24	A
+0x004c52f0	0	0	104	114	90225	10	A
+0x005a8680	0	0	0	4	4	4	A
