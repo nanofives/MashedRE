@@ -26,6 +26,7 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-02  0x00484360  FUN_00484360  (none)->C1  added (RACE-TICK-SRC-00484360): world atomic render callback: pushed by 0x004844a0 (push 0x484360 at 0x004844b3) to FUN_004e5820; same TU as 0x00484280 (ECX call at 0x00484474); evidence: verify/raceload_20261202/src_00484360/RESULT_RACE-TICK-SRC-00484360.md
 2026-12-02  0x00426030  FUN_00426030  C4->C4  sha refresh (c4_reclass refresh): src sha256 92fcaf7fb80577d7 -> 095444e8e00bc4cc, re/match/s05/00426030.c still byte-identical + relocheck OK; evidence: verify/raceload_20261202/RESULT_RACE-FRAME-WALL-00426030.md
 2026-12-02  0x00451280  FUN_00451280  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/00451280.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
 2026-12-02  0x004511c0  FUN_004511c0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/004511c0.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md

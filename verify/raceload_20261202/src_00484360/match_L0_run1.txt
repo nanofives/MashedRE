@@ -1,0 +1,27 @@
+0x00484360 _FUN_00484360: 84.0% (regs 84.0%, ops 87.2%)  94/94 ins  flags=/O2 /GS /Ob1 tc=ddk
+   ! je 0x107                                     | jbe 0x484486
+   ! jne 0x116                                    | jne 0x48441e
+   ! jne 0x116                                    | je 0x484439
+   !                                              | mov eax, dword ptr [0x6cfc90]
+   !                                              | mov dword ptr [eax*4 + 0x6cf888], edi
+   !                                              | inc eax
+   !                                              | mov dword ptr [0x6cfc90], eax
+   !                                              | mov eax, edi
+   !                                              | pop edi
+   !                                              | pop esi
+   !                                              | pop ebx
+   !                                              | add esp, 0x10
+   !                                              | ret 
+   ! jne 0xea                                     | jne 0x484469
+   ! jne 0x10d                                    | jne 0x48448c
+   ! mov eax, dword ptr [0]                       | 
+   ! mov dword ptr [eax*4], edi                   | 
+   ! inc eax                                      | 
+   ! mov dword ptr [0], eax                       | 
+   ! mov eax, edi                                 | 
+   ! pop edi                                      | 
+   ! pop esi                                      | 
+   ! pop ebx                                      | 
+   ! add esp, 0x10                                | 
+   ! ret                                          | 
+   bytes: 305 B whole symbol, 88 differing unmasked bytes (first at +0x97)
