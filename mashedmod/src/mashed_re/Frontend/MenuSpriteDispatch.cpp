@@ -71,7 +71,7 @@ static auto* const s_MenuBaseY =
 
 // 0x0042d5a0  CreditsSpriteLine  (C2) — credits sprite-timeline renderer
 static auto* const s_CreditsSpriteLine =
-    reinterpret_cast<void(__cdecl*)(int)>(0x0042d5a0);
+    reinterpret_cast<void(__cdecl*)(int)>(MASHED_FN_0042D5A0);
 
 // 0x00472f40  TextGradientV0V1Override  (C2) — Im2D top gradient quad (x/y/w/h/argb)
 static auto* const s_TextGradientV0V1 =
