@@ -139,3 +139,6 @@ __CIacos	0x004a3370	libid	hooks.csv 004a3370 libid identical __CIacos (libcmt ac
 @__fload_withFB@0	0x004a70d5	libid	hooks.csv 004a70d5 libid identical __fload_withFB (libcmt common.obj); original call 0x005c2f88 -> 0x004a70d5
 __rand	0x005c229b	libid	hooks.csv 005c229b libid identical _rand (libcmt rand.obj); source name has one more underscore; original call 0x00564317 -> 0x005c229b
 __pow	0x004a2d30	libid	hooks.csv 004a2d30 libid identical _pow (libcmt pow.obj); source name has one more underscore; original call 0x005b91c2 -> 0x004a2d30
+# hand rows, RACE-LOAD-STOP-00574920 2026-12-01 (verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00574920.md): name	address	kind	citation
+__except_handler3	0x004ac660	libid	hooks.csv 004ac660 libid identical __except_handler3 (libcmt exsup3.obj); the original 0x00574920 pushes 0x004ac660 at 0x0057492a
+__except_list	0x00000000	abs	CRT absolute symbol, value 0 (the fs:[0] SEH list head offset); the original 0x00574920 reads fs:[0] at 0x0057492f

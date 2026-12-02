@@ -62,10 +62,6 @@ int PortTop_RLStop_00491590(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RLStop_004a332b(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004a332bu, "0x00478200 0x00490e50", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004a332bu, 0u, _ReturnAddress()); return 0; }
-// stop rva 004a3a90: declared int by 0x00574a20; no matched or admitted source
-int PortTop_RLStop_004a3a90(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x004a3a90u, "0x00574a20", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x004a3a90u, 0u, _ReturnAddress()); return 0; }
 // stop rva 004a5aaf: declared (none found) by ; libcmt cvt.obj __shift (libid identical), file-static in cvt.obj (no external symbol); callers 0x004a5acc 0x004a5bee are CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)
 int PortTop_RLStop_004a5aaf(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004a5aafu, "", n, _ReturnAddress(), ex);
@@ -212,10 +208,6 @@ int PortTop_RLStop_0056adb0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RLStop_0056b310(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x0056b310u, "0x0055f800", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x0056b310u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00574920: declared int by 0x00574a20; no matched or admitted source
-int PortTop_RLStop_00574920(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x00574920u, "0x00574a20", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00574920u, 0u, _ReturnAddress()); return 0; }
 // stop rva 005c1d63: declared int by 0x004b67e0; no matched or admitted source
 int PortTop_RLStop_005c1d63(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x005c1d63u, "0x004b67e0", n, _ReturnAddress(), ex);

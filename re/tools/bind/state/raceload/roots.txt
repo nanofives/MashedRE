@@ -263,3 +263,5 @@
 0041a400
 0047bc90
 0047bcc0
+# RACE-LOAD-STOP-00574920 (run 59): stop 0x00574920 (caller 0x00574a20, provisional)
+00574920
