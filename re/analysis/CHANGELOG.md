@@ -26,6 +26,9 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-02  0x005a8680  FUN_005a8680  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/005a8680.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SMALL3-61.md
+2026-12-02  0x00451460  FUN_00451460  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/00451460.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SMALL3-61.md
+2026-12-02  0x004514f0  FUN_004514f0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/004514f0.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SMALL3-61.md
 2026-12-02  0x004c52f0  RwMatrixCombine  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/s19/004c52f0.c; evidence: verify/raceload_20261202/src_004c52f0/RESULT_RACE-TICK-SRC-004C52F0.md
 2026-12-02  0x00484360  FUN_00484360  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/00484360.c; evidence: verify/raceload_20261202/src_00484360/RESULT_RACE-TICK-SRC-00484360.md
 2026-12-02  0x004514f0  FUN_004514f0  (none)->C1  added (RACE-TICK-SRC-SMALL3-61): TRAINING per-track hook record slot 10: .data 0x005f3434 holds 0x004514f0 (table 0x005f33f8); Ghidra-missed, extent 36 B from pc_funcs.csv; calls [[0x007d3ff8]+0x20](8,0), 0x0048a430(0), [[0x007d3ff8]+0x20](8,1); evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SMALL3-61.md
