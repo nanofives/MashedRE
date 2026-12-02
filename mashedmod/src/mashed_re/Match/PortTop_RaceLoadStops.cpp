@@ -38,6 +38,10 @@ int PortTop_RLStop_00430250(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RLStop_00451730(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00451730u, "0x00485460", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00451730u, 0u, _ReturnAddress()); return 0; }
+// stop rva 004758f0: declared void by 0x00451280; class C on ref1 (census n1: 0 calls, verify/raceload_20261202/norowA/census_n1_classes.tsv); matched source re/match/racepath/004758f0.c is byte-identical, kept a named stop by rule 26
+int PortTop_RLStop_004758f0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
+    if (n == 1 || ex) RlStopLog(0x004758f0u, "0x00451280", n, _ReturnAddress(), ex);
+    if (ex) PortTop_AudioCalleeStop(0x004758f0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 0047be80: declared static void / void by 0x0047bc90 0x0047bcc0 0x0047bf70; no matched or admitted source
 int PortTop_RLStop_0047be80(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x0047be80u, "0x0047bc90 0x0047bcc0 0x0047bf70", n, _ReturnAddress(), ex);
