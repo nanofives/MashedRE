@@ -285,6 +285,51 @@ def attribute(hits, run):
     return out
 
 
+def anchor_info(run):
+    """(anchor tick, dn_warp, first record index after the anchor). The race anchor is reached inside the frame of tick
+    meta race.tick (the warp frame; its length in clock frames is race.dn_warp). Record i is taken at the boundary of
+    tick recs[i, 0] (before that tick's frame), so the first record that follows the anchor frame is the first with
+    tick > race.tick. That record also starts the race phase in meta tick_phases on the original (ref1: phase 3 from
+    index 300, tick 301)."""
+    r = run["meta"].get("race") or {}
+    if r.get("tick") is None:
+        return None
+    at = int(r["tick"])
+    ticks = run["recs"][:, 0]
+    idx = int(np.searchsorted(ticks, at, side="right")) if ticks.size else 0
+    return at, r.get("dn_warp"), idx
+
+
+def align_to_anchor(A, B):
+    """--align-anchor: slice both runs to the records after their own race anchor and re-base tick counters and dump
+    ticks on the anchor tick (tick' = tick - anchor tick, so the first race record is tick' 1 on both sides). The
+    load-length offset is not hidden: it is returned as text for the report head."""
+    out = []
+    for X, nm in ((A, "ref"), (B, "run")):
+        ai = anchor_info(X)
+        if ai is None:
+            sys.stderr.write(f"{X['dir']}: no race anchor in meta.json (race.tick), --align-anchor needs one\n")
+            return None
+        at, dn, idx = ai
+        recs = X["recs"]
+        tot = (X["meta"].get("ticks") or {}).get("total")
+        last = int(recs[-1, 0]) if len(recs) else None
+        X["anchor"] = {"tick": at, "dn_warp": dn, "first_index": idx, "records_total": len(recs),
+                       "records_after": len(recs) - idx, "meta_ticks_total": tot, "last_record_tick": last}
+        out.append(f"- alignment {nm} ({X['side']}): race anchor at tick {at}, load length dn_warp {dn}; records "
+                   f"{len(recs)} in ticks.bin (meta ticks.total {tot}, last record tick {last}); records after the anchor "
+                   f"{len(recs) - idx} (first index {idx})")
+        X["recs"] = recs[idx:].copy()
+        if len(X["recs"]):
+            X["recs"][:, 0] -= at
+        X["dumps"] = {u - at: p for u, p in X["dumps"].items() if u - at >= 1}
+    da, db = A["anchor"]["dn_warp"], B["anchor"]["dn_warp"]
+    if da is not None and db is not None:
+        out.append(f"- load-length offset declared: ref dn_warp {da} vs run dn_warp {db} = {int(da) - int(db):+d} clock "
+                   f"frames inside the anchor tick; records are aligned on the anchor tick, not on the clock frame count")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ref", help="reference run (the original)")
@@ -296,12 +341,20 @@ def main():
     ap.add_argument("--max-dwords", type=int, default=64)
     ap.add_argument("--new-only", action="store_true", help="with --tick: only the blocks that first become NEW at that record")
     ap.add_argument("--no-statics", action="store_true", help="skip the file-initializer / referrer columns")
+    ap.add_argument("--align-anchor", action="store_true",
+                    help="compare only the records from the race anchor on, each side re-based on its own anchor "
+                         "(meta race.tick); the load-length offset (race.dn_warp) is printed as the alignment")
     ap.add_argument("--json", default="")
     ap.add_argument("--trap-off-ok", action="store_true", help="read a run whose meta says code_trap off (diagnostic only, not evidence)")
     ap.add_argument("--md", default="")
     a = ap.parse_args()
 
     A, B = load_run(a.ref), load_run(a.run)
+    align_lines = []
+    if a.align_anchor:
+        align_lines = align_to_anchor(A, B)
+        if align_lines is None:
+            return 2
     ta, tb = A["t"], B["t"]
     assert ta["recw"] == tb["recw"] and ta["block"] == tb["block"] and ta["nblk"] == tb["nblk"], "different record layout"
     blk, nblk = ta["block"], ta["nblk"]
@@ -378,7 +431,20 @@ def main():
     P = out.append
     P(f"# First divergence: {A['dir'].name} ({A['side']}) vs {B['dir'].name} ({B['side']})")
     P("")
+    if a.align_anchor:
+        rep["alignment"] = {"mode": "race anchor", "ref": A["anchor"], "run": B["anchor"]}
+        P("- **anchor-aligned compare** (--align-anchor): records after each side's race anchor, tick counters re-based "
+          "on the anchor tick (tick 1 = the first race record)")
+        for l in align_lines:
+            P(l)
     P(f"- records compared: {n}, block {blk} B, {nblk} blocks, {len(raw_va)} raw words; tick counters aligned: {tick_align}")
+    if n == 0:
+        short = [nm for X, nm in ((A, "ref"), (B, "run")) if not len(X["recs"])]
+        P(f"- **no record to compare**: {' and '.join(short)} has no record after the race anchor; "
+          f"IDENTICAL-FOR-N 0 of 0")
+        rep["verdict"] = "NO-RECORDS-AFTER-ANCHOR" if a.align_anchor else "NO-RECORDS"
+        rep["first_divergent_record"] = None
+        return finish(a, rep, out)
     P(f"- masks: {a.masks or 'none'} ({int(full_masked.sum())} blocks wholly masked); ignore: {a.ignore or 'none'}")
     P(f"- blocks differing at every record: {int(always.sum())}; explained by mask / rule / PTR / IMGPTR dwords at tick "
       f"{expl_tick} (both runs dumped): {len(explained)} {[hex(va0(j)) for j in explained[:8]]}")

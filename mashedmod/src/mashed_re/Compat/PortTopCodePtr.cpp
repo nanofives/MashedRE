@@ -38,6 +38,14 @@ extern "C" char g_b17_low_arena_pad[0x00A00000];   // exe_main.cpp B17: the orig
 #include "PortTopCodePtrImage.inc"
 #undef CP_IMG_EXTERN
 
+#ifdef MASHED_STANDALONE
+// REPLAY-TICKS-FLUSH-ON-STOP: Match/PortTop_ReplayTrace.cpp, flushes ticks.bin + meta.json (no-op with the trace off)
+extern "C" void ReplayTrace_Flush(void);
+#define RT_FLUSH() ReplayTrace_Flush()
+#else
+#define RT_FLUSH() ((void)0)
+#endif
+
 namespace {
 
 const char* s_logPath = "mashed_re.log";
@@ -73,6 +81,7 @@ void CodePtrLog(const char* fmt, ...) {
                "%08X (exe+0x%X, read against mashed_re.map). exit 0x%08X", target,
                static_cast<unsigned>(reinterpret_cast<std::uintptr_t>(ret)),
                static_cast<unsigned>(reinterpret_cast<std::uintptr_t>(ret) - img), target);
+    RT_FLUSH();
     ExitProcess(target);
 }
 

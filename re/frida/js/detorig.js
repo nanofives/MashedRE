@@ -610,7 +610,38 @@ void onEnter(GumInvocationContext *ic) { unsigned int *c = GUM_IC_GET_FUNC_DATA(
       catch (e) { installed.push({ rva, count_only: true, err: '' + e }); }
     });
   }
-  PV = { cnt, nb, names: bodies.map((b) => b.rva).concat(count), installed };
+  // RACE-LOAD-RAND-COUNT-231 (cfg.prov.rlog): an ordered call log of the listed RVAs, native (call-listener CModule,
+  // no JS per call). Record (u32 x4): rlog index, return address, thread id, first stack argument. rl[0] count,
+  // rl[1] capacity; records from rl[4]. Calls past the capacity are counted, not stored.
+  let RL = null;
+  const rlog = PROV.rlog || [];
+  if (rlog.length) {
+    const cap = PROV.rlcap || 200000;
+    const rl = K(Memory.alloc(pg(16 + cap * 16)));
+    rl.writeU32(0); rl.add(4).writeU32(cap);
+    const rcm = K(new CModule(`
+#include <gum/guminterceptor.h>
+extern unsigned int rl[];
+extern unsigned int GetCurrentThreadId(void);
+void onEnter(GumInvocationContext *ic) {
+  unsigned int n = rl[0];
+  if (n < rl[1]) {
+    unsigned int *e = &rl[4 + n * 4];
+    e[0] = (unsigned int) GUM_IC_GET_FUNC_DATA(ic, gsize);
+    e[1] = (unsigned int) (gsize) gum_invocation_context_get_return_address(ic);
+    e[2] = GetCurrentThreadId();
+    e[3] = (unsigned int) (gsize) gum_invocation_context_get_nth_argument(ic, 0);
+  }
+  rl[0] = n + 1;
+}
+`, { rl, GetCurrentThreadId: Process.getModuleByName('kernel32.dll').getExportByName('GetCurrentThreadId') }));
+    rlog.forEach((rva, j) => {
+      try { Interceptor.attach(ga(parseInt(rva, 16)), rcm, ptr(j)); installed.push({ rva, rlog: j }); }
+      catch (e) { installed.push({ rva, rlog: j, err: '' + e }); }
+    });
+    RL = { rl, names: rlog, cap };
+  }
+  PV = { cnt, nb, names: bodies.map((b) => b.rva).concat(count), installed, RL };
   if (WL && mem) wsInstall(mem, total, WL);
   send({ kind: 'provinst', installed });
   return { n: nb, bodies: bodies.length, count: count.length, fail: installed.filter((x) => x.err || x.jmp_ok === false).length };
@@ -734,9 +765,16 @@ function wsDump() {
   if (!n) send({ kind: 'wlog', first: 0, count: 0, total: 0, stats }, new ArrayBuffer(0));
 }
 let PV_ARM = null;
-function provSnap() { if (PV_ARM) PV_ARM.writeU32(1); if (PV) for (let i = 0; i < PV.nb; i++) PV.cnt.add((PV.nb + i) * 4).writeU32(PV.cnt.add(i * 4).readU32()); }
+function provSnap() { if (PV_ARM) PV_ARM.writeU32(1); if (PV) for (let i = 0; i < PV.nb; i++) PV.cnt.add((PV.nb + i) * 4).writeU32(PV.cnt.add(i * 4).readU32()); if (PV && PV.RL) PV.RL.atAnchor = PV.RL.rl.readU32(); }
+function rlogReport(stage) {
+  if (!PV || !PV.RL) return;
+  const R = PV.RL, n = R.rl.readU32(), m = Math.min(n, R.cap);
+  send({ kind: 'rlog', stage, names: R.names, n, stored: m, at_warp: R.atWarp == null ? null : R.atWarp, at_anchor: R.atAnchor == null ? null : R.atAnchor },
+       m ? R.rl.add(16).readByteArray(m * 16) : null);
+}
 function provReport(stage) {
   if (!PV) return;
+  rlogReport(stage || 'end');
   const rows = PV.names.map((rva, i) => ({ rva, calls_boot: PV.atTick1 ? PV.atTick1[i] : null, calls_before_warp: PV.atWarp ? PV.atWarp[i] : null, calls_to_anchor: PV.cnt.add((PV.nb + i) * 4).readU32(), calls_total: PV.cnt.add(i * 4).readU32() }));
   send({ kind: 'prov', stage: stage || 'end', rows, installed: PV.installed, snaps: PV.snaps || null, fpmask: fpmReport() });
 }
@@ -984,6 +1022,7 @@ function install() {
     const pins = watchQuiet(warp);
     if (PV_AT) pins.prov = PV_AT;
     if (PV) PV.atWarp = PV.names.map((_, i) => PV.cnt.add(i * 4).readU32());
+    if (PV && PV.RL) PV.RL.atWarp = PV.RL.rl.readU32();
     if (PV && PROV.snap && PROV.snap.length) provReport('warp');   // T2-RACEPATH-CENSUS: partial report, survives a later crash
     if (CFG.callLog) D.add(0x34).writeU32(1);
     send({ kind: 'warp', n: warpN, tick: tickNow(), pins });
@@ -1002,6 +1041,7 @@ function install() {
       raceN = N();
       provSnap();
       if (PV && PROV.snap && PROV.snap.length) provReport('anchor');   // T2-RACEPATH-CENSUS: partial report
+      else rlogReport('anchor');
       if (TK) TK.st.writeU32(1);
       if (PZ) PZ.st.writeU32(1);
       if (CFG.callLog && !CFG.callLogRace) {
