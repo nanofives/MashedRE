@@ -1,0 +1,5 @@
+va	kind	function (map)
+0x0001509B	imm/abs 0x0042B8B0: push 0x42b8b0	??__Es_AutoReg_ScreenWidthGet@@YAXXZ+0xB (MatchS07_0042b8b0.obj)
+0x000150BB	imm/abs 0x0042B8C0: push 0x42b8c0	??__Es_AutoReg_ScreenHeightGet@@YAXXZ+0xB (MatchS07_0042b8c0.obj)
+0x00224926	imm/abs 0x0042D5A0: push 0x42d5a0	_RwCoreMissing_0042d5a0+0x6 (RwCore_Missing.obj)
+0x0034A86D	imm/abs 0x0042B8B0: add dword ptr [eax - 0x17ffbd48], esi	___acrt_initialize_multibyte+0x23 (libucrt:mbctype.obj)

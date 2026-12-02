@@ -108,7 +108,11 @@ prov_bind	00487280
 # RACE-TICK-SRC-00487280: re/match/rwl03/00538c80.c line 31 calls 0x004e6100 by its RW name (not FUN_004e6100), so the planner
 # sees no callee; map it to the exe body of 0x004e6100 (RwCore/RwCore_004e6100.cpp). Without it the exe link fails (LNK2019).
 extra_pre	00538c80	#define RpAtomicGetWorldBoundingSphere RwCore_004e6100   // exe body of 0x004e6100 (RwCore/RwCore_004e6100.cpp)
+# RACE-TICK-SRC-00539EC0: race-tick stop of 0x00538c80 case 3/5 (56.5%, NOT-PROVEN x87-region; in-situ ref1 IDENTICAL-FOR-N 600 of 600 2 of 2; class P4, L-188)
+prov_bind	00539ec0
 # RACE-TICK-SRC-00538D60: race-tick stop of 0x00538c80 (21.1%, NOT-PROVEN x87-region; in-situ ref1 IDENTICAL-FOR-N 600 of 600 2 of 2; class P4, L-188)
 prov_bind	00538d60
 # RACE-TICK-SRC-00538D60: race-frame stop of 0x0040e590 / 0x004111c0 (97.7%, NOT-PROVEN x87-motion; in-situ ref1 IDENTICAL-FOR-N 600 of 600 2 of 2; class P4, L-188)
 prov_bind	0046b1c0
+# RACE-TICK-SRC-00538D60: race-tick stop under 0x0047d080 (43.9%, NOT-PROVEN call-args past the one pushed argument; in-situ ref1 IDENTICAL-FOR-N 600 of 600 2 of 2; class P4, L-188)
+prov_bind	00559ee0

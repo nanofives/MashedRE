@@ -1,9 +1,24 @@
-not met, stop moved 0x00538d60 -> 0x00559ee0; race load passes on d25d39ccc; race ticks completed 0; stop report arm_RO_RFWA-t6.md (verify/raceload_20261202/ticksrc538d60/, object build of d25d39ccc = this stack rebased on orch/integration 489af4f9e). No scored arm: every arm of this row has stop or crash lines (rule 29).
+not met; 0x00559ee0 bound PROVISIONAL (ref1 600/600, 96 calls), next stop not measured on this tree; race ticks completed 0 (s61 stop report on 79c9f235e: verify/raceload_20261202/ticksrc538d60/arm_RO_RFWA-s61.md, stop 0x00559ee0, anchor-aligned 0 of 0, full-run IDENTICAL-FOR-N 16 of 300, _rand by the anchor 202, dn_warp 3). Earlier: stop moved 0x00538d60 -> 0x0046b1c0 -> 0x00412190 -> 0x00559ee0 (arms t1, t2, t6). No scored arm: every arm of this row has stop or crash lines (rule 29).
+
+This tree (f05c00f99 = 79c9f235e + 0x00559ee0 + the s61 record + RACE-TICK-SRC-00539EC0): object build IDENTICAL 2588/2733, DIFFERENT
+93, units linked 2583/2902, refusals 19 (= the head); vs the head 79c9f235e (IDENTICAL 2588/2732, DIFFERENT 92): newly DIFFERENT
+0x00547450 only (539EC0's replay-C4 body), none gone. **B17 pad start 0x0042C2C0, above 0x0042b8b0**: on this layout the B16
+StandaloneThunks write lands on the UCRT decimal point (the ec596257e crash, section 6) until LUA-ERR-STDERR-IOB's guard is in, so
+a race-load failure on f05c00f99 alone is that bug, not a finding.
 
 Merged into this stack (run-61 bind stack, rule 32): 0x00538d60 PROVISIONAL (this row), 0x00484360 (RACE-TICK-SRC-00484360, match),
 SMALL3 (RACE-TICK-SRC-SMALL3-61: 0x005a8680 / 0x00451460 / 0x004514f0, match), 0x004c52f0 (RACE-TICK-SRC-004C52F0, match),
 0x0046b1c0 PROVISIONAL (moved to this row by L0), 0x00412190 replay-C4 (RACE-TICK-REBIND-61 list), then orch/integration 489af4f9e
-(BIND-C-EMIT-MGLOBAL, MATCH-RAISE-00487280).
+(BIND-C-EMIT-MGLOBAL, MATCH-RAISE-00487280); merged by drain 2 as 58e499319 (head 79c9f235e). Drain 3 part: 0x00559ee0
+PROVISIONAL (this row, b8d951ce7), the s61 record (97c06121b), RACE-TICK-SRC-00539EC0 @ 5384cc0af (0x00539ec0 PROVISIONAL,
+0x00547450 replay-C4).
+
+0x00559ee0 (section 7): source re/match/rwl05/00559ee0.c unchanged since 3089d433a, 43.9%, relocheck BAD checked=1; equiv.py
+NOT-PROVEN call-args at 0x00559f39: "arg 5" of `call [eax+0x14]` is a caller frame slot past the one pushed argument (push edx
+0x00559f3b, add esp,4 0x00559f45; the original keeps the zero-extended word at [esp+0x10], 0x00559ef5). In-situ ref1 replay g2, g3
+vs c0, c1: IDENTICAL-FOR-N 600 of 600, 2 of 2, 0 allowed blocks, install 1 site jmp_ok, 96 calls per run after the anchor
+(cmp_strict_g2_c0.json, cmp_strict_g3_c1.json, prov_g2.json); also VERDICTS.tsv:179 (IDENTICAL-FOR-600, same source).
+PROVISIONAL.tsv row (class P4) + `prov_bind 00559ee0`; raceload 434/218/53, raceframe 269/181/102.
 
 Cause of the ec596257e race-load crash (section 6, found by LUA-ERR-STDERR-IOB @ 862529304): B16 StandaloneThunks_Install wrote E9
 at 0x0042b8b0, which was the UCRT decimal point once the sections crossed it (B17 pad start 0x0042C240), so strtod("0.7") failed;

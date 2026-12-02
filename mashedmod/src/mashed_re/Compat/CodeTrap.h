@@ -3,6 +3,7 @@
 // on WinMain's MASHED_ORIG_TOP branch. The default (hand) path never calls this file.
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 namespace mashed_re {
@@ -31,6 +32,11 @@ bool CodeTrap_AllowPage(std::uintptr_t page);
 // True when the trap is armed and addr lies in the trapped range: 0x00401000..0x005cbfff, or from the B17 pad start (page
 // rounded) when the exe image reaches past 0x00401000 (RO-AUDIOINIT-45D460-REACH-7). StandaloneThunks_MapRange clips its granules.
 bool CodeTrap_InRange(std::uintptr_t addr);
+
+// B16-GUARD-SECTION-CLASS: call addr once under SEH through the armed handler (probe mode: recorded, not reported, no
+// exit). True when the call faulted and the handler classified it; kind / va receive what the report would say. The
+// caller must have checked that addr is not executable (the call would otherwise run it). False when not armed.
+bool CodeTrap_ProbeExecute(std::uintptr_t addr, char* kind, std::size_t kindLen, std::uint32_t* va);
 
 // After the per-run log truncate: the "[code-trap]" lines held since Arm.
 void CodeTrap_Log(const char* logPath);
