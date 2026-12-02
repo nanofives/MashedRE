@@ -293,6 +293,17 @@ Site DecodeCall(const CONTEXT* c, std::uintptr_t ret, std::uint32_t target) {
         }
         return s;
     }
+    // RACE-FRAME-WALL-00426030: E8 rel32 into an exe body that reached the target through a chain of tail jumps (example:
+    // PortTop_Bound_00426640 tail-calls the track hook slot-10 thunk, which jumps through [rec+0x3c]). [esp] is the return
+    // address after that E8, so the stack is at the outer callee's entry depth and the mode-2 simulated return is exact.
+    // No slot is named. Tried last, after every form above.
+    if (at(5) == 0xE8) {
+        const std::uintptr_t t = static_cast<std::uintptr_t>(ret + d32(4));
+        if (t >= 0x10000 && Readable(t, 1)) {
+            s.decoded = true;
+            std::snprintf(s.form, sizeof(s.form), "call rel32 -> tail-jump chain");
+        }
+    }
     return s;
 }
 
