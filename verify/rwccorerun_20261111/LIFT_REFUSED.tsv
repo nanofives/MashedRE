@@ -1,8 +1,6 @@
 rva	reason
 0x004721e0	unresolved call target 0x004721b0 at 0x004722b8
 0x004a3370	unresolved call target 0x004a7118 at 0x004a3376
-0x004c48ef	inside a known function (a label, not a function start)
-0x004c48fb	inside a known function (a label, not a function start)
 0x004c5eef	inside a known function (a label, not a function start)
 0x004d15f0	inside a known function (a label, not a function start)
 0x004d3112	inside a known function (a label, not a function start)
@@ -95,4 +93,3 @@ rva	reason
 0x00551770	unresolved call target 0x0052df40 at 0x005517be
 0x0057c3a0	unresolved call target 0x0055b030 at 0x0057c3c4
 0x0057c3f0	unresolved call target 0x0055b060 at 0x0057c3fc
-0x0057c590	unresolved tail jmp target 0x0057c420 at 0x0057c590

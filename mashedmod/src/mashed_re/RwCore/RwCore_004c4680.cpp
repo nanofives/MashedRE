@@ -7,8 +7,6 @@
 #define MATCH_PORT 1
 #define FUN_004c3b90 RwCore_004c3b90
 #define FUN_004c4680 RwCore_004c4680
-#define LAB_004c48ef RwCoreMissing_004c48ef
-#define LAB_004c48fb RwCoreMissing_004c48fb
 extern "C" {
 #include "../../../../re/match/s19/004c4680.c"
 }

@@ -265,3 +265,9 @@
 0047bcc0
 # RACE-LOAD-STOP-00574920 (run 59): stop 0x00574920 (caller 0x00574a20, provisional)
 00574920
+# RACE-LOAD-BINDPASS-59 (run 59): the G1 sources (callers 0x0055f800, 0x0055b940) and the two .rdata table-slot bodies (0x005e5348, 0x005e4ff0)
+005676f0
+00567350
+0055bbf0
+00563090
+0055cbf0

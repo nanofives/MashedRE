@@ -162,8 +162,6 @@ int PortTop_RLStop_00559ee0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RLStop_0055b800(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x0055b800u, "0x0055dff0", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x0055b800u, 0u, _ReturnAddress()); return 0; }
-// stop rva 0055bbf0: declared float by 0x0055b940; no matched or admitted source
-int PortTop_RLStop_0055bbf0(void) { RlStopLog(0x0055bbf0u, "0x0055b940", 1u, _ReturnAddress(), 1); PortTop_AudioCalleeStop(0x0055bbf0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00562ac0: declared int by 0x00562600; no matched or admitted source
 int PortTop_RLStop_00562ac0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00562ac0u, "0x00562600", n, _ReturnAddress(), ex);
@@ -180,14 +178,6 @@ int PortTop_RLStop_00565160(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RLStop_00565260(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00565260u, "0x0055ab30", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00565260u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00567350: declared void by 0x0055f800; no matched or admitted source
-int PortTop_RLStop_00567350(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x00567350u, "0x0055f800", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00567350u, 0u, _ReturnAddress()); return 0; }
-// stop rva 005676f0: declared void by 0x0055f800; no matched or admitted source
-int PortTop_RLStop_005676f0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x005676f0u, "0x0055f800", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x005676f0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00569140: declared int by 0x0055f800; no matched or admitted source
 int PortTop_RLStop_00569140(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00569140u, "0x0055f800", n, _ReturnAddress(), ex);

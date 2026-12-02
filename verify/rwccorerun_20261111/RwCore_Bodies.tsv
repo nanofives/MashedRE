@@ -188,8 +188,6 @@ rva	kind	source	best_pct	exe_symbol
 0x004c4600	match100	re/match/s19/004c4600.c	100.0	RwCore_004c4600
 0x004c4670	match100	re/match/s19/004c4670.c	100.0	RwCore_004c4670
 0x004c4680	provisional	re/match/s19/004c4680.c	34.5	RwCore_004c4680
-0x004c48ef	missing			RwCoreMissing_004c48ef
-0x004c48fb	missing			RwCoreMissing_004c48fb
 0x004c4a50	provisional	re/match/s19/004c4a50.c	77.8	RwCore_004c4a50
 0x004c4d20	provisional	re/match/s19/004c4d20.c	90.9	RwCore_004c4d20
 0x004c4dc0	provisional	re/match/s19/004c4dc0.c	91.2	RwCore_004c4dc0
@@ -1674,7 +1672,7 @@ rva	kind	source	best_pct	exe_symbol
 0x0057c3a0	missing			RwCoreMissing_0057c3a0
 0x0057c3f0	missing			RwCoreMissing_0057c3f0
 0x0057c440	match100	re/match/rwl06/0057c440.c	100.0	RwCore_0057c440
-0x0057c590	missing			RwCoreMissing_0057c590
+0x0057c590	exe	Match/PortTop_0057c420.cpp		PortTop_Bound_0057c420
 0x0057c5a0	lift	RwCore/RwCore_Lifted_NN.cpp		RwCoreLift_0057c5a0
 0x005c4640	match100	re/match/s28/005c4640.c	100.0	RwCore_005c4640
 0x005c4670	provisional	re/match/s28/005c4670.c	68.2	RwCore_005c4670
