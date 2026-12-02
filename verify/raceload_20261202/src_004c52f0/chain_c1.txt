@@ -1,0 +1,17 @@
+arm D:\MashedWT\RACE-TICK-SRC-004C52F0_data\census\c1: rlog names ['0x00429290', '0x00429240', '0x00428d30', '0x00401ee0', '0x00401da0', '0x004c1480', '0x004c52f0']
+window records [202, 930) = 728; total stored 930
+calls per function in the window: {'0x00429290': 104, '0x00429240': 104, '0x00428d30': 104, '0x00401ee0': 104, '0x00401da0': 104, '0x004c1480': 104, '0x004c52f0': 104}
+threads in the window: {19180: 728}
+return addresses per function in the window:
+  0x00429290: 0x004b6891 x97, 0x004b69e6 x7
+  0x00429240: 0x004292a9 x104
+  0x00428d30: 0x0042926f x104
+  0x00401ee0: 0x00428ec2 x104
+  0x00401da0: 0x00401ef2 x104
+  0x004c1480: 0x00401eca x104
+  0x004c52f0: 0x004c1498 x104
+0x004c52f0 calls in the window: 104; full chain up to 0x00429290 with every return address inside its parent: 104; not: 0
+  x97: 0x004c52f0<-0x004c1498 | 0x004c1480<-0x00401eca | 0x00401da0<-0x00401ef2 | 0x00401ee0<-0x00428ec2 | 0x00428d30<-0x0042926f | 0x00429240<-0x004292a9 | 0x00429290<-0x004b6891
+  x7: 0x004c52f0<-0x004c1498 | 0x004c1480<-0x00401eca | 0x00401da0<-0x00401ef2 | 0x00401ee0<-0x00428ec2 | 0x00428d30<-0x0042926f | 0x00429240<-0x004292a9 | 0x00429290<-0x004b69e6
+window is 104 consecutive groups 0x00429290,0x00429240,...,0x004c52f0 in order with nothing between: True
+0x004c52f0 calls before the warp: 0
