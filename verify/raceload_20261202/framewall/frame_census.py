@@ -27,7 +27,7 @@ cmd = ["py", "-3.12", LOCK, "run", "--label", "RACE-FRAME-WALL-00426030", "--",
        "--warp-tick", "300", "--warp-clock", "300", "--normalize", "re/frida/warp_normalize.tsv",
        "--load-sleep-ms", "0", "--boot-sleep-ms", "0",
        "--call-log-boot", "--call-log", "--read-wait", "--read-wait-rtfs", "--ckpt-ticks", "0,1,17,18,299,301",
-       "--prov-count", (D / "count_targets.txt").as_posix(), "--prov-snap", SNAP]
+       "--prov-count", os.environ.get("COUNT", (D / "count_targets.txt").as_posix()), "--prov-snap", SNAP]
 with open(D / f"{L}.log", "w") as f:
     rc = subprocess.call(cmd, cwd=WT, env=env, stdout=f, stderr=subprocess.STDOUT)
 print(f"[{L}] exit {rc}", flush=True)

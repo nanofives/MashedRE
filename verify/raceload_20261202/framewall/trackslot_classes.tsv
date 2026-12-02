@@ -1,0 +1,8 @@
+# RACE-FRAME-WALL-00426030: rule-26 census of the TRAINING hook-record slot targets (table 0x005f33f8), ref1 arm w3 (frame_census.py, counters count_trackslots.txt, window closed at 0x004111c0 enter#2). Class L = load (warp -> anchor), A = window anchor -> first race tick -> first render frame, B = later only, C = 0 calls (600 ticks), M = before the warp only.
+target	slots (index)	size	codeptr_bind	before_warp	to_anchor	at_window_end	total	window_calls	class
+0x00451280	0x005f340c (0)	302	trap	0	1	1	1	0	L
+0x004513b0	0x005f3410 (1)	164	trap	0	0	0	2719	0	B
+0x00451460	0x005f3414 (2)	140	trap	0	0	1	2725	1	A
+0x0045b350	0x005f341c (4), 0x005f3428 (7)	1	bound RwInitNullStub (C4, exe body)	-	-	-	-	-	not counted (1-byte body: Frida refused the 5-byte patch)
+0x00451520	0x005f3420 (5)	78	trap	0	0	0	0	0	C
+0x004514f0	0x005f3434 (10)	36	trap	0	0	1	2725	1	A
