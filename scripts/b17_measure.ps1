@@ -114,7 +114,7 @@ for ($i = 1; $i -le $Runs; $i++) {
     $dst = Join-Path $logdir ("run_{0:D2}.log" -f $i)
     Copy-Item $logsrc $dst -Force
     $txt = Get-Content $dst -Raw
-    if ($txt -match 'B17-SUMMARY reached-main-loop chrome=(\w+) thunks=(\d+)/6') {
+    if ($txt -match 'B17-SUMMARY reached-main-loop chrome=(\w+) thunks=(\d+)/\d+') {
       $reachedMain = $true; $chrome = $Matches[1]; $thunks = $Matches[2]
     }
     if ($txt -match 'map_text=(\d)') { $mapText = $Matches[1] }

@@ -34,6 +34,7 @@
 #include "../Core/HookSystem.h"
 #include <cstdint>
 #include <cmath>
+#include "../Compat/ScreenDimRoute.h"   // B16-GUARD-SECTION-CLASS: 0x0042b8b0 / 0x0042b8c0 getters
 
 // ---------------------------------------------------------------------------
 // Shared layout — 4-vertex buffer DAT_00898a20..DAT_00898a98
@@ -59,8 +60,8 @@ constexpr std::uintptr_t kScaleYOnly = 0x005ceac4u;  // Y-only scale (TextSprite
 
 // Screen-dimension getters (already C3 in hooks.csv).
 using ShortGetter_t = std::uint16_t(__cdecl*)();
-auto* const s_ScreenWidthGet  = reinterpret_cast<ShortGetter_t>(0x0042b8b0);  // FUN_0042b8b0
-auto* const s_ScreenHeightGet = reinterpret_cast<ShortGetter_t>(0x0042b8c0);  // FUN_0042b8c0
+auto* const s_ScreenWidthGet  = reinterpret_cast<ShortGetter_t>(MASHED_FN_0042B8B0);  // FUN_0042b8b0
+auto* const s_ScreenHeightGet = reinterpret_cast<ShortGetter_t>(MASHED_FN_0042B8C0);  // FUN_0042b8c0
 
 // Vtable callees: render-state setter at vtable+0x20 and DrawPrimitive at +0x30.
 using RwSetState_t  = void(__cdecl*)(int, int);

@@ -22,6 +22,7 @@
 
 #include "../Core/HookSystem.h"
 #include <cstdint>
+#include "../Compat/ScreenDimRoute.h"   // B16-GUARD-SECTION-CLASS: 0x0042b8b0 / 0x0042b8c0 getters
 
 // ---------------------------------------------------------------------------
 // 0x00431b70  (dualcopy4, 2026-10-16: the GetDat007f0f10 body that lived here was a
@@ -146,10 +147,10 @@ using TriSetState_t = void(__cdecl*)(int, int);
 using TriDrawPrim_t = void(__cdecl*)(int, void*, int);
 
 inline std::uint16_t tri_screen_width() {
-    return reinterpret_cast<TriScreenW_t>(0x0042b8b0)();
+    return reinterpret_cast<TriScreenW_t>(MASHED_FN_0042B8B0)();
 }
 inline std::uint16_t tri_screen_height() {
-    return reinterpret_cast<TriScreenH_t>(0x0042b8c0)();
+    return reinterpret_cast<TriScreenH_t>(MASHED_FN_0042B8C0)();
 }
 inline std::uintptr_t tri_vtable_base() {
     return *reinterpret_cast<std::uintptr_t*>(kIm2DVtable);

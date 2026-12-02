@@ -27,6 +27,7 @@
 
 #include "../Core/HookSystem.h"
 #include <cstdint>
+#include "../Compat/ScreenDimRoute.h"   // B16-GUARD-SECTION-CLASS: 0x0042b8b0 / 0x0042b8c0 getters
 
 // ---------------------------------------------------------------------------
 // Shared layout — 4-vertex buffer DAT_00898a20..DAT_00898a98
@@ -50,8 +51,8 @@ constexpr std::uintptr_t kScaleY = 0x005cc560u;  // _DAT_005cc560  Y screen-scal
 
 // Screen-dimension getters (FUN_0042b8b0 / FUN_0042b8c0).
 using ShortGetter_t = std::uint16_t(__cdecl*)();
-auto* const s_ScreenWidthGet  = reinterpret_cast<ShortGetter_t>(0x0042b8b0);
-auto* const s_ScreenHeightGet = reinterpret_cast<ShortGetter_t>(0x0042b8c0);
+auto* const s_ScreenWidthGet  = reinterpret_cast<ShortGetter_t>(MASHED_FN_0042B8B0);
+auto* const s_ScreenHeightGet = reinterpret_cast<ShortGetter_t>(MASHED_FN_0042B8C0);
 
 using RwSetState_t = void(__cdecl*)(int, int);
 using RwDrawPrim_t = void(__cdecl*)(int, void*, int);

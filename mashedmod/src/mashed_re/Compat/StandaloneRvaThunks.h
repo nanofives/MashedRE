@@ -46,7 +46,9 @@ extern "C" void          __cdecl Standalone_CreditsNoOp(int); // no-op
 std::uint32_t StandaloneThunks_Count();
 
 // LUA-ERR-STDERR-IOB: thunks refused because their 5 bytes lie inside the exe's own sections (below the B17 pad).
-// Each refusal writes one `[B16] thunk ... refused` line to mashed_re.log (a STOP line when MASHED_ORIG_TOP=1).
+// Each refusal writes one line to mashed_re.log. With MASHED_ORIG_TOP=1 it is a STOP line, except (B16-GUARD-SECTION-CLASS)
+// an INFO line `B16 REFUSED <rva> in <section>` when the target lies in a non-executable section and page, DEP is on and
+// a probe call through the armed code trap was reported as kind execute-exe-data naming that RVA.
 std::uint32_t StandaloneThunks_RefusedCount();
 
 }  // namespace Compat
