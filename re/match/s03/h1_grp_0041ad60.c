@@ -38,13 +38,36 @@ typedef struct Rec63c8d0 {
     int    i70;          /* +0x70 */
 } Rec63c8d0;             /* 0x74 */
 typedef struct Ent7f1a10 { int f0, f4, f8, fc; } Ent7f1a10;
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063c8d0 (*(Rec63c8d0 (*)[4])0x0063c8d0u)
+#else
 extern Rec63c8d0   DAT_0063c8d0[4];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005f3304 (*(Vec3_41ae20 (*)[1])0x005f3304u)
+#else
 extern Vec3_41ae20 DAT_005f3304[];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_007f1a10 (*(Ent7f1a10 (*)[1])0x007f1a10u)
+#else
 extern Ent7f1a10   DAT_007f1a10[];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063c888 (*(int *)0x0063c888u)
+#else
 extern int DAT_0063c888;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063c89c (*(int *)0x0063c89cu)
+#else
 extern int DAT_0063c89c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063c8c4 (*(int *)0x0063c8c4u)
+#else
 extern int DAT_0063c8c4;
+#endif
 void FUN_004b3fc0(int clump, Obj48 **out);
 int  FUN_004b5190(Obj48 *a, int b, int c);
 void FUN_004b6520(void *p, int n);
@@ -57,7 +80,6 @@ void FUN_004c5930(int txd);
 int  RpClumpDestroy(int clump);
 int  FUN_0040e340(void);
 int  FUN_0040b890(void);
-#endif
 
 static void FUN_0041ad60(Rec63c8d0 *rec, int obj)
 {

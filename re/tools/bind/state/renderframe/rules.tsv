@@ -11,3 +11,24 @@ alias	00401ee0	PortTop_Local_00401570_00401ee0	Match/PortTop_00401570.cpp
 # PORT-TOP-LAND-06-RF cp3: re/match/s06/00428320.c holds a static copy of 0x00427840 for the DDK (:35-36) and declares it
 # external on the port (:44); the port call binds to the exe body
 not_local	00428320	00427840
+# BIND-C-EMIT-MGLOBAL (run 61): cpp-unclean rvas this profile (c_emit false) keeps as named stops while the raceload profile now links their C-unit body (Match/PortTop_<rva>.c, verify/raceload_20261202/RESULT_BIND-C-EMIT-MGLOBAL.md): reuse that body (unclean_reuse); the walls of verify/raceload_20261202/restack/run61_staffing.tsv
+unclean_reuse	00412130
+unclean_reuse	00413a00
+unclean_reuse	0040df20
+unclean_reuse	00412100
+unclean_reuse	0041ebb0
+unclean_reuse	00421560
+unclean_reuse	00457610
+unclean_reuse	0045b990
+unclean_reuse	004725c0
+unclean_reuse	00475e50
+unclean_reuse	00486f50
+unclean_reuse	004891f0
+unclean_reuse	0048ad50
+unclean_reuse	0048baf0
+unclean_reuse	0048fce0
+unclean_reuse	0048fd10
+unclean_reuse	0048fd40
+unclean_reuse	0048fd70
+unclean_reuse	00490490
+unclean_reuse	004914b0

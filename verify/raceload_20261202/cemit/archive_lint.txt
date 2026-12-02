@@ -1,0 +1,9 @@
+[archive-lint] ref 3edb0fc07 = 3edb0fc07  paths ['mashedmod', 'scripts', 're/tools/dual_copy_allowlist.txt', 're/match', 're/tools/bind/ddkcrt_lib.py', 're/tools/bind/state', 're/tools/ddkobj/coffedit.py', 're/tools/ddkobj/mathprobe/ddkcrt_rename.py', 're/tools/ddkobj/mathprobe/crtmath_identity.py', 're/tools/match/match.py']  from 3edb0fc07:scripts/lan_release/archive_paths.txt
+[1/3] include-closure (0 unresolved) PASS
+    [rva-lint] 728 finding(s): CROSS-TARGET=397, DUP-IN-TARGET=331  |  allowlisted=728 NEW=0
+    [rva-lint] D4 burn-down=2  ORIGTOP-ONLY=693 ORIGTOP-HELD=24 ORIGTOP-HELD-HAND=1 ORIGTOP-HELD-ASI=8 (classes deleted at the ORIG_TOP flip; 2354 marked TU(s))
+    [rva-lint] OK -- no NEW duplicate bodies (728 known, tracked in re\tools\dual_copy_allowlist.txt)
+[2/3] lint_rva_bodies.py PASS
+    [asm-lint] OK -- no bare absolute asm operand in 3887 source files
+[3/3] lint_inline_asm_abs.py PASS
+[archive-lint] OK -- clean git archive of 3edb0fc07

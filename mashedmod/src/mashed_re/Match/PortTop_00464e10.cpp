@@ -9,7 +9,7 @@
 #define FUN_00408ad0 RaceScoreFloatGetBySlot   // exe body (Match/MatchS01.cpp)
 #define FUN_004417e0 PortTop_Bound_004417e0
 #define FUN_0045e0f0 PortTop_Bound_0045e0f0
-#define FUN_0046c7b0 PortTop_AStop_0046c7b0   // named stop
+#define FUN_0046c7b0 PortTop_Bound_0046c7b0   // exe body (Match/PortTop_0046c7b0.cpp)
 #define FUN_00472650 PortTop_Bound_00472650
 #define FUN_005459c0 PortTop_AStop_005459c0   // named stop
 #define FUN_005a66d0 PortTop_Bound_005a66d0

@@ -18,8 +18,8 @@
 #define FUN_00423b20 PortTop_Bound_00423b20
 #define FUN_00442df0 PortTop_Bound_00442df0
 #define FUN_00443080 PortTop_Bound_00443080
-#define FUN_0046c7b0 PortTop_RFStop_0046c7b0   // named stop
-#define FUN_0046cbb0 PortTop_RFStop_0046cbb0   // named stop
+#define FUN_0046c7b0 PortTop_Bound_0046c7b0   // exe body (Match/PortTop_0046c7b0.cpp)
+#define FUN_0046cbb0 PortTop_Bound_0046cbb0   // exe body (Match/PortTop_0046cbb0.cpp)
 #define FUN_004922e0 PortTop_Bound_004922e0
 extern "C" {
 #include "../../../../re/match/s02/00410d10.c"

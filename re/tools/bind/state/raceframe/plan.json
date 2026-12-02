@@ -484,12 +484,14 @@
 "stop"
 ],
 "00413f20": [
-"stop",
-"cpp-unclean: C2065 'DAT_0063bc60': identificador no declarado"
+"reuse",
+"PortTop_Bound_00413f20",
+"Match/PortTop_00413f20.c"
 ],
 "00414060": [
-"stop",
-"cpp-unclean: C2065 'DAT_0089a384': identificador no declarado"
+"reuse",
+"Race89a360Compute",
+"Match/MatchS03_00414060.cpp"
 ],
 "00414180": [
 "stop",
@@ -519,8 +521,9 @@
 "stop"
 ],
 "0041b4d0": [
-"stop",
-"cpp-unclean: C3861 'Orig_004b3fc0': no se encontr\u00c2\u00a2 el identificador"
+"reuse",
+"PortTop_Bound_0041b4d0",
+"Match/PortTop_0041b4d0.c"
 ],
 "0041b510": [
 "stop",
@@ -987,8 +990,9 @@
 "Match/PortTop_0045bae0.cpp"
 ],
 "0045be90": [
-"stop",
-"cpp-unclean: C2440 '=': no se puede realizar la conversi\u00c2\u00a2n de 'void **' a 'undefined **'"
+"reuse",
+"PortTop_Bound_0045be90",
+"Match/PortTop_0045be90.c"
 ],
 "0045bed0": [
 "stop",
@@ -1041,7 +1045,9 @@
 "Race/SubStateCallees.cpp"
 ],
 "0046c7b0": [
-"stop"
+"reuse",
+"PortTop_Bound_0046c7b0",
+"Match/PortTop_0046c7b0.cpp"
 ],
 "0046d780": [
 "bind",
@@ -1359,7 +1365,9 @@
 []
 ],
 "00487df0": [
-"stop"
+"reuse",
+"PortTop_Bound_00487df0",
+"Match/PortTop_00487df0.cpp"
 ],
 "0048a5d0": [
 "bind",
@@ -1982,8 +1990,9 @@
 []
 ],
 "004194f0": [
-"stop",
-"cpp-unclean: C3861 'Orig_004b6520': no se encontr\u00c2\u00a2 el identificador"
+"reuse",
+"PortTop_Bound_004194f0",
+"Match/PortTop_004194f0.c"
 ],
 "00430290": [
 "stop"
@@ -3187,7 +3196,9 @@
 "Match/MatchS06_00426cf0.cpp"
 ],
 "0046cbb0": [
-"stop"
+"reuse",
+"PortTop_Bound_0046cbb0",
+"Match/PortTop_0046cbb0.cpp"
 ],
 "00538c80": [
 "reuse",

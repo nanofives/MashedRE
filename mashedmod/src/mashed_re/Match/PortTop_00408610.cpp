@@ -13,7 +13,7 @@
 #define FUN_00408590 PortTop_Bound_00408590
 #define FUN_00426bb0 Global66d6d8Get   // exe body (Match/MatchS06_00426bb0.cpp)
 #define FUN_00426cf0 GetDat0066d6e4   // exe body (Match/MatchS06_00426cf0.cpp)
-#define FUN_0046cbb0 PortTop_RFStop_0046cbb0   // named stop
+#define FUN_0046cbb0 PortTop_Bound_0046cbb0   // exe body (Match/PortTop_0046cbb0.cpp)
 #define FUN_00538c80 PortTop_Bound_00538c80   // exe body (Match/PortTop_00538c80.cpp)
 extern "C" {
 #include "../../../../re/match/s01/00408610.c"

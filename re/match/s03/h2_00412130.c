@@ -6,10 +6,12 @@
    `case 5: case 6: case 7: return 0;` in the inner switch on DAT_007f0fd0 (without them cl builds a
    two-level byte-index table, movzx + jmp, 75%). With both: one direct 7-dword table, as the original.
    Class: none (exact). */
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_007f0fd0 (*(int *)0x007f0fd0u)
+#else
 extern int DAT_007f0fd0;
-int FUN_0042f6a0(void);
 #endif
+int FUN_0042f6a0(void);
 int FUN_00412130(void)
 {
   int s;

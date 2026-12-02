@@ -23,7 +23,7 @@ void PortTop_RRStop_00404320(void);
 void RwCoreMissing_0040de30(int p0);
 void PortTop_Bound_0040de30(int p0);
 void RwCoreMissing_0040df20(int p0);
-void PortTop_RRStop_0040df20(int p0);
+void PortTop_Bound_0040df20(int p0);
 void RwCoreMissing_0040df60(void);
 void PortTop_Bound_0040df60(void);
 void RwCoreMissing_0040dfc0(void);
@@ -50,7 +50,7 @@ int RwCoreMissing_004671c0(void);
 int GetOverlayCamera(void);
 void PortTop_RRSel_00404320(void) { if (PortTop_RRSelOn()) { PortTop_RRStop_00404320(); return; } RwCoreMissing_00404320(); }   // 0x00404320
 void PortTop_RRSel_0040de30(int p0) { if (PortTop_RRSelOn()) { PortTop_Bound_0040de30(p0); return; } RwCoreMissing_0040de30(p0); }   // 0x0040de30
-void PortTop_RRSel_0040df20(int p0) { if (PortTop_RRSelOn()) { PortTop_RRStop_0040df20(p0); return; } RwCoreMissing_0040df20(p0); }   // 0x0040df20
+void PortTop_RRSel_0040df20(int p0) { if (PortTop_RRSelOn()) { PortTop_Bound_0040df20(p0); return; } RwCoreMissing_0040df20(p0); }   // 0x0040df20
 void PortTop_RRSel_0040df60(void) { if (PortTop_RRSelOn()) { PortTop_Bound_0040df60(); return; } RwCoreMissing_0040df60(); }   // 0x0040df60
 void PortTop_RRSel_0040dfc0(void) { if (PortTop_RRSelOn()) { PortTop_Bound_0040dfc0(); return; } RwCoreMissing_0040dfc0(); }   // 0x0040dfc0
 void PortTop_RRSel_00410b30(void) { if (PortTop_RRSelOn()) { PortTop_Bound_00410b30(); return; } RwCoreMissing_00410b30(); }   // 0x00410b30

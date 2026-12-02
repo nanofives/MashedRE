@@ -18,7 +18,7 @@
 #define FUN_0042f6a0 GetRaceSubMode   // exe body (Match/MatchS07_0042f6a0.cpp)
 #define FUN_0043aee0 PortTop_Bound_0043aee0
 #define FUN_00448700 PortTop_Bound_00448700
-#define FUN_0046c7b0 PortTop_RFStop_0046c7b0   // named stop
+#define FUN_0046c7b0 PortTop_Bound_0046c7b0   // exe body (Match/PortTop_0046c7b0.cpp)
 #define FUN_004a2cbd PortTop_Crt_004a2cbd   // exe body (Match/PortTop_00493710.cpp)
 extern "C" {
 #include "../../../../re/match/racepath/00410860.c"

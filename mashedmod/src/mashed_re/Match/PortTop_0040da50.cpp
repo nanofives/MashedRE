@@ -14,7 +14,7 @@
 #define FUN_00426c00 GameStateFlagGet   // exe body (Match/MatchS06_00426c00.cpp)
 #define FUN_0045b350 RwInitNullStub   // exe body (Match/MatchS09_0045b350.cpp)
 #define FUN_0046c770 VehicleDestructionStateGetter   // exe body (Match/MatchS11_0046c770.cpp)
-#define FUN_0046c7b0 PortTop_RFStop_0046c7b0   // named stop
+#define FUN_0046c7b0 PortTop_Bound_0046c7b0   // exe body (Match/PortTop_0046c7b0.cpp)
 #define FUN_0046d4a0 PtrCompute881ec8   // exe body (Vehicle/VehicleRecordPtr.cpp)
 extern "C" {
 #include "../../../../re/match/s02/0040da50.c"

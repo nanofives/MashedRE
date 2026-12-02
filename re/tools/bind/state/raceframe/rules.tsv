@@ -13,3 +13,13 @@ stop_why	0041b540	link: re/match/s04/0041b540.c calls FUN_0041af50_body (:48), w
 # members of sources another top-down TU already compiles under an exe name (samesrc): one exe body per rva
 alias	0045bba0	Orig_0045bba0	Match/PortTop_0045bae0.cpp
 alias	0045bf30	Orig_0045bf30	Match/PortTop_0045bae0.cpp
+# BIND-C-EMIT-MGLOBAL (run 61): cpp-unclean rvas this profile (c_emit false) keeps as named stops while the raceload profile now links their C-unit body (Match/PortTop_<rva>.c, verify/raceload_20261202/RESULT_BIND-C-EMIT-MGLOBAL.md): reuse that body (unclean_reuse); the walls of verify/raceload_20261202/restack/run61_staffing.tsv
+unclean_reuse	00413f20
+unclean_reuse	00414060
+unclean_reuse	004194f0
+unclean_reuse	0041b4d0
+unclean_reuse	0045be90
+alias	00414060	Race89a360Compute	Match/MatchS03_00414060.cpp
+# BIND-C-EMIT-MGLOBAL: group sources (h1_00418a30.c, h1_grp_0041ad60.c) are not in the exe body index (file name rva differs): name the raceload C-unit body
+alias	004194f0	PortTop_Bound_004194f0	Match/PortTop_004194f0.c
+alias	0041b4d0	PortTop_Bound_0041b4d0	Match/PortTop_0041b4d0.c

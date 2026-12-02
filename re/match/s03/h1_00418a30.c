@@ -64,13 +64,36 @@ typedef struct Rec63bf30 {
     Rec63c018 *owner;   /* +0x50 */
 } Rec63bf30;            /* 0x54 */
 typedef struct Ent7f1a10 { int f0, f4, f8, fc; } Ent7f1a10;
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063c018 (*(Rec63c018 (*)[4])0x0063c018u)
+#else
 extern Rec63c018  DAT_0063c018[4];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063bda0 (*(Rec63bda0 (*)[4])0x0063bda0u)
+#else
 extern Rec63bda0  DAT_0063bda0[4];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063bf30 (*(Rec63bf30 (*)[2])0x0063bf30u)
+#else
 extern Rec63bf30  DAT_0063bf30[2];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005f32b0 (*(Pair5f32b0 (*)[1])0x005f32b0u)
+#else
 extern Pair5f32b0 DAT_005f32b0[];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005f3298 (*(RwRGBA_ (*)[1])0x005f3298u)
+#else
 extern RwRGBA_     DAT_005f3298[];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_007f1a10 (*(Ent7f1a10 (*)[1])0x007f1a10u)
+#else
 extern Ent7f1a10  DAT_007f1a10[];
+#endif
 void FUN_00413c70(int a, int b, int c);
 void FUN_004661a0(int a, int b);
 void FUN_00418e50(void);
@@ -88,13 +111,28 @@ int  FUN_004b3f90(int clump);
 int  FUN_004e69a0(int atomic);
 int  FUN_004c0b30(void);
 int  FUN_004e7e30(int atomic, int frame);
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063bfd8 (*(char (*)[1])0x0063bfd8u)
+#else
 extern char DAT_0063bfd8[];
+#endif
 int  FUN_0042fe50(void);
 void FUN_00419fd0(void);
 void FUN_00418e70(void);
 void FUN_00476df0(void *blk);
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063bd98 (*(int *)0x0063bd98u)
+#else
 extern int  DAT_0063bd98;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063c608 (*(int *)0x0063c608u)
+#else
 extern int  DAT_0063c608;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063c60c (*(int *)0x0063c60cu)
+#else
 extern int  DAT_0063c60c;
 #endif
 

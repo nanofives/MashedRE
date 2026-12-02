@@ -346,65 +346,14 @@ alias	0040bb30	Search40bb30	Match/MatchS02_0040bb30.cpp
 # RACE-TICK-BIND-C4-WALLS-A: callees whose matched source another exe TU (committed PortTop_0045bae0.cpp / PortTop_00476650.cpp) already compiles, no exported symbol to alias: named stops, else rva-lint gets UNTAGGABLE two-body lines
 stop_force	0045ba10
 stop_force	00476710
-# RACE-TICK-BIND-C4-WALLS-A: C-emit units whose source declares its DAT_ globals only under #ifndef MATCH_PORT (the MATCH_PORT address defines are a C++ / PortState form), C2065 in build_vs_2.log: named stops, a tool or source row fixes the C emit (not a data edit)
-stop_force	00412130
-stop_reason	00412130	C emit fails C2065 on DAT_ globals (source declares them under #ifndef MATCH_PORT only), build_vs_2.log; source or binder C-emit row
-stop_force	00413a00
-stop_reason	00413a00	C emit fails C2065 on DAT_ globals (source declares them under #ifndef MATCH_PORT only), build_vs_2.log; source or binder C-emit row
-stop_force	00413c70
-stop_reason	00413c70	C emit fails C2065 on DAT_ globals (source declares them under #ifndef MATCH_PORT only), build_vs_2.log; source or binder C-emit row
-stop_force	00413f20
-stop_reason	00413f20	C emit fails C2065 on DAT_ globals (source declares them under #ifndef MATCH_PORT only), build_vs_2.log; source or binder C-emit row
-stop_force	00414060
-stop_reason	00414060	C emit fails C2065 on DAT_ globals (source declares them under #ifndef MATCH_PORT only), build_vs_2.log; source or binder C-emit row
-stop_force	00418e70
-stop_reason	00418e70	C emit fails C2065 on DAT_ globals (source declares them under #ifndef MATCH_PORT only), build_vs_2.log; source or binder C-emit row
-stop_force	004194f0
-stop_reason	004194f0	C emit fails C2065 on DAT_ globals (source declares them under #ifndef MATCH_PORT only), build_vs_2.log; source or binder C-emit row
-stop_force	00419ff0
-stop_reason	00419ff0	C emit fails C2065 on DAT_ globals (source declares them under #ifndef MATCH_PORT only), build_vs_2.log; source or binder C-emit row
-stop_force	0041b4d0
-stop_reason	0041b4d0	C emit fails C2065 on DAT_ globals (source declares them under #ifndef MATCH_PORT only), build_vs_2.log; source or binder C-emit row
-# RACE-TICK-BIND-C4-WALLS-A: C units (cpp_unclean, BIND-CUNCLEAN-AS-C) whose source declares globals with MGLOBAL / PTR_FUN_ (static reference to the original address under __cplusplus only): the C emit leaves _DAT_/_PTR_FUN_ unresolved at link (LNK2019/2001, build_vs_3.log). Named stops, a binder C-emit row (define MGLOBAL under MATCH_PORT for .c units) fixes it, not a data edit
-stop_force	0040df20
-stop_reason	0040df20	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	00412100
-stop_reason	00412100	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	0041ebb0
-stop_reason	0041ebb0	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	00421560
-stop_reason	00421560	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	00457610
-stop_reason	00457610	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	0045b990
-stop_reason	0045b990	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	0045be90
-stop_reason	0045be90	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	004725c0
-stop_reason	004725c0	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	00475e50
-stop_reason	00475e50	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	00486f50
-stop_reason	00486f50	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	00487d70
-stop_reason	00487d70	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	004891f0
-stop_reason	004891f0	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	00489c30
-stop_reason	00489c30	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	0048ad50
-stop_reason	0048ad50	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	0048baf0
-stop_reason	0048baf0	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	0048fce0
-stop_reason	0048fce0	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	0048fd10
-stop_reason	0048fd10	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	0048fd40
-stop_reason	0048fd40	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	0048fd70
-stop_reason	0048fd70	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	00490490
-stop_reason	00490490	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	004914b0
-stop_reason	004914b0	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
+# BIND-C-EMIT-MGLOBAL (run 61): the 30 RACE-TICK-BIND-C4-WALLS-A C-emit stops (C2065 hidden DAT_ externs, LNK2019 MGLOBAL / PTR_FUN_) are released: the binder now emits the MGLOBAL preamble for C units (cunit_preamble) and unwraps / guards the hidden extern blocks (unwrap_hidden, EXTERN_PAT trailing dims). verify/raceload_20261202/RESULT_BIND-C-EMIT-MGLOBAL.md
+# BIND-C-EMIT-MGLOBAL (run 61): 0x00414060 / 0x00413fa0 already have one exe body each, the same byte-matched source (re/match/s03/h3_00414060.c, h2_00413fa0.c) compiled by Match/MatchS03_00414060.cpp / MatchS03_00413fa0.cpp inside extern "C" (samesrc). That TU binds the .rdata constants to named statics and its own DAT_ defines, so the source is not port-guarded: the C units reuse that body
+alias	00414060	Race89a360Compute	Match/MatchS03_00414060.cpp
+alias	00413fa0	Calc413fa0	Match/MatchS03_00413fa0.cpp
+# BIND-C-EMIT-MGLOBAL (run 61): re/match/s03/h1_00418a30.c defines 0x004197e0 / 0x00419100 only as DDK stand-ins under #ifndef MATCH_PORT (source lines 261-282, "not matched, not shipped"); the original calls them at 0x0041a197 call 0x4197e0 / 0x0041a1c5 call 0x419100 (MASHED.exe.unpatched), so on the port they are external callees (named stops)
+not_local	004194f0	004197e0
+not_local	004194f0	00419100
+# BIND-C-EMIT-MGLOBAL: re/match/s03/h1_grp_0041ad60.c calls RpClumpDestroy at 0x0041b444 call 0x4e6e00 (MASHED.exe.unpatched); the RW core body of 0x004e6e00 is RwCore_004e6e00 (RwCore/RwCore_004e6e00.cpp, C linkage, L-124)
+extra_pre	0041b4d0	#define RpClumpDestroy RwCore_004e6e00   // 0x0041b444 call 0x4e6e00
+# BIND-C-EMIT-MGLOBAL: re/match/s03/h2_00413a00.c's static FUN_004128f0 is a DDK stand-in (source lines 4-10, "not the original body"), now under #ifndef MATCH_PORT; the original calls 0x004128f0 at 0x00413a27 (MASHED.exe.unpatched), an external callee on the port (named stop, C2, no matched body)
+not_local	00413a00	004128f0
