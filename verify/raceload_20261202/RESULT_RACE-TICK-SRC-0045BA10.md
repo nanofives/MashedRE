@@ -1,4 +1,4 @@
-0x0045ba10: 72.9% / never C4 / P3 PROVISIONAL (ref1 600/600 2 of 2, 14 calls), bound in raceload; next stop and race ticks: see section 4 (not yet measured on the merged head).
+not met, handoff: 0x0045ba10 PROVISIONAL source 72.9% + replay 600/600 ready; binding refused by L0 (0045bae0.c unit refusal 19->20, IDENTICAL -5); run 62: alias to the static in the DDK object
 
 # RESULT RACE-TICK-SRC-0045BA10 (run 61, G1, race-path top-down row)
 
@@ -42,8 +42,23 @@ lines (`sync` adds ORIGTOP-ONLY lines only). rva-lint OK, NEW 0. externs 0. self
 
 ## 3. Builds
 
-See section 4 for the object build of 96b99f69b and, after drain 5, the rebased tree.
+Object build of 96b99f69b (MASHED_DDKOBJ=1, also links the VS2022 exe): Build OK, IDENTICAL 2587/2734, DIFFERENT 93, B17 pad
+0x0042E2C0; against e6b1724cf (IDENTICAL 2592/2739): refusals 19 -> 20, the new one  (the unit that holds the 100% file-static copy of 0x0045ba10 with the ESI convention), so its 5 functions
+run their VS2022 bodies in the object build (IDENTICAL -5).
 
-## 4. Arms
+## 4. Arms and L0 decision
 
-Pending.
+Scored trap-1 arm on the committed head 5696ba4e7 (drain 5), RO_RFWA-s63 (ticksrc538d60/arm_RO_RFWA-s63.md, 5057bc54f): STOP REPORT,
+stop 0x0045ba10 (caller 0x0045be90), race ticks completed 0, anchor-aligned 0 of 0, full-run IDENTICAL-FOR-N 16 of 300, _rand by the
+anchor 202, dn_warp 3, object build IDENTICAL 2597/2744 DIFFERENT 93, B17 pad 0x0042F300, own-image data pages executable: no.
+
+L0 decision (DECISIONS.md, run 61): the bind does not merge this run: one 72.9% PROVISIONAL body for 5 byte-identical functions of
+s10/0045bae0.c is a net loss for the object build the replay oracle measures. Run 62: bind 0x0045ba10 to the static in the DDK
+object of 0045bae0.c (alias), keeping that unit IDENTICAL.
+
+## 5. Branch state at handoff
+
+orch/RACE-TICK-SRC-0045BA10 = c5995b54c + source 6a576796c + bind 96b99f69b + RESULT, then merges of orch/integration 5696ba4e7
+(7c69fd3de, PROVISIONAL.tsv union only) and the s63 record (2ead7f1de). The generated bind files were NOT regenerated after the
+5696ba4e7 merge (stopped by L0): a run-62 row that reuses this branch regenerates with the tool first. The source, the PROVISIONAL row
+and the replay evidence (src_0045ba10/) stand on their own.
