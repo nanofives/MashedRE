@@ -2648,7 +2648,9 @@
 "RwCore/RwCore_004c45f0.cpp"
 ],
 "004c52f0": [
-"stop"
+"reuse",
+"PortTop_Bound_004c52f0",
+"Match/PortTop_004c52f0.cpp"
 ],
 "0055ab30": [
 "reuse",

@@ -29,7 +29,7 @@
 #define FUN_004c4d20 RwCore_004c4d20   // exe body (RwCore/RwCore_004c4d20.cpp)
 #define FUN_004c5010 RwCore_004c5010   // exe body (RwCore/RwCore_004c5010.cpp)
 #define FUN_004c51a0 RwCore_004c51a0   // exe body (RwCore/RwCore_004c51a0.cpp)
-#define FUN_004c52f0 PortTop_RRStop_004c52f0   // named stop
+#define FUN_004c52f0 PortTop_Bound_004c52f0   // exe body (Match/PortTop_004c52f0.cpp)
 #define FUN_004e4320 PortTop_Bound_004e4320
 #define FUN_004e4350 PortTop_Bound_004e4350
 #define FUN_004e4900 Orig_004e4900   // exe body (Match/PortTop_004e4900.cpp)

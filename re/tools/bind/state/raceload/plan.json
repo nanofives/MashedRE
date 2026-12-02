@@ -4433,7 +4433,14 @@
 "RwCore/RwCore_004c15c0.cpp"
 ],
 "004c52f0": [
-"stop"
+"bind",
+"re/match/s19/004c52f0.c",
+"match",
+[
+"004d7ff0",
+"004d8480"
+],
+[]
 ],
 "004c4d20": [
 "reuse",

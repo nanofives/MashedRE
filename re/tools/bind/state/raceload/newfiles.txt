@@ -230,6 +230,7 @@ mashedmod/src/mashed_re/Match/PortTop_004bcfc0.cpp
 mashedmod/src/mashed_re/Match/PortTop_004c1340.cpp
 mashedmod/src/mashed_re/Match/PortTop_004c1480.cpp
 mashedmod/src/mashed_re/Match/PortTop_004c1520.cpp
+mashedmod/src/mashed_re/Match/PortTop_004c52f0.cpp
 mashedmod/src/mashed_re/Match/PortTop_004c59c0.cpp
 mashedmod/src/mashed_re/Match/PortTop_004cac10.c
 mashedmod/src/mashed_re/Match/PortTop_004cf2b0.cpp
