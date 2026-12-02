@@ -1,8 +1,9 @@
 """RACE-TICK-SRC-00538D60: one-page extract of a run_arms.py arm (stop / trap / AV lines, meta, exe sha) for the commit.
 A report with any stop, trap or AV line is a STOP REPORT, never a score (rule 29).
-    py -3.12 verify/raceload_20261202/ticksrc538d60/arm_report.py <arm label> <exe name in the data folder> <tree sha>"""
+    py -3.12 verify/raceload_20261202/ticksrc538d60/arm_report.py <arm label> <exe name in the data folder> <tree sha> [yes|no]"""
 import hashlib, json, pathlib, sys
 label, exe, tree = sys.argv[1:4]
+ownx = sys.argv[4] if len(sys.argv) > 4 else "yes"   # own-image data pages executable (L0 parent condition 3)
 D = pathlib.Path("D:/MashedWT/RACE-TICK-SRC-00538D60_data")
 log = (D / f"arms/{label}.log").read_text(errors="replace").splitlines()
 m = json.load(open(D / f"arms/{label}/meta.json"))
@@ -16,7 +17,7 @@ out = [f"# {label} (RACE-TICK-SRC-00538D60): {'STOP REPORT, not a score (rule 29
        f"(sha256 {hashlib.sha256((D / 'exes' / exe).read_bytes()).hexdigest()})",
        f"code_trap {m.get('code_trap')}  rc {m.get('rc')}  selftest {m.get('selftest')}",
        f"race {m.get('race')}",
-       "own-image data pages executable: yes (StandaloneThunks_MapRange; L0 parent condition 3, until the MapRange page-protection fix merges)",
+       f"own-image data pages executable: {ownx} (StandaloneThunks_MapRange; L0 parent condition 3: yes until the MapRange page-protection fix merges, no after B16-GUARD-SECTION-CLASS)",
        f"stop/trap/AV lines: {len(bad)}"] + ["  " + h[:320] for h in hits] + [
        f"race ticks completed: {'0 (the stop is inside the first call of the bound race frame 0x004111c0)' if bad and any('first call of the bound' in h for h in hits) else ticks or 'see log'}",
        f"full-run ref1 compare: fd_ref1_{label}.md"]
