@@ -240,11 +240,15 @@ extern "C" unsigned int PortTop_Replay_00534870(void) {
 namespace {
 void PinRngs(const char* where) {
     std::srand(g_c.holdrand);
-    ddkcrt_srand(g_c.holdrand);   // BIND-DDKCRT-ROUTE: the DDK rand.obj state (main thread's shim block +0x14)
+    // BIND-DDKCRT-ROUTE: the DDK rand.obj state (main thread's shim block +0x14). Its value before the pin is logged, the
+    // counterpart of detorig.js pinRngs' holdrand_before (the original's __getptd()+0x14 on the main thread)
+    const unsigned ddkBefore = *reinterpret_cast<volatile unsigned*>(static_cast<unsigned char*>(ddkcrt__getptd()) + 0x14);
+    ddkcrt_srand(g_c.holdrand);
     SeedRwRing();
     for (unsigned i = 0; i < g_c.rwDraws; ++i) PortTop_Replay_00534870();
-    RLog("pins at %s (tick %u): srand(0x%08X) + ddkcrt_srand on the main thread, RW ring seeded 0x%08X + %u draws, cursors rp %d wp %d",
-         where, g_tick, g_c.holdrand, g_c.rwSeed, g_c.rwDraws, static_cast<int>(g_rw.rp - g_ring),
+    RLog("pins at %s (tick %u): srand(0x%08X) + ddkcrt_srand on the main thread (ddkcrt holdrand before 0x%08X), RW ring "
+         "seeded 0x%08X + %u draws, cursors rp %d wp %d",
+         where, g_tick, g_c.holdrand, ddkBefore, g_c.rwSeed, g_c.rwDraws, static_cast<int>(g_rw.rp - g_ring),
          static_cast<int>(g_rw.wp - g_ring));
 }
 void PinTimer() {
