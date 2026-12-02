@@ -252,6 +252,16 @@ REM so the standalone no longer binds a proxy beside it. dsound.dll is no longer
 REM imported either (D5-SHIM-GUARD-DSOUND: DllGuard.h, loaded from System32 in
 REM WinMain), so dsound.lib is off the link line. The rename loop below
 REM stays as belt and braces for the build dir.
+REM BIND-DDKCRT-ROUTE (run 59): the ddkcrt binder route (re/tools/bind/porttop_bind.py rule `ddkcrt`). Every `ddkcrt`
+REM rule's XP DDK libcmt.lib member (tools\vc7ddk, the CRT the original links) is checked byte-identical to the original at
+REM its rva, extracted, its symbols renamed _ddkcrt<name> (the VS2022 CRT is never shadowed) and put in ddkcrt_exe.lib.
+REM A member is pulled only when an exe object references it. The object build links the same lib (ddkobj.py do_link).
+REM Shim names the members call (__getptd) are defined by Match\PortTop_DdkCrt.cpp. No rule: no lib, nothing linked.
+set "DDKCRT_LIB="
+py -3.12 "%ROOT%..\re\tools\bind\ddkcrt_lib.py" --out "%OUT%\ddkcrt_exe"
+if errorlevel 1 (echo [ERROR] ddkcrt lib build failed & exit /b 1)
+if exist "%OUT%\ddkcrt_exe\ddkcrt_exe.lib" set "DDKCRT_LIB=%OUT%\ddkcrt_exe\ddkcrt_exe.lib"
+
 echo === Building mashed_re.exe (B9: frontend + HUD + math + vehicle clusters) ===
 pushd "%SRC%"
 REM /EHa (not /EHsc) for the exe target: the standalone boot chain relies on
@@ -288,7 +298,7 @@ cl /nologo /EHa /W3 /O2 /DMASHED_STANDALONE /Fe"%OUT%\mashed_re.exe" @"%OUT%\obj
     /link /SUBSYSTEM:WINDOWS /BASE:0x10000 /FIXED:NO /DYNAMICBASE:NO ^
     /MAP:"%OUT%\mashed_re.map" ^
     /DELAYLOAD:d3d9.dll /DELAYLOAD:dinput8.dll ^
-    user32.lib d3d9.lib gdi32.lib "%QHULL_LIB%" "%LIBRW_LIB%" "%LUA_LIB%"
+    user32.lib d3d9.lib gdi32.lib "%QHULL_LIB%" "%LIBRW_LIB%" "%LUA_LIB%" %DDKCRT_LIB%
 popd
 if errorlevel 1 (echo [ERROR] exe build failed & exit /b 1)
 

@@ -2210,7 +2210,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x005b93a0	FUN_005b93a0	matched	PortTop_Bound_005b93a0	RACE-BIND-C4-BULK: re/match/s27/005b93a0.c (c4=match), Match/PortTop_005b93a0.cpp	1	
 0x005b9410	FUN_005b9410	matched	AudioSourceLoopSet	RACE-BIND-C4-BULK: existing exe body Audio/AudioLeaves_ab3.cpp	1	
 0x005c1f1c	FUN_005c1f1c	missing	PortTop_BulkStop_005c1f1c	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
-0x005c229b	FUN_005c229b	missing	PortTop_BulkStop_005c229b	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
+0x005c229b	FUN_005c229b	library	ddkcrt_rand	BIND-DDKCRT-ROUTE: DDK libcmt body ddkcrt_rand (ddkcrt:rand.obj:_rand, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
 0x005c2470	FUN_005c2470	missing	PortTop_BulkStop_005c2470	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
 0x005c31d0	FUN_005c31d0	matched	PortTop_Bound_005c31d0	RACE-BIND-C4-BULK: re/match/s28/005c31d0.c (c4=match), Match/PortTop_005c31d0.cpp	1	
 0x005c6b40	FUN_005c6b40	matched	PortTop_Bound_005c6b40	RACE-BIND-C4-BULK: re/match/s28/005c6b40.c (c4=match), Match/PortTop_005c6b40.cpp	1	

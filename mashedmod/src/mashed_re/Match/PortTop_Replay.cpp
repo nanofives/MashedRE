@@ -61,6 +61,12 @@ void ReplayTrace_Tick(unsigned tick, unsigned n, unsigned long long q, unsigned 
 void ReplayTrace_Warp(unsigned tick, unsigned n, unsigned phaseBefore, int before);
 void ReplayTrace_Anchor(unsigned tick, unsigned n);
 void ReplayTrace_Finish(void);
+// BIND-DDKCRT-ROUTE: the DDK libcmt rand.obj the ddkcrt route links (re/tools/bind/ddkcrt_lib.py), renamed _ddkcrt_*,
+// with its per-thread state in the __getptd shim (Match/PortTop_DdkCrt.cpp, +0x14 = _holdrand). The original's
+// 0x005c229b callers on the top-down path (0x00564310) run it, so the pins seed it as detorig.js seeds __getptd()+0x14.
+int   __cdecl ddkcrt_rand(void);
+void  __cdecl ddkcrt_srand(unsigned int seed);
+void* __cdecl ddkcrt__getptd(void);
 }
 
 namespace {
@@ -234,9 +240,10 @@ extern "C" unsigned int PortTop_Replay_00534870(void) {
 namespace {
 void PinRngs(const char* where) {
     std::srand(g_c.holdrand);
+    ddkcrt_srand(g_c.holdrand);   // BIND-DDKCRT-ROUTE: the DDK rand.obj state (main thread's shim block +0x14)
     SeedRwRing();
     for (unsigned i = 0; i < g_c.rwDraws; ++i) PortTop_Replay_00534870();
-    RLog("pins at %s (tick %u): srand(0x%08X) on the main thread, RW ring seeded 0x%08X + %u draws, cursors rp %d wp %d",
+    RLog("pins at %s (tick %u): srand(0x%08X) + ddkcrt_srand on the main thread, RW ring seeded 0x%08X + %u draws, cursors rp %d wp %d",
          where, g_tick, g_c.holdrand, g_c.rwSeed, g_c.rwDraws, static_cast<int>(g_rw.rp - g_ring),
          static_cast<int>(g_rw.wp - g_ring));
 }
@@ -457,6 +464,22 @@ void InitSelfTest() {
         Check(got == want, "srand/rand vs CRT LCG", got, want);
     }
     std::srand(1);   // the CRT's initial state: the boot is not seeded by the self-test
+    // BIND-DDKCRT-ROUTE: the DDK rand.obj (ddkcrt route) against the same LCG, and the shim field it keeps the state in
+    {
+        volatile unsigned* const hold = reinterpret_cast<volatile unsigned*>(
+            static_cast<unsigned char*>(ddkcrt__getptd()) + 0x14);
+        Check(*hold == 1u, "ddkcrt __getptd shim: _holdrand (+0x14) starts at 1 (0x004a8870 / 0x004a8a52)", *hold, 1u);
+        ddkcrt_srand(g_c.holdrand);
+        Check(*hold == g_c.holdrand, "ddkcrt_srand writes the shim's +0x14", *hold, g_c.holdrand);
+        unsigned sd = g_c.holdrand;
+        for (int i = 0; i < 8; ++i) {
+            sd = sd * 0x343fdu + 0x269ec3u;
+            const unsigned want = (sd >> 16) & 0x7fffu;
+            const unsigned got = static_cast<unsigned>(ddkcrt_rand());
+            Check(got == want && *hold == sd, "ddkcrt srand/rand vs CRT LCG", got, want);
+        }
+        ddkcrt_srand(1u);   // back to the initial state (the boot is not seeded by the self-test)
+    }
     // 0x00497310 dispatcher: body vs model (keyboard / unbound records), script on player 0 only while active
     for (int p = 0; p < 4; ++p)
         for (int a = 0; a < 13; ++a) {

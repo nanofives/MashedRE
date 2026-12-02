@@ -272,7 +272,7 @@ prov_bind	005595d0
 # RACE-LOAD-BIND-C4-WALLS: wall rvas whose matched source an RwCore TU already compiles under the same name (samesrc, DUP-IN-TARGET): bind to the one exe copy
 alias	004e4c30	RpLightStreamRead	RwCore/RwCore_004e4c30.cpp
 alias	0053d820	RwCore_0053d820	RwCore/RwCore_0053d820.cpp
-extra_def	00564310	#define _rand PortTop_RLStop_005c229b   // the libcmt rand 0x005c229b: named stop (C4 libid, no exe body); source calls it as _rand
+extra_def	00564310	#define _rand ddkcrt_rand   // the libcmt rand 0x005c229b: DDK libcmt rand.obj _rand renamed _ddkcrt_rand (ddkcrt route, BIND-DDKCRT-ROUTE); source calls it as _rand
 # RACE-LOAD-BIND-C4-WALLS: libid C4 (verify/c4rlibid_20261107/lua.tsv: identical lcode.obj _luaK_kstr), Lua 4.0 symbol with one non-static definition
 lib	004bf0f0	lua-4.0	luaK_kstr
 # RACE-LOAD-WALLS-REBIND (run 58): 0x0045de80 c4=frida-replay in re/promotions/RACE-LOAD-WALLS-RW-3.tsv (not yet in hooks.csv), binds from its PROVISIONAL.tsv source re/match/s10/0045de80.c, identical to the replay-verified 13f42d38e:re/match/s10/0045de80.c (RULE 13)
@@ -315,7 +315,8 @@ stop_reason	004ac953	libcmt intrncvt.obj __ZeroTail (libid identical); caller 0x
 stop_reason	004ac985	libcmt intrncvt.obj __IncMan (libid identical); caller 0x004ac9d2 is CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)
 stop_reason	004ad0b4	libcmt cfout.obj ___dtold (libid identical); caller 0x004ad16e is CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)
 stop_reason	004b04f8	libcmt mantold.obj ___shr_12 (libid identical); callers 0x004b0a43 0x004b2bdd are CRT; no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member; every caller is a CRT body (verify/raceload_crtlibid_20261201)
-stop_reason	005c229b	libcmt rand.obj _rand (libid identical); rand.obj needs __getptd (libcmt per-thread data, not in the VS2022 CRT); callers 0x00564310 and 0x004c03b4 (no pc_funcs / hooks.csv row); no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member (verify/raceload_crtlibid_20261201)
+# 0x005c229b: BIND-DDKCRT-ROUTE (run 59): bound to the XP DDK libcmt rand.obj _rand (libid IDENTICAL, 34 B) by the ddkcrt route (re/tools/bind/ddkcrt_lib.py links it renamed _ddkcrt_rand into both exe links); __getptd is the shim Match/PortTop_DdkCrt.cpp (PROVISIONAL 0x004a8828). Was stop_reason (verify/raceload_crtlibid_20261201)
+ddkcrt	005c229b	rand.obj	_rand
 # RACE-LOAD-STOP-00574920 (run 59, class P4): stop 0x00574920 (caller 0x00574a20), source re/match/rwl06/00574920.c (__try + inline-asm CPUID; match.py --bytes BYTE-IDENTICAL over the 129 B symbol, relocheck OK, not C4: inline asm in a C frame, G26), NOT-PROVEN (equiv.py: cpuid), PROV-INSITU replay IDENTICAL-FOR-600 2 of 2 (verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00574920.md), re/match/PROVISIONAL.tsv
 prov_bind	00574920
 # RACE-LOAD-BINDPASS-59 (run 59, G1d, class P4): the G1 sources of the run 59 stop map (verify/fix0055f800_20261201/RESULT_FIX-0055F800-CRASH-2.md 2.1), each a re/match/PROVISIONAL.tsv row, knob path only, never C4 by this status (verify/raceload_20261201/RESULT_RACE-LOAD-BINDPASS-59.md)

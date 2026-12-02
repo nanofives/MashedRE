@@ -44,9 +44,11 @@ MATH_MEMBERS += ["pow.obj", "pow_pentium4.obj", "powhlp.obj", "floor_pentium4.ob
 EXTRA_DATA = {"___use_sse2_mathfcns": 1, "___sse2_available": 1}
 
 
-def build(out, start, mp=None, fixed=True, ddk=DDK, extra=None):
+def build(out, start, mp=None, fixed=True, ddk=DDK, extra=None, rename=()):
     """Extract `start` (libc members) into `out`, rename what they define to PREFIX+name. Returns
-    (members, defined names (undecorated by nothing: raw COFF names), externals left, objs paths)."""
+    (members, defined names (undecorated by nothing: raw COFF names), externals left, objs paths).
+    BIND-DDKCRT-ROUTE: `rename` names undefined externals that are renamed PREFIX+name too but defined by nothing here
+    (the exe defines them: `__getptd` -> `_ddkcrt__getptd`, the shim in Match/PortTop_DdkCrt.cpp)."""
     out = pathlib.Path(out)
     libc = ddk / "lib" / "wxp" / "i386" / LIBNAME
     out.mkdir(parents=True, exist_ok=True)
@@ -81,7 +83,7 @@ def build(out, start, mp=None, fixed=True, ddk=DDK, extra=None):
     remaining = set()
     for dst, co in have.values():
         for s in co.syms:
-            if s.cls == CE.IMAGE_SYM_CLASS_EXTERNAL and (s.name in defined or (extra and s.name in extra)):
+            if s.cls == CE.IMAGE_SYM_CLASS_EXTERNAL and (s.name in defined or (extra and s.name in extra) or s.name in rename):
                 s.name = PREFIX + s.name
             elif s.cls == CE.IMAGE_SYM_CLASS_EXTERNAL and s.sec == 0 and s.value == 0:
                 remaining.add(s.name)

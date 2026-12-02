@@ -2089,8 +2089,9 @@
 []
 ],
 "005c229b": [
-"stop",
-"libcmt rand.obj _rand (libid identical); rand.obj needs __getptd (libcmt per-thread data, not in the VS2022 CRT); callers 0x00564310 and 0x004c03b4 (no pc_funcs / hooks.csv row); no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member (verify/raceload_crtlibid_20261201)"
+"reuse",
+"ddkcrt_rand",
+"ddkcrt:rand.obj:_rand"
 ],
 "004222f0": [
 "bind",
