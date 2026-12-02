@@ -7,7 +7,19 @@
 #   re/tools/dual_copy_allowlist.txt   read by lint_rva_bodies.py
 #   re/match                           C4-by-match sources `#include`d by 84 port TUs (MATCH-S01..);
 #                                      missing it made the lint lose bodies (HB-LINT-408A50)
+#   re/tools/bind/ddkcrt_lib.py        build.bat (BIND-DDKCRT-ROUTE) builds ddkcrt_exe.lib with it; the default exe links it
+#   re/tools/bind/state                its rules.tsv (every profile's `ddkcrt` lines)
+#   re/tools/ddkobj/coffedit.py        ddkcrt_lib.py imports it
+#   re/tools/ddkobj/mathprobe/ddkcrt_rename.py, crtmath_identity.py   libcmt member extract/rename, identity vs the original
+#   re/tools/match/match.py            crtmath_identity.py imports it (original_bytes). It finds original/ and tools/vc7ddk
+#                                      (untracked, main checkout only) through MASHED_MATCH_MAIN, which publish.sh sets.
 mashedmod
 scripts
 re/tools/dual_copy_allowlist.txt
 re/match
+re/tools/bind/ddkcrt_lib.py
+re/tools/bind/state
+re/tools/ddkobj/coffedit.py
+re/tools/ddkobj/mathprobe/ddkcrt_rename.py
+re/tools/ddkobj/mathprobe/crtmath_identity.py
+re/tools/match/match.py
