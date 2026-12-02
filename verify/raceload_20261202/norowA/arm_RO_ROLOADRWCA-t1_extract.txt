@@ -1,0 +1,22 @@
+# RACE-TICK-SRC-NOROW-A arm RO_ROLOADRWCA-t1 (stack ROLOADRWCA incl. MASHED_CODE_TRAP=1 + ROAUDINIT knobs), object build mashed_re_ddk.exe sha256 812ca16f6760493404f7ef01f0fd387d9b9c79f2b1429e3e6c26817bbc72abf8 (tree c54dbec3a; later commits touch no exe input), root D:\MashedWT\RACE-TICK-SRC-NOROW-A_root2. CODEPTR-FAIL-CLOSED NOT merged: a stop report, not a scored load result.
+# raw: D:/MashedWT/RACE-TICK-SRC-NOROW-A_data/arms/RO_ROLOADRWCA-t1.log sha256 d2c27d30b61d667ced8716d1c89b8b708af883c9c316b8c2586b22a022f3d363; meta.json sha256 9066de40cda7aa415aa20974b3775a2b1e515366c8c92bacf7cb32788df5697e
+# meta.json: warp.n 2402 warp.tick 300, race.n 2405 race.dn_warp 3 race.tick 300, ticks.total 300, ticks.dropped 0
+# '[code-trap] execute' lines: 0; stop lines: 1
+8:[OT_CODEPTR] applied: 188 slots (31 bound to an exe body, 157 to a stop thunk), 72 data seeds (288 B), 0 outside the pad (table: 188 slots, 72 seeds); self-test PASS (0 of 393 checks failed)
+9:[OT_CODEPTR] image slots (IMG-4, CODEPTR_IMAGE.tsv): image loaded; 133 written (133 bound to an exe body, 0 to a stop thunk), 0 refused (image dword != list), table 133
+11:[code-trap] armed: 0x00425000..0x005CBFFF (423 pages) PAGE_NOACCESS, was 0x8; mode 1 (report the first trap, exit)
+19:[code-trap] self-test PASS (0 of 6 checks failed)
+486:[ORIG_TOP] [REPLAY] pins at warp (tick 300): srand(0x12345678) + ddkcrt_srand on the main thread (ddkcrt holdrand before 0x00000001), RW ring seeded 0x9A319039 + 310 draws, cursors rp 3 wp 0
+489:[ORIG_TOP] [REPLAY] warp at tick 300: track 0 mode 10 rule 0 car 0 team 0 cars 4, CarSlotStateSet x4, DAT_00771968 1 -> 2
+492:[ORIG_TOP] rva 0x0040d270: MASHED_OT_RACELOAD=1, matched body Orig_0040d270(table 005F2728, row 0) entered, call 1 (PORT-OT-RACE)
+493:[ORIG_TOP] rva 0x0040d270: before: DAT_0063ba8c = 0, DAT_007f0fd0 (rule) = 0, DAT_0080332c = 00000000 (PORT-OT-RACE)
+504:[ORIG_TOP] rva 0x00426e10: matched course load PortTop_Bound_00426e10(track 30) entered   (PORT-OT-RACE)
+593:[ORIG_TOP] rva 0x00426e10: matched course load returned: DAT_0066d704 = 1, DAT_0080332c = 00000000, DAT_00656ee8 = 1048C060 (PORT-OT-RACE)
+597:[ORIG_TOP] rva 0x0040d270: matched body returned: DAT_0063ba8c = 1, DAT_0080332c = 1048C060, DAT_00803324 = 44C30000 (PORT-OT-RACE)
+598:[ORIG_TOP] rva 0x0040d270: stand-in calls 0x00426e10 0, 0x004264d0 0, 0x004074a0 1 (PORT-OT-RACE)
+599:[ORIG_TOP] rva 0x0040d270: stand-in calls 0x0040d110 1, 0x00411d90 1, 0x0040d040 0 (PORT-OT-RACE)
+600:[ORIG_TOP] rva 0x0040d270: stand-in calls 0x00426340 0, 0x00407800 0, 0x004ccde0 skipped 0 (PORT-OT-RACE)
+602:[ORIG_TOP] [REPLAY] pins at anchor (tick 300): srand(0x12345678) + ddkcrt_srand on the main thread (ddkcrt holdrand before 0xEA6BF8E1), RW ring seeded 0x9A319039 + 310 draws, cursors rp 3 wp 0
+604:[ORIG_TOP] [REPLAY] race anchor at tick 300 (warp + 0), 1 input rows at anchor + 0
+608:[RWC_CORE] STOP: rva 0x00426030 called, no body on the RW core path (kind missing or stop in verify/rwccorerun_20261111/RwCore_Bodies.tsv); exit 0x52570007
+2026-12-02 09:06:03 RO_ROLOADRWCA-t1 exe=812ca16f pid=20504 exit=1381433351 self_exited=True secs=7 | MASHED_CODE_TRAP=1 MASHED_DETERMINISTIC=1 MASHED_DET_FRAMES=600 MASHED_ORIG_TOP=1 MASHED_ORIG_TOP_
