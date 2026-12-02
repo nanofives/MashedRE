@@ -10532,21 +10532,20 @@ static void HandTop_InitRasters() {
         }
         // B16-GUARD-SECTION-CLASS: no thunk at 0x0042b8b0 / 0x0042b8c0 (screen width / height). Every exe caller calls
         // Standalone_ScreenWidth / Standalone_ScreenHeight directly (Compat/ScreenDimRoute.h); a thunk there wrote into
-        // the exe's own sections once the image grew past 0x0042b8b0.
-        const bool t3 = StandaloneThunks_Install(0x0042d5a0u, reinterpret_cast<const void*>(&Standalone_CreditsNoOp));
+        // the exe's own sections once the image grew past 0x0042b8b0. Same for 0x0042d5a0 (credits, Standalone_CreditsNoOp).
         const bool t4 = StandaloneThunks_Install(0x00472f40u, reinterpret_cast<const void*>(&TextGradientV0V1Override));
         const bool t5 = StandaloneThunks_Install(0x004730b0u, reinterpret_cast<const void*>(&TextGradientV2V3Override));
         const bool t6 = StandaloneThunks_Install(0x00472c60u, reinterpret_cast<const void*>(&ChromeBaseDraw));
-        const bool thunks_ok = t3 && t4 && t5 && t6;
+        const bool thunks_ok = t4 && t5 && t6;
         g_b16_chrome_ready = g_bridge_installed && map_text && scale_ok && thunks_ok;
         std::FILE* log = std::fopen(kLogPath, "a");
         if (log) {
             std::fprintf(log,
                 "\nMilestone B16: standalone RVA thunks — map_text=%d map_scale=%d scale_ok=%d "
-                "thunks=%d/4 (d5a0=%d f40=%d 30b0=%d 2c60=%d; 0x0042b8b0 / 0x0042b8c0 called directly, no thunk)\n"
+                "thunks=%d/3 (f40=%d 30b0=%d 2c60=%d; 0x0042b8b0 / 0x0042b8c0 / 0x0042d5a0 called directly, no thunk)\n"
                 "Milestone B16: MenuChromeShellA ready = %s\n",
                 map_text, map_scale, scale_ok, static_cast<int>(StandaloneThunks_Count()),
-                t3, t4, t5, t6,
+                t4, t5, t6,
                 g_b16_chrome_ready ? "YES (real MASHED menu chrome via the B15 bridge)"
                                    : "NO (missing dependency — see flags above)");
             std::fclose(log);
@@ -11058,7 +11057,7 @@ static void HandTop_InitFrontendAssets() {
         std::FILE* log = std::fopen(kLogPath, "a");
         if (log) {
             std::fprintf(log,
-                "\nB17-SUMMARY reached-main-loop chrome=%s thunks=%u/4\n",
+                "\nB17-SUMMARY reached-main-loop chrome=%s thunks=%u/3\n",
                 g_b16_chrome_ready ? "YES" : "NO",
                 mashed_re::Compat::StandaloneThunks_Count());
             std::fclose(log);

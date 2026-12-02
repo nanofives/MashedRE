@@ -9,6 +9,7 @@
 // list. The exe's only call (exe_main.cpp, the B16 chrome path) sits under `if (false && ...)`, so no exe caller
 // reaches this body; the .asi installs it as before.
 #include "../Core/HookSystem.h"
+#include "../Compat/ScreenDimRoute.h"   // B16-GUARD-SECTION-CLASS: 0x0042d5a0 credits no-op
 
 #define MATCH_PORT 1
 #define FUN_0042e3a0 MenuChromeShellA
@@ -26,7 +27,7 @@ extern "C" {
 // source's RwV2d / RwRGBA by value, as the original does (same stack layout as the old five-dword calls).
 extern "C" {
 void MatchS07_0042e3a0_Call0042d5a0(int t) {
-    reinterpret_cast<void (__cdecl*)(int)>(0x0042d5a0u)(t);
+    reinterpret_cast<void (__cdecl*)(int)>(MASHED_FN_0042D5A0)(t);
 }
 void MatchS07_0042e3a0_Call00472c60(RwV2d pos, RwV2d size, RwRGBA col) {
     reinterpret_cast<void (__cdecl*)(RwV2d, RwV2d, RwRGBA)>(0x00472c60u)(pos, size, col);
