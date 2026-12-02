@@ -1,0 +1,4 @@
+rlog_end: n 156152 stored 156152 at_warp 202 at_anchor 930; records after the anchor: 155222
+calls per function after the anchor: {'0x004c1480': 65101, '0x004c52f0': 90121}
+0x004c52f0 return addresses after the anchor: 0x004c1498 x65101, 0x0055b81f x11870, 0x0041fd5d x10135, 0x00551f64 x2719, 0x00470004 x296
+0x004c1480 return addresses after the anchor: 0x004208b3 x10876, 0x00425dda x10876, 0x0041b19a x10876, 0x0041c7ee x10876, 0x004b4417 x10635, 0x0040def2 x2725, 0x0040df53 x2725, 0x0041da22 x2719, 0x00458314 x1193, 0x004577ce x1052, 0x00456990 x500, 0x00421e76 x48

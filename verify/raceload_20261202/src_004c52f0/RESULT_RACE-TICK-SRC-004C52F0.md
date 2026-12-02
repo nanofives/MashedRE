@@ -1,4 +1,4 @@
-not met: bound in the RACE-BIND-61 stack, no build or arm on this branch (first step answered: YES, all 104 load calls of 0x004c52f0 run inside the piz progress callback 0x00429290; source work in progress)
+not met: bound in the RACE-BIND-61 stack, no build or arm on this branch (source 0x004c52f0 100.0% BYTE-IDENTICAL 378 B + relocheck OK 7/0; first step: YES, all 104 load calls run inside the piz progress callback 0x00429290, so this row and REPLAY-PIZ-PROGRESS-CB-429290 are one piece of work)
 
 # RESULT RACE-TICK-SRC-004C52F0 (run 61, 2026-12-02)
 
@@ -68,4 +68,60 @@ window) deleted; `frida-cf09a323...6445` (13:46:17) was created one second after
 MATCH-RAISE-00487280 took it (mashed_lock status: HELD by MATCH-RAISE-00487280 since 13:46:16), so it is not this row's and was
 left. Count deleted: 1.
 
-## 2. Source (in progress)
+### After the anchor (arm c1, rlog_end; `after_anchor.py`, output `after_anchor_c1.txt`)
+155222 records after the anchor: 0x004c1480 x65101, 0x004c52f0 x90121, and **0 calls of 0x00429290, 0x00429240, 0x00428d30,
+0x00401ee0 or 0x00401da0**. So none of 0x004c52f0's race-tick calls runs under the callback. 0x004c52f0 return addresses after the
+anchor: `0x004c1498` x65101 (0x004c1480, whose own callers are 0x004208b3, 0x00425dda, 0x0041b19a, 0x0041c7ee x10876 each,
+0x004b4417 x10635, ...), `0x0055b81f` x11870, `0x0041fd5d` x10135, `0x00551f64` x2719, `0x00470004` x296. Total calls 104 + 90121
+= 90225, the census figure (aa1257f50).
+
+## 2. Source: re/match/s19/004c52f0.c 12.6% -> 100.0% BYTE-IDENTICAL (commit c928c8a78)
+
+0x004c52f0 is RenderWare's RwMatrixTransform (RW core, toolchain `rw9044` = VC6 SP5 cl 12.00.8804 + Processor Pack c2
+13.00.9044, flags `/O2 /GS /Ob1 /G5`, the same `// TOOLCHAIN` / `// FLAGS` lines as before). Read from the disassembly
+(Ghidra Mashed_pool11): `sub eax,0 / dec / dec` switch at `0x004c52f7`..`0x004c530c`; case 0 at `0x004c5451` (one `rep movsd`
+transform -> matrix); case 1 at `0x004c53b5` (flags of transform in ebx, of matrix in edi); case 2 at `0x004c5340` (flags of matrix
+in ebx, of transform in edi); both test against `[ [0x007d4028] + [0x007d3ff8] + 4 ] & 0x20000` (`0x004c5354`, `0x004c53c9`), copy
+through the 0x40-byte local and return on an identity input (four separate exits), else share the call
+`[ecx + edx + 8]` at `0x004c542d` and `and edi, ebx` / store at `0x004c5434`; default (`0x004c530e`) pushes `0x0061811c` and
+`0x80000003` to `0x004d7ff0`, stores pluginID 1 and the result, calls `0x004d8480` and returns 0.
+
+The source is the 0x004c4a50 shape (re/match/s19/004c4a50.c): `switch (combineOp)` with a return per case and RwMatrixMultiply
+INLINED as a `static __forceinline` helper (flag1, flag2, ident, two identity copies, the multiply through `+8`, flags =
+flag1 & flag2). It matched on the first compile.
+
+| check | result | file (this branch) |
+|---|---|---|
+| match.py --bytes, raw g2s source (before) | 19.6% (regs 25.2, ops 44.1), 108/143 ins, 307 B with 260 differing bytes. The row title's 12.6% is the census figure, not re-measured here | not committed (scratch run) |
+| match.py --bytes, committed source | **100.0% (regs 100.0, ops 100.0), 143/143 ins, 378 B whole symbol BYTE-IDENTICAL (relocations masked)** | verify/raceload_20261202/src_004c52f0/match_bytes.txt |
+| relocheck.py | **OK, checked=7, unchecked=0** | verify/raceload_20261202/src_004c52f0/relocheck.txt |
+| c4_reclass.py batch --tsv re/promotions/RACE-TICK-SRC-004C52F0.tsv (dry run) | 1 pass, 0 refused: "PASS byte-identical 378 B, relocheck OK (7/0)", C3 -> C4 route match | verify/raceload_20261202/src_004c52f0/c4_reclass_dry.txt |
+| prov_drop.py (dry run) | 0x004c52f0 is in neither PROVISIONAL.tsv nor ADMITTED.tsv, so no row to drop. The 104 DROP rows it lists are other RVAs already on the head | not committed |
+| `git show HEAD:re/match/PROVISIONAL.tsv \| cut -f1 \| sort \| uniq -d` | prints nothing (this branch does not touch the file) | |
+
+match.py and relocheck ran from the D: worktree with `MASHED_MATCH_MAIN=C:\Users\maria\Desktop\Proyectos\Mashed` (L0's
+authorization, re/tools/match/match.py lines 41-46), under `PROYECTOS_TEST_SLOT=off` (single compiles). The source is plain C, not
+naked and not inline asm. hooks.csv already has a row for 0x004c52f0 (C3, `RwMatrixCombine`), so no c1_add row was needed.
+Promotion TSV: `re/promotions/RACE-TICK-SRC-004C52F0.tsv` (route match). The train applies it. No `--apply` on this branch.
+
+Counts: byte-matched 1 (0x004c52f0, `c4=match` once the train applies it), replay-verified 0.
+
+## 3. What this row did not do (unfinished scope, listed)
+- No build (VS2022 or object build), no ddkobj check, no binder selftest `--applied`, no bind, no knob arm, no ref1 replay on this
+  branch (lead's brief: the RACE-TICK-SRC-00538D60 stack worker, orch/RACE-BIND-61, merges this branch, binds and builds). Rule 20:
+  this branch ships a promotion TSV, so it must not merge alone. It needs that stack's regeneration and selftest `--applied`.
+- Binding this source does not add 0x004c52f0's 104 load calls on the port. They come only from the callback (section 1), which the
+  port's piz reader does not call (RO_RFWA-s2.log:163, cited in RESULT_T2-LOADLEN-3-VS-108.md section 3). That is
+  REPLAY-PIZ-PROGRESS-CB-429290's work. The 90121 race-tick calls come from five other sites (section 1).
+- Not read: which function holds `0x004b69e6` (the 7-call callback site) and its relation to `0x004b305c`.
+
+## 4. Checks run (all on this branch)
+1. Ghidra graph_call_paths 0x00429290 -> 0x004c52f0, function_callers of 0x004c52f0 and 0x004c1480 (Mashed_pool11, read only).
+2. Arm c1 (original, detorig, rlog): rc 0, 0 failed installs, dn_warp 108, 0 trap / stop / crash lines. Raw sha256 in RAW_SHA256.txt.
+3. chain_from_rlog.py: 104 of 104 chains verified, 0 not (chain_c1.txt).
+4. after_anchor.py: 0 callback-chain calls after the anchor (after_anchor_c1.txt).
+5. match.py --bytes: 100.0% BYTE-IDENTICAL 378 B.
+6. relocheck.py: OK 7/0.
+7. c4_reclass.py batch dry run: 1 pass.
+8. prov_drop.py dry run and the PROVISIONAL uniq -d check: nothing for this RVA, no duplicate keys.
+9. Frida temp: 1 new folder deleted (section 1).
