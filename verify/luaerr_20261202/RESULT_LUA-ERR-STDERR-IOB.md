@@ -1,11 +1,10 @@
-# RESULT LUA-ERR-STDERR-IOB (run 61, G1, top-down tool/CRT row)
+Met, two fixes: (1) stdio route: on the object build the DDK Lua library's fprintf(stderr) reaches a UCRT stream and logs the text (was an AV in _lock_file on libucrt's 0x38-byte _iob); (2) B16 guard: StandaloneThunks_Install refuses a thunk inside the exe's own sections (below the B17 pad), one line each, a STOP line on the top-down knob path. The COURSE.LUA error it exposed on ec596257e, ``malformed number; last token read: `0.7' at line 75``, was the B16 thunk at 0x0042b8b0 overwriting libucrt's `__acrt_lconv_static_decimal`; with the guard the same layout parses COURSE.LUA (section 5). All arms here are stop reports, not scores (rule 29).
 
-Error text read. The COURSE.LUA error of the stack's object build is `error: malformed number;` /
-``  last token read: `0.7' at line 75 in string "?"``. Cause: the B16 standalone RVA thunk at 0x0042b8b0
-(`exe_main.cpp:10533`, `StandaloneThunks_Install`, `Compat/StandaloneRvaThunks.cpp:52`) writes `E9 rel32` over UCRT's
-`__acrt_lconv_static_decimal` (the "." decimal point), because on the object build the exe's own sections now reach past
-0x0042b8b0 (B17 pad start 0x0042C240 on ddk_3; 0x0042AFE0 on the default exe). Not a Lua or COURSE.LUA bug, not U-9677.
-No scored arm: both arms here are stop reports (rule 29).
+# RESULT LUA-ERR-STDERR-IOB (run 61, G1, top-down tool/CRT row; scope extended by L0 with the B16 guard)
+
+Branch `orch/LUA-ERR-STDERR-IOB` on orch/integration 489af4f9e. Worktree `.worktrees\LUA-ERR-STDERR-IOB` (C:), arm root
+`D:\MashedWT\LUA-ERR-STDERR-IOB_root` (private copy of original\ + mashed_image.bin), raw data
+`D:\MashedWT\LUA-ERR-STDERR-IOB_data` (hashes `RAW_SHA256.txt`).
 
 ## 1. The stdio fault and the route (this row's fix)
 
@@ -66,20 +65,52 @@ report, not a score.
    `D:\MashedWT\LUA-ERR-STDERR-IOB_root`) are private copies, no junction (`dir /AL`), TOASTART 206 MB each; the error is a
    lexer error on readable text, not a NULL handle.
 
-Fix direction (not this row: exe_main.cpp / StandaloneRvaThunks.cpp, for the lead): refuse a thunk whose 5 bytes lie below
-`g_b17_low_arena_pad` (inside the exe's own sections), and skip or relocate the B16 installs on the top-down path, or keep the
-object build's sections below 0x0042b8b0. Any other fixed-RVA write below the pad start has the same exposure.
+The fix (L0 added it to this row): section 5. Any other fixed-RVA write below the pad start has the same exposure
+(UNCERTAIN_REGISTER, row LUA-ERR-STDERR-IOB).
 
-## 4. Checks run
+## 4. (read-phase checks, ec596257e scratch builds)
 
 | check | result |
 |---|---|
-| lua stdio lib transform, offline (`relink_stack.py` path) | 19 members, renamed `lstate.obj:_fprintf->_ddklua_fprintf` |
-| object build of ec596257e + fix (scratch) | Build OK, link rc 0, ddkobj IDENTICAL 2555/2683 DIFFERENT 90 (= ddk_3) |
+| lua stdio lib transform, offline | 19 members, renamed `lstate.obj:_fprintf->_ddklua_fprintf` |
+| object build of ec596257e + route (scratch `.worktrees\LUA-ERR-READ`, removed) | Build OK, ddkobj IDENTICAL 2555/2683 DIFFERENT 90 (= ddk_3) |
 | arm RO_RFWA-l1 (read_1) | error text read, stop 0x004A332B, OT_TIMER self-test PASS 0/4195; stop report |
 | arm RO_RFWA-l2 (read_2) | COURSE.LUA parses, stop 0x00412130; stop report |
-| str2d offline probe | C: 1, user locale: 0 |
+| str2d offline probe | C locale: 1, user locale: 0 |
 
-Not yet run on this branch (rebased on 489af4f9e): both builds, ddkobj check, knob boot, self-test, binder selftest
---applied. Raw: `RAW_SHA256.txt` (exes, arm logs under `D:\MashedWT\LUA-ERR-STDERR-IOB_data`). Frida: not used
-(17 frida-<hash> folders before, none created by this row).
+The shim's locale logging used for read_2 was dropped (02ed75129): it linked UCRT setlocale / localeconv, which moved the pad
+and hid the overwrite.
+
+## 5. B16 guard (`mashedmod/src/mashed_re/Compat/StandaloneRvaThunks.cpp`, commit 6adcdb506)
+
+`StandaloneThunks_Install(rva, target)` first tests `[rva, rva+5)` against the exe image (`GetModuleHandleW(nullptr)`,
+`SizeOfImage`) and `g_b17_low_arena_pad` (exe_main.cpp:296): inside the image and not wholly inside the pad = refused,
+returns false, one `mashed_re.log` line `[B16] thunk 0x... -> ... refused: inside the exe's own sections (B17 pad starts ...)`,
+prefixed `[ORIG_TOP]` and ending `; STOP: a call of this RVA would run exe data (fail-closed)` when MASHED_ORIG_TOP=1.
+`StandaloneThunks_RefusedCount()` counts them. No section moved; exe_main.cpp unchanged (its B16 line already prints
+`thunks=N/6` and the per-thunk flags).
+
+Evidence (`arm_extracts_guard.txt`):
+
+| bar | arm / build | result |
+|---|---|---|
+| (a) ddk_3 layout repro | `repro_g.exe` = ec596257e + route + guard, object build in `.worktrees\LUA-ERR-READ2` (pad 0x0042C240, 0x0042b8b0 = `___acrt_lconv_static_decimal`, ddkobj IDENTICAL 2555/2683 DIFFERENT 90 = ddk_3), arm RO_RFWA-g1 (RFWA, trap 1, ROAUDINIT knobs) | lines 291-292: `[ORIG_TOP] [B16] thunk 0x0042B8B0 ... refused ... STOP` and `0x0042B8C0` the same; B16 `thunks=4/6 (b8b0=0 b8c0=0 ...)`; COURSE.LUA parses (no `[ddklua]` line); the load runs to the stop 0x00412130 (caller 0x00412190), as the read_2 control. Stop report |
+| (b) default exe unchanged | `row_vs.exe` = default VS2022 build of 6adcdb506, `knob_boot.py def_vs1` (no knobs, 45 s) | pad 0x00429FA0, `thunks=6/6`, no `refused` line, `B17-SUMMARY reached-main-loop chrome=YES thunks=6/6` |
+| (c) both builds | `MASHED_NO_DEPLOY=1 MASHED_DDKOBJ=1 mashedmoduild.bat` on 6adcdb506 | Build OK (exe, object build, asi) |
+| (c) ddkobj check | same build | IDENTICAL 2572/2716, DIFFERENT 91, not-in-map 53: the DIFFERENT list equals the 489af4f9e head's (run61_drain1.log line 131): no newly DIFFERENT unit |
+| (c) trap-1 knob boot | `row_ddk.exe`, arm RO_RFWA-k1 (RFWA, trap 1, ROAUDINIT knobs) | 0 refused, `thunks=6/6`; self-tests PASS: portstate 0/8, OT_CODEPTR 0/393, code-trap 0/6, REPLAY init 0/76, OT_AUDIOINIT 0/12, RWC_CORE 0/11 x2, OT_TIMER 0/4195; stop 0x00538D60 (caller 0x00538c80), the head's known stop. Stop report |
+| (c) binder selftest | `porttop_bind.py selftest --applied` | PASS, 0 FAIL lines (`binder_selftest_applied.txt`) |
+| merge bar: clean-archive build | `publish_dry_build.py 31c26c545` = the build half of publish.sh (git archive with archive_paths.txt, MASHED_MATCH_MAIN, MASHED_NO_DEPLOY=1, build.bat), no stage, no deploy (publish.sh has no dry mode and deploying is shipping) | Build OK, mashed_re.exe present (`publish_dry.log`) |
+
+Latent same-class hits on the 489af4f9e object build (`b16_targets_489af4f9e.txt`): the pad starts at 0x0042A200 (default
+exe 0x00429FA0); all six B16 targets (0x0042b8b0, 0x0042b8c0, 0x0042d5a0, 0x00472c60, 0x00472f40, 0x004730b0) are in the pad:
+0 hits. The margin to 0x0042b8b0 is 0x16B0 bytes; the ec596257e stack crossed it.
+
+## 6. Not done / open
+
+- G-CTRL / B / 12 captures: not run (top-down row rule). The default exe's code changed (the guard), so the train's default
+  gates decide; the guard refuses nothing on the default layout (bar b).
+- `ldo.obj` legacy `__iob` and other fixed-RVA writes below the pad: UNCERTAIN_REGISTER, two rows LUA-ERR-STDERR-IOB.
+- Frida: not used. frida-<hash> folders: 17 before, 2 new after (14:58:15 and 14:59:14, the 538D60 worker's lock window,
+  not this row's arms); none deleted.
+- Scratch worktree `.worktrees\LUA-ERR-READ2` (ec596257e + uncommitted fixes) to be removed with diag.py wt-remove.

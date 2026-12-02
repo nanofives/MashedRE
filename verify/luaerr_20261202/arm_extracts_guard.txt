@@ -1,0 +1,49 @@
+# RO_RFWA-g1 (repro_g.exe = ec596257e + stdio route + B16 guard; ddk_3 layout, pad 0x0042C240)
+18:[code-trap] carved page 0x005CB000 (RWX, 0xCC-filled) for a B16 thunk
+43:B17-PAD: image-pad arena [0x0042C240 .. 0x00E2C23F] (exe owns the MASHED RVA range)
+291:[ORIG_TOP] [B16] thunk 0x0042B8B0 -> 001D3A70 refused: inside the exe's own sections (B17 pad starts 0x0042C240); STOP: a call of this RVA would run exe data (fail-closed)
+292:[ORIG_TOP] [B16] thunk 0x0042B8C0 -> 001D3A60 refused: inside the exe's own sections (B17 pad starts 0x0042C240); STOP: a call of this RVA would run exe data (fail-closed)
+293:[code-trap] carved page 0x0042D000 (RWX, 0xCC-filled) for a B16 thunk
+294:[code-trap] carved page 0x00472000 (RWX, 0xCC-filled) for a B16 thunk
+295:[code-trap] carved page 0x00473000 (RWX, 0xCC-filled) for a B16 thunk
+297:Milestone B16: standalone RVA thunks — map_text=1 map_scale=1 scale_ok=1 thunks=4/6 (b8b0=0 b8c0=0 d5a0=1 f40=1 30b0=1 2c60=1)
+298:Milestone B16: MenuChromeShellA ready = NO (missing dependency — see flags above)
+512:[ORIG_TOP] cfglog: Searching piz for COURSE.LUA 
+613:[ORIG_TOP] rva 0x00412130: race-load stop (PORT-OT-RACE), call 1, callers 0x00412190, return 00077823, exits
+614:[ORIG_TOP] [OT_TIMER] STOP: the matched 0x00000000 called original 0x00412130 (DAT_006904e8 = 1, DAT_006904ec = 0); the exe has no body for it. Return address 00077823
+615:[ORIG_TOP] [OT_TIMER] self-test PASS (0 of 4195 checks failed), 0x00493480 calls 300, 0x004926c0 calls 300, audio branch 300, DAT_007f1010 in the VS2022 double-rounding form 0, calls skipped for the replay warp 1; bodies at 00018E30 / 00018D50 / 001FDC00; 0x0045d3f0 / 0x00466b50 / 0x0045d430 at 
+
+# RO_RFWA-k1 (row_ddk.exe = object build of orch/LUA-ERR-STDERR-IOB 6adcdb506 on 489af4f9e)
+7:[portstate-image] per-address seeds skipped (PortStateSeed, RdataSeed, DInputSeed bytes, CP_SEED); self-test PASS (0 of 8 checks failed)
+8:[OT_CODEPTR] applied: 188 slots (31 bound to an exe body, 157 to a stop thunk), 72 data seeds (288 B), 0 outside the pad (table: 188 slots, 72 seeds); self-test PASS (0 of 393 checks failed)
+9:[OT_CODEPTR] image slots (IMG-4, CODEPTR_IMAGE.tsv): image loaded; 133 written (133 bound to an exe body, 0 to a stop thunk), 0 refused (image dword != list), table 133
+10:[OT_CODEPTR] unlisted entry pointers (CODEPTR-FAIL-CLOSED, CODEPTR_UNLISTED.tsv): on; 150 rewritten to a named stop, 0 not holding the target, 0 outside the pad, table 150 slots in 134 targets; planted-pointer self-test PASS
+13:[code-trap] self-test pages PAGE_NOACCESS 417/417
+14:[code-trap] self-test read         0x00500000: faulted 1 kind read va 0x00500000 slot none 0x00000000 (want 0x00000000) ret 00000000 ok
+15:[code-trap] self-test write        0x00500004: faulted 1 kind write va 0x00500004 slot none 0x00000000 (want 0x00000000) ret 00000000 ok
+16:[code-trap] self-test execute      0x0042B000: faulted 1 kind execute va 0x0042B000 slot 0x01060C70 (want 0x01060C70) ret 001ED911 ok
+17:[code-trap] self-test execute-null 0x00000000: faulted 1 kind execute-null va 0x00000000 slot 0x01060C70 (want 0x01060C70) ret 001ED911 ok
+18:[code-trap] carved page 0x005CB000 (RWX, 0xCC-filled) for a B16 thunk
+19:[code-trap] self-test breakpoint   0x005CB010: faulted 1 kind execute va 0x005CB010 slot 0x01060C70; page restored 1 ok
+20:[code-trap] self-test PASS (0 of 6 checks failed)
+43:B17-PAD: image-pad arena [0x0042A200 .. 0x00E2A1FF] (exe owns the MASHED RVA range)
+83:[ORIG_TOP] [REPLAY] init self-test: 76 checks, 0 failed (RW ring 822 draws, rand 8, input dispatcher)
+121:[RWC_CORE] RwTexDictionaryCreate 0x004c5890 call 1 on the RW core (RwCore_004c5890) = 096F869C; RwGlobals 01763FA8, module offset 0x3F4, texdict freelist 007D4030, list head 0176439C -> 096F86AC; self-test PASS (0 of 11 checks failed, 0 failing calls so far)
+233:[RWC_CORE] RwTexDictionaryCreate 0x004c5890 call 2 on the RW core (RwCore_004c5890) = 096F86CC; RwGlobals 01763FA8, module offset 0x3F4, texdict freelist 007D4030, list head 096F86C4 -> 096F86DC; self-test PASS (0 of 11 checks failed, 0 failing calls so far)
+264:[ORIG_TOP] [OT_AUDIOINIT] self-test PASS (0 of 12 checks failed)
+291:[code-trap] carved page 0x0042B000 (RWX, 0xCC-filled) for a B16 thunk
+292:[code-trap] carved page 0x0042D000 (RWX, 0xCC-filled) for a B16 thunk
+293:[code-trap] carved page 0x00472000 (RWX, 0xCC-filled) for a B16 thunk
+294:[code-trap] carved page 0x00473000 (RWX, 0xCC-filled) for a B16 thunk
+296:Milestone B16: standalone RVA thunks — map_text=1 map_scale=1 scale_ok=1 thunks=6/6 (b8b0=1 b8c0=1 d5a0=1 f40=1 30b0=1 2c60=1)
+297:Milestone B16: MenuChromeShellA ready = YES (real MASHED menu chrome via the B15 bridge)
+511:[ORIG_TOP] cfglog: Searching piz for COURSE.LUA 
+611:[ORIG_TOP] rva 0x00538D60: race-load stop (PORT-OT-RACE), call 1, callers 0x00538c80, return 00077121, exits
+612:[ORIG_TOP] [OT_TIMER] STOP: the matched 0x00000000 called original 0x00538D60 (DAT_006904e8 = 1, DAT_006904ec = 0); the exe has no body for it. Return address 00077121
+613:[ORIG_TOP] [OT_TIMER] self-test PASS (0 of 4195 checks failed), 0x00493480 calls 300, 0x004926c0 calls 300, audio branch 300, DAT_007f1010 in the VS2022 double-rounding form 0, calls skipped for the replay warp 1; bodies at 00018E30 / 00018D50 / 001FDDE0; 0x0045d3f0 / 0x00466b50 / 0x0045d430 at 
+
+# def_vs1 (row_vs.exe = default VS2022 exe of 6adcdb506, no knobs, knob_boot.py 45 s)
+39:B17-PAD: image-pad arena [0x00429FA0 .. 0x00E29F9F] (exe owns the MASHED RVA range)
+179:Milestone B16: standalone RVA thunks — map_text=1 map_scale=1 scale_ok=1 thunks=6/6 (b8b0=1 b8c0=1 d5a0=1 f40=1 30b0=1 2c60=1)
+180:Milestone B16: MenuChromeShellA ready = YES (real MASHED menu chrome via the B15 bridge)
+236:B17-SUMMARY reached-main-loop chrome=YES thunks=6/6
