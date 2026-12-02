@@ -30,7 +30,8 @@ bool StandaloneThunks_MapRange(std::uintptr_t base, std::size_t bytes);
 
 // Write `E9 rel32` at `rva` so a call/jmp to `rva` lands at `target`. The rva's
 // granule must already be mapped (StandaloneThunks_MapRange). Returns false if
-// the granule is not committed. Flushes the instruction cache.
+// the granule is not committed, or (LUA-ERR-STDERR-IOB) when [rva, rva+5) lies inside the exe image but not wholly in
+// the B17 pad. Flushes the instruction cache.
 bool StandaloneThunks_Install(std::uintptr_t rva, const void* target);
 
 // Stubs the standalone supplies for MASHED RVAs that have no standalone reimpl.
@@ -43,6 +44,10 @@ extern "C" void          __cdecl Standalone_CreditsNoOp(int); // no-op
 
 // Count of thunks successfully installed (for logging).
 std::uint32_t StandaloneThunks_Count();
+
+// LUA-ERR-STDERR-IOB: thunks refused because their 5 bytes lie inside the exe's own sections (below the B17 pad).
+// Each refusal writes one `[B16] thunk ... refused` line to mashed_re.log (a STOP line when MASHED_ORIG_TOP=1).
+std::uint32_t StandaloneThunks_RefusedCount();
 
 }  // namespace Compat
 }  // namespace mashed_re
