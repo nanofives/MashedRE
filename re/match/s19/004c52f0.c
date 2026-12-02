@@ -1,7 +1,11 @@
 // TOOLCHAIN rw9044
 // FLAGS: /O2 /GS /Ob1 /G5
-/* MATCH-S19 0x004c52f0: raw g2s.py output (re/tools/match/g2s.py on decomp_pc.py --port --callees), body
-   unchanged; globals moved to MGLOBAL. Score: see verify/matchs19_20261102/results.tsv. */
+/* RACE-TICK-SRC-004C52F0 (run 61, 2026-12-02): rewritten from the raw g2s.py output (12.6%) on the 0x004c4a50 shape.
+   RwMatrixTransform(matrix, transform, combineOp): switch (combineOp) 0 copy (rep movsd at 0x004c5460), 1
+   RwMatrixMultiply(mTmp, transform, matrix) (0x004c53b5), 2 RwMatrixMultiply(mTmp, matrix, transform) (0x004c5340),
+   both INLINED (identity test on flags +0xc against *(RwEngineInstance 0x007d3ff8 + matrix module offset 0x007d4028
+   + 4) & 0x20000, else the multiply at +8, flags = flag1 & flag2) then *matrix = mTmp; default RWERROR (pluginID 1,
+   0x80000003, "Invalid combination type" 0x0061811c) through 0x004d7ff0 / 0x004d8480 and NULL. */
 /* ---- MATCH-S11 preamble (same text in every re/match/s11 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
 #ifndef MATCH_PREAMBLE
@@ -24,129 +28,58 @@ typedef unsigned char bool;
 #endif
 #endif
 /* ---- end preamble ---- */
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef int code();
-MGLOBAL(int, DAT_007d4028, 0x007d4028);
+typedef struct RwV3d { float x; float y; float z; } RwV3d;
+typedef struct RwMatrix { RwV3d right; unsigned int flags; RwV3d up; unsigned int pad1; RwV3d at; unsigned int pad2; RwV3d pos; unsigned int pad3; } RwMatrix;
+typedef struct RwError { int pluginID; int errorCode; } RwError;
+typedef void (*fp_mtxmul)(RwMatrix *, const RwMatrix *, const RwMatrix *);
 MGLOBAL(int, DAT_007d3ff8, 0x007d3ff8);
-extern char s_Invalid_combination_type_0061811c[];
-undefined4 FUN_004d7ff0(undefined4 p0);
-undefined4 * FUN_004d8480(undefined4 * p0);
-// MATCH: 0x004c52f0 FUN_004c52f0
-uint * FUN_004c52f0(uint *param_1,uint *param_2,int param_3)
+MGLOBAL(int, DAT_007d4028, 0x007d4028);
+MGLOBALA(char, s_Invalid_combination_type_0061811c, 25, 0x0061811c);
+int FUN_004d7ff0(int code, ...);
+RwError *FUN_004d8480(RwError *err);
 
+static __forceinline RwMatrix *MatrixMultiply(RwMatrix *matrixOut, const RwMatrix *matrixIn1, const RwMatrix *matrixIn2)
 {
-  uint uVar1;
-  int iVar2;
-  uint uVar3;
-  uint *puVar4;
-  uint *puVar5;
-  uint uVar6;
-  undefined4 local_48;
-  undefined4 local_44;
-  uint local_40 [16];
-  
-  if (param_3 == 0) {
-    puVar4 = param_1;
-    for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
-      *puVar4 = *param_2;
-      param_2 = param_2 + 1;
-      puVar4 = puVar4 + 1;
-    }
-    return param_1;
+  unsigned int flag1 = matrixIn1->flags;
+  unsigned int flag2 = matrixIn2->flags;
+  unsigned int ident = *(unsigned int *)(DAT_007d3ff8 + DAT_007d4028 + 4) & 0x20000;
+  if (flag1 & ident) {
+    *matrixOut = *matrixIn2;
+    return matrixOut;
   }
-  if (param_3 == 1) {
-    uVar3 = param_2[3];
-    uVar6 = param_1[3];
-    uVar1 = *(uint *)(DAT_007d4028 + 4 + DAT_007d3ff8) & 0x20000;
-    if ((uVar3 & uVar1) != 0) {
-      puVar4 = param_1;
-      puVar5 = local_40;
-      for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
-        *puVar5 = *puVar4;
-        puVar4 = puVar4 + 1;
-        puVar5 = puVar5 + 1;
-      }
-      puVar4 = local_40;
-      puVar5 = param_1;
-      for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
-        *puVar5 = *puVar4;
-        puVar4 = puVar4 + 1;
-        puVar5 = puVar5 + 1;
-      }
-      return param_1;
-    }
-    puVar4 = param_2;
-    puVar5 = param_1;
-    if ((uVar6 & uVar1) != 0) {
-      puVar4 = local_40;
-      for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
-        *puVar4 = *param_2;
-        param_2 = param_2 + 1;
-        puVar4 = puVar4 + 1;
-      }
-      puVar4 = local_40;
-      for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
-        *puVar5 = *puVar4;
-        puVar4 = puVar4 + 1;
-        puVar5 = puVar5 + 1;
-      }
-      return param_1;
-    }
+  if (flag2 & ident) {
+    *matrixOut = *matrixIn1;
+    return matrixOut;
   }
-  else {
-    if (param_3 != 2) {
-      local_48 = 1;
-      local_44 = FUN_004d7ff0(0x80000003,s_Invalid_combination_type_0061811c);
-      FUN_004d8480(&local_48);
-      return (uint *)0x0;
+  (*(fp_mtxmul *)(DAT_007d3ff8 + DAT_007d4028 + 8))(matrixOut, matrixIn1, matrixIn2);
+  matrixOut->flags = flag1 & flag2;
+  return matrixOut;
+}
+
+// MATCH: 0x004c52f0 FUN_004c52f0
+RwMatrix *FUN_004c52f0(RwMatrix *matrix, const RwMatrix *transform, int combineOp)
+{
+  RwMatrix mTmp;
+
+  switch (combineOp) {
+  case 0:
+    *matrix = *transform;
+    return matrix;
+  case 1:
+    MatrixMultiply(&mTmp, transform, matrix);
+    *matrix = mTmp;
+    return matrix;
+  case 2:
+    MatrixMultiply(&mTmp, matrix, transform);
+    *matrix = mTmp;
+    return matrix;
+  default:
+    {
+      RwError err;
+      err.pluginID = 1;
+      err.errorCode = FUN_004d7ff0(0x80000003, s_Invalid_combination_type_0061811c);
+      FUN_004d8480(&err);
     }
-    uVar3 = param_1[3];
-    uVar6 = param_2[3];
-    uVar1 = *(uint *)(DAT_007d4028 + 4 + DAT_007d3ff8) & 0x20000;
-    if ((uVar3 & uVar1) != 0) {
-      puVar4 = local_40;
-      for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
-        *puVar4 = *param_2;
-        param_2 = param_2 + 1;
-        puVar4 = puVar4 + 1;
-      }
-      puVar4 = local_40;
-      puVar5 = param_1;
-      for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
-        *puVar5 = *puVar4;
-        puVar4 = puVar4 + 1;
-        puVar5 = puVar5 + 1;
-      }
-      return param_1;
-    }
-    puVar4 = param_1;
-    puVar5 = param_2;
-    if ((uVar6 & uVar1) != 0) {
-      puVar5 = local_40;
-      for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
-        *puVar5 = *puVar4;
-        puVar4 = puVar4 + 1;
-        puVar5 = puVar5 + 1;
-      }
-      puVar4 = local_40;
-      puVar5 = param_1;
-      for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
-        *puVar5 = *puVar4;
-        puVar4 = puVar4 + 1;
-        puVar5 = puVar5 + 1;
-      }
-      return param_1;
-    }
+    return 0;
   }
-  (**(code **)(DAT_007d4028 + 8 + DAT_007d3ff8))(local_40,puVar4,puVar5);
-  local_40[3] = uVar6 & uVar3;
-  puVar4 = local_40;
-  puVar5 = param_1;
-  for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
-    *puVar5 = *puVar4;
-    puVar4 = puVar4 + 1;
-    puVar5 = puVar5 + 1;
-  }
-  return param_1;
 }
