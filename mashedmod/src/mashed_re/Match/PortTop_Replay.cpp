@@ -50,6 +50,8 @@
 
 extern "C" {
 unsigned int  __cdecl QpcTimeScaledTo3Mhz(void);                // 0x004950b0, Match/MatchS16_004950b0.cpp
+unsigned long __cdecl PortTop_Bound_005ab040(void);             // 0x005ab040, Match/PortTop_005ab040.cpp (QPCWRAP)
+unsigned int  __cdecl PortTop_Bound_005aafb0(void);             // 0x005aafb0, Match/PortTop_005aafb0.cpp (QPCWRAP)
 void          __cdecl PortTop_Bound_00493390(void);              // 0x00493390, Match/PortTop_00493390.cpp
 unsigned char __cdecl PortTop_Bound_00497310(int player, int action);   // 0x00497310, Match/PortTop_00497310.cpp
 extern "C" int RwCore_00534870(void);                              // 0x00534870, RwCore/RwCore_00534870.cpp (the same byte-matched source re/match/rwl03/00534870.c; one body per target, merge with RWC-CORE-RUN)
@@ -310,8 +312,61 @@ void CheckAnchor() {
     RLog("race anchor at tick %u (warp + %u), %u input rows at anchor + 0", g_tick, g_tick - g_warpAt, g_inputApplied);
 }
 
+// QPCLOG (REPLAY-MENU-BLOCK-7F0C00-WRITER, diagnostic, default OFF): MASHED_REPLAY_QPCLOG=1 logs the main-thread QPC calls
+// through the IAT slot from the first wrapped read to the entry of tick 2: return address, wrapped (1) or passed to the
+// real API (0), the tick, a run-length count, and 8 dwords of the caller's stack above the return address. The original
+// side's counterpart is detorig.py --call-log-boot (calllog_boot.bin). No value the game reads changes.
+struct QLog { unsigned ret, w, tick, cnt, stk[8]; };
+QLog g_qlog[256];
+unsigned g_qlogN = 0, g_qlogDrop = 0;
+int g_qlogOn = 0;
+bool g_qlogDone = false;
+void QpcLog(void* const* ra, unsigned wrapped) {
+    if (!g_qlogOn || g_qlogDone || g_tick >= 2 || (!wrapped && !g_wrapCalls)) return;
+    const unsigned r = static_cast<unsigned>(reinterpret_cast<std::uintptr_t>(ra[0]));
+    // run-length key: return address, wrapped, tick and stk[2] (for a QpcTimeScaledTo3Mhz read: its 8-byte locals are
+    // stk[0..1], so stk[2] is the return address into the reader's caller)
+    const unsigned s2 = static_cast<unsigned>(reinterpret_cast<std::uintptr_t>(ra[4]));
+    if (g_qlogN && g_qlog[g_qlogN - 1].ret == r && g_qlog[g_qlogN - 1].w == wrapped && g_qlog[g_qlogN - 1].tick == g_tick &&
+        g_qlog[g_qlogN - 1].stk[2] == s2) {
+        ++g_qlog[g_qlogN - 1].cnt;
+        return;
+    }
+    if (g_qlogN >= 256) { ++g_qlogDrop; return; }
+    QLog& e = g_qlog[g_qlogN++];
+    e.ret = r; e.w = wrapped; e.tick = g_tick; e.cnt = 1;
+    for (int i = 0; i < 8; ++i) e.stk[i] = static_cast<unsigned>(reinterpret_cast<std::uintptr_t>(ra[2 + i]));
+}
+void QpcLogDump(void) {
+    if (!g_qlogOn || g_qlogDone) return;
+    g_qlogDone = true;
+    RLog("qpclog: %u entries (%u dropped over 256), main thread, first wrapped read to tick 2", g_qlogN, g_qlogDrop);
+    for (unsigned i = 0; i < g_qlogN; ++i) {
+        const QLog& e = g_qlog[i];
+        RLog("qpclog %u: ret 0x%08X %s tick %u x%u stk %08X %08X %08X %08X %08X %08X %08X %08X", i, e.ret,
+             e.w ? "wrapped" : "passed", e.tick, e.cnt, e.stk[0], e.stk[1], e.stk[2], e.stk[3], e.stk[4], e.stk[5],
+             e.stk[6], e.stk[7]);
+    }
+}
+
+// QPCWRAP (REPLAY-MENU-BLOCK-7F0C00-WRITER, default OFF): MASHED_REPLAY_QPCWRAP=1 also gives the virtual Q to the main-thread
+// QPC calls made inside the exe bodies of 0x005ab040 (PortTop_Bound_005ab040, original call site 0x005ab052, return
+// 0x005ab058) and 0x005aafb0 (PortTop_Bound_005aafb0, original return 0x005aafbb). detorig.js qpcStub hands Q to every
+// main-thread QPC call through MASHED.exe's IAT cell, and ref1's boot log (calllog_boot.bin) holds 119 such calls before
+// tick 1 (118 return to 0x005ab058, 1 to 0x005aafbb), one of them in the frame before tick 1 (0x0049270a in 0x004926c0,
+// verify/raceload_20261202/w7f0c00/ref1_bootcalls.tsv). Without this
+// the exe passes them to the real API and its virtual clock advances fewer steps than the original's.
+const unsigned char* g_qpcRetX[2] = {};
+int g_qpcWrapX = 0;
+unsigned g_wrapCallsX = 0;
+bool IsWrappedRet(const void* r) {
+    return r == g_qpcRet || (g_qpcWrapX && (r == g_qpcRetX[0] || r == g_qpcRetX[1]));
+}
+
 BOOL WINAPI Replay_QPC(LARGE_INTEGER* p) {
-    if (_ReturnAddress() == g_qpcRet && GetCurrentThreadId() == g_mainTid) {
+    if (IsWrappedRet(_ReturnAddress()) && GetCurrentThreadId() == g_mainTid) {
+        if (_ReturnAddress() != g_qpcRet) ++g_wrapCallsX;
+        if (g_qlogOn) QpcLog(reinterpret_cast<void* const*>(_AddressOfReturnAddress()), 1);
         p->QuadPart = static_cast<LONGLONG>(g_Q);
         ++g_wrapCalls;
         if (g_tick == 0) { g_Q += g_c.bootQstep; g_T += g_c.bootStep; ++g_bootCalls; }
@@ -320,6 +375,7 @@ BOOL WINAPI Replay_QPC(LARGE_INTEGER* p) {
         return TRUE;
     }
     ++g_passCalls;
+    if (g_qlogOn && GetCurrentThreadId() == g_mainTid) QpcLog(reinterpret_cast<void* const*>(_AddressOfReturnAddress()), 0);
     return g_realQpc(p);
 }
 
@@ -337,6 +393,20 @@ bool FindQpcCallSite() {
         }
     }
     return false;
+}
+// QPCWRAP: the IAT QPC call (FF 15 <the same slot>) inside each extra body; the return address is the byte after it
+const unsigned char* FindQpcCallIn(const void* fn, const char* name) {
+    const unsigned char* f = reinterpret_cast<const unsigned char*>(fn);
+    if (f[0] == 0xE9) f = f + 5 + *reinterpret_cast<const int*>(f + 1);   // incremental-link thunk
+    for (int i = 0; i < 0x100; ++i) {
+        if (f[i] == 0xFF && f[i + 1] == 0x15 && *reinterpret_cast<void** const*>(f + i + 2) == g_qpcSlot) {
+            RLog("QPCWRAP: %s body at %p: IAT QPC call at +0x%X, return address %p", name, static_cast<const void*>(f), i,
+                 static_cast<const void*>(f + i + 6));
+            return f + i + 6;
+        }
+    }
+    RLog("QPCWRAP: %s body at %p: no IAT QPC call in 0x100 bytes", name, static_cast<const void*>(f));
+    return nullptr;
 }
 
 bool LoadNorm(const std::string& path) {
@@ -523,6 +593,7 @@ int Replay_RawPollNoDevice(void) {
 void PortTop_Replay_00493390(void) {
     if (!g_on) { PortTop_Bound_00493390(); return; }
     g_Q += g_c.qtick; g_T += g_c.ttick; ++g_tick;
+    if (g_tick == 2) QpcLogDump();
     if (g_c.warpTick && g_tick == g_c.warpTick && !g_warped && !g_warpRefused) g_pendingWarp = true;
     if (g_anchored)
         for (const auto& in : g_c.input)
@@ -551,7 +622,14 @@ void Replay_Init(void) {
     if (!LoadCfg(v)) { RLog("MASHED_REPLAY=%s: not loaded, knob stays off", v); g_on = 0; return; }
     g_mainTid = GetCurrentThreadId();
     g_Q = g_c.q0; g_T = g_c.t0;
+    if (const char* ql = std::getenv("MASHED_REPLAY_QPCLOG")) g_qlogOn = (ql[0] && !(ql[0] == '0' && !ql[1])) ? 1 : 0;
     if (!FindQpcCallSite()) { RLog("no IAT call found in the 0x004950b0 body: knob stays off"); g_on = 0; return; }
+    if (const char* qw = std::getenv("MASHED_REPLAY_QPCWRAP")) g_qpcWrapX = (qw[0] && !(qw[0] == '0' && !qw[1])) ? 1 : 0;
+    if (g_qpcWrapX) {
+        g_qpcRetX[0] = FindQpcCallIn(reinterpret_cast<const void*>(&PortTop_Bound_005ab040), "0x005ab040");
+        g_qpcRetX[1] = FindQpcCallIn(reinterpret_cast<const void*>(&PortTop_Bound_005aafb0), "0x005aafb0");
+        RLog("MASHED_REPLAY_QPCWRAP=1: main-thread QPC calls from the 0x005ab040 / 0x005aafb0 bodies get the virtual Q");
+    }
     DWORD old;
     if (!VirtualProtect(g_qpcSlot, sizeof(void*), PAGE_READWRITE, &old)) { RLog("VirtualProtect failed: knob stays off"); return; }
     g_realQpc = reinterpret_cast<QpcFn>(*g_qpcSlot);
@@ -574,6 +652,8 @@ void Replay_Init(void) {
 
 void Replay_Summary(unsigned timerCalls480) {
     if (!g_on) return;
+    QpcLogDump();
+    if (g_qpcWrapX) RLog("QPCWRAP: %u of the wrapped QPC reads came from the 0x005ab040 / 0x005aafb0 bodies", g_wrapCallsX);
     ReplayTrace_Finish();
     if (timerCalls480 != g_tick) Check(false, "ticks = 0x00493480 calls", g_tick, timerCalls480);
     RLog("self-test %s (%u of %u checks failed): ticks %u (0x00493480 calls %u), per-tick clock checks %u failed %u, "
