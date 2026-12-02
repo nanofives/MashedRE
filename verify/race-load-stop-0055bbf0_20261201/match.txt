@@ -1,0 +1,6 @@
+0x00563090 _FUN_00563090: 53.3% (regs 90.0%, ops 91.7%)  59/60 ins  flags=/O2 /Ob1 /G5 tc=rw9044
+   bytes: 165 B whole symbol, 73 differing unmasked bytes (first at +0x1)
+0x0055cbf0 _FUN_0055cbf0: 55.3% (regs 78.1%, ops 86.8%)  112/114 ins  flags=/O2 /Ob1 /G6 tc=rw9044
+   bytes: 332 B whole symbol, 314 differing unmasked bytes (first at +0x8)
+0x0055bbf0 _FUN_0055bbf0: 68.3% (regs 68.3%, ops 94.4%)  123/126 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 373 B whole symbol, 159 differing unmasked bytes (first at +0x2a)

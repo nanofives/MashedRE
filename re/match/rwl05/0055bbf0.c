@@ -1,4 +1,5 @@
 // FLAGS: /O2 /Ob1 /G5
+/* RACE-LOAD-STOP-0055BBF0 2026-12-01: point transform as sums then pos + sum (66.7 -> 68.3%); the residue is the fmul operand order of the quaternion multiply (fld local vs fld [edi]), unchanged under about 40 more variants (declaration order, pointer locals, RwV3d pointers, float-array access, __forceinline, flags /G6 /G7 /Op /O1 /Ox, ddk and rw9044); variants in D:\MashedWT\RACE-LOAD-STOP-0055BBF0_data. */
 /* RACE-LOAD-WALLS-PHYS-CRT 2026-12-01: rewritten from the disassembly (0x0055bbf0..0x0055bd6a). The h1 body below read the vtable pointer at +0x5c as a float (fld + _ftol), which is the replay CRASH in verify/provinsitu_ref1_20261121/VERDICTS.tsv (read 0xc at body+0x1c). */
 /* MATCH-RWL05 0x0055bbf0: hand-matched (h1). 15.9% (regs 25.8%, ops 38.6%), 132/126 ins. Raw converter body (quaternion-style rotate + transform through plugin vtable +0xc), same x87 class as 0x0055bae0; not worked. Class (a)/(b). code typedef variadic under C++. */
 /* ---- MATCH-S11 preamble (same text in every re/match/s11 source; not part of any function body) ----
@@ -43,6 +44,7 @@ float FUN_0055bbf0(Mat *b, Frame *f, V3 *out)
   Quat t;
   Quat n;
   float r;
+  V3 tmp;
 
   /* 0x0055bc07: call [[b+0x5c]+0xc](b, f, &v); x87 result kept (0x0055bc10) */
   r = (*(BodyFn *)(*(int *)((char *)b + 0x5c) + 0xc))(b, f, &v);
@@ -51,9 +53,13 @@ float FUN_0055bbf0(Mat *b, Frame *f, V3 *out)
     FUN_00546b10(&t, b);                                      /* 0x0055bc24 */
     QMUL(&n, &t, &f->q);
     f->q = n;                                                 /* 0x0055bcd5..0x0055bcf3 */
-    out->x = v.x * b->right.x + v.y * b->up.x + v.z * b->at.x + b->pos.x;
-    out->y = v.x * b->right.y + v.y * b->up.y + v.z * b->at.y + b->pos.y;
-    out->z = v.x * b->right.z + v.y * b->up.z + v.z * b->at.z + b->pos.z;
+    /* 0x0055bcfa..0x0055bd5e: the three sums first (the z sum spilled to [esp+0x10]), then pos + sum per component */
+    tmp.x = v.x * b->right.x + v.y * b->up.x + v.z * b->at.x;
+    tmp.y = v.x * b->right.y + v.y * b->up.y + v.z * b->at.y;
+    tmp.z = v.x * b->right.z + v.y * b->up.z + v.z * b->at.z;
+    out->x = b->pos.x + tmp.x;
+    out->y = b->pos.y + tmp.y;
+    out->z = b->pos.z + tmp.z;
   }
   return r;
 }
