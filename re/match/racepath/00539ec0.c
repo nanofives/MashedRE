@@ -65,81 +65,93 @@ MGLOBAL(float, DAT_005d757c, 0x005d757c);
 MGLOBAL(int, DAT_007dc5b4, 0x007dc5b4);
 float10 FUN_004c3b90(float p0);
 int FUN_00547450(Sphere_539ec0 *p0, V3_539ec0 *p1, V3_539ec0 *p2, V3_539ec0 *p3, Hit_539ec0 *p4, float *p5);
+/* The frame (0x2f4 B at esp+0x10 after the four pushes, 0x00539ec0..0x00539ed8) is one struct with the listing's slot
+   offsets: callers read slots of it as stale stack (0x004c4a50 copies esp+0xac of its own frame, never written there,
+   into a matrix pad; on ref1 that word holds this frame's box), so the slots are placed as the original places them. */
+typedef struct {
+  BBox_539ec0 box;          /* esp+0x10 */
+  BBox_539ec0 box2;         /* esp+0x28 */
+  float dist;               /* esp+0x40 */
+  Coll_539ec0 *coll;        /* esp+0x44 */
+  unsigned int i;           /* esp+0x48 (u16 index in a dword slot, 0x0053a402 / 0x0053a661) */
+  Tri_539ec0 *tris;         /* esp+0x4c */
+  unsigned int mask;        /* esp+0x50 */
+  Hit_539ec0 hit;           /* esp+0x54 */
+  float recip;              /* esp+0x7c */
+  V3_539ec0 *verts;         /* esp+0x80 */
+  int end;                  /* esp+0x84 */
+  Sector_539ec0 *sector;    /* esp+0x88 */
+  float len2;               /* esp+0x8c */
+  float e2x;                /* esp+0x90 */
+  float e2y;                /* esp+0x94 */
+  int f98;                  /* esp+0x98 (no access in the listing) */
+  Coll_539ec0 *bcoll;       /* esp+0x9c */
+  BBox_539ec0 outer;        /* esp+0xa0 */
+  BBox_539ec0 inner;        /* esp+0xb8 */
+  Ref_539ec0 root;          /* esp+0xd0 */
+  Ent_539ec0 stack2[33];    /* esp+0xd8 */
+  Ent_539ec0 *sp2;          /* esp+0x1e0 */
+  BBox_539ec0 wbox;         /* esp+0x1e4 */
+  void *stack[65];          /* esp+0x1fc */
+  void **sp;                /* esp+0x300 */
+} Frame_539ec0;
 // MATCH: 0x00539ec0 FUN_00539ec0
 
 void FUN_00539ec0(void *world, Sphere_539ec0 *sphere, void *data, Cb_539ec0 cb, void *data2)
 {
-  BBox_539ec0 box;
-  BBox_539ec0 box2;
-  BBox_539ec0 wbox;
-  float recip;
+  Frame_539ec0 f;
+  Coll_539ec0 *coll;
   float k;
   float dx, dy, dz;
-  float dist;
-  float len2;
-  float e2x, e2y;
   float inv;
-  void *stack[65];
-  void **sp;
   Plane_539ec0 *plane;
-  Sector_539ec0 *sector;
-  Coll_539ec0 *coll;
-  Tri_539ec0 *tris;
-  V3_539ec0 *verts;
-  Hit_539ec0 hit;
-  struct { Coll_539ec0 *coll; BBox_539ec0 outer; BBox_539ec0 inner; } bounds;
-  Ref_539ec0 root;
-  Ent_539ec0 stack2[33];
-  Ent_539ec0 *sp2;
   Ref_539ec0 *ref;
   Node_539ec0 *node;
   Node_539ec0 *nodes;
   unsigned int axis;
-  unsigned int mask;
-  unsigned short i;
-  int end;
   int count;
   unsigned int idx;
   V3_539ec0 *v0, *v1, *v2;
 
-  recip = DAT_005cc320 / sphere->r;
-  box.sup = sphere->c;
-  box.inf = sphere->c;
-  box2.sup = sphere->c;
-  box2.inf = sphere->c;
+  f.recip = DAT_005cc320 / sphere->r;
+  f.box.sup = sphere->c;
+  f.box.inf = sphere->c;
+  f.box2.sup = sphere->c;
+  f.box2.inf = sphere->c;
   k = sphere->r * DAT_005e4578;
-  box.inf.x = box.inf.x - sphere->r;
-  box.inf.y = box.inf.y - sphere->r;
-  box.inf.z = box.inf.z - sphere->r;
-  box.sup.x = box.sup.x + sphere->r;
-  box.sup.y = box.sup.y + sphere->r;
-  box.sup.z = box.sup.z + sphere->r;
-  box2.inf.x = box2.inf.x - k;
-  box2.inf.y = box2.inf.y - k;
-  box2.inf.z = box2.inf.z - k;
-  box2.sup.x = box2.sup.x + k;
-  box2.sup.y = box2.sup.y + k;
-  box2.sup.z = box2.sup.z + k;
-  wbox = box;
-  stack[0] = *(void **)((char *)world + 0x1c);
-  sp = &stack[1];
+  f.box.inf.x = f.box.inf.x - sphere->r;
+  f.box.inf.y = f.box.inf.y - sphere->r;
+  f.box.inf.z = f.box.inf.z - sphere->r;
+  f.box.sup.x = f.box.sup.x + sphere->r;
+  f.box.sup.y = f.box.sup.y + sphere->r;
+  f.box.sup.z = f.box.sup.z + sphere->r;
+  f.box2.inf.x = f.box2.inf.x - k;
+  f.box2.inf.y = f.box2.inf.y - k;
+  f.box2.inf.z = f.box2.inf.z - k;
+  f.box2.sup.x = f.box2.sup.x + k;
+  f.box2.sup.y = f.box2.sup.y + k;
+  f.box2.sup.z = f.box2.sup.z + k;
+  f.wbox = f.box;
+  f.stack[0] = *(void **)((char *)world + 0x1c);
+  f.sp = &f.stack[1];
   do {
-    sp--;
-    plane = (Plane_539ec0 *)*sp;
+    f.sp--;
+    plane = (Plane_539ec0 *)*f.sp;
     while (plane->type >= 0) {
-      if (*(float *)((char *)&wbox.sup + plane->type) < plane->rightValue) {
-        *sp = plane->left;
+      if (*(float *)((char *)&f.wbox.sup + plane->type) < plane->rightValue) {
+        *f.sp = plane->left;
       } else {
-        *sp = plane->right;
-        if (*(float *)((char *)&wbox.inf + plane->type) <= plane->leftValue) {
-          sp++;
-          *sp = plane->left;
+        *f.sp = plane->right;
+        if (*(float *)((char *)&f.wbox.inf + plane->type) <= plane->leftValue) {
+          f.sp++;
+          *f.sp = plane->left;
         }
       }
-      plane = (Plane_539ec0 *)*sp;
+      plane = (Plane_539ec0 *)*f.sp;
     }
-    sector = (Sector_539ec0 *)*sp;
-    coll = *(Coll_539ec0 **)((char *)sector + DAT_007dc5b4);
+    f.sector = (Sector_539ec0 *)*f.sp;
+    coll = *(Coll_539ec0 **)((char *)f.sector + DAT_007dc5b4);
+    f.coll = coll;
     if (coll != 0) {
       if (coll->box.inf.x > sphere->c.x) {
         dx = coll->box.inf.x - sphere->c.x;
@@ -163,37 +175,37 @@ void FUN_00539ec0(void *world, Sphere_539ec0 *sphere, void *data, Cb_539ec0 cb, 
         dz = DAT_005d757c;
       }
       if (dx * dx + dy * dy + dz * dz <= sphere->r * sphere->r) {
-        tris = sector->tris;
-        verts = sector->verts;
-        sp2 = stack2;
-        if (coll->box.inf.x <= box.sup.x && coll->box.inf.y <= box.sup.y && coll->box.inf.z <= box.sup.z &&
-            coll->box.sup.x >= box.inf.x && coll->box.sup.y >= box.inf.y && coll->box.sup.z >= box.inf.z) {
-          bounds.coll = coll;
-          root.index = 0;
-          root.count = 0xff;
+        f.tris = f.sector->tris;
+        f.verts = f.sector->verts;
+        f.sp2 = f.stack2;
+        if (coll->box.inf.x <= f.box.sup.x && coll->box.inf.y <= f.box.sup.y && coll->box.inf.z <= f.box.sup.z &&
+            coll->box.sup.x >= f.box.inf.x && coll->box.sup.y >= f.box.inf.y && coll->box.sup.z >= f.box.inf.z) {
+          f.bcoll = coll;
+          f.root.index = 0;
+          f.root.count = 0xff;
           if (coll->nnode == 0) {
-            root.count = coll->ntri;
+            f.root.count = coll->ntri;
           }
-          bounds.outer = box;
-          bounds.inner = box2;
-          sp2->ref = &root;
-          sp2->mask = (coll->box.inf.x < box2.inf.x ? 1 : 0) | (coll->box.inf.y < box2.inf.y ? 4 : 0) |
-                      (coll->box.inf.z < box2.inf.z ? 0x10 : 0) | (coll->box.sup.x > box2.sup.x ? 2 : 0) |
-                      (coll->box.sup.y > box2.sup.y ? 8 : 0) | (coll->box.sup.z > box2.sup.z ? 0x20 : 0);
-          sp2++;
+          f.outer = f.box;
+          f.inner = f.box2;
+          f.sp2->ref = &f.root;
+          f.sp2->mask = (coll->box.inf.x < f.box2.inf.x ? 1 : 0) | (coll->box.inf.y < f.box2.inf.y ? 4 : 0) |
+                        (coll->box.inf.z < f.box2.inf.z ? 0x10 : 0) | (coll->box.sup.x > f.box2.sup.x ? 2 : 0) |
+                        (coll->box.sup.y > f.box2.sup.y ? 8 : 0) | (coll->box.sup.z > f.box2.sup.z ? 0x20 : 0);
+          f.sp2++;
         }
-        while (sp2 > stack2) {
-          sp2--;
-          ref = sp2->ref;
+        while (f.sp2 > f.stack2) {
+          f.sp2--;
+          ref = f.sp2->ref;
           for (;;) {
             if (ref->count != 0xff) {
-              mask = sp2->mask;
-              i = ref->index;
+              f.mask = f.sp2->mask;
+              f.i = ref->index;
               count = ref->count;
               break;
             }
-            nodes = bounds.coll->nodes;
-            if (sp2->mask == 0) {
+            nodes = f.bcoll->nodes;
+            if (f.sp2->mask == 0) {
               /* whole subtree inside the inner box: its triangles are one index range */
               node = &nodes[ref->index];
               {
@@ -205,78 +217,78 @@ void FUN_00539ec0(void *world, Sphere_539ec0 *sphere, void *data, Cb_539ec0 cb, 
                 while (hi->count == 0xff) {
                   hi = &nodes[hi->index].hi;
                 }
-                mask = 0;
-                i = lo->lo.index;
-                count = (unsigned short)(hi->count + hi->index) - i;
+                f.mask = 0;
+                f.i = lo->lo.index;
+                count = (unsigned short)(hi->count + hi->index) - f.i;
               }
               break;
             }
             node = &nodes[ref->index];
             axis = node->lo.type & 0xc;
-            if (*(float *)((char *)&bounds.outer.sup + axis) < node->hi.value) {
-              sp2->ref = &node->lo;
+            if (*(float *)((char *)&f.outer.sup + axis) < node->hi.value) {
+              f.sp2->ref = &node->lo;
             } else {
-              sp2->ref = &node->hi;
-              if (*(float *)((char *)&bounds.outer.inf + axis) <= node->lo.value) {
-                sp2++;
-                sp2->ref = &node->lo;
-                sp2->mask = sp2[-1].mask;
-                if (*(float *)((char *)&bounds.inner.sup + axis) >= node->lo.value) {
-                  sp2->mask = sp2->mask & ~(2 << (axis >> 1));
+              f.sp2->ref = &node->hi;
+              if (*(float *)((char *)&f.outer.inf + axis) <= node->lo.value) {
+                f.sp2++;
+                f.sp2->ref = &node->lo;
+                f.sp2->mask = f.sp2[-1].mask;
+                if (*(float *)((char *)&f.inner.sup + axis) >= node->lo.value) {
+                  f.sp2->mask = f.sp2->mask & ~(2 << (axis >> 1));
                 }
-                if (*(float *)((char *)&bounds.inner.inf + axis) <= node->hi.value) {
-                  sp2[-1].mask = sp2[-1].mask & ~(1 << (axis >> 1));
+                if (*(float *)((char *)&f.inner.inf + axis) <= node->hi.value) {
+                  f.sp2[-1].mask = f.sp2[-1].mask & ~(1 << (axis >> 1));
                 }
               }
             }
-            ref = sp2->ref;
+            ref = f.sp2->ref;
           }
-          end = (count & 0xffff) + i;
-          if ((int)i < end) {
+          f.end = (count & 0xffff) + (f.i & 0xffff);
+          if ((int)(f.i & 0xffff) < f.end) {
             do {
-              idx = i;
-              if (coll->remap != 0) {
-                idx = coll->remap[idx];
+              idx = f.i & 0xffff;
+              if (f.coll->remap != 0) {
+                idx = f.coll->remap[idx];
               }
-              v0 = &verts[tris[idx].v[0]];
-              v1 = &verts[tris[idx].v[1]];
-              v2 = &verts[tris[idx].v[2]];
-              if (mask == 0) {
+              v0 = &f.verts[f.tris[idx].v[0]];
+              v1 = &f.verts[f.tris[idx].v[1]];
+              v2 = &f.verts[f.tris[idx].v[2]];
+              if (f.mask == 0) {
                 float e1x = v1->x - v0->x;
                 float e1y = v1->y - v0->y;
                 float e1z = v1->z - v0->z;
                 float e2z;
-                e2x = v2->x - v0->x;
-                e2y = v2->y - v0->y;
+                f.e2x = v2->x - v0->x;
+                f.e2y = v2->y - v0->y;
                 e2z = v2->z - v0->z;
-                hit.n.x = e2z * e1y - e2y * e1z;
-                hit.n.y = e2x * e1z - e2z * e1x;
-                hit.n.z = e2y * e1x - e2x * e1y;
-                len2 = hit.n.x * hit.n.x + hit.n.y * hit.n.y + hit.n.z * hit.n.z;
-                inv = (float)FUN_004c3b90(len2);
-                hit.n.x = hit.n.x * inv;
-                hit.n.y = hit.n.y * inv;
-                hit.n.z = hit.n.z * inv;
-                dist = (sphere->c.x - v0->x) * hit.n.x + (sphere->c.y - v0->y) * hit.n.y +
-                       (sphere->c.z - v0->z) * hit.n.z;
-              } else if (FUN_00547450(sphere, v0, v1, v2, &hit, &dist) == 0) {
+                f.hit.n.x = e2z * e1y - f.e2y * e1z;
+                f.hit.n.y = f.e2x * e1z - e2z * e1x;
+                f.hit.n.z = f.e2y * e1x - f.e2x * e1y;
+                f.len2 = f.hit.n.x * f.hit.n.x + f.hit.n.y * f.hit.n.y + f.hit.n.z * f.hit.n.z;
+                inv = (float)FUN_004c3b90(f.len2);
+                f.hit.n.x = f.hit.n.x * inv;
+                f.hit.n.y = f.hit.n.y * inv;
+                f.hit.n.z = f.hit.n.z * inv;
+                f.dist = (sphere->c.x - v0->x) * f.hit.n.x + (sphere->c.y - v0->y) * f.hit.n.y +
+                         (sphere->c.z - v0->z) * f.hit.n.z;
+              } else if (FUN_00547450(sphere, v0, v1, v2, &f.hit, &f.dist) == 0) {
                 goto next;
               }
-              dist = dist * recip;
-              hit.p = *v0;
-              hit.index = idx;
-              hit.v0 = v0;
-              hit.v1 = v1;
-              hit.v2 = v2;
-              if (cb(data, sector, &hit, dist, data2) == 0) {
+              f.dist = f.dist * f.recip;
+              f.hit.p = *v0;
+              f.hit.index = idx;
+              f.hit.v0 = v0;
+              f.hit.v1 = v1;
+              f.hit.v2 = v2;
+              if (cb(data, f.sector, &f.hit, f.dist, data2) == 0) {
                 return;
               }
             next:
-              i++;
-            } while ((int)i < end);
+              f.i++;
+            } while ((int)(f.i & 0xffff) < f.end);
           }
         }
       }
     }
-  } while (sp > stack);
+  } while (f.sp > f.stack);
 }
