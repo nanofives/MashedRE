@@ -1,4 +1,0 @@
-# RACE-FRAME-WALL-00426030 test arm: RFWRC with the L-149 .text trap on (MASHED_CODE_TRAP=1, mode 1: exit with the original VA),
-# to name the call through an unbound image code pointer.
-@RFWRC
-MASHED_CODE_TRAP=1
