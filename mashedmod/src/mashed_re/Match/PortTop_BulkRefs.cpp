@@ -28,6 +28,8 @@
 #pragma comment(linker, "/include:_PortTop_Keep_004222f0")
 #pragma comment(linker, "/include:_PortTop_Keep_004224d0")
 #pragma comment(linker, "/include:_PortTop_Keep_00451280")
+#pragma comment(linker, "/include:_PortTop_Keep_00451460")
+#pragma comment(linker, "/include:_PortTop_Keep_004514f0")
 #pragma comment(linker, "/include:_PortTop_Keep_0045bfd0")
 #pragma comment(linker, "/include:_PortTop_Keep_00472330")
 #pragma comment(linker, "/include:_PortTop_Keep_0047bc90")

@@ -619,11 +619,11 @@ slot	target	ghidra_type	src_label	target_fn	in_codeptr_slots	exe_symbol	bind	evi
 0x005ea06c	0x004af32d	pointer	PTR_FUN_005ea06c	FUN_004af32d	no		trap	ghidra-ref
 0x005f340c	0x00451280	undefined (no Ghidra ref)	-	FUN_00451280	no	PortTop_Bound_00451280	bound	extra
 0x005f3410	0x004513b0	undefined (no Ghidra ref)	-	FUN_004513b0	no		trap	extra
-0x005f3414	0x00451460	undefined (no Ghidra ref)	-	FUN_00451460	no		trap	extra
+0x005f3414	0x00451460	undefined (no Ghidra ref)	-	FUN_00451460	no	PortTop_Bound_00451460	bound	extra
 0x005f341c	0x0045b350	undefined (no Ghidra ref)	-	FUN_0045b350	no	RwInitNullStub	bound	extra
 0x005f3420	0x00451520	undefined (no Ghidra ref)	-	FUN_00451520	no		trap	extra
 0x005f3428	0x0045b350	undefined (no Ghidra ref)	-	FUN_0045b350	no	RwInitNullStub	bound	extra
-0x005f3434	0x004514f0	undefined (no Ghidra ref)	-	FUN_004514f0	no		trap	extra
+0x005f3434	0x004514f0	undefined (no Ghidra ref)	-	FUN_004514f0	no	PortTop_Bound_004514f0	bound	extra
 0x005f349c	0x00448940	undefined *	-	-	no		trap	ghidra-ref
 0x005f34a0	0x00448ef0	undefined *	-	FUN_00448ef0	no		trap	ghidra-ref
 0x005f34a4	0x00449030	undefined *	-	-	no		trap	ghidra-ref
