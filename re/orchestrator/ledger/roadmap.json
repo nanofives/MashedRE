@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "re/orchestrator/roadmap_seed_20261024.md verified by account2 worker 2026-10-24 + DECISIONS.md W0",
-  "updated": "2026-12-02T14:01:46Z",
+  "updated": "2026-12-02T16:06:21Z",
   "rows": [
     {
       "id": "D1-R1",
@@ -23341,6 +23341,52 @@
         60
       ],
       "sha": "aa34636fdf1c86f33acb321f48a0bb8123dd84fa"
+    },
+    {
+      "id": "T2-LOADLEN-3-VS-108",
+      "section": "REPLAY",
+      "title": "Explain dn_warp 3 (port, trap-1 arm RO_RFWA-s2 @ 43f79b020) against ref1's 108 (iterations of 0x005a60bf, RO-REF-FIXED-LOAD). Evidence row, no source change: count the loop's iterations and its exit condition on both sides, name what ends the port's wait early (synchronous reads? the read-wait note at UNCERTAIN_REGISTER.md:38?), and say whether the anchor-aligned compare's declared offset is safe or hides a real difference. Opus medium.",
+      "stage": "open",
+      "owner": "",
+      "parent": "",
+      "branch": "",
+      "worktree": "",
+      "evidence": "",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 9,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-02T16:06:20Z",
+      "run": 60,
+      "runs": [
+        60
+      ]
+    },
+    {
+      "id": "AUDIT-REPLAY-C4-ON-RACE-PATH",
+      "section": "REPLAY",
+      "title": "0x00564310 was c4=frida-replay on a source with int factors where the original uses floats (run 60). List every c4=frida-replay or PROVISIONAL-by-replay body bound on the raceload / raceframe profiles with its match percent and ddkobj verdict (0x0045c030, 0x00487280 58.7%, 0x00565260 29.5%, 0x0055bbf0, 0x00563090, 0x0055cbf0 ...), sorted by percent; for the ones under 90% state which instructions differ and whether ref1 exercises them. Read-only, Sonnet medium. Output is the order in which they get raised to a byte match.",
+      "stage": "open",
+      "owner": "",
+      "parent": "",
+      "branch": "",
+      "worktree": "",
+      "evidence": "",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 9,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-02T16:06:21Z",
+      "run": 60,
+      "runs": [
+        60
+      ]
     }
   ],
   "run": 60
