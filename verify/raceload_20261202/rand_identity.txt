@@ -1,0 +1,20 @@
+_rand 0x005c229b: IDENTICAL (34 B, relocation fields masked: 1 at +0x1); image call target 0x4a8828
+    005c229b: e88865eeff     call 0x4a8828
+    005c22a0: 8b4814         mov ecx, dword ptr [eax + 0x14]
+    005c22a3: 69c9fd430300   imul ecx, ecx, 0x343fd
+    005c22a9: 81c1c39e2600   add ecx, 0x269ec3
+    005c22af: 894814         mov dword ptr [eax + 0x14], ecx
+    005c22b2: 8bc1           mov eax, ecx
+    005c22b4: c1e810         shr eax, 0x10
+    005c22b7: 25ff7f0000     and eax, 0x7fff
+    005c22bc: c3             ret 
+_srand 0x005c228e: IDENTICAL (13 B, relocation fields masked: 1 at +0x1); image call target 0x4a8828
+    005c228e: e89565eeff     call 0x4a8828
+    005c2293: 8b4c2404       mov ecx, dword ptr [esp + 4]
+    005c2297: 894814         mov dword ptr [eax + 0x14], ecx
+    005c229a: c3             ret 
+rand.obj undefined externals: ['__getptd']
+__getptd 0x004a8828 vs tidtable.obj __getptd: IDENTICAL (113 B)
+differential: 2006 seeds x 64 rand calls = 128384 calls; EAX image != object 0; +0x14 state image != object (or != seed after srand) 0; image != LCG model 0
+from _holdrand 1: first 8 rand() = [41, 18467, 6334, 26500, 19169, 15724, 11478, 29358]
+VERDICT _rand/_srand: bytes IDENTICAL (relocations masked, call target __getptd 0x004a8828 = tidtable.obj __getptd) + DIFF-RUN-CLEAN

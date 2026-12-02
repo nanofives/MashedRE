@@ -6,7 +6,7 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_00564310 PortTop_Bound_00564310
-#define _rand PortTop_RLStop_005c229b   // the libcmt rand 0x005c229b: named stop (C4 libid, no exe body); source calls it as _rand
+#define _rand ddkcrt_rand   // the libcmt rand 0x005c229b: DDK libcmt rand.obj _rand renamed _ddkcrt_rand (ddkcrt route, BIND-DDKCRT-ROUTE); source calls it as _rand
 extern "C" {
 #include "../../../../re/match/rwl05/00564310.c"
 }

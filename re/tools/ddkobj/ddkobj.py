@@ -461,8 +461,9 @@ def default_link_symbols():
     sdk = sorted(pathlib.Path(r"C:\Program Files (x86)\Windows Kits\10\Lib").iterdir())[-1] / "um" / "x86"
     imps = [sdk / (n + ".lib") for n in ("user32", "gdi32", "d3d9", "advapi32", "ole32", "oleaut32", "uuid",
                                          "winmm", "shell32", "dinput8", "dsound", "comdlg32", "winspool")]
+    # BIND-DDKCRT-ROUTE: the ddkcrt route's renamed DDK libcmt members (re/tools/bind/ddkcrt_lib.py, mashedmod/build.bat)
     for lib in [MOD / "deps" / "qhull-2002.1" / "qhull_2002_1.lib", MOD / "deps" / "librw" / "librw_d3d9.lib",
-                MOD / "deps" / "lua-4.0" / "lua_4_0.lib"] + imps:
+                MOD / "deps" / "lua-4.0" / "lua_4_0.lib", BUILD / "ddkcrt_exe" / "ddkcrt_exe.lib"] + imps:
         if lib.exists():
             syms |= ar_symbols(lib)
     return syms
@@ -1476,6 +1477,9 @@ def do_link(out: pathlib.Path):
                                                   "RwRaceSubmit_exe.obj", "RwRaceFx_exe.obj", "RwApiBind_exe.obj"))
     libs = f'user32.lib d3d9.lib gdi32.lib {os.environ.get("DDKOBJ_EXTRA_LIBS", "")} "{MOD / "deps" / "qhull-2002.1" / "qhull_2002_1.lib"}" ' \
            f'"{MOD / "deps" / "librw" / "librw_d3d9.lib"}" "{MOD / "deps" / "lua-4.0" / "lua_4_0_ddk.lib"}" legacy_stdio_definitions.lib'
+    ddkcrt_lib = BUILD / "ddkcrt_exe" / "ddkcrt_exe.lib"   # BIND-DDKCRT-ROUTE: the default link's ddkcrt route members
+    if ddkcrt_lib.exists():
+        libs += f' "{ddkcrt_lib}"'
     linkcmd = (f'cl /nologo /EHa /W3 /O2 /DMASHED_STANDALONE /Fe"{exe}" @"{out / "link_ddk.rsp"}" {extra} '
                f'/link /SUBSYSTEM:WINDOWS /BASE:0x10000 /FIXED:NO /DYNAMICBASE:NO /MAP:"{mp}" '
                f'/DELAYLOAD:d3d9.dll /DELAYLOAD:dinput8.dll /NODEFAULTLIB:libc.lib {libs}')

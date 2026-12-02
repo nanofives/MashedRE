@@ -24,6 +24,13 @@ qhull) binds by name: `lib_root <lib> <root> <globs>` declares the library tree 
 exactly one non-static definition in the globs, else the tool refuses. The library objects are linked by the library's
 own build step (mashedmod/deps/<lib>), not by this tool. Unit test: re/tools/bind/test_porttop_bind_lib.py.
 
+BIND-DDKCRT-ROUTE (run 59): binding kind `ddkcrt` next to `crt` and `lib`. `ddkcrt <rva> <member> <symbol>` binds an rva to
+the XP DDK libcmt.lib member the original links (tools/vc7ddk), renamed `_ddkcrt<symbol>`: the planner gives that rva
+('reuse', 'ddkcrt' + <symbol>, 'ddkcrt:<member>:<symbol>') ahead of every stop rule, so caller wrappers
+#define FUN_<rva> ddkcrt<symbol> (C linkage). The rule is refused unless the member's symbol bytes equal the original at the
+rva with relocations masked (crtmath_identity compare). The renamed members are linked by re/tools/bind/ddkcrt_lib.py
+(mashedmod/build.bat before the exe link, and ddkobj.py's object link), not by this tool.
+
 Run from the worktree root. Usage (full walk-through: .claude/skills/roadmap-loop/SKILL.md, "Binding checkpoints"):
   py -3.12 re/tools/bind/porttop_bind.py plan    --profile raceload --roots 00426e10,004264d0      # dry run, listing
   py -3.12 re/tools/bind/porttop_bind.py write   --profile raceload --roots 00426e10,004264d0      # wrappers + stops + plan
@@ -85,7 +92,10 @@ RULE_KINDS = {'prov_bind': 1, 'force': 1, 'stop_force': 1, 'extra_pre': 2, 'extr
               #   lib_root <lib> <root> <globs>   library <lib>: its tree under the worktree root and the source globs
               #                                   (space-separated, relative to <root>) that define its symbols
               #   lib      <rva> <lib> <symbol>   callers of rva bind the vendored library's own symbol by name
-              'lib_root': 3, 'lib': 3}
+              'lib_root': 3, 'lib': 3,
+              # BIND-DDKCRT-ROUTE (run 59): XP DDK libcmt member route
+              #   ddkcrt   <rva> <member> <symbol>   callers of rva bind the renamed DDK libcmt body _ddkcrt<symbol>
+              'ddkcrt': 3}
 RVA_PAIR_KINDS = {'not_local', 'local_shared', 'local_as_bound', 'callee_override'}   # <caller> <callee> first
 NO_RVA_KINDS = {'lib_root'}   # first field is a name, not an rva: kept as written
 
@@ -144,7 +154,8 @@ def rule_tables(rules):
              local_as_bound={(x[0], x[1]) for x in r('local_as_bound')},
              callee_override={(x[0], x[1]): (x[2], x[3]) for x in r('callee_override')},
              lib_root={x[0].strip(): (x[1].strip(), x[2].split()) for x in r('lib_root')},
-             lib={x[0].replace('0x', ''): (x[1].strip(), x[2].strip()) for x in r('lib')})
+             lib={x[0].replace('0x', ''): (x[1].strip(), x[2].strip()) for x in r('lib')},
+             ddkcrt={x[0].replace('0x', ''): (x[1].strip(), x[2].strip()) for x in r('ddkcrt')})
     for k in ('extra_pre', 'extra_in', 'extra_def'):
         t[k] = {}
         for x in r(k):
@@ -362,6 +373,29 @@ def lib_symbol_defs(root, globs, sym):
     return out
 
 
+def resolve_ddkcrt(ddkcrt):
+    """BIND-DDKCRT-ROUTE: ddkcrt rules -> ({rva: ('ddkcrt' + symbol, 'ddkcrt:<member>:<symbol>')}, [error lines]). An rva
+    resolves only when the DDK libcmt member defines the symbol and its bytes equal the original's at the rva (relocation
+    fields masked, re/tools/bind/ddkcrt_lib.py identity). No rule, no DDK access: other profiles' plans do not change."""
+    out, errs = {}, []
+    if not ddkcrt:
+        return out, errs
+    sys.path.insert(0, HERE)
+    import ddkcrt_lib as DL
+    work = os.path.join('mashedmod', 'build', 'ddkcrt_identity')
+    for rva, (mem, sym) in sorted(ddkcrt.items()):
+        if not re.fullmatch(r'[0-9a-f]{8}', rva):
+            errs.append('ddkcrt %s: not an rva' % rva); continue
+        if not re.fullmatch(r'\w+\.obj', mem, re.I) or not re.fullmatch(r'_[A-Za-z_]\w*', sym):
+            errs.append('ddkcrt %s: %r %r is not <member>.obj <_symbol>' % (rva, mem, sym)); continue
+        v, at, n = DL.identity(int(rva, 16), mem, sym, work)
+        if v != 'IDENTICAL':
+            errs.append('ddkcrt %s: %s:%s is %s against the original (%d B%s)' % (
+                rva, mem, sym, v, n, '' if at is None else ', first diff +%#x' % at)); continue
+        out[rva] = (DL.c_name(sym), 'ddkcrt:%s:%s' % (mem, sym))
+    return out, errs
+
+
 def resolve_libs(lib_root, lib):
     """lib rules -> ({rva: (symbol, 'lib:<lib>:<file>:<line>')}, [error lines]). An rva resolves only when its library
     is declared, the library root exists, and the symbol has exactly one non-static definition in the source globs."""
@@ -405,6 +439,11 @@ class Binder:
         self.lib, errs = resolve_libs(self.lib_root, lib)
         if errs:
             sys.exit('lib rules (profile %s):\n  %s' % (profile, '\n  '.join(errs)))
+        # BIND-DDKCRT-ROUTE: ddkcrt rules of state/_shared/rules.tsv, then the profile's own (a profile line wins)
+        dk = dict(SHARED['ddkcrt']); dk.update(self.P['ddkcrt'])
+        self.ddkcrt, errs = resolve_ddkcrt(dk)
+        if errs:
+            sys.exit('ddkcrt rules (profile %s):\n  %s' % (profile, '\n  '.join(errs)))
         self.sd = state_dir(profile)
         self.plan_path = os.path.join(self.sd, 'plan.json')
         self.old_plan = json.load(open(self.plan_path)) if os.path.exists(self.plan_path) else {}
@@ -522,6 +561,10 @@ class Binder:
                 # BIND-LIB-ROUTE: the vendored library's own symbol is the rva's one exe body; it wins over every rule
                 # below (a library rva never gets a PortTop wrapper, a matched source bind or a named stop)
                 plan[rva] = ('reuse',) + self.lib[rva]; continue
+            if rva in self.ddkcrt:
+                # BIND-DDKCRT-ROUTE: the original's own libcmt body (renamed DDK member) is the rva's one exe body; like a
+                # library rva it wins over every rule below
+                plan[rva] = ('reuse',) + self.ddkcrt[rva]; continue
             if P['bound_wins'] and rva not in self.force and rva not in self.alias:
                 # BIND-BULK-PROFILE: a body another profile bound wins over every stop rule below (the audio profile's
                 # PortTop_Bound_005aba20 under the bulk 0x005c91f0 wrapper; raceload's C units of cpp-unclean rvas)
@@ -1521,6 +1564,11 @@ def cmd_bindings(a):
             # BIND-LIB-ROUTE: a vendored library body (L-97 / L-177: outside the port count, like the crt rows)
             kind, sym = 'library', pr[1]
             note = '%s: vendored library symbol %s (%s)' % (tag, pr[1], pr[2])
+        elif pr[0] == 'reuse' and pr[2].startswith('ddkcrt:'):
+            # BIND-DDKCRT-ROUTE: the XP DDK libcmt member the original links (libid identical), renamed _ddkcrt<symbol>
+            kind, sym = 'library', pr[1]
+            note = ('%s: DDK libcmt body %s (%s, byte-identical to the original at the rva, relocations masked; linked by '
+                    're/tools/bind/ddkcrt_lib.py)' % (tag, pr[1], pr[2]))
         elif pr[0] == 'reuse' and r in PROV and PROV[r][1] == pr[1]:
             # BIND-SYNC-REMOVE-STALE: the reused exe body is only L-126 provisional (e.g. RwCoreHand_004ccef0, a hand body)
             pv = PROV[r]
