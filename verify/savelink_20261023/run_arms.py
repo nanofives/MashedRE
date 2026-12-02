@@ -314,6 +314,16 @@ def run(name, env, files, limit, exe, cwd_logs=('mashed_re.log', 'player_trace.l
                 mj['mapping'] = stack_lint.MAPPING_NOTE
                 with open(f, 'w', encoding='utf-8') as mf:
                     json.dump(mj, mf, indent=1)
+    # CODEPTR-FAIL-CLOSED: on the ORIG_TOP path an unset MASHED_CODE_TRAP is 1; an explicit 0 (or the exe's loud line)
+    # makes the run not evidence. Marked in stdout, RUNLOG and <name>.NOT_EVIDENCE.
+    trap_off = env.get('MASHED_ORIG_TOP', '0') not in ('', '0') and env.get('MASHED_CODE_TRAP') == '0'
+    lg = os.path.join(OUT, name + '.log')
+    if os.path.exists(lg) and 'CODE TRAP OFF' in open(lg, encoding='utf-8', errors='replace').read():
+        trap_off = True
+    if trap_off:
+        print('    NOT EVIDENCE: CODE TRAP OFF (MASHED_CODE_TRAP=0), bind=trap pointers jump to raw addresses', flush=True)
+        with open(os.path.join(OUT, name + '.NOT_EVIDENCE'), 'w') as nf:
+            nf.write('CODE TRAP OFF: bind=trap pointers jump to raw addresses (MASHED_CODE_TRAP=0)\n')
     shas = []
     for f in files + [os.path.join(OUT, name + '.ptrace.log'), os.path.join(OUT, name + '.motion_diag.log')]:
         if os.path.exists(f):
@@ -323,7 +333,7 @@ def run(name, env, files, limit, exe, cwd_logs=('mashed_re.log', 'player_trace.l
     ks = ' '.join(f'{k}={v}' for k, v in sorted(env.items()) if k.startswith('MASHED_') and k != 'MASHED_ROOT')
     with open(os.path.join(OUT, 'RUNLOG.txt'), 'a') as lf:
         lf.write(f'{time.strftime("%Y-%m-%d %H:%M:%S")} {name} exe={sha8(exe)} pid={p.pid} exit={rc} '
-                 f'self_exited={ok} secs={time.time() - t0:.0f} | {ks} | {" ".join(shas)}'
+                 f'self_exited={ok} secs={time.time() - t0:.0f}{" NOT-EVIDENCE(code-trap-off)" if trap_off else ""} | {ks} | {" ".join(shas)}'
                  f'{" | " + stack_lint.MAPPING_NOTE if env.get("MASHED_CODE_TRAP") == "2" else ""}\n')
 
 

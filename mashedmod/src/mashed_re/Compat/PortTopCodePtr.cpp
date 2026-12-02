@@ -76,6 +76,57 @@ void CodePtrLog(const char* fmt, ...) {
     ExitProcess(target);
 }
 
+// CODEPTR-FAIL-CLOSED: the default for an image dword that points at an original function entry and has no row
+// (PortTopCodePtrUnlisted.inc). Its slot is rewritten to a stop thunk that exits with the target RVA, so an unlisted
+// pointer can only stop with its RVA: it can neither run exe code at the original address nor the zero pad.
+// s_capture is the self-test hook: the planted-pointer case records the stop instead of ending the process.
+bool s_capture = false;
+unsigned s_captured = 0;
+std::uintptr_t s_capturedRet = 0;
+
+void UnlStopImpl(unsigned target, void* ret) {
+    if (s_capture) {
+        s_captured = target;
+        s_capturedRet = reinterpret_cast<std::uintptr_t>(ret);
+        return;
+    }
+    s_hold = false;
+    const std::uintptr_t img = reinterpret_cast<std::uintptr_t>(GetModuleHandleA(nullptr));
+    CodePtrLog("STOP: an UNLISTED code pointer to original 0x%08X was called (no CODEPTR_IMAGE.tsv row). Return address "
+               "%08X (exe+0x%X, read against mashed_re.map). exit 0x%08X", target,
+               static_cast<unsigned>(reinterpret_cast<std::uintptr_t>(ret)),
+               static_cast<unsigned>(reinterpret_cast<std::uintptr_t>(ret) - img), target);
+    ExitProcess(target);
+}
+
+template <unsigned T> void UnlStop(void) { UnlStopImpl(T, _ReturnAddress()); }
+
+struct UnlTarget { unsigned target; void (*thunk)(void); };
+const UnlTarget kUnlTargets[] = {
+#define CP_UNL_TARGET(t) { t, &UnlStop<t> },
+#include "PortTopCodePtrUnlisted.inc"
+#undef CP_UNL_TARGET
+};
+struct UnlSlot { unsigned slot, target; };
+const UnlSlot kUnlSlots[] = {
+#define CP_UNL(slot, t) { slot, t },
+#include "PortTopCodePtrUnlisted.inc"
+#undef CP_UNL
+};
+
+void (*UnlThunkFor(unsigned target))(void) {
+    for (const UnlTarget& u : kUnlTargets) if (u.target == target) return u.thunk;
+    return nullptr;
+}
+
+// The default: rewrite *slot to the stop thunk of its target when it still holds that target. Returns 1 when written.
+unsigned UnlRewrite(std::uint32_t* slot, unsigned target) {
+    void (*t)(void) = UnlThunkFor(target);
+    if (!t || *slot != target) return 0;
+    *slot = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(t));
+    return 1;
+}
+
 } // namespace
 
 // One stop thunk per unbound target. It never returns, so the caller's calling convention does not matter.
@@ -147,6 +198,36 @@ unsigned PortTopCodePtr_Apply(const char* logPath) {
 #undef CP_IMG_FIX
     }
 
+    // CODEPTR-FAIL-CLOSED: unlisted entry pointers stop with their RVA (default on with the image; MASHED_OT_CODEPTR_STOP=0
+    // keeps the old behaviour, where MASHED_CODE_TRAP alone reports the call).
+    unsigned unlStops = 0, unlOutside = 0, unlHeld = 0;
+    char stopEnv[8] = {};
+    const bool unlOn = image && !(GetEnvironmentVariableA("MASHED_OT_CODEPTR_STOP", stopEnv, sizeof(stopEnv)) > 0 &&
+                                  stopEnv[0] == '0');
+    if (unlOn) {
+        for (const UnlSlot& u : kUnlSlots) {
+            if (u.slot < lo || u.slot + 4 > hi) { ++unlOutside; continue; }
+            if (UnlRewrite(reinterpret_cast<std::uint32_t*>(static_cast<std::uintptr_t>(u.slot)), u.target)) ++unlStops;
+            else ++unlHeld;
+        }
+    }
+    // Planted-pointer self-test: a slot outside the table holds an original address with no row (0x00426030, the run 60
+    // frame-wall target is not in the table, so the target of the first table entry stands in); the default must turn
+    // it into a stop that names that RVA. Always run (no image needed), the process is not ended.
+    unsigned plantedOk = 0;
+    {
+        std::uint32_t planted = kUnlTargets[0].target;
+        s_capture = true;
+        s_captured = 0;
+        if (UnlRewrite(&planted, kUnlTargets[0].target)) {
+            reinterpret_cast<void (*)(void)>(static_cast<std::uintptr_t>(planted))();
+            plantedOk = (s_captured == kUnlTargets[0].target) ? 1u : 0u;
+        }
+        s_capture = false;
+        if (!plantedOk) { ++failed; CodePtrLog("self-test FAIL: planted unlisted pointer 0x%08X did not stop with its RVA",
+                                               kUnlTargets[0].target); }
+    }
+
     // Self-test: read every slot and seed back. A slot must hold its symbol's exe address, inside the exe image and
     // not inside the pad; a seed must equal the table bytes.
     const std::uintptr_t img = reinterpret_cast<std::uintptr_t>(GetModuleHandleA(nullptr));
@@ -193,6 +274,10 @@ unsigned PortTopCodePtr_Apply(const char* logPath) {
                "%u refused (image dword != list), table %u",
                image ? "image loaded" : "image not loaded, none written", imgFixes, imgBound, imgStops, imgRefused,
                (unsigned)PORTTOP_CODEPTR_IMG_SLOTS);
+    CodePtrLog("unlisted entry pointers (CODEPTR-FAIL-CLOSED, CODEPTR_UNLISTED.tsv): %s; %u rewritten to a named stop, %u not "
+               "holding the target, %u outside the pad, table %u slots in %u targets; planted-pointer self-test %s",
+               unlOn ? "on" : (image ? "off (MASHED_OT_CODEPTR_STOP=0)" : "image not loaded"), unlStops, unlHeld, unlOutside,
+               (unsigned)PORTTOP_CODEPTR_UNL_SLOTS, (unsigned)PORTTOP_CODEPTR_UNL_TARGETS, plantedOk ? "PASS" : "FAIL");
     return failed + outside + imgRefused;
 }
 

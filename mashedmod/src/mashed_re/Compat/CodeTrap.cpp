@@ -50,6 +50,7 @@ constexpr std::uintptr_t kPages = (kHi - kLo) >> 12; // 459
 std::uintptr_t s_lo = kLo;
 
 int  s_mode = -1;
+bool s_offExplicit = false;   // CODEPTR-FAIL-CLOSED: MASHED_CODE_TRAP=0 given explicitly
 bool s_armed = false;
 unsigned char s_carved[(kPages + 7) / 8];
 
@@ -465,22 +466,33 @@ void SelfTest() {
 namespace mashed_re {
 namespace Compat {
 
+// CODEPTR-FAIL-CLOSED: on the knob path (the only caller of CodeTrap_Arm is WinMain's MASHED_ORIG_TOP branch) an unset
+// MASHED_CODE_TRAP behaves as 1. Only an explicit MASHED_CODE_TRAP=0 turns the trap off, and then Arm logs the loud line
+// and the replay meta carries "code_trap": {"off": true} (CodeTrap_OffExplicit), so the scorers refuse the run as evidence.
 int CodeTrap_Mode() {
     if (s_mode < 0) {
         char v[8] = {};
-        s_mode = 0;
-        if (GetEnvironmentVariableA("MASHED_CODE_TRAP", v, sizeof(v)) > 0 && v[0] && v[0] != '0')
-            s_mode = v[0] == '2' ? 2 : 1;
+        s_mode = 1;
+        if (GetEnvironmentVariableA("MASHED_CODE_TRAP", v, sizeof(v)) > 0 && v[0]) {
+            if (v[0] == '0') { s_mode = 0; s_offExplicit = true; }
+            else s_mode = v[0] == '2' ? 2 : 1;
+        }
     }
     return s_mode;
 }
+
+bool CodeTrap_OffExplicit() { CodeTrap_Mode(); return s_offExplicit; }
 
 bool CodeTrap_Armed() { return s_armed; }
 
 bool CodeTrap_InRange(std::uintptr_t addr) { return s_armed && addr >= s_lo && addr < kHi; }
 
 bool CodeTrap_Arm() {
-    if (s_armed || CodeTrap_Mode() == 0) return s_armed;
+    if (s_armed) return s_armed;
+    if (CodeTrap_Mode() == 0) {
+        TrapLog("CODE TRAP OFF: bind=trap pointers jump to raw addresses (MASHED_CODE_TRAP=0 given; this run is not evidence)");
+        return false;
+    }
     const std::uintptr_t lo = reinterpret_cast<std::uintptr_t>(&g_b17_low_arena_pad[0]);
     const std::uintptr_t hi = lo + sizeof(g_b17_low_arena_pad);
     // The trapped low bound: kLo, or the pad start rounded up to a page when the exe image reaches past kLo.
