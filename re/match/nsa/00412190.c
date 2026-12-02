@@ -35,11 +35,31 @@ typedef struct {
     int h60;          /* +0x28 0x0063bb60 */
 } Rec63bb38;
 MGLOBALA(Rec63bb38, DAT_0063bb38, 6, 0x0063bb38);
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_005cc358 (*(float *)0x005cc358u)
+#else
 extern float _DAT_005cc358;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_005cc574 (*(float *)0x005cc574u)
+#else
 extern float _DAT_005cc574;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_005cd02c (*(float *)0x005cd02cu)
+#else
 extern float _DAT_005cd02c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_006146fc (*(char (*)[1])0x006146fcu)
+#else
 extern char DAT_006146fc[];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005f2a40 (*(char (*)[1])0x005f2a40u)
+#else
 extern char DAT_005f2a40[];
+#endif
 int *FUN_00426cf0(void);
 int FUN_00412130(void);
 void FUN_0047d080(int h, int v);
