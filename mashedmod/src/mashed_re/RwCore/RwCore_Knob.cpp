@@ -164,6 +164,39 @@ static LONG CALLBACK RwCore_Veh(EXCEPTION_POINTERS* ep) {
         n += std::snprintf(buf + n, sizeof(buf) - n, " [esp+%X]=%08X(%s)", i * 4, sp[i], mod);
     }
     RwCore_Log("AV raw stack:%s", buf);
+    // RACE-TICK-SRC-00538D60 (run 61): the C strings the top 64 stack words point at (an fprintf / lua_error argument on
+    // the fault path), so a crash inside a printing call still shows its text. Read under SEH; at most 8 strings.
+    {
+        int shown = 0;
+        for (int i = 0; i < 64 && shown < 8; ++i) {
+            const char* s = reinterpret_cast<const char*>(static_cast<std::uintptr_t>(sp[i]));
+            if (sp[i] < 0x10000u) continue;
+            char tmp[161];
+            int len = 0;
+            __try {
+                while (len < 160 && s[len] >= 0x20 && s[len] < 0x7f) { tmp[len] = s[len]; ++len; }
+                if (len < 160 && s[len] != 0 && s[len] != '\n') len = 0;
+            }
+            __except (1) { len = 0; }
+            if (len < 4) continue;
+            tmp[len] = 0;
+            RwCore_Log("AV stack string [esp+%X]=%08X: \"%s\"", i * 4, sp[i], tmp);
+            ++shown;
+            if (std::strstr(tmp, "%s") && i + 1 < 64) {   // the next word is the format's first argument: dump 96 bytes escaped
+                const unsigned char* a = reinterpret_cast<const unsigned char*>(static_cast<std::uintptr_t>(sp[i + 1]));
+                char esc[96 * 4 + 1];
+                int m = 0;
+                __try {
+                    for (int j = 0; j < 96 && a[j]; ++j)
+                        m += (a[j] >= 0x20 && a[j] < 0x7f && a[j] != '\\') ? std::snprintf(esc + m, sizeof(esc) - m, "%c", a[j])
+                                                                           : std::snprintf(esc + m, sizeof(esc) - m, "\\x%02X", a[j]);
+                }
+                __except (1) { m += std::snprintf(esc + m, sizeof(esc) - m, "<fault>"); }
+                esc[m] = 0;
+                RwCore_Log("AV stack string arg [esp+%X]=%08X: \"%s\"", (i + 1) * 4, sp[i + 1], esc);
+            }
+        }
+    }
     // run 38: the module registry RwEngineInit built. 0x00617fe0 is the registry itself (`push 0x617fe0` at
     // 0x004c2f7e): +0x10 head, +0x14 tail; node +0x08 id, +0x20 ctor, +0x24 dtor, +0x30 next, +0x34 prev
     // (0x004d7de0 / 0x004d8000 / 0x004d8060).
