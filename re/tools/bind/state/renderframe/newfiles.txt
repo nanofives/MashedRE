@@ -71,11 +71,16 @@ mashedmod/src/mashed_re/Match/PortTop_00477810.cpp
 mashedmod/src/mashed_re/Match/PortTop_00477a10.cpp
 mashedmod/src/mashed_re/Match/PortTop_00477e60.cpp
 mashedmod/src/mashed_re/Match/PortTop_00477f50.cpp
+mashedmod/src/mashed_re/Match/PortTop_00478030.cpp
+mashedmod/src/mashed_re/Match/PortTop_004780c0.cpp
 mashedmod/src/mashed_re/Match/PortTop_00478220.cpp
 mashedmod/src/mashed_re/Match/PortTop_00478cd0.cpp
 mashedmod/src/mashed_re/Match/PortTop_0047b9e0.cpp
+mashedmod/src/mashed_re/Match/PortTop_0047c270.cpp
+mashedmod/src/mashed_re/Match/PortTop_0047c2d0.cpp
 mashedmod/src/mashed_re/Match/PortTop_00483a70.cpp
 mashedmod/src/mashed_re/Match/PortTop_004842b0.cpp
+mashedmod/src/mashed_re/Match/PortTop_00484360.cpp
 mashedmod/src/mashed_re/Match/PortTop_00484580.cpp
 mashedmod/src/mashed_re/Match/PortTop_00486220.cpp
 mashedmod/src/mashed_re/Match/PortTop_00489910.cpp
@@ -99,6 +104,7 @@ mashedmod/src/mashed_re/Match/PortTop_004e5660.cpp
 mashedmod/src/mashed_re/Match/PortTop_004e5680.cpp
 mashedmod/src/mashed_re/Match/PortTop_004e5840.cpp
 mashedmod/src/mashed_re/Match/PortTop_004f0900.cpp
+mashedmod/src/mashed_re/Match/PortTop_00543e00.cpp
 mashedmod/src/mashed_re/Match/PortTop_005492a0.cpp
 mashedmod/src/mashed_re/Match/PortTop_005493d0.cpp
 mashedmod/src/mashed_re/Match/PortTop_RenderFrameStops.cpp

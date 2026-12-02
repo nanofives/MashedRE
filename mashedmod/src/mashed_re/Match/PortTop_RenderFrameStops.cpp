@@ -122,10 +122,6 @@ int PortTop_RRStop_00475e50(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RRStop_00484310(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00484310u, "0x00484580", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00484310u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00484360: declared int by 0x00484580; no matched or admitted source
-int PortTop_RRStop_00484360(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x00484360u, "0x00484580", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00484360u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00486f50: declared void by 0x0040bde0; cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
 int PortTop_RRStop_00486f50(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00486f50u, "0x0040bde0", n, _ReturnAddress(), ex);

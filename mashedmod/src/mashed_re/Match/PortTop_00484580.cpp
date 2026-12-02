@@ -10,7 +10,7 @@
 #define FUN_004292d0 FUN_004292d0   // exe body (Match/MatchS06_004292d0.cpp)
 #define FUN_004842b0 PortTop_Bound_004842b0
 #define FUN_00484310 PortTop_RRStop_00484310   // named stop
-#define FUN_00484360 PortTop_RRStop_00484360   // named stop
+#define FUN_00484360 PortTop_Bound_00484360
 #define FUN_004b41b0 PortTop_Bound_004b41b0
 #define FUN_004b60c0 PortTop_Bound_004b60c0
 #define FUN_004b61c0 PortTop_Bound_004b61c0
