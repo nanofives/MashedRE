@@ -28,7 +28,7 @@ typedef unsigned int undefined4;
 MGLOBAL(undefined4, DAT_00644158, 0x00644158);
 MGLOBAL(undefined1, DAT_005f616c, 0x005f616c);
 MGLOBAL(undefined1, DAT_00646e58, 0x00646e58);
-void FUN_0041e8f0(void);
+void FUN_0041e8f0(int p0);   /* RACE-FRAME-WALL-00426030: 0x0041e8f0 takes one int (re/match/s04/0041e8f0.c); was (void), C2660 under C++ */
 bool FUN_0041e9b0(int p0);
 undefined4 FUN_0041ea10(void);
 MGLOBAL(int, _DAT_005f616c, 0x005f616c);
@@ -43,7 +43,7 @@ void FUN_00426030(void)
   FUN_0041e9b0(DAT_00644158);
   iVar1 = FUN_0041ea10();
   if (iVar1 != 0) {
-    FUN_0041e8f0(&DAT_00646e58);
+    FUN_0041e8f0((int)&DAT_00646e58);
     _DAT_005f616c = 1;
   }
   return;
