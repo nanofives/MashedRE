@@ -1,0 +1,44 @@
+{
+"kind": "prov",
+"stage": "end",
+"rows": [
+{
+"rva": "0x00487280",
+"calls_boot": 0,
+"calls_before_warp": 0,
+"calls_to_anchor": 0,
+"calls_total": 276
+},
+{
+"rva": "0x00487180",
+"calls_boot": 0,
+"calls_before_warp": 0,
+"calls_to_anchor": 0,
+"calls_total": 96
+}
+],
+"installed": [
+{
+"rva": "0x00487280",
+"site_before": "81 ec 64 1 0",
+"site_after": "e9 7b 8d d7 3",
+"jmp_ok": true,
+"stub": "0x4200000",
+"base": "0x4200010",
+"entry": "0x4200010",
+"size": 2788
+},
+{
+"rva": "0x00487180",
+"site_before": "83 ec c 8b 44",
+"site_after": "e9 7b 99 d7 3",
+"jmp_ok": true,
+"stub": "0x4200b00",
+"base": "0x4200b10",
+"entry": "0x4200b10",
+"size": 260
+}
+],
+"snaps": null,
+"fpmask": null
+}
