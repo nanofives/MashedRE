@@ -3743,7 +3743,13 @@
 "stop"
 ],
 "00538d60": [
-"stop"
+"bind",
+"re/match/rwl03/00538d60.c",
+"provisional",
+[
+"004c3b90"
+],
+[]
 ],
 "00539900": [
 "stop"
@@ -4436,6 +4442,11 @@
 "reuse",
 "GetRaceSubMode",
 "Match/MatchS07_0042f6a0.cpp"
+],
+"004c3b90": [
+"reuse",
+"RwCore_004c3b90",
+"RwCore/RwCore_004c3b90.cpp"
 ],
 "004e4380": [
 "bind",
