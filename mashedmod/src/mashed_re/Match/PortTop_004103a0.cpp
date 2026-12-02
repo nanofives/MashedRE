@@ -19,7 +19,7 @@
 #define FUN_0046baa0 VehiclePhysicsStateReset   // exe body (Race/SubStateCallees.cpp)
 #define FUN_0046c730 EntityDamageStateGet   // exe body (Race/SubStateCallees.cpp)
 #define FUN_0046c750 EntityVelocityCounterGet   // exe body (Race/SubStateCallees.cpp)
-#define FUN_0046c7b0 PortTop_GTStop_0046c7b0   // named stop
+#define FUN_0046c7b0 PortTop_Bound_0046c7b0   // exe body (Match/PortTop_0046c7b0.cpp)
 #define FUN_0046d780 PortTop_Bound_0046d780   // exe body (Match/PortTop_0046d780.cpp)
 #define FUN_0046d7f0 BoundedTableSignClamp46d7f0   // exe body (Vehicle/LaunchRevCharge.cpp)
 extern "C" {

@@ -8,7 +8,7 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_00406130 PortTop_Bound_00406130
-#define FUN_00489c30 PortTop_RLStop_00489c30   // named stop
+#define FUN_00489c30 PortTop_Bound_00489c30
 #define FUN_004e6680 PortTop_Bound_004e6680   // exe body (Match/PortTop_004e6680.cpp)
 #include "../../../../re/match/s01/raw/00406130.c"
 void *PortTop_Keep_00406130 = (void *)PortTop_Bound_00406130;   // anchor: Match/PortTop_BulkRefs.cpp /include (no bound caller yet)

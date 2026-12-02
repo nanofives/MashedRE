@@ -76,8 +76,9 @@
 []
 ],
 "0040df20": [
-"stop",
-"cpp-unclean: C2664 'int RwCore_004c1c80(int,undefined4 *)': el argumento 2 no puede convertirse de 'undefined1 *' a 'undefined4 *"
+"reuse",
+"PortTop_Bound_0040df20",
+"Match/PortTop_0040df20.c"
 ],
 "0040df60": [
 "bind",
@@ -544,8 +545,9 @@
 []
 ],
 "00413a00": [
-"stop",
-"cpp-unclean: C2065 'DAT_00828320': identificador no declarado"
+"reuse",
+"PortTop_Bound_00413a00",
+"Match/PortTop_00413a00.c"
 ],
 "00413a40": [
 "stop",
@@ -556,8 +558,9 @@
 "cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00c2\u00a0lido"
 ],
 "0041ebb0": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_0041ebb0",
+"Match/PortTop_0041ebb0.c"
 ],
 "00420050": [
 "bind",
@@ -705,12 +708,14 @@
 "Match/MatchS09_0045b350.cpp"
 ],
 "0045b990": [
-"stop",
-"cpp-unclean: C2440 '=': no se puede realizar la conversi\u00c2\u00a2n de 'void **' a 'undefined **'"
+"reuse",
+"PortTop_Bound_0045b990",
+"Match/PortTop_0045b990.c"
 ],
 "004725c0": [
-"stop",
-"cpp-unclean: C2440 '=': no se puede realizar la conversi\u00c2\u00a2n de 'undefined4 *' a 'int *'"
+"reuse",
+"PortTop_Bound_004725c0",
+"Match/PortTop_004725c0.c"
 ],
 "00475d30": [
 "bind",
@@ -722,8 +727,9 @@
 []
 ],
 "00475e50": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_00475e50",
+"Match/PortTop_00475e50.c"
 ],
 "00477810": [
 "bind",
@@ -762,16 +768,19 @@
 []
 ],
 "004891f0": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_004891f0",
+"Match/PortTop_004891f0.c"
 ],
 "0048fd70": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_0048fd70",
+"Match/PortTop_0048fd70.c"
 ],
 "00490490": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_00490490",
+"Match/PortTop_00490490.c"
 ],
 "0041e8f0": [
 "bind",
@@ -950,8 +959,9 @@
 "Match/MatchS02_0040e340.cpp"
 ],
 "00412130": [
-"stop",
-"cpp-unclean: C3861 'GetRaceSubMode': no se encontr\u00c2\u00a2 el identificador"
+"reuse",
+"PortTop_Bound_00412130",
+"Match/PortTop_00412130.c"
 ],
 "004e6680": [
 "reuse",
@@ -991,20 +1001,23 @@
 []
 ],
 "00412100": [
-"stop",
-"cpp-unclean: C2440 '=': no se puede realizar la conversi\u00c2\u00a2n de 'undefined4 *' a 'int *'"
+"reuse",
+"PortTop_Bound_00412100",
+"Match/PortTop_00412100.c"
 ],
 "00413f50": [
 "stop",
 "cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00c2\u00a0lido"
 ],
 "00421560": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_00421560",
+"Match/PortTop_00421560.c"
 ],
 "00457610": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_00457610",
+"Match/PortTop_00457610.c"
 ],
 "00486220": [
 "bind",
@@ -1016,20 +1029,23 @@
 []
 ],
 "00486f50": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_00486f50",
+"Match/PortTop_00486f50.c"
 ],
 "00487de0": [
 "stop",
 "cpp-unclean: C2660 'PortTop_Bound_00487d70': la funci\u00c2\u00a2n no acepta 1 argumentos"
 ],
 "0048ad50": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_0048ad50",
+"Match/PortTop_0048ad50.c"
 ],
 "0048baf0": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_0048baf0",
+"Match/PortTop_0048baf0.c"
 ],
 "0048e7b0": [
 "bind",
@@ -1041,16 +1057,19 @@
 []
 ],
 "0048fce0": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_0048fce0",
+"Match/PortTop_0048fce0.c"
 ],
 "0048fd10": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_0048fd10",
+"Match/PortTop_0048fd10.c"
 ],
 "0048fd40": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_0048fd40",
+"Match/PortTop_0048fd40.c"
 ],
 "0041a960": [
 "stop",
@@ -1310,8 +1329,9 @@
 []
 ],
 "004914b0": [
-"stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"reuse",
+"PortTop_Bound_004914b0",
+"Match/PortTop_004914b0.c"
 ],
 "004924e0": [
 "bind",

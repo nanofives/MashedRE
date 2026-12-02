@@ -1,0 +1,4 @@
+rva	route	evidence	reearn	result
+0x0046c7b0	match	re/match/s11/0046c7b0.c	1	verify/raceload_20261202/RESULT_BIND-C-EMIT-MGLOBAL.md
+0x0046cbb0	match	re/match/s11/0046cbb0.c	1	verify/raceload_20261202/RESULT_BIND-C-EMIT-MGLOBAL.md
+0x00487df0	match	re/match/s14/00487df0.c	1	verify/raceload_20261202/RESULT_BIND-C-EMIT-MGLOBAL.md

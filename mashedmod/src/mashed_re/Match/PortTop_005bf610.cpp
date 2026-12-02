@@ -10,7 +10,6 @@
 #define FUN_005aea00 PortTop_Bound_005aea00
 #define FUN_005bf660 Audio3DwordZero   // exe body (Audio/AudioLeaves_ab4.cpp)
 #define FUN_005bf670 PortTop_Bound_005bf670
-#define FUN_00635a28 PortTop_AStop_00635a28   // named stop
 extern "C" {
 #include "../../../../re/match/s28/005bf610.c"
 }

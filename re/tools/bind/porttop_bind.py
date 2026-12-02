@@ -95,7 +95,11 @@ RULE_KINDS = {'prov_bind': 1, 'force': 1, 'stop_force': 1, 'extra_pre': 2, 'extr
               'lib_root': 3, 'lib': 3,
               # BIND-DDKCRT-ROUTE (run 59): XP DDK libcmt member route
               #   ddkcrt   <rva> <member> <symbol>   callers of rva bind the renamed DDK libcmt body _ddkcrt<symbol>
-              'ddkcrt': 3}
+              'ddkcrt': 3,
+              # BIND-C-EMIT-MGLOBAL (run 61): per-rva way out of a c_emit-false profile's cpp-unclean stop
+              #   unclean_reuse <rva>   the rva reuses its `alias` or the C-unit body another profile links
+              #                         (Match/PortTop_<rva>.c), else it stays the cpp-unclean named stop
+              'unclean_reuse': 1}
 RVA_PAIR_KINDS = {'not_local', 'local_shared', 'local_as_bound', 'callee_override'}   # <caller> <callee> first
 NO_RVA_KINDS = {'lib_root'}   # first field is a name, not an rva: kept as written
 
@@ -145,7 +149,7 @@ def rule_tables(rules):
     """the planner's tables from one rules dict (state/_shared/rules.tsv or a profile's rules.tsv)."""
     r = lambda k: rules.get(k, [])
     t = dict(prov_bind={x[0] for x in r('prov_bind')}, force={x[0] for x in r('force')},
-             stop_force={x[0] for x in r('stop_force')},
+             stop_force={x[0] for x in r('stop_force')}, unclean_reuse={x[0] for x in r('unclean_reuse')},
              alias={x[0]: (x[1], x[2]) for x in r('alias')}, knob={x[0]: (x[1], x[2]) for x in r('knob')},
              stop_reason={x[0]: x[1] for x in r('stop_reason')}, stop_why={x[0]: x[1] for x in r('stop_why')},
              name_def={x[0]: x[1] for x in r('name_def')},
@@ -517,7 +521,8 @@ class Binder:
     @staticmethod
     def callees(path, rva):
         t = rd(path)
-        cs = sorted(set(c.lower() for c in re.findall(r'FUN_([0-9a-fA-F]{8})', t)) - {rva})
+        # BIND-C-EMIT-MGLOBAL: `PTR_FUN_<addr>` is a data global (s09/0045b990.c, s10/0045be90.c MGLOBAL), not a callee
+        cs = sorted(set(c.lower() for c in re.findall(r'(?<!PTR_)FUN_([0-9a-fA-F]{8})', t)) - {rva})
         local = set()
         for c in cs:
             if re.search(r'^[A-Za-z_][^\n;=(]*\bFUN_%s\s*\([^;{]*\)\s*\{' % c, t, re.I | re.M):
@@ -574,6 +579,11 @@ class Binder:
             if rva in P['stop_reason']:
                 plan[rva] = ('stop', P['stop_reason'][rva]); continue
             if rva in self.unclean and rva not in self.cemit:
+                if rva in P['unclean_reuse']:
+                    # BIND-C-EMIT-MGLOBAL: the profile cannot bind the source (C++), but the exe already links one body
+                    ru = self.alias.get(rva) or self.reuse(rva)
+                    if ru:
+                        plan[rva] = ('reuse', ru[0], ru[1]); continue
                 plan[rva] = ('stop', 'cpp-unclean: ' + self.unclean[rva]); continue
             if rva in self.alias:
                 plan[rva] = ('reuse',) + self.alias[rva]; continue
@@ -903,6 +913,8 @@ class Binder:
         if 'FID_conflict__wprintf' in rd(src):
             L.append('#define FID_conflict__wprintf PortTop_Printf04G   // printf -> log (Match/PortTop_0040bbb0.cpp)')
         L += self.extra_pre.get(rva, [])
+        if is_c and not any('MATCH_PREAMBLE' in l for l in self.extra_pre.get(rva, [])):
+            L += cunit_preamble(src)
         keep = []
         if rva in self.refs() and rva in self._refs_own:
             # `refs` step: no bound caller references this body yet, so /OPT:REF would drop it (ddkobj.py check: not-in-map).
@@ -1169,7 +1181,87 @@ class Binder:
 # Extern-guard step (was rltools/guard_externs.py)
 # --------------------------------------------------------------------------------------------------------------------
 EXTERN_PAT = re.compile(r'^(\s*)extern\s+((?:const\s+)?(?:struct\s+)?[A-Za-z_]\w*(?:\s*\*+)?)\s*(_?(?:DAT|LAB|PTR(?:_\w+?)?)_([0-9a-fA-F]{8}))'   # PTR_<x>_<addr>: BIND-CUNCLEAN-AS-C (0x005518f0)
-                        r'\s*(\[\s*([0-9xXa-fA-F]*)\s*\])?\s*;\s*$')
+                        r'\s*(\[\s*([0-9xXa-fA-F]*)\s*\])?((?:\s*\[\s*[0-9xXa-fA-F]+\s*\])*)\s*;\s*(?://.*)?$')   # trailing dims: BIND-C-EMIT-MGLOBAL (s03/h1_00413f20.c [4][5])
+
+# BIND-C-EMIT-MGLOBAL (run 61): the MATCH-S11 preamble every re/match source carries (3961 sources, 2026-12-02) makes a
+# MGLOBAL / MGLOBALA global `extern T n` in C, which the exe does not define (LNK2019 _DAT_ / _PTR_FUN_, RESULT_RACE-TICK-
+# BIND-C4-WALLS-A section 3). A C unit's wrapper replaces the preamble (MATCH_PREAMBLE defined first) and binds each name
+# to its original address with the form RACE-LOAD-LUA / RACE-LOAD-LUA-2 wrote by hand in state/raceload/rules.tsv
+# (extra_pre 0047b860 ..., ddkobj.py MGLOBAL_ENUM_RE + DEFABS_RE read it). A rule that already defines MATCH_PREAMBLE wins.
+MGLOBAL_LINE = re.compile(r'^\s*MGLOBAL\s*\(\s*(.+?)\s*,\s*([A-Za-z_]\w*)\s*,\s*(0x[0-9a-fA-F]+)\s*\)\s*;')
+MGLOBALA_LINE = re.compile(r'^\s*MGLOBALA\s*\(\s*(.+?)\s*,\s*([A-Za-z_]\w*)\s*,\s*([^,()]+?)\s*,\s*(0x[0-9a-fA-F]+)\s*\)\s*;')
+
+
+def preamble_block(lines):
+    """(start, end) line indexes of the `#ifndef MATCH_PREAMBLE` ... matching `#endif` block, or None."""
+    for i, l in enumerate(lines):
+        if l.strip() == '#ifndef MATCH_PREAMBLE':
+            d = 0
+            for j in range(i, len(lines)):
+                s = lines[j].strip()
+                if s.startswith('#if'):
+                    d += 1
+                elif s.startswith('#endif'):
+                    d -= 1
+                    if d == 0:
+                        return i, j
+            return None
+    return None
+
+
+def cunit_preamble(src):
+    """wrapper lines for a C unit whose source declares globals with MGLOBAL / MGLOBALA (none when it declares none).
+    The source's own preamble is taken as C (`__cplusplus` undefined): its typedefs are kept, its MGLOBAL / MGLOBALA
+    definitions become `enum { mglobal_##n }`, and each global becomes `#define n (*(T *)0x<a>u)` at the source's
+    own address. Exits on a MGLOBAL line it cannot parse or a preamble with other directives."""
+    lines = rd(src).splitlines()
+    nm = [i for i, l in enumerate(lines) if re.match(r'^\s*MGLOBALA?\s*\(', l)]
+    if not nm:
+        return []
+    blk = preamble_block(lines)
+    if not blk:
+        sys.exit('C unit %s: MGLOBAL lines but no #ifndef MATCH_PREAMBLE block; add a rule' % src)
+    out = ['#define MATCH_PREAMBLE 1   // C unit (BIND-C-EMIT-MGLOBAL): the source preamble is replaced by these lines '
+           '(its MGLOBAL is `extern T n` in C, unresolved in the exe)']
+    stk = []   # per open #if: True while the current branch is the C branch
+    for l in lines[blk[0] + 1:blk[1]]:
+        s = l.strip()
+        if s in ('#ifdef __cplusplus', '#if defined(__cplusplus)'):
+            stk.append(False); continue
+        if s == '#ifndef __cplusplus':
+            stk.append(True); continue
+        if s == '#else' and stk:
+            stk[-1] = not stk[-1]; continue
+        if s.startswith('#endif') and stk:
+            stk.pop(); continue
+        if stk and not all(stk):
+            continue
+        if not s or s.startswith('//') or s.startswith('/*') or s == '#define MATCH_PREAMBLE':
+            continue
+        if re.match(r'#\s*define\s+MGLOBAL\s*\(', s):
+            out.append('#define MGLOBAL(T, n, a) enum { mglobal_##n }   // the name is a #define at its original address below')
+            continue
+        if re.match(r'#\s*define\s+MGLOBALA\s*\(', s):
+            out.append('#define MGLOBALA(T, n, N, a) enum { mglobala_##n }')
+            continue
+        if s.startswith('#'):
+            sys.exit('C unit %s: preamble line %r is not one the C emit knows; add a rule' % (src, s))
+        out.append(s)
+    for i in nm:
+        if blk[0] <= i <= blk[1]:
+            continue
+        m = MGLOBAL_LINE.match(lines[i])
+        if m:
+            t, n, a = m.groups()
+            out.append('#define %s (*(%s *)%su)   // MGLOBAL %s:%d' % (n, t, a.lower(), src, i + 1))
+            continue
+        m = MGLOBALA_LINE.match(lines[i])
+        if m:
+            t, n, N, a = m.groups()
+            out.append('#define %s (*(%s (*)[%s])%su)   // MGLOBALA %s:%d' % (n, t, N, a.lower(), src, i + 1))
+            continue
+        sys.exit('C unit %s:%d: MGLOBAL line the C emit cannot parse: %r; add a rule' % (src, i + 1, lines[i].strip()))
+    return out
 
 
 def _call_args(text, start):
@@ -1266,6 +1358,10 @@ def lib_keep_args(text, c, sym, note, ex):
 
 
 PROTO_PAT = re.compile(r'^\s*(?:extern\s+)?[A-Za-z_][\w\s\*]*?\bFUN_[0-9a-fA-F]{8}\s*\([^;{}]*\)\s*;\s*(?://.*)?$')
+# BIND-C-EMIT-MGLOBAL: unwrap_hidden also takes a prototype of any name (s03/h2_00413a00.c `void Ext_004128f0(...)`,
+# s03/h1_grp_0041ad60.c `int RpClumpDestroy(int clump);`): a type, a name, a parameter list, `;`. No `=`, no body.
+PROTO_ANY_PAT = re.compile(r'^\s*(?:extern\s+)?(?:const\s+|unsigned\s+|signed\s+|struct\s+)*[A-Za-z_]\w*[\s\*]+\**\s*'
+                           r'[A-Za-z_]\w*\s*\([^;{}=]*\)\s*;\s*(?://.*)?$')
 
 
 def unwrap_hidden(lines):
@@ -1282,7 +1378,8 @@ def unwrap_hidden(lines):
                 j += 1
             body = lines[i + 1:j]
             ok = j < len(lines) and lines[j].strip().startswith('#endif') and body and all(
-                not l.strip() or l.strip().startswith('//') or EXTERN_PAT.match(l) or PROTO_PAT.match(l) for l in body)
+                not l.strip() or l.strip().startswith('//') or EXTERN_PAT.match(l) or PROTO_PAT.match(l)
+                or PROTO_ANY_PAT.match(l) for l in body)
             if ok and any(EXTERN_PAT.match(l) for l in body):
                 out += body
                 i = j + 1
@@ -1315,10 +1412,11 @@ def guard_externs(path, apply, cunit=False):
         guarded = any('MATCH_PORT' in c or 'MASHED_RE_PORT' in c for c in conds)
         if not m or guarded or 'MATCH_PORT' in l or prev.startswith('#else'):
             out.append(l); prev = l; continue
-        ind, T, name, addr, arr, N = m.groups()
+        ind, T, name, addr, arr, N, rest = m.groups()
         T = ' '.join(T.split())
+        rest = ''.join((rest or '').split())   # trailing dims ([5] of DAT_0063bc60[][5])
         if arr is not None:
-            d = '#define %s (*(%s (*)[%s])0x%su)' % (name, T, N or '1', addr.lower())
+            d = '#define %s (*(%s (*)[%s]%s)0x%su)' % (name, T, N or '1', rest, addr.lower())
         else:
             d = '#define %s (*(%s *)0x%su)' % (name, T, addr.lower())
         out += ['#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */', d, '#else', l, '#endif']

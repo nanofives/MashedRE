@@ -1,0 +1,19 @@
+[mashed-lock] WAITING — 'mashed_machine' held by pid=9556 (RACE-TICK-SRC-00538D60); queueing...
+[mashed-lock] HELD 'mashed_machine' pid=1508 (BIND-C-EMIT-MGLOBAL)
+spawned pid 18048
+kb1: exited rc=0 (0x00000000) after 8.6 s, log -> D:/MashedWT/BIND-C-EMIT-MGLOBAL_data\kb1.log
+  [ORIG_TOP] MASHED_ORIG_TOP=1: WinMain 0x00492370 (matched) takes over
+  [ORIG_TOP] rdata seed: skipped, MASHED_PORTSTATE_IMAGE loaded the image
+  [ORIG_TOP] [BIND-CRT-STDIO] fopen("mashed.log", "wt") write -> overlay
+  [ORIG_TOP] cfglog: Wed Dec 02 13:51:17
+  [ORIG_TOP] cfglog: Operating System:
+  [ORIG_TOP] cfglog: Professional
+  [ORIG_TOP] cfglog:  (Build 9200)
+  [ORIG_TOP] cfglog:
+  [ORIG_TOP] dinput seed: 3/3 written; c_dfDIKeyboard header equals the original's (0x18 0x10 2 0x100 0x100)
+  [ORIG_TOP] cfglog: Attempting to load controller config contcfg0.bin
+  [ORIG_TOP] cfglog: 	Unable to load controller config contcfg0.bin
+  [ORIG_TOP] cfglog: Attempting to load controller config contcfg1.bin
+  [ORIG_TOP] cfglog: 	Unable to load controller config contcfg1.bin
+  [ORIG_TOP] cfglog: Attempting to load controller config contcfg2.bin
+  [ORIG_TOP] cfglog: 	Unable to load controller config contcfg2.bin

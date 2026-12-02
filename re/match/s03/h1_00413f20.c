@@ -4,7 +4,9 @@
    Zeroes 4 x 5 three-dword entries at 0x0063bc60..0x0063bd50. The store order +8, +0, +4 is source
    order: writing a, b, c moves one byte. */
 typedef struct E413f20 { int a, b, c; } E413f20;
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063bc60 (*(E413f20 (*)[4][5])0x0063bc60u)
+#else
 extern E413f20 DAT_0063bc60[4][5];
 #endif
 

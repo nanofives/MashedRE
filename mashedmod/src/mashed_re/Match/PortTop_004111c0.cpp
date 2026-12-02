@@ -40,8 +40,8 @@
 #define FUN_00411ae0 PortTop_Bound_00411ae0
 #define FUN_00411d60 PortTop_Bound_00411d60
 #define FUN_00412f30 PortTop_RFStop_00412f30   // named stop
-#define FUN_00413f20 PortTop_RFStop_00413f20   // named stop
-#define FUN_00414060 PortTop_RFStop_00414060   // named stop
+#define FUN_00413f20 PortTop_Bound_00413f20   // exe body (Match/PortTop_00413f20.c)
+#define FUN_00414060 Race89a360Compute   // exe body (Match/MatchS03_00414060.cpp)
 #define FUN_00414180 PortTop_RFStop_00414180   // named stop
 #define FUN_00414220 PortTop_RFStop_00414220   // named stop
 #define FUN_00418860 PortTop_RFStop_00418860   // named stop
@@ -49,7 +49,7 @@
 #define FUN_004189a0 PortTop_RFStop_004189a0   // named stop
 #define FUN_00419760 PortTop_RFStop_00419760   // named stop
 #define FUN_0041a250 PortTop_RFStop_0041a250   // named stop
-#define FUN_0041b4d0 PortTop_RFStop_0041b4d0   // named stop
+#define FUN_0041b4d0 PortTop_Bound_0041b4d0   // exe body (Match/PortTop_0041b4d0.c)
 #define FUN_0041b510 PortTop_RFStop_0041b510   // named stop
 #define FUN_0041b540 PortTop_RFStop_0041b540   // named stop
 #define FUN_0041bf20 PortTop_Bound_0041bf20
@@ -106,7 +106,7 @@
 #define FUN_0045b9d0 PortTop_RFStop_0045b9d0   // named stop
 #define FUN_0045ba00 RaceResultIndexedStore   // exe body (Match/MatchS10_0045ba00.cpp)
 #define FUN_0045bba0 Orig_0045bba0   // exe body (Match/PortTop_0045bae0.cpp)
-#define FUN_0045be90 PortTop_RFStop_0045be90   // named stop
+#define FUN_0045be90 PortTop_Bound_0045be90   // exe body (Match/PortTop_0045be90.c)
 #define FUN_0045bed0 PortTop_RFStop_0045bed0   // named stop
 #define FUN_00467210 PortTop_Bound_00467210
 #define FUN_0046b1c0 PortTop_Bound_0046b1c0   // exe body (Match/PortTop_0046b1c0.cpp)
@@ -115,7 +115,7 @@
 #define FUN_0046c5c0 VehicleSlotInit   // exe body (Match/MatchS11_0046c5c0.cpp)
 #define FUN_0046c730 EntityDamageStateGet   // exe body (Race/SubStateCallees.cpp)
 #define FUN_0046c750 EntityVelocityCounterGet   // exe body (Race/SubStateCallees.cpp)
-#define FUN_0046c7b0 PortTop_RFStop_0046c7b0   // named stop
+#define FUN_0046c7b0 PortTop_Bound_0046c7b0   // exe body (Match/PortTop_0046c7b0.cpp)
 #define FUN_0046d780 PortTop_Bound_0046d780
 #define FUN_0046d7f0 BoundedTableSignClamp46d7f0   // exe body (Vehicle/LaunchRevCharge.cpp)
 #define FUN_00471ac0 PortTop_Bound_00471ac0

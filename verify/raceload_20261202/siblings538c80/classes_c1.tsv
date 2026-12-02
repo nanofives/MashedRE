@@ -1,0 +1,7 @@
+rva	calls_before_warp	calls_to_anchor	calls_at_window_end	window_calls	calls_total	first_call_tick	first_call_n	class
+0x00539900	0	0	0	0	1745	1195	13498	B
+0x00539ec0	0	0	0	0	36865	301	3642	B
+0x00547230	0	0	0	0	132	302	3664	B
+0x00538c80	0	0	36	36	53488	-	-	A
+0x00538d60	0	0	36	36	14878	-	-	A
+0x00487280	0	0	36	36	276	-	-	A

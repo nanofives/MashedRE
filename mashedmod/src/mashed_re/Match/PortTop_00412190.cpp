@@ -6,7 +6,7 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_00412190 PortTop_Bound_00412190
-#define FUN_00412130 PortTop_RLStop_00412130   // named stop
+#define FUN_00412130 PortTop_Bound_00412130
 #define FUN_00426cf0 GetDat0066d6e4   // exe body (Match/MatchS06_00426cf0.cpp)
 #define FUN_00426d00 FrontendArraySlotGet   // exe body (Match/MatchS06_00426d00.cpp)
 #define FUN_0045bfe0 PortTop_Bound_0045bfe0   // exe body (Match/PortTop_0045bfe0.cpp)

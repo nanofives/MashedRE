@@ -8,7 +8,7 @@
 #define FUN_004644a0 PortTop_Bound_004644a0
 #define FUN_0045daf0 PortTop_Bound_0045daf0
 #define FUN_0045e0f0 PortTop_Bound_0045e0f0
-#define FUN_0046cbb0 PortTop_AStop_0046cbb0   // named stop
+#define FUN_0046cbb0 PortTop_Bound_0046cbb0   // exe body (Match/PortTop_0046cbb0.cpp)
 #define FUN_0046cc10 VehicleFloatFieldAsInt   // exe body (Match/MatchS11_0046cc10.cpp)
 #define FUN_0046d6d0 PortTop_Bound_0046d6d0
 #define FUN_005a66d0 PortTop_Bound_005a66d0
