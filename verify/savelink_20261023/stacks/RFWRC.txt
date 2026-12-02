@@ -1,0 +1,5 @@
+# RACE-FRAME-WALL-00426030 count-mode map of the render frame alone: ROLOADRWCCA plus the matched render frame
+# (renderframe, 0x00492e90) in count mode; the race tick stays the PORT-TOP-05 counting stand-in.
+@ROLOADRWCCA
+MASHED_OT_RENDERFRAME=1
+MASHED_OT_RR_STOPS=count

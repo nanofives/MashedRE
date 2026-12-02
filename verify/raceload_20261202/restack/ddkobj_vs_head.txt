@@ -1,0 +1,5 @@
+# head 87671af17 (run60_drain2.log:35) DIFFERENT 88 vs this tree ca483c4af DIFFERENT 89
+newly DIFFERENT: 0x0045c030 
+gone: 
+0x0045c030	_PortTop_Bound_0045c030	0x00076e20	224	4	0	6	DIFFERENT	+0x95	False			re/match/s10/0045c030.c
+0x00538c80	_PortTop_Bound_00538c80	0x000770f0	224	11	0	0	IDENTICAL		False			re/match/rwl03/00538c80.c

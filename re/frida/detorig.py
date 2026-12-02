@@ -596,7 +596,7 @@ if __name__ == "__main__":
     ap.add_argument("--crash-system", action="store_true", help="T2-RACEPATH-CENSUS: with --crash-catch, also log the first 16 exceptions Frida types 'system' (logging only)")
     ap.add_argument("--crash-fpmask", action="store_true", help="T2-RACEPATH-CENSUS: with --crash-catch, a native first-in-chain VEH masks the x87/SSE precision exception on 0xC000008F / 0xC00002B5 and continues (logged in prov.json fpmask)")
     ap.add_argument("--crash-exit", action="store_true", help="T2-RACEPATH-CENSUS: with --crash-catch, record a backtrace at ExitProcess / TerminateProcess / NtTerminateProcess / RtlExitUserProcess")
-    ap.add_argument("--prov-snap", default="", help="T2-RACEPATH-CENSUS: comma list rva[:enter|leave]; with --prov-count, copy every counter at the first enter/leave of each (prov.json snaps)")
+    ap.add_argument("--prov-snap", default="", help="T2-RACEPATH-CENSUS: comma list rva[:enter|leave][#N]; with --prov-count, copy every counter at the first (or N-th) enter/leave of each (prov.json snaps)")
     ap.add_argument("--prov-probe", action="store_true", help="T2-RACETICK-CENSUS: with --prov-count, attach each counter as a probe (bare onEnter pointer, no return-address replacement)")
     ap.add_argument("--prov-rlog", default="", help="RACE-LOAD-RAND-COUNT-231: comma list of RVAs whose calls go into an ordered native log (index, return address, tid, arg0): rlog_<stage>.bin/.json; needs --prov-count")
     ap.add_argument("--prov-count", default="", help="comma list or file of RVAs that get a native call counter only (census)")

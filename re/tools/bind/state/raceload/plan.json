@@ -2397,6 +2397,22 @@
 [],
 []
 ],
+"00451280": [
+"bind",
+"re/match/racepath/00451280.c",
+"match",
+[
+"0040bb30",
+"004511c0",
+"00475090",
+"004758f0",
+"00489ce0",
+"00489dc0",
+"0048bd90",
+"00558ca0"
+],
+[]
+],
 "00404320": [
 "stop"
 ],
@@ -2546,7 +2562,15 @@
 "stop"
 ],
 "00538c80": [
-"stop"
+"bind",
+"re/match/rwl03/00538c80.c",
+"match",
+[
+"00538d60",
+"00539900",
+"00539ec0"
+],
+[]
 ],
 "004053d0": [
 "reuse",
@@ -3620,6 +3644,71 @@
 "0047be80": [
 "stop"
 ],
+"0040bb30": [
+"reuse",
+"Search40bb30",
+"Match/MatchS02_0040bb30.cpp"
+],
+"004511c0": [
+"bind",
+"re/match/racepath/004511c0.c",
+"match",
+[
+"004c15c0",
+"004e6ab0"
+],
+[]
+],
+"00475090": [
+"bind",
+"re/match/racepath/00475090.c",
+"match",
+[
+"004a2b60",
+"004c5c00"
+],
+[]
+],
+"004758f0": [
+"stop",
+"class C on ref1 (census n1: 0 calls, verify/raceload_20261202/norowA/census_n1_classes.tsv); matched source re/match/racepath/004758f0.c is byte-identical, kept a named stop by rule 26"
+],
+"00489ce0": [
+"reuse",
+"PortTop_Bound_00489ce0",
+"Match/PortTop_00489ce0.cpp"
+],
+"00489dc0": [
+"bind",
+"re/match/s14/00489dc0.c",
+"match",
+[
+"00489da0",
+"004c0b30",
+"004e7e30",
+"004e8090",
+"00534b60",
+"00535700"
+],
+[]
+],
+"0048bd90": [
+"bind",
+"re/match/racepath/0048bd90.c",
+"match",
+[
+"00467210",
+"0048bc20"
+],
+[]
+],
+"00558ca0": [
+"bind",
+"re/match/rwl05/00558ca0.c",
+"match",
+[],
+[]
+],
 "00489c30": [
 "stop"
 ],
@@ -3651,6 +3740,15 @@
 []
 ],
 "00487d70": [
+"stop"
+],
+"00538d60": [
+"stop"
+],
+"00539900": [
+"stop"
+],
+"00539ec0": [
 "stop"
 ],
 "0047cdc0": [
@@ -4070,13 +4168,6 @@
 "RwCore_0053fbb0",
 "RwCore/RwCore_0053fbb0.cpp"
 ],
-"00558ca0": [
-"bind",
-"re/match/rwl05/00558ca0.c",
-"match",
-[],
-[]
-],
 "00478cb0": [
 "bind",
 "re/match/s12/00478cb0.c",
@@ -4313,6 +4404,33 @@
 "reuse",
 "RwCore_004c4d20",
 "RwCore/RwCore_004c4d20.cpp"
+],
+"00489da0": [
+"reuse",
+"PortTop_Bound_00489da0",
+"Match/PortTop_00489da0.cpp"
+],
+"00534b60": [
+"reuse",
+"RwCore_00534b60",
+"RwCore/RwCore_00534b60.cpp"
+],
+"00467210": [
+"reuse",
+"PortTop_Bound_00467210",
+"Match/PortTop_00467210.cpp"
+],
+"0048bc20": [
+"bind",
+"re/match/racepath/0048bc20.c",
+"match",
+[
+"004c0b30",
+"004e7e30",
+"004e8090",
+"00534b60"
+],
+[]
 ],
 "0042f6a0": [
 "reuse",
@@ -4723,7 +4841,27 @@
 []
 ],
 "00487280": [
-"stop"
+"bind",
+"re/match/racepath/00487280.c",
+"provisional",
+[
+"004260b0",
+"0045c030",
+"0045c110",
+"004726f0",
+"00487180",
+"004a3384",
+"004c0ed0",
+"004c39b0",
+"004c3df0",
+"004c45f0",
+"004c4dc0",
+"004c5010",
+"004c51a0",
+"00538c80",
+"00547230"
+],
+[]
 ],
 "0055ade0": [
 "bind",
@@ -4911,6 +5049,59 @@
 "reuse",
 "Orig_004b5240",
 "Match/PortTop_004b5240.cpp"
+],
+"004260b0": [
+"reuse",
+"GetDat0065743c",
+"Match/MatchS06_004260b0.cpp"
+],
+"0045c030": [
+"bind",
+"re/match/s10/0045c030.c",
+"replay",
+[
+"004c39b0",
+"004c45f0",
+"004c51a0"
+],
+[]
+],
+"0045c110": [
+"reuse",
+"PortTop_Bound_0045c110",
+"Match/PortTop_0045c110.cpp"
+],
+"004726f0": [
+"reuse",
+"PortTop_Bound_004726f0",
+"Match/PortTop_004726f0.cpp"
+],
+"00487180": [
+"bind",
+"re/match/racepath/00487180.c",
+"admitted",
+[
+"004e55d0"
+],
+[]
+],
+"004a3384": [
+"reuse",
+"MashedCrt_acos_004a3384",
+"Match/PortTop_CrtMath.cpp"
+],
+"004c3df0": [
+"reuse",
+"RwV3dTransformPoints",
+"Match/MatchS19_004c3df0.cpp"
+],
+"004c5010": [
+"reuse",
+"RwCore_004c5010",
+"RwCore/RwCore_004c5010.cpp"
+],
+"00547230": [
+"stop"
 ],
 "00534870": [
 "reuse",

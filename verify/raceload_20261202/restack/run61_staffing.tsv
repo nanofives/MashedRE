@@ -1,0 +1,47 @@
+# RESTACK-RUN60-END run-61 staffing (generator verify/raceload_20261202/restack/run61_staffing.py, honest rvas 0x00451280,0x00487280,0x00538d60)
+order	rva	kind	caller_or_slot	ref1_class	ref1_window_calls	size_B	state	state_detail	label
+1	0x00451280	image code pointer (.text trap)	slot 0x005F340C	L	0	302	bound	raceload:bind	honest (arm step 1 of 3)
+2	0x00487280	race-load stop	0x00480100	A	36	2679	bound	raceframe:reuse,raceload:bind	honest (arm step 2 of 3)
+3	0x0046b1c0	race-frame stop	0x0040e590 0x004111c0	A	4	810	c4_unbound_compiles	stop in raceframe,raceload	MAPPING
+4	0x00412190	race-frame stop	0x0040bd80	A	1	1159	c4_unbound_compiles	stop in raceframe,raceload	MAPPING
+5	0x00487df0	race-frame stop	0x0040bd80 0x0040ce00	A	1	11	c4_unbound_compiles	stop in raceframe,raceload	MAPPING
+6	0x00413f20	race-frame stop	0x0040bd80 0x004111c0	A	1	36	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceframe,raceload; stop_reason in state/raceload/rules.tsv	MAPPING
+7	0x00414060	race-frame stop	0x004111c0	A	1	186	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceframe,raceload; stop_reason in state/raceload/rules.tsv	MAPPING
+8	0x0045be90	race-frame stop	0x004111c0	A	1	60	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceframe,raceload; stop_reason in state/raceload/rules.tsv	MAPPING
+9	0x00418990	race-frame stop	0x004111c0	A	1	5	bound	raceload:bind	MAPPING
+10	0x0041b4d0	race-frame stop	0x004111c0	A	1	50	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceframe,raceload; stop_reason in state/raceload/rules.tsv	MAPPING
+11	0x004721e0	rw-core missing	-	A	335	256	c4_unbound_compiles	in no plan; C4 pending in re/promotions/RACE-TICK-SRC-NOROW-A.tsv	MAPPING
+12	0x00484360	frame-render stop	0x00484580	A	24	309	no_row	stop in renderframe	MAPPING
+13	0x00451460	image code pointer (.text trap)	slot 0x005F3414	A	1	140	no_row	in no plan; CODEPTR_IMAGE 0x005f3414 bind=trap	MAPPING
+14	0x004914b0	frame-render stop	0x004270f0	A	1	115	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+15	0x004725c0	frame-render stop	0x00410b30	A	1	41	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+16	0x0041ebb0	frame-render stop	0x00410b30	A	1	76	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+17	0x004514f0	image code pointer (.text trap)	slot ?	A	1	36	no_row	in no plan; CODEPTR_IMAGE 0x005f3434 bind=trap	MAPPING
+18	0x0048ad50	frame-render stop	0x0040bde0	A	1	134	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+19	0x00487de0	frame-render stop	0x0040bde0	A	1	12	bound	raceload:bind	MAPPING
+20	0x00457610	frame-render stop	0x0040bde0	A	1	49	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+21	0x00486f50	frame-render stop	0x0040bde0	A	1	49	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+22	0x0048fce0	frame-render stop	0x0040bde0	A	1	39	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+23	0x0048fd40	frame-render stop	0x0040bde0	A	1	39	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+24	0x0048fd10	frame-render stop	0x0040bde0	A	1	39	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+25	0x00475e50	frame-render stop	0x0040bde0 0x00410b30	A	2	79	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+26	0x0048fd70	frame-render stop	0x0040bde0 0x00410b30	A	2	89	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+27	0x00490490	frame-render stop	0x0040bde0 0x00410b30	A	2	52	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+28	0x0048baf0	frame-render stop	0x0040bde0	A	1	117	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+29	0x00413f50	frame-render stop	0x0040bde0	A	1	64	bound	raceload:bind	MAPPING
+30	0x00421560	frame-render stop	0x0040bde0	A	1	39	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+31	0x00412100	frame-render stop	0x0040bde0	A	1	38	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+32	0x004891f0	frame-render stop	0x00410b30	A	1	72	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+33	0x004189c0	frame-render stop	0x00410b30	A	1	25	bound	raceload:bind	MAPPING
+34	0x0045b990	frame-render stop	0x00410b30	A	1	50	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+35	0x00413a00	frame-render stop	0x00410b30	A	1	64	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+36	0x00413a40	frame-render stop	0x00410b30	A	1	310	bound	raceload:bind	MAPPING
+37	0x00406130	frame-render stop	0x004072e0	A	1	46	bound	raceload:bind	MAPPING
+38	0x00404320	frame-render stop	0x00492e90	A	1	802	c4_unbound_compiles	stop in raceload,renderframe	MAPPING
+39	0x004c52f0	race-load stop	0x004c1480	A	10	378	source_not_c4 (12.6)	stop in raceframe,raceload,renderframe; re/match/s19/004c52f0.c	MAPPING
+40	0x0040df20	frame-render stop	0x00492e90	A	1	57	c4_unbound_blocked_BIND-C-EMIT-MGLOBAL	stop in raceload,renderframe; stop_reason in state/raceload/rules.tsv	MAPPING
+41	0x005a8680	audio-tick callee stop (OT_TIMER)	ret 002288D9	-	-	19	no_row	stop in audio	MAPPING
+42	0x00538d60	race-load stop (named by RACE-TICK-SRC-00487280)	0x00538c80	-	-	2961	source_not_c4 (-)	stop in raceload; re/match/rwl03/00538d60.c	honest (arm step 3 of 3, its stop)
+43	0x00539900	race-load stop (named by RACE-TICK-SRC-00487280)	0x00538c80	-	-	1469	source_not_c4 (12.4)	stop in raceload; re/match/rwl03/00539900.c	MAPPING
+44	0x00539ec0	race-load stop (named by RACE-TICK-SRC-00487280)	0x00538c80	-	-	2033	source_not_c4 (12.4)	stop in raceload; re/match/rwl03/00539ec0.c	MAPPING
+45	0x00547230	race-load stop (named by RACE-TICK-SRC-00487280)	0x00487280	B	0	529	source_not_c4 (28.4)	stop in raceframe,raceload; re/match/rwl04/00547230.c	MAPPING

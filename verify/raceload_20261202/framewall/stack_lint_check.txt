@@ -1,0 +1,10 @@
+# RACE-FRAME-WALL-00426030 stack_lint.py check (L0 guard 3), 2026-12-02 08:08
+## tree
+PASS: 77 stacks, 3 with MASHED_CODE_TRAP=2 ['RFWAMAP', 'RFWCCCMAP', 'ROLOADMAP'], 0 violations
+## planted copy (stacks + PLANTED.txt '@ROLOADMAP' + PLANTED2.txt '@ROLOADRWCA / MASHED_CODE_TRAP=2')
+FAIL PLANTED: resolves to MASHED_CODE_TRAP=2 but its tag has no "MAP" (mapping only, L0 guard)
+FAIL PLANTED2: resolves to MASHED_CODE_TRAP=2 but its tag has no "MAP" (mapping only, L0 guard)
+FAIL: 79 stacks, 5 with MASHED_CODE_TRAP=2 ['PLANTED', 'PLANTED2', 'RFWAMAP', 'RFWCCCMAP', 'ROLOADMAP'], 2 violations
+rc=1
+## run_arms.py with a planted stacks/PLANTEDX.txt ('@ROLOADMAP'), A4_PLAN=1, file removed after
+run_arms: MASHED_CODE_TRAP=2 in a non-mapping stack (tag without MAP): PLANTEDX

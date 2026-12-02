@@ -1,0 +1,5 @@
+# RACE-FRAME-WALL-00426030 MAPPING stack (L0 guard: mode 2 only in a MAP-named stack): the G1 race-load stack ROLOADRWCA with the
+# .text trap in mode 2 (log each call into the original's code range, return 0). Numbers past a mode-2 return are [UNCERTAIN]
+# 'measured past an unsourced stop': never a score, replay, PROVISIONAL or promotion evidence.
+@ROLOADRWCA
+MASHED_CODE_TRAP=2

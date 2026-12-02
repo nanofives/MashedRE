@@ -1,0 +1,19 @@
+# RACE-FRAME-WALL-00426030 MAPPING ARM: unsourced calls returned 0. Reached-wall list of RO_RFWCCCMAP-mp5 (object build ddk_e1 = tree fec8e095e, RFWCCC + MASHED_CODE_TRAP=2), in call order; class / window calls from the ref1 census (classes_w2_w1.tsv, trackslot_classes.tsv); state on the head (states_w2_w1.tsv). Values after the first mode-2 / count return are [UNCERTAIN] measured past an unsourced stop.
+order	rva	kind	caller_or_slot	log_action	ref1_class	ref1_window_calls	head_state
+1	0x00451280	image code pointer (.text trap)	slot 0x005F340C	mode 2: return simulated (eax 0)	L	0	-
+2	0x00487280	race-load stop	0x00480100	returns 0	A	36	no_source
+3	0x0046b1c0	race-frame stop	0x0040e590 0x004111c0	returns 0	A	4	c4_unbound
+4	0x00412190	race-frame stop	0x0040bd80	returns 0	A	1	c4_unbound
+5	0x00487df0	race-frame stop	0x0040bd80 0x0040ce00	returns 0	A	1	c4_unbound
+6	0x00413f20	race-frame stop	0x0040bd80 0x004111c0	returns 0	A	1	c4_unbound
+7	0x00414060	race-frame stop	0x004111c0	returns 0	A	1	c4_unbound
+8	0x0045be90	race-frame stop	0x004111c0	returns 0	A	1	c4_unbound
+9	0x00418990	race-frame stop	0x004111c0	returns 0	A	1	c4_unbound
+10	0x0041b4d0	race-frame stop	0x004111c0	returns 0	A	1	c4_unbound
+11	0x004721e0	rw-core missing	-	returns 0 (count)	A	335	no_row
+12	0x00484360	frame-render stop	0x00484580	returns 0	A	24	no_row
+13	0x00451460	image code pointer (.text trap)	slot 0x005F3414	mode 2: return simulated (eax 0)	A	1	-
+14	0x004914b0	frame-render stop	0x004270f0	returns 0	A	1	c4_unbound
+15	0x004725c0	frame-render stop	0x00410b30	returns 0	A	1	c4_unbound
+16	0x0041ebb0	frame-render stop	0x00410b30	returns 0	A	1	c4_unbound
+17	0x004514f0	image code pointer (.text trap)	slot ?	exit	A	1	-

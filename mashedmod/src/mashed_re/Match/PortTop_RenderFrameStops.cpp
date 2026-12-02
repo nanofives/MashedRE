@@ -98,10 +98,6 @@ int PortTop_RRStop_00421560(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RRStop_004228f0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004228f0u, "0x00420050", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004228f0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00426030: declared void by 0x00492e90; cpp-unclean: C2660 'PortTop_Bound_0041e8f0': la funciÂ¢n no acepta 1 argumentos
-int PortTop_RRStop_00426030(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x00426030u, "0x00492e90", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00426030u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00444b60: declared void by 0x00444ff0; no matched or admitted source
 int PortTop_RRStop_00444b60(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00444b60u, "0x00444ff0", n, _ReturnAddress(), ex);

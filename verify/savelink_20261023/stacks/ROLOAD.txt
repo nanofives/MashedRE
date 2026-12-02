@@ -1,3 +1,12 @@
 # PORT-OT-RACE: the matched 0x0040d270 course load on the ORIG_TOP replay arm (MASHED_OT_RACELOAD, default OFF)
 @ROIMG
 MASHED_OT_RACELOAD=1
+# RACE-FRAME-WALL-00426030 (decided (Claude), L0, run 60): the L-149 .text trap on every race-load arm (mode 1: the first call
+# into the original's code range exits with that VA). Without it an image code pointer with no CODEPTR_IMAGE row runs the
+# zero B17 pad (arm RO_RFWRCT-t1: TRAINING hook slot 0 0x005f340c -> 0x00451280 from PortTop_Bound_00426e10+0x294).
+MASHED_CODE_TRAP=1
+# REPLAY-QPCWRAP-ADOPT (folded into RACE-FRAME-WALL-00426030, decided (Claude), L0): the replay clock fix of
+# REPLAY-MENU-BLOCK-7F0C00-WRITER (f469bc365, verify/raceload_20261202/w7f0c00/RESULT_REPLAY-MENU-BLOCK-7F0C00-WRITER.md):
+# 0x004926c0 as its matched body and the virtual Q for the QPC calls of PortTop_Bound_005ab040 / 005aafb0. Knob path only.
+MASHED_OT_AUDIOTICK=1
+MASHED_REPLAY_QPCWRAP=1

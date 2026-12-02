@@ -1,0 +1,5 @@
+# RACE-FRAME-WALL-00426030 decision-B arm: ROLOADRWCA (named stops exit, ROAUDINIT knobs) with the matched race tick
+# (raceframe, 0x004111c0) and the matched render frame (renderframe, 0x00492e90) on.
+@ROLOADRWCA
+MASHED_OT_RACEFRAME=1
+MASHED_OT_RENDERFRAME=1

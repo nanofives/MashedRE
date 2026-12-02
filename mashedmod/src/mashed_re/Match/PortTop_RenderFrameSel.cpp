@@ -31,7 +31,7 @@ void PortTop_Bound_0040dfc0(void);
 void RwCoreMissing_00410b30(void);
 void PortTop_Bound_00410b30(void);
 void RwCoreMissing_00426030(void);
-void PortTop_RRStop_00426030(void);
+void PortTop_Bound_00426030(void);
 void RwCoreMissing_00426670(int p0);
 void PortTop_Bound_00426670(int p0);
 void RwCoreMissing_004266b0(int p0);
@@ -54,7 +54,7 @@ void PortTop_RRSel_0040df20(int p0) { if (PortTop_RRSelOn()) { PortTop_RRStop_00
 void PortTop_RRSel_0040df60(void) { if (PortTop_RRSelOn()) { PortTop_Bound_0040df60(); return; } RwCoreMissing_0040df60(); }   // 0x0040df60
 void PortTop_RRSel_0040dfc0(void) { if (PortTop_RRSelOn()) { PortTop_Bound_0040dfc0(); return; } RwCoreMissing_0040dfc0(); }   // 0x0040dfc0
 void PortTop_RRSel_00410b30(void) { if (PortTop_RRSelOn()) { PortTop_Bound_00410b30(); return; } RwCoreMissing_00410b30(); }   // 0x00410b30
-void PortTop_RRSel_00426030(void) { if (PortTop_RRSelOn()) { PortTop_RRStop_00426030(); return; } RwCoreMissing_00426030(); }   // 0x00426030
+void PortTop_RRSel_00426030(void) { if (PortTop_RRSelOn()) { PortTop_Bound_00426030(); return; } RwCoreMissing_00426030(); }   // 0x00426030
 void PortTop_RRSel_00426670(int p0) { if (PortTop_RRSelOn()) { PortTop_Bound_00426670(p0); return; } RwCoreMissing_00426670(p0); }   // 0x00426670
 void PortTop_RRSel_004266b0(int p0) { if (PortTop_RRSelOn()) { PortTop_Bound_004266b0(p0); return; } RwCoreMissing_004266b0(p0); }   // 0x004266b0
 int PortTop_RRSel_0042a9f0(void) { if (PortTop_RRSelOn()) return PortTop_Bound_0042a9f0(); return RwCoreMissing_0042a9f0(); }   // 0x0042a9f0

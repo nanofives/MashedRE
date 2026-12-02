@@ -167,6 +167,34 @@ Site DecodeCall(const CONTEXT* c, std::uintptr_t ret, std::uint32_t target) {
         s.decoded = true;
         return s;
     }
+    // RACE-FRAME-WALL-00426030: E8 rel32 into an exe tail-jump thunk (the stack is as at the thunk's entry, so the
+    // simulated return to [esp] is exact): `FF 25 abs32` (jmp [abs32]), or an optional `8B 05+r*8 abs32` (mov r,[abs32])
+    // then `FF 60+r disp8` / `FF 20+r` (jmp [r+disp8] / jmp [r]). Accepted only when the slot still holds the target.
+    // Example: the track hook thunk 0x0041e8b0 = `mov ecx,[0x0063d7e4]; jmp [ecx+0x14]` called by 0x00426e10.
+    if (at(5) == 0xE8) {
+        const std::uintptr_t t = static_cast<std::uintptr_t>(ret + d32(4));
+        unsigned char k[12];
+        if (t >= 0x10000 && Readable(t, sizeof(k))) {
+            std::memcpy(k, reinterpret_cast<const void*>(t), sizeof(k));
+            std::uint32_t slot = 0;
+            bool have = false;
+            if (k[0] == 0xFF && k[1] == 0x25) {
+                std::memcpy(&slot, &k[2], 4); have = true;
+            } else {
+                int o = (k[0] == 0x8B && (k[1] & 0xC7) == 0x05) ? 6 : 0;   // skip mov r,[abs32]
+                if (k[o] == 0xFF && (k[o + 1] & 0xF8) == 0x60 && (k[o + 1] & 7) != 4) {
+                    slot = Reg(c, k[o + 1]) + static_cast<std::uint32_t>(static_cast<std::int8_t>(k[o + 2])); have = true;
+                } else if (k[o] == 0xFF && (k[o + 1] & 0xF8) == 0x20 && (k[o + 1] & 7) != 4 && (k[o + 1] & 7) != 5) {
+                    slot = Reg(c, k[o + 1]); have = true;
+                }
+            }
+            if (have && ok(slot)) {
+                s.slot = slot; s.hasSlot = s.decoded = true;
+                std::snprintf(s.form, sizeof(s.form), "call rel32 -> thunk jmp [slot]");
+                return s;
+            }
+        }
+    }
     // FF 15 abs32
     if (at(6) == 0xFF && at(5) == 0x15 && ok(static_cast<std::uint32_t>(d32(4)))) {
         s.slot = static_cast<std::uint32_t>(d32(4)); s.hasSlot = s.decoded = true;
@@ -273,6 +301,17 @@ Site DecodeCall(const CONTEXT* c, std::uintptr_t ret, std::uint32_t target) {
             std::snprintf(s.form, sizeof(s.form), "%s; %scall %s", lf, skip, RegName(r));
         }
         return s;
+    }
+    // RACE-FRAME-WALL-00426030: E8 rel32 into an exe body that reached the target through a chain of tail jumps (example:
+    // PortTop_Bound_00426640 tail-calls the track hook slot-10 thunk, which jumps through [rec+0x3c]). [esp] is the return
+    // address after that E8, so the stack is at the outer callee's entry depth and the mode-2 simulated return is exact.
+    // No slot is named. Tried last, after every form above.
+    if (at(5) == 0xE8) {
+        const std::uintptr_t t = static_cast<std::uintptr_t>(ret + d32(4));
+        if (t >= 0x10000 && Readable(t, 1)) {
+            s.decoded = true;
+            std::snprintf(s.form, sizeof(s.form), "call rel32 -> tail-jump chain");
+        }
     }
     return s;
 }

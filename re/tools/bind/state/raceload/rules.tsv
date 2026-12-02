@@ -339,6 +339,10 @@ prov_bind	0055c890
 prov_bind	005646c0
 # 0x00565260: race-load stop listed by RACE-LOAD-STOP-00563020's count-mode arm k1 (caller 0x0055ab30, after 0x005c229b _rand); re/match/rwps/00565260.c 29.5%, PROVISIONAL (NOT-PROVEN branch-condition), PROV-INSITU IDENTICAL-FOR-600 2 of 2 (the replay evidence L-168 asks for under 50%), class P4
 prov_bind	00565260
+# RACE-TICK-SRC-NOROW-A (run 60): 0x004758f0 ref1 census class C (0 calls; called by 0x00451280 only when dword [0x00636ad4] != 0), a named stop on the race-load path (L0 via G1 lead)
+stop_reason	004758f0	class C on ref1 (census n1: 0 calls, verify/raceload_20261202/norowA/census_n1_classes.tsv); matched source re/match/racepath/004758f0.c is byte-identical, kept a named stop by rule 26
+# RACE-TICK-SRC-NOROW-A (run 60): 0x0040bb30 (callee of 0x00451280) already has one exe body from re/match/s02/0040bb30.c (BINDINGS.tsv: Search40bb30, MatchS02 TU); samesrc listed the second copy
+alias	0040bb30	Search40bb30	Match/MatchS02_0040bb30.cpp
 # RACE-TICK-BIND-C4-WALLS-A: callees whose matched source another exe TU (committed PortTop_0045bae0.cpp / PortTop_00476650.cpp) already compiles, no exported symbol to alias: named stops, else rva-lint gets UNTAGGABLE two-body lines
 stop_force	0045ba10
 stop_force	00476710
@@ -404,5 +408,3 @@ stop_force	00490490
 stop_reason	00490490	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
 stop_force	004914b0
 stop_reason	004914b0	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row
-stop_force	00538c80
-stop_reason	00538c80	C emit links _DAT_/_PTR_FUN_ unresolved (MGLOBAL is C++-only), build_vs_3.log; binder C-emit row

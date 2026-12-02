@@ -78,7 +78,28 @@ bool RwCore_FrameRoute(void) {
 // REPLAY-TICKS-FLUSH-ON-STOP: Match/PortTop_ReplayTrace.cpp, flushes ticks.bin + meta.json (no-op with the trace off)
 extern "C" void ReplayTrace_Flush(void);
 // A missing body was called (RwCore_Missing.cpp): log it and end the process with its code.
+// RACE-FRAME-WALL-00426030 (PREREG verify/raceload_20261202/PREREG_RACE-FRAME-WALL-00426030.md): MASHED_RWC_STOPS=count is a
+// mapping knob, default off. It logs the first call of each missing rva and returns (the caller returns 0), so a count arm
+// lists the stops after the first one. Values after a counted stop are not a measurement.
+static int RwCore_StopCount(void) {
+    static int s = -1;
+    if (s < 0) {
+        char v[8] = {};
+        s = (GetEnvironmentVariableA("MASHED_RWC_STOPS", v, sizeof(v)) > 0 && v[0] == 'c') ? 1 : 0;
+    }
+    return s;
+}
 void RwCore_Stop(unsigned rva, unsigned code) {
+    if (RwCore_StopCount()) {
+        static unsigned seen[256];
+        static unsigned nseen = 0;
+        for (unsigned i = 0; i < nseen; ++i)
+            if (seen[i] == rva) return;
+        if (nseen < 256) seen[nseen++] = rva;
+        RwCore_Log("STOP (count): rva 0x%08X called, no body on the RW core path, call 1, returns 0 (MASHED_RWC_STOPS=count, "
+                   "exit code would be 0x%08X)", rva, code);
+        return;
+    }
     RwCore_Log("STOP: rva 0x%08X called, no body on the RW core path (kind missing or stop in "
                "verify/rwccorerun_20261111/RwCore_Bodies.tsv); exit 0x%08X", rva, code);
     ReplayTrace_Flush();
