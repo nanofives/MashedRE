@@ -80,3 +80,85 @@ is reused (plan `reuse`).
 | 0x00623e08 | 0x00551d30 | 11 | none | none | - provisional | not in plan | 0042a740,00479330,005518f0 (base 00623df0) |
 | 0x00623e14 | 0x0052dda0 | 17 | none | none | - provisional | not in plan | 0042a740,00479330,005518f0 (base 00623df0) |
 | 0x00623e18 | 0x0052daf0 | 492 | C2 mapped | re/match/rwl03/0052daf0.c | 42.5 provisional | reuse | 0042a740,00479330,005518f0 (base 00623df0) |
+
+## 2. Census classes (lead's work order, 2026-12-01 22:5x)
+
+Inputs: the T2 race-tick census (`verify/census_20261116/census_T2-RACETICK-CENSUS.tsv`, 1731 race-tick functions, counter lists
+`D:\MashedWT\T2-RACEPATH-CENSUS_data\count_list8.txt` / `count_list_r.txt`) answers 13 of the 58 distinct targets (the others have
+no pc_funcs row, so no counter). For those 45, one count-mode census arm on the original: `s1` (`stop563020/slot_census.py`, the
+racepiz cut_census recipe, ref1 argv, root `D:\MashedWT\RACE-LOAD-STOP-00563020_root` with MASHED.exe b9977dab = ref1,
+mashed_image.bin 81cc7775), 45 counters, install 45 sites / 0 failed, race anchor N 3633, dn_warp 108 (ref1 108), 600 ticks, rc 0.
+Patch-window check before the arm: no reference into the first 5 bytes of any target (Ghidra). Classes: A = calls between the warp
+and the race anchor (race load), B = calls only after the anchor, C = 0 calls on the arm. 0 targets unknown.
+
+| class | distinct targets | bytes |
+|---|---|---|
+| A | 7 (unbound: 0x00563020 107, 0x0055c580 70, 0x0055c890 850, 0x00551d30 11; bound: 0x0055cbf0, 0x00563090, 0x0052daf0) | 2034 |
+| B | 12 | 2128 |
+| C | 39 | 11356 |
+
+0x00551d30 (slot 0x00623e08) already runs on the arm as the lifted RW-core body `RWC_FIX(0x00623e08, RwCoreLift_00551d30, 0x00551d30)`
+(RwCore_DataSeed.inc:214, PROVISIONAL L-137 scaffolding), so it needs no new source unless the arm stops there.
+
+| slot | target | size B | T2 census first phase / calls | arm s1 before warp / to anchor / total | class |
+|---|---|---|---|---|---|
+| 0x005d8a74 | 0x004bfeb0 | 34 | - / - | - / - / - | C |
+| 0x005d8a7c | 0x004bfee0 | 40 | - / - | - / - / - | C |
+| 0x005d8a84 | 0x004bff10 | 40 | - / - | - / - / - | C |
+| 0x005d8a8c | 0x004bff40 | 42 | - / - | - / - / - | C |
+| 0x005d8a94 | 0x004bff70 | 43 | - / - | - / - / - | C |
+| 0x005d8a9c | 0x004bffa0 | 43 | - / - | - / - / - | C |
+| 0x005d8aa4 | 0x004bffd0 | 42 | - / - | - / - / - | C |
+| 0x005d8aac | 0x004c0000 | 67 | - / - | 0 / 0 / 0 | C |
+| 0x005e4f58 | 0x0055c560 | 25 | - / - | 0 / 0 / 0 | C |
+| 0x005e4f5c | 0x0055c580 | 70 | - / - | 0 / 24 / 24 | A |
+| 0x005e4f60 | 0x0055c5d0 | 156 | - / - | 0 / 0 / 978 | B |
+| 0x005e4f64 | 0x0055c670 | 15 | - / - | 0 / 0 / 0 | C |
+| 0x005e4f68 | 0x0055c680 | 60 | - / - | 0 / 0 / 175 | B |
+| 0x005e4f70 | 0x0055c6c0 | 26 | - / - | 0 / 0 / 731 | B |
+| 0x005e4f74 | 0x0057b9a0 | 7 | - / - | 0 / 0 / 0 | C |
+| 0x005e4f78 | 0x0055c6e0 | 294 | - / - | 0 / 0 / 0 | C |
+| 0x005e4fe8 | 0x0055c840 | 71 | - / - | 0 / 0 / 7500 | B |
+| 0x005e4fec | 0x0055c890 | 850 | - / - | 0 / 13 / 14 | A |
+| 0x005e4ff0 | 0x0055cbf0 | 335 | - / - | 0 / 57 / 11149 | A |
+| 0x005e4ff4 | 0x0055cd40 | 130 | race-tick / 468 | - / - / - | B |
+| 0x005e4ff8 | 0x0055cdd0 | 977 | - / - | 0 / 0 / 1087 | B |
+| 0x005e4ffc | 0x0055d1b0 | 191 | - / - | 0 / 0 / 2472 | B |
+| 0x005e5000 | 0x0055d2e0 | 65 | - / - | 0 / 0 / 23609 | B |
+| 0x005e5004 | 0x0055d270 | 106 | - / - | 0 / 0 / 0 | C |
+| 0x005e5008 | 0x0055d330 | 2354 | - / - | 0 / 0 / 0 | C |
+| 0x005e51d0 | 0x0055e470 | 47 | - / - | 0 / 0 / 0 | C |
+| 0x005e51d4 | 0x0055e4a0 | 107 | - / - | 0 / 0 / 0 | C |
+| 0x005e51d8 | 0x0055e510 | 406 | - / - | 0 / 0 / 0 | C |
+| 0x005e51dc | 0x0055e6b0 | 305 | - / - | 0 / 0 / 0 | C |
+| 0x005e51e0 | 0x0055e7f0 | 915 | - / - | 0 / 0 / 0 | C |
+| 0x005e51e8 | 0x0055ebc0 | 86 | - / - | 0 / 0 / 0 | C |
+| 0x005e51ec | 0x0055eb90 | 33 | - / - | 0 / 0 / 0 | C |
+| 0x005e51f0 | 0x0055ec20 | 2095 | - / - | 0 / 0 / 0 | C |
+| 0x005e52ac | 0x00562640 | 17 | - / - | 0 / 0 / 0 | C |
+| 0x005e52b0 | 0x00562660 | 270 | - / - | - / - / - | C |
+| 0x005e52b4 | 0x00562770 | 299 | - / - | 0 / 0 / 0 | C |
+| 0x005e52b8 | 0x005628a0 | 353 | - / - | 0 / 0 / 13403 | B |
+| 0x005e52bc | 0x00562a10 | 5 | - / - | 0 / 0 / 0 | C |
+| 0x005e52c8 | 0x00562a60 | 81 | - / - | 0 / 0 / 0 | C |
+| 0x005e52cc | 0x00562a20 | 56 | - / - | 0 / 0 / 0 | C |
+| 0x005e5340 | 0x00563000 | 28 | - / - | 0 / 0 / 4500 | B |
+| 0x005e5344 | 0x00563020 | 107 | - / - | 0 / 2 / 2 | A |
+| 0x005e5348 | 0x00563090 | 169 | - / - | 0 / 27 / 99 | A |
+| 0x005e534c | 0x00563140 | 62 | - / - | 0 / 0 / 0 | C |
+| 0x005e5350 | 0x00563180 | 226 | - / - | 0 / 0 / 0 | C |
+| 0x005e5354 | 0x00563270 | 33 | - / - | 0 / 0 / 5 | B |
+| 0x005e5358 | 0x005632a0 | 38 | - / - | 0 / 0 / 30 | B |
+| 0x005e535c | 0x0057b9a0 | 7 | - / - | 0 / 0 / 0 | C |
+| 0x005e5360 | 0x005632d0 | 1338 | - / - | 0 / 0 / 0 | C |
+| 0x005e5e5c | 0x0057c1d0 | 50 | - / - | 0 / 0 / 0 | C |
+| 0x005e5e74 | 0x0057b9a0 | 7 | - / - | 0 / 0 / 0 | C |
+| 0x005f349c | 0x00448940 | 880 | - / - | - / - / - | C |
+| 0x005f34a0 | 0x00448ef0 | 97 | - / - | - / - / - | C |
+| 0x005f34a4 | 0x00449030 | 150 | - / - | 0 / 0 / 0 | C |
+| 0x005f34a8 | 0x00449010 | 21 | - / - | 0 / 0 / 0 | C |
+| 0x005f34ac | 0x004492b0 | 379 | - / - | - / - / - | C |
+| 0x005f34b0 | 0x004490d0 | 262 | - / - | 0 / 0 / 0 | C |
+| 0x00623e08 | 0x00551d30 | 11 | - / - | 0 / 1 / 1 | A |
+| 0x00623e14 | 0x0052dda0 | 17 | - / - | 0 / 0 / 0 | C |
+| 0x00623e18 | 0x0052daf0 | 492 | race-load / 5 | - / - / - | A |
