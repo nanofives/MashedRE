@@ -1,0 +1,27 @@
+ref D:/MashedWT/RO-REF-NAME_data/ref1: calllog.bin sha256 2d47385db94fc01269914b69db559563ff87bbe0ae7c05f610975330cda72af7, meta.json sha256 4c2d3d0571c0880d1eb89516af5dba394a705a90a68ee58bba1cbfec3add9b50
+exe D:/MashedWT/RESTACK-RUN60-END_data/arms/RO_RFWA-s2: meta.json sha256 bdf65573b7d2d2dfe7a479646a1fe088d0459d6fc1f454bea870cf36dbd6fabd, ticks.bin sha256 5ca1adba0ed68dcd077b30a619767a5c399a751072ad11f8107b0b84d1eb3cf7
+ref ticks.bin sha256 ff55f400087390fba458d64d8184637f8bd9a0a27cefbb91f5799cc90a1e7bf2
+ref: warp N 3524 tick 300; race anchor N 3632 tick 300 dn_warp 108; rw_polls 190 rw_waits 3; bootlen {'n': 234, 'qpc': 222, 'tgt': 12, 'rw_polls': 93}
+exe: warp N 3332 tick 300; race anchor N 3335 tick 300 dn_warp 3; rw_polls None rw_waits None; bootlen {'n': None, 'qpc': None, 'tgt': None, 'rw_polls': None}
+
+ref load window: 108 clock calls logged (kind 1 = QPC: 108, kind 0 = timeGetTime/GetTickCount: 0), N 3524..3631
+     1  A 0x004950b0 (matched QpcTimeScaledTo3Mhz) <- 0x0040d280
+     1  A 0x004950b0 (matched QpcTimeScaledTo3Mhz) <- 0x0040d3f6
+     1  A 0x004950b0 (matched QpcTimeScaledTo3Mhz) <- 0x00492d36
+     7  B 0x005ab040 <- 0x005a6ea9 <- 0x005a60bf <- 0x0045d414 <- 0x00429297 (FUN_00429290 callback) (stack also holds 0x004b305c)
+    97  B 0x005ab040 <- 0x005a6ea9 <- 0x005a60bf <- 0x0045d414 <- 0x00429297 (FUN_00429290 callback) (stack holds 0x005a60bf only)
+     1  C ret 0x005ab058, frames 0x005c758e 0x005b9cd2 0x005a6d84
+  order (N: class letter): 3524:A 3527:C 3630:A 3631:A
+
+0x007f1010 / 0x007f0ff0 / 0x007f1030 raw words at the records around the anchor (record i = boundary of tick i+1)
+  ref record 297 tick 298 N 3501: 0x007f1010=0x42e14fb7 (112.655693), 0x007f0ff0=0x00003a02 (14850), 0x007f1030=0x1424f7e4 (337967076)
+  ref record 298 tick 299 N 3512: 0x007f1010=0x42e1583f (112.672356), 0x007f0ff0=0x00003a34 (14900), 0x007f1030=0x1425bb35 (338017077)
+  ref record 299 tick 300 N 3523: 0x007f1010=0x42e160c8 (112.689026), 0x007f0ff0=0x00003a66 (14950), 0x007f1030=0x14267e85 (338067077)
+  ref record 300 tick 301 N 3641: 0x007f1010=0x42e4e0f8 (114.439392), 0x007f0ff0=0x00000000 (0), 0x007f1030=0x142741d5 (338117077)
+  ref record 301 tick 302 N 3663: 0x007f1010=0x42e0c81f (112.390862), 0x007f0ff0=0x00000032 (50), 0x007f1030=0x1418d861 (337172577)
+  ref record 302 tick 303 N 3674: 0x007f1010=0x42e0d0a7 (112.407524), 0x007f0ff0=0x00000064 (100), 0x007f1030=0x14199bb1 (337222577)
+  ref: 600 records
+  exe record 297 tick 298 N 3309: 0x007f1010=0x42e0c63e (112.387192), 0x007f0ff0=0x00003a02 (14850), 0x007f1030=0x1418ad68 (337161576)
+  exe record 298 tick 299 N 3320: 0x007f1010=0x42e0cec7 (112.403862), 0x007f0ff0=0x00003a34 (14900), 0x007f1030=0x141970b9 (337211577)
+  exe record 299 tick 300 N 3331: 0x007f1010=0x42e0d74f (112.420525), 0x007f0ff0=0x00003a66 (14950), 0x007f1030=0x141a3409 (337261577)
+  exe: 300 records
