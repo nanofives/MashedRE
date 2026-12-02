@@ -26,6 +26,15 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-02  0x00451280  FUN_00451280  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/00451280.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
+2026-12-02  0x004511c0  FUN_004511c0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/004511c0.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
+2026-12-02  0x0048bd90  FUN_0048bd90  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/0048bd90.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
+2026-12-02  0x00475090  FUN_00475090  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/00475090.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
+2026-12-02  0x004758f0  FUN_004758f0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/004758f0.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
+2026-12-02  0x0048bc20  FUN_0048bc20  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/0048bc20.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
+2026-12-02  0x00489dc0  FUN_00489dc0  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/s14/00489dc0.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
+2026-12-02  0x004721e0  FUN_004721e0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/004721e0.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
+2026-12-02  0x00472150  FUN_00472150  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/00472150.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
 2026-12-02  0x00472150  FUN_00472150  (none)->C1  added (RACE-TICK-SRC-NOROW-A): callback pushed by 0x004721b0 (0x004721c8) into 0x004e89a0; writes material alpha byte +7 from a clamped 255.0 ratio; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
 2026-12-02  0x004721e0  FUN_004721e0  (none)->C1  added (RACE-TICK-SRC-NOROW-A): atomic render callback stored by 0x004722e0 (data refs 0x004722e7 / 0x004722f4); calls 0x004721b0 (gameplay C4) and [0x0086ecd0]; ref1 census n1 104 calls warp -> anchor; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
 2026-12-02  0x0048bc20  FUN_0048bc20  (none)->C1  added (RACE-TICK-SRC-NOROW-A): callee of 0x0048bd90 (call 0x0048bd9d); Ghidra-missed, extent by flow walk; next to particle rows 0x0048bc10 / 0x00489dc0 with the same 0x00534b60 / 0x004e7e30 / 0x004e8090 call shape; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
