@@ -531,6 +531,14 @@ void ReplayTrace_Anchor(unsigned tick, unsigned n) {
     WriteMeta(-1);
 }
 
+// REPLAY-TICKS-FLUSH-ON-STOP: the exit paths that never reach ReplayTrace_Finish (a named stop / count stop calling ExitProcess,
+// the RW core AV handler) call this first, so ticks.bin holds every record meta ticks.total counts. Not called per tick.
+void ReplayTrace_Flush(void) {
+    if (!g_on) return;
+    if (g_ticks) std::fflush(g_ticks);
+    WriteMeta(-1);
+}
+
 void ReplayTrace_Finish(void) {
     if (!g_on) return;
     if (g_ticks) { std::fclose(g_ticks); g_ticks = nullptr; }

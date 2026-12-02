@@ -75,10 +75,13 @@ bool RwCore_FrameRoute(void) {
     return s == 1;
 }
 
+// REPLAY-TICKS-FLUSH-ON-STOP: Match/PortTop_ReplayTrace.cpp, flushes ticks.bin + meta.json (no-op with the trace off)
+extern "C" void ReplayTrace_Flush(void);
 // A missing body was called (RwCore_Missing.cpp): log it and end the process with its code.
 void RwCore_Stop(unsigned rva, unsigned code) {
     RwCore_Log("STOP: rva 0x%08X called, no body on the RW core path (kind missing or stop in "
                "verify/rwccorerun_20261111/RwCore_Bodies.tsv); exit 0x%08X", rva, code);
+    ReplayTrace_Flush();
     ExitProcess(code);
 }
 
@@ -110,6 +113,7 @@ static LONG CALLBACK RwCore_Veh(EXCEPTION_POINTERS* ep) {
     if (ep->ExceptionRecord->ExceptionCode != EXCEPTION_ACCESS_VIOLATION || InterlockedExchange(&once, 1)) return EXCEPTION_CONTINUE_SEARCH;
     const std::uintptr_t base = reinterpret_cast<std::uintptr_t>(GetModuleHandleA(nullptr));
     const std::uintptr_t ip = reinterpret_cast<std::uintptr_t>(ep->ExceptionRecord->ExceptionAddress);
+    ReplayTrace_Flush();   // REPLAY-TICKS-FLUSH-ON-STOP: the AV path never reaches ReplayTrace_Finish
     RwCore_Log("AV at %08X (exe+0x%X) %s %08X; eax %08X ecx %08X edx %08X ebx %08X esi %08X edi %08X esp %08X", static_cast<unsigned>(ip),
                static_cast<unsigned>(ip - base), ep->ExceptionRecord->ExceptionInformation[0] ? "write" : "read",
                static_cast<unsigned>(ep->ExceptionRecord->ExceptionInformation[1]), ep->ContextRecord->Eax, ep->ContextRecord->Ecx,
@@ -478,6 +482,7 @@ extern "C" int RwCore_FrameShowRaster(int raster, int dev, int flags) {
     }
     RwCore_DdFinish("boot end");
     RwCore_Log("MASHED_RWC_FRAME: boot ends after present %u on the RW core (exit 0x%08X)", calls, 0x5257F000u | (r ? 1u : 0u));
+    ReplayTrace_Flush();
     ExitProcess(0x5257F000u | (r ? 1u : 0u));
     return r;
 }
