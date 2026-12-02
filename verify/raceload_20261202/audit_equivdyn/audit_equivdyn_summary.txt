@@ -1,0 +1,7 @@
+admitted total 62
+equiv_dyn alone 0
+equiv_dyn deciding (static verdict not EQUIV) 0
+equiv_dyn required gate (static proof deciding) 38
+of those, bound/reuse on raceload or raceframe 5: 0x00429310 0x0047cea0 0x00484de0 0x0048a4e0 0x004c18c0
+all admitted: bound/reuse raceload 1, raceframe 5
+rows whose plan class is `admitted` (the admitted body is what the profile links): 2: 0x00484de0 0x00487180
