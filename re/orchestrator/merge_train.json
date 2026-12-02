@@ -9,7 +9,7 @@
   "root": "D:/MashedWT/mtrain_root",
   "root13": "D:/MashedWT/mtrain_root13",
   "data": "D:/MashedWT/mtrain_data",
-  "retention_apply": false,
+  "retention_apply": true,
   "runner": "verify/savelink_20261023/run_arms.py",
   "gctrl": { "arm": "H_DEF", "files": ["H_DEF.step.csv", "H_DEF.gates.csv", "H_DEF.ptrace.log"], "ref": ["8284be46", "67931834", "31fe043e"], "retries": 1 },
   "b": { "arms": ["B_DEF_K0", "B_DEF_K1", "B_DEF_K26"], "ref": ["1d5bf4f9", "1d5bf4f9", "1d5bf4f9"] },
