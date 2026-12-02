@@ -1,4 +1,4 @@
-Unlisted pointers 157 across 26 tables, all named-stop (63 point at a pc_funcs.csv function entry, 94 are neighbours of a listed or entry pointer in the same table).
+Unlisted pointers 157 across 26 tables, all named-stop; code trap default ON on the knob path (unset = 1, explicit 0 = loud line + not evidence); read by a bound raceload/raceframe function: exact 0 of 157 unlisted and 0 of 965 bind=trap, exact-or-indexed upper bound 18 of 157 and 78 of 965 (re/tools/image/CODEPTR_REACH.tsv).
 
 # RESULT CODEPTR-FAIL-CLOSED (run 60, top-down row)
 
@@ -121,3 +121,74 @@ cpfc_boot0.log (MASHED_OT_CODEPTR_STOP=0) sha256 6330e557f6e7ffa5db9d2eaeb32b8cd
 - Not run: merge check against the frame-wall branch (orch/RACE-FRAME-WALL-00426030 @ f85993372 seen at head of its worktree). The list must be regenerated after that merge (section 2).
 - Process: I created the worktree and claimed the row a moment before L0's read-only amendment arrived, then built after the slot message. No other write was made before the slot message.
 - Files: re/tools/image/codeptr_unlisted.py, re/tools/image/CODEPTR_UNLISTED.tsv, mashedmod/src/mashed_re/Compat/PortTopCodePtrUnlisted.inc, mashedmod/src/mashed_re/Compat/PortTopCodePtr.cpp, this file.
+
+## 7. Extension (L0 reopen, 2026-12-02): trap default and reachability
+
+### 7.1 Trap default on the knob path
+
+- `Compat/CodeTrap.cpp` `CodeTrap_Mode`: an unset MASHED_CODE_TRAP now gives mode 1. Only an explicit `MASHED_CODE_TRAP=0`
+  gives mode 0. Then `CodeTrap_Arm` logs `[code-trap] CODE TRAP OFF: bind=trap pointers jump to raw addresses
+  (MASHED_CODE_TRAP=0 given; this run is not evidence)`. `CodeTrap_OffExplicit()` is new.
+- Knob off: `CodeTrap_Arm` has one caller, `exe_main.cpp` WinMain inside `if (origTop)` (MASHED_ORIG_TOP, line 11235 on this
+  branch). `CodeTrap_Mode` is called only from CodeTrap.cpp and, new, from `PortTop_ReplayTrace.cpp` `WriteMeta` (replay trace,
+  ORIG_TOP only). With MASHED_ORIG_TOP off nothing arms and nothing logs, so the default path behaves as before. The train's
+  default gates confirm it. They were not run in the worker (top-down row). Other PortTop knobs that map the image
+  (MASHED_PORTSTATE_IMAGE) are read only on that same branch, so "ORIG_TOP on" covers them.
+- Meta: the exe replay `meta.json` (`Match/PortTop_ReplayTrace.cpp` WriteMeta) carries
+  `"code_trap": {"mode": M, "armed": B, "off": B[, "note": "CODE TRAP OFF: ..."]}`.
+- Scorers: `re/frida/detorig_firstdiv.py` `load_run` prints `NOT EVIDENCE` and refuses a run whose meta has `code_trap.off`
+  (`--trap-off-ok` for a diagnostic read). Every tool that imports `load_run` gets the same refusal: detorig_ticks,
+  oraclegate/rawdiff, ro_20261115 ctl_census and dumpdiff. `verify/savelink_20261023/run_arms.py` `run()` marks an
+  ORIG_TOP arm with MASHED_CODE_TRAP=0, or any arm whose log has the loud line. It prints `NOT EVIDENCE`, writes
+  `<name>.NOT_EVIDENCE` and adds `NOT-EVIDENCE(code-trap-off)` to its RUNLOG line. The run_arms path was checked by
+  py_compile only: no arm ran through run_arms in this row. The frame-wall branch's stack lint is separate and untouched.
+
+| boot (object build, ORIG_TOP + PORTSTATE_IMAGE + OT_AUDIOINIT, replay trace) | log | meta.json |
+|---|---|---|
+| cpfc_trapunset (MASHED_CODE_TRAP unset) | `[code-trap] armed: 0x00428000..0x005CBFFF (420 pages) PAGE_NOACCESS ... mode 1`, partial `0x00401000..0x00427FFF (39 pages)`, B17 pad 0x00427EA0 | `"code_trap": {"mode": 1, "armed": true, "off": false}` |
+| cpfc_trap0 (MASHED_CODE_TRAP=0) | `[code-trap] CODE TRAP OFF: bind=trap pointers jump to raw addresses ...` | `"code_trap": {"mode": 0, "armed": false, "off": true, "note": "CODE TRAP OFF: ..."}` |
+
+`detorig_firstdiv.py cpfc_trapunset_trace cpfc_trap0_trace` printed `NOT EVIDENCE: ... CODE TRAP OFF` and `refused as evidence`.
+Both boots exit 0x005AEF30 at the existing OT_TIMER stop, and both rewrote 157 unlisted slots. This build's pad starts at
+0x00427EA0 (section 4 quoted 0x00424EA0 from the earlier build). The untrapped head is build dependent and grows with the exe.
+Raw: D:/MashedWT/CODEPTR-FAIL-CLOSED_data/cpfc_trapunset.log sha256 7f68f6dea9a9f0b26848b87c8fc61b2e4269724749d635203cc7612b42b56b92,
+cpfc_trap0.log fcbd2e96983c1503bb005cf19c63fd8340882ee93cff8f46b387debc55846d6a, cpfc_trapunset_trace/meta.json
+9cc17b794a6d3f544d76347d5a70d988ebce35dc5f4dfd3a2b735ae627462546, cpfc_trap0_trace/meta.json
+d8622b5a29928d4e4e6e6871e1c5373aac8e467e5e1b1697b44e17df952081cd.
+
+Consequence for every knob-path run from this merge on: a run that used to pass a bind=trap pointer silently now stops at
+its first such call with `[code-trap] ... kind execute` and exit = the VA. Stacks that relied on the trap being off must
+say MASHED_CODE_TRAP=0, and are then not evidence.
+
+### 7.2 Reachability (from the committed file re/tools/image/CODEPTR_REACH.tsv, tool re/tools/image/codeptr_reach.py)
+
+Bound functions: plan.json action bind or reuse in re/tools/bind/state/raceload and raceframe: 929 RVAs, all in pc_funcs.csv
+and disassembled with capstone 5.0.7 over entry..body_end of MASHED.exe.unpatched. There is no racetick profile in
+re/tools/bind/state, and the race ticks bind under raceframe.
+
+| class | slots | exact address encoded by a bound function | exact or indexed (an address of the slot's pointer-table run at or below the slot) |
+|---|---|---|---|
+| unlisted (CODEPTR_UNLISTED.tsv) | 157 | 0 | 18 |
+| bind=trap (CODEPTR_IMAGE.tsv) | 965 | 0 | 78 |
+
+Unlisted indexed hits: 0x005d1218..0x005d1298 (10 slots, raceload, 0x004a4368 and 0x004a49cf), 0x005d7584..0x005d75a0
+(6 slots, raceframe + raceload, 39 functions), 0x005f9a0c and 0x005f9b94 (raceframe, 0x0045bba0 and 0x0045bf30).
+[UNCERTAIN] The indexed column is an upper bound. The 0x005d7584 group's 39 referencing functions encode addresses at or below
+those slots in the same run, which matches a constant pool read (fld) as well as a table read. Test: disassemble one
+referencing instruction per group and check whether it is an indexed read `[reg*4+base]` with base in the run. The exact
+column is the lower bound. Indirect reads (a pointer to the table passed in a register or stored in a struct) are counted by
+neither column.
+
+### 7.3 Checks for the extension
+
+| check | result |
+|---|---|
+| VS2022 build | Build OK (cpfc_build_vs3.log) |
+| object build | Build OK (cpfc_build_obj3.log) |
+| ddkobj check | IDENTICAL 2523/2650, DIFFERENT 89 (head numbers) |
+| porttop_bind.py selftest --applied | PASS |
+| knob boot, trap unset | trap armed mode 1, meta mode 1 / armed true |
+| knob boot, MASHED_CODE_TRAP=0 | loud line in log, meta off true + note |
+| detorig_firstdiv on the trap-off run | refused, NOT EVIDENCE banner |
+| PROVISIONAL.tsv duplicates | none (shown at commit) |
+| publish.sh dry build | not run: no build.bat / .rsp change |

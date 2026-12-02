@@ -1,5 +1,5 @@
 // Mashed RE - trap on the original's code range (IMG-3-TEXT-TRAP, decision L-149 (a) step 3). Exe only.
-// Spec: verify/portstate_20261113/RESULT_PORTSTATE-IMAGE.md section 4. Knob MASHED_CODE_TRAP (default OFF), read only
+// Spec: verify/portstate_20261113/RESULT_PORTSTATE-IMAGE.md section 4. Knob MASHED_CODE_TRAP (default 1 on the knob path since CODEPTR-FAIL-CLOSED), read only
 // on WinMain's MASHED_ORIG_TOP branch. The default (hand) path never calls this file.
 #pragma once
 
@@ -8,7 +8,7 @@
 namespace mashed_re {
 namespace Compat {
 
-// MASHED_CODE_TRAP: 0 / unset = off, 1 = report the first trap and exit, 2 = report every new execute trap whose call
+// MASHED_CODE_TRAP (CODEPTR-FAIL-CLOSED): unset = 1 on the knob path, 0 = off (explicit only), 1 = report the first trap and exit, 2 = report every new execute trap whose call
 // site decodes and simulate a return (eax = 0, the callee's arguments left to the caller), exit on anything else.
 int CodeTrap_Mode();
 
@@ -16,6 +16,9 @@ int CodeTrap_Mode();
 // (the original's .text and _rwcseg, page rounded, inside the B17 pad) PAGE_NOACCESS and installs the vectored handler.
 // No-op when the knob is off. Returns true when armed.
 bool CodeTrap_Arm();
+
+// CODEPTR-FAIL-CLOSED: true when MASHED_CODE_TRAP=0 was given explicitly (the run is not evidence).
+bool CodeTrap_OffExplicit();
 
 // True after a successful CodeTrap_Arm.
 bool CodeTrap_Armed();

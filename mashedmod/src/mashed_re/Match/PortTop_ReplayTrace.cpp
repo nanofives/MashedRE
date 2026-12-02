@@ -21,6 +21,8 @@
 #ifdef MASHED_STANDALONE
 
 #define WIN32_LEAN_AND_MEAN
+#include "../Compat/CodeTrap.h"   // CODEPTR-FAIL-CLOSED: code_trap state in meta.json
+
 #include <windows.h>
 #include <cstdarg>
 #include <cstdint>
@@ -364,6 +366,10 @@ void WriteMeta(int rc) {
     if (g_negTick) std::fprintf(f, "], \"negctl\": [%u, %u]},\n", g_negTick, g_negVa);
     else std::fputs("], \"negctl\": null},\n", f);
     std::fprintf(f, " \"boot\": {\"ep\": \"exe\", \"main\": %lu},\n", GetCurrentThreadId());
+    // CODEPTR-FAIL-CLOSED: the code trap state; "off": true = MASHED_CODE_TRAP=0 was given, the run is not evidence.
+    std::fprintf(f, " \"code_trap\": {\"mode\": %d, \"armed\": %s, \"off\": %s%s},\n", mashed_re::Compat::CodeTrap_Mode(),
+                 mashed_re::Compat::CodeTrap_Armed() ? "true" : "false", mashed_re::Compat::CodeTrap_OffExplicit() ? "true" : "false",
+                 mashed_re::Compat::CodeTrap_OffExplicit() ? ", \"note\": \"CODE TRAP OFF: bind=trap pointers jump to raw addresses\"" : "");
     if (g_warped) std::fprintf(f, " \"warp\": {\"kind\": \"warp\", \"n\": %u, \"tick\": %u, \"phase_before\": %u},\n", g_warpN, g_warpTick, g_warpPhase);
     if (g_anchored)
         std::fprintf(f, " \"race\": {\"kind\": \"race\", \"n\": %u, \"dn_warp\": %u, \"tick\": %u, \"frames_7f101c\": %u, "
