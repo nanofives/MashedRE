@@ -38,6 +38,12 @@ DEF_MASKS = f"{ROOT / 're/frida/warp_normalize.tsv'},{ROOT / 're/frida/replay_ma
 def load_run(d):
     d = Path(d)
     m = json.loads((d / "meta.json").read_text())
+    # CODEPTR-FAIL-CLOSED: an exe run with MASHED_CODE_TRAP=0 is not evidence (unbound pointers ran raw addresses).
+    # --trap-off-ok lets a diagnostic read it anyway; the banner is printed either way.
+    if (m.get("code_trap") or {}).get("off"):
+        print(f"NOT EVIDENCE: {d}: CODE TRAP OFF (MASHED_CODE_TRAP=0), bind=trap pointers jump to raw addresses", flush=True)
+        if "--trap-off-ok" not in sys.argv:
+            raise SystemExit(f"{d}: refused as evidence (code trap off); pass --trap-off-ok for a diagnostic read")
     t = m.get("ticks")
     if not t:
         raise SystemExit(f"{d}: no ticks in meta.json")
@@ -339,6 +345,7 @@ def main():
                     help="compare only the records from the race anchor on, each side re-based on its own anchor "
                          "(meta race.tick); the load-length offset (race.dn_warp) is printed as the alignment")
     ap.add_argument("--json", default="")
+    ap.add_argument("--trap-off-ok", action="store_true", help="read a run whose meta says code_trap off (diagnostic only, not evidence)")
     ap.add_argument("--md", default="")
     a = ap.parse_args()
 
