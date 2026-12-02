@@ -26,6 +26,7 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-01  0x0055c580  FUN_0055c580  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl05/0055c580.c; evidence: verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00563020.md
 2026-12-01  0x0055c890  FUN_0055c890  (none)->C1  added (RACE-LOAD-STOP-00563020): x87 table slot: DATA ref at 0x005e4fec (.rdata table 0x005e4fd8 slot +0x14); census arm s1 13 calls in the race load; evidence: verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00563020.md
 2026-12-01  0x0055c580  FUN_0055c580  (none)->C1  added (RACE-LOAD-STOP-00563020): x87 table slot: DATA ref at 0x005e4f5c (.rdata table 0x005e4f50 slot +0x0c of the type-2 block at 0x005e4f48); census arm s1 24 calls in the race load; evidence: verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00563020.md
 2026-12-01  0x00563020  FUN_00563020  (none)->C1  added (RACE-LOAD-STOP-00563020): x87 table slot: DATA ref at 0x005e5344 (.rdata table 0x005e5330 slot +0x14), called from 0x0055bbf0 (object-build stop, exe+0x283EAC); census arm s1 2 calls in the race load; evidence: verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00563020.md
