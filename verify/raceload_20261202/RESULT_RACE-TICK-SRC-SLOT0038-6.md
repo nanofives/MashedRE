@@ -37,7 +37,7 @@ slot. Per-function mechanics with addresses are in each source's header comment.
 | 0x00455f50 | re/match/racepath/00455f50.c | **86.4%** (regs 88.6%), 115 B vs 119 B | BAD (layout shift) | 42ff2c934f2ac449 |
 | 0x0045abb0 | re/match/racepath/0045abb0.c | 100.0%, 101 B BYTE-IDENTICAL | OK checked=7 unchecked=0 | 38ba766df45c5495 |
 | 0x0045b300 | re/match/racepath/0045b300.c | 100.0%, 79 B BYTE-IDENTICAL | OK checked=4 unchecked=0 | ac9827a6b407013d |
-| 0x00457b70 | re/match/racepath/00457b70.c | 100.0%, 39 B BYTE-IDENTICAL | OK checked=4 unchecked=0 | d6329ff5203043916 |
+| 0x00457b70 | re/match/racepath/00457b70.c | 100.0%, 39 B BYTE-IDENTICAL | OK checked=4 unchecked=0 | 10a5c995258a7832 (C++-clean form, see 6.1) |
 
 Byte-matched count: 5 (c4=match route). Replay-verified count: 0.
 

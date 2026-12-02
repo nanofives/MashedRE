@@ -25,16 +25,14 @@ typedef unsigned char bool;
 #endif
 #endif
 /* ---- end preamble ---- */
-typedef int code();
+typedef void (*RsFn)(int, int);
 MGLOBAL(int, DAT_007d3ff8, 0x007d3ff8);
 MGLOBAL(undefined1, DAT_0068b090, 0x0068b090);
-void FUN_004770a0(int p0);
+void FUN_004770a0(void *p0);
 // MATCH: 0x00457b70 FUN_00457b70
 void FUN_00457b70(void)
-
 {
-  (**(code **)(DAT_007d3ff8 + 0x20))(8,0);
+  (*(RsFn *)(DAT_007d3ff8 + 0x20))(8,0);
   FUN_004770a0(&DAT_0068b090);
-  (**(code **)(DAT_007d3ff8 + 0x20))(8,1);
-  return;
+  (*(RsFn *)(DAT_007d3ff8 + 0x20))(8,1);
 }
