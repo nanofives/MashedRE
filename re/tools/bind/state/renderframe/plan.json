@@ -1203,7 +1203,9 @@
 "RwCore/RwCore_004c51a0.cpp"
 ],
 "004c52f0": [
-"stop"
+"reuse",
+"PortTop_Bound_004c52f0",
+"Match/PortTop_004c52f0.cpp"
 ],
 "004e4900": [
 "reuse",
@@ -1866,7 +1868,23 @@
 "static in re/match/s14fu/00484310.c:69 (file-local there): no linkable exe body"
 ],
 "00484360": [
-"stop"
+"bind",
+"re/match/racepath/00484360.c",
+"match",
+[
+"004292c0",
+"004292d0",
+"0047c270",
+"0047c2d0",
+"004e5820",
+"00543dc0",
+"00543e00",
+"00550bc0",
+"0055dec0"
+],
+[
+"00484280"
+]
 ],
 "004b41b0": [
 "bind",
@@ -1939,6 +1957,45 @@
 ],
 []
 ],
+"0047c270": [
+"bind",
+"re/match/s13/0047c270.c",
+"match",
+[
+"004780c0"
+],
+[
+"0047c230"
+]
+],
+"0047c2d0": [
+"bind",
+"re/match/s13/0047c2d0.c",
+"match",
+[
+"00478030"
+],
+[
+"0047c1f0"
+]
+],
+"00543dc0": [
+"reuse",
+"PortTop_Bound_00543dc0",
+"Match/PortTop_00543dc0.cpp"
+],
+"00543e00": [
+"bind",
+"re/match/rwl04/00543e00.c",
+"match",
+[],
+[]
+],
+"00550bc0": [
+"reuse",
+"RwCore_00550bc0",
+"RwCore/RwCore_00550bc0.cpp"
+],
 "004b3f20": [
 "reuse",
 "Orig_004b3f20",
@@ -1956,5 +2013,23 @@
 "reuse",
 "RwCore_004c13e0",
 "RwCore/RwCore_004c13e0.cpp"
+],
+"004780c0": [
+"bind",
+"re/match/s12/004780c0.c",
+"match",
+[
+"00477f50"
+],
+[]
+],
+"00478030": [
+"bind",
+"re/match/s12/00478030.c",
+"match",
+[
+"00477f50"
+],
+[]
 ]
 }

@@ -11,7 +11,7 @@
 #define FUN_005a8460 PortTop_AStop_005a8460   // named stop
 #define FUN_005a84d0 PortTop_AStop_005a84d0   // named stop
 #define FUN_005a8560 PortTop_Bound_005a8560
-#define FUN_005a8680 PortTop_AStop_005a8680   // named stop
+#define FUN_005a8680 PortTop_Bound_005a8680
 #define FUN_005a9e10 PortTop_Bound_005a9e10
 #define FUN_005aee20 PortTop_Bound_005aee20
 #define FUN_005aeea0 AudioSemaphoreCreate   // exe body (Audio/AudioDSound.cpp)

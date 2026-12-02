@@ -969,7 +969,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x005a84d0	FUN_005a84d0	missing	PortTop_AStop_005a84d0	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
 0x005a8560	FUN_005a8560	matched	PortTop_Bound_005a8560	PORT-TOP-AUDIOTICK-STOPS: re/match/s25/005a8560.c (c4=match), Match/PortTop_005a8560.cpp	3	
 0x005a8640	FUN_005a8640	missing	PortTop_AStop_005a8640	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
-0x005a8680	FUN_005a8680	missing	PortTop_AStop_005a8680	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
+0x005a8680	FUN_005a8680	matched	PortTop_Bound_005a8680	RACE-TICK-SRC-SMALL3-61: re/match/racepath/005a8680.c (c4=match), Match/PortTop_005a8680.cpp	3	
 0x005aee40	FUN_005aee40	matched	PortTop_Bound_005aee40	PORT-TOP-AUDIOTICK-STOPS: re/match/s26/005aee40.c (c4=match), Match/PortTop_005aee40.cpp	3	
 0x005aef30	FUN_005aef30	missing	PortTop_AStop_005aef30	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
 0x005aefa0	FUN_005aefa0	matched	AudioAtomicExchangeStore	PORT-TOP-AUDIOTICK-STOPS: existing exe body Audio/AtomicExchangeStore.cpp	3	
@@ -2601,6 +2601,9 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0056adb0	FUN_0056adb0	missing	PortTop_RLStop_0056adb0	RACE-TICK-BIND-C4-WALLS-A: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	9	0x0055f800
 0x0056b310	FUN_0056b310	missing	PortTop_RLStop_0056b310	RACE-TICK-BIND-C4-WALLS-A: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	9	0x0055f800
 0x00574920	FUN_00574920	near-match	PortTop_Bound_00574920	RACE-TICK-BIND-C4-WALLS-A: re/match/rwl06/00574920.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_00574920.cpp	11	0x00574a20
+0x00451460	FUN_00451460	matched	PortTop_Bound_00451460	RACE-TICK-SRC-SMALL3-61: re/match/racepath/00451460.c (c4=match), Match/PortTop_00451460.cpp	1	0x0040d270
+0x004514f0	FUN_004514f0	matched	PortTop_Bound_004514f0	RACE-TICK-SRC-SMALL3-61: re/match/racepath/004514f0.c (c4=match), Match/PortTop_004514f0.cpp	1	0x0040d270
+0x0048a430	FUN_0048a430	matched	PortTop_Bound_0048a430	RACE-TICK-SRC-SMALL3-61: re/match/s14/0048a430.c (c4=match), Match/PortTop_0048a430.cpp	2	0x004514f0
 0x004128f0	FUN_004128f0	missing	PortTop_RLStop_004128f0	BIND-C-EMIT-MGLOBAL: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	2	0x00413a00
 0x00413c70	FUN_00413c70	matched	PortTop_Bound_00413c70	BIND-C-EMIT-MGLOBAL: re/match/s03/h2_00413c70.c (c4=match), Match/PortTop_00413c70.cpp	3	0x004194f0
 0x00418e50	FUN_00418e50	matched	PortTop_Bound_00418e50	BIND-C-EMIT-MGLOBAL: re/match/s03/raw_00418e50.c (c4=match), Match/PortTop_00418e50.cpp	3	0x004194f0

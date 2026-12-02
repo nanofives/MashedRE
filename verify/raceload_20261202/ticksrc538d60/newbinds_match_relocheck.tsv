@@ -1,0 +1,17 @@
+0x00451460	match	100.0%	0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)	OK	checked=7	unchecked=0
+0x004514f0	match	100.0%	0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)	OK	checked=3	unchecked=0
+0x0046b1c0	provisional	97.7%	137 differing unmasked bytes (first at +0x4d)	BAD	checked=19	unchecked=0
+0x00478030	match	100.0%	0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)	OK	checked=1	unchecked=0
+0x004780c0	match	100.0%	0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)	OK	checked=1	unchecked=0
+0x0047c270	match	100.0%
+92.1%	0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)	OK	checked=5	unchecked=0
+0x0047c2d0	match	100.0%
+92.1%	0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)	OK	checked=5	unchecked=0
+0x00484360	match	100.0%	0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)	OK	checked=29	unchecked=0
+0x0048a430	match	100.0%	0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)	OK	checked=2	unchecked=0
+0x004c52f0	match	100.0%	0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)	OK	checked=7	unchecked=0
+0x00538d60	provisional	21.1%	2179 differing unmasked bytes (first at +0x2)	BAD	checked=24	unchecked=0
+0x00543e00	match	100.0%	0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)	OK	checked=0	unchecked=0
+0x005a8680	match	100.0%	0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)	OK	checked=0	unchecked=0

@@ -1,0 +1,2 @@
+0x00484360 _FUN_00484360: 100.0% (regs 100.0%, ops 100.0%)  94/94 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 309 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
