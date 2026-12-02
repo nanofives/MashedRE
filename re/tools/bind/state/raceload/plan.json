@@ -4302,7 +4302,14 @@
 "stop"
 ],
 "00539ec0": [
-"stop"
+"bind",
+"re/match/racepath/00539ec0.c",
+"provisional",
+[
+"004c3b90",
+"00547450"
+],
+[]
 ],
 "0048a430": [
 "bind",
@@ -5076,6 +5083,15 @@
 "reuse",
 "RwCore_004c3b90",
 "RwCore/RwCore_004c3b90.cpp"
+],
+"00547450": [
+"bind",
+"re/match/s24/00547450.c",
+"replay",
+[
+"004c3b90"
+],
+[]
 ],
 "004e4380": [
 "bind",
