@@ -1,6 +1,6 @@
-not met, stop moved from 0x00426030 to 0x00451280 (TRAINING hook-record slot 0, called by the matched course load PortTop_Bound_00426e10+0x294, named by the L-149 .text trap now on in every ROLOAD* arm): committed object build, race anchor NOT reached, race ticks completed 0, load length and _rand count by the anchor not measurable (no anchor); full-run ref1 compare IDENTICAL-FOR-N 1 of 283 (first divergent record 0, tick 1, menu phase), anchor-aligned compare not possible (no anchor). Without the trap the same arm shape reached the anchor and stopped at 0x00487280 in the first race tick (RO_RFWA-b1), but that load ran the zero pad at 0x00451280 once (section 4), so run 59's load numbers are [UNCERTAIN]
+not met, stop moved from 0x00426030 to 0x00538d60 (race-load stop inside the first race tick, caller 0x00538c80, reached through 0x00480100 -> 0x00487280): stop report, not a score under rule 28 (one stop line). Final committed tree 443c82efc (all three end-of-run merges in), object build, MASHED_CODE_TRAP=1 armed, CODEPTR fail-closed in, zero trap lines in the load: race anchor reached at tick 300, dn_warp 3 (ref1 108), _rand calls by the anchor 231 (DDK holdrand 0xEA6BF8E1; RACE-LOAD-RAND-COUNT-231's 202 fix is in orch/integration 393b2def4, not in this tree), race ticks completed 0 (the bound 0x004111c0 makes its first call and exits at 0x00538d60); full-run ref1 compare IDENTICAL-FOR-N 16 of 300 (first NEW block 0x67e800 at record 16, first divergent record 0, tick 1); anchor-aligned compare 0 of 0 (no port record after the anchor). Census (rule 26): 57 class-A walls in the window anchor -> first race tick -> first render frame; MAPPING arm mp6 reached 41 stops through the first race tick and render frame
 
-# RESULT RACE-FRAME-WALL-00426030 (run 60, G1, race-path row) — DRAFT, sections 6-8 pending
+# RESULT RACE-FRAME-WALL-00426030 (run 60, G1, race-path row)
 
 Worker claude-opus-5-5 high on claude3 (moved from claude2 for Ghidra MCP, STEP 0). Branch `orch/RACE-FRAME-WALL-00426030` from
 orch/integration ff689c541. Worktree `.worktrees\RACE-FRAME-WALL-00426030` (C:), root `D:\MashedWT\RACE-FRAME-WALL-00426030_root`
@@ -159,7 +159,6 @@ Mode-2 returns logged in these arms: 0x00451280 (slot 0x005F340C), 0x00451460 (s
 
 ## 9. End-of-run merges (L0 order)
 
-- orch/CODEPTR-FAIL-CLOSED: (pending: section 10).
 - orch/RACE-TICK-SRC-NOROW-A @ 515e6615b: merged (**3df2c9aca**). Conflicts: verify/savelink_20261023/stacks/ROLOAD.txt (kept this
   branch's QPCWRAP/AUDIOTICK lines; their side of the hunk was empty), re/console/pc_funcs.csv (union, 0 duplicate entries),
   CODEPTR_IMAGE.tsv / PortTopCodePtrImage.inc (generated: regenerated with codeptr_image.py --write on the merged CODEPTR_EXTRA.tsv,
@@ -170,3 +169,80 @@ Mode-2 returns logged in these arms: 0x00451280 (slot 0x005F340C), 0x00451460 (s
 - selftest --applied on the merged tree: **PASS** (framewall/binder_selftest_applied_merged.txt, commit 0459cfaf2): NOROW-A's
   promotion TSV applied on the copy (9 rows), overlay IDENTICAL; renderframe 103/116/44. No promotion line dropped.
 - PROVISIONAL.tsv duplicate keys on HEAD: none (`git show HEAD:re/match/PROVISIONAL.tsv | cut -f1 | sort | uniq -d` prints nothing).
+- orch/CODEPTR-FAIL-CLOSED @ 50db38b2a (GREEN, sha from the lead; the earlier 1ac7bfba3 was NOT merged): merged (**f56625890**),
+  after the other two on the lead's word that their order was free for those. Conflict: verify/savelink_20261023/run_arms.py (kept
+  both: its NOT-EVIDENCE marker for MASHED_CODE_TRAP=0 and this row's MAPPING marker, one combined RUNLOG line; the `\@`
+  SyntaxWarnings at lines 411-422 are on HEAD already). Then `py -3.12 re/tools/image/codeptr_unlisted.py --write` (**443c82efc**):
+  unlisted image code pointers 157 -> 150 (TRAINING's 7 slots now have CODEPTR_IMAGE rows; T06 starts at 0x005f3454).
+- selftest --applied on the final tree 443c82efc: **PASS** (framewall/binder_selftest_applied_final.txt): raceload 377 / 183 / 46,
+  raceframe 269 / 167 / 116, renderframe 103 / 116 / 44; NOROW-A's promotion TSV applied on the copy (9 rows), overlay IDENTICAL.
+- Object build of 443c82efc (ddk_g1 sha256 e8a5aeb9..., VS2022 vs_g1 ac2c20b4...): **IDENTICAL 2533/2661, DIFFERENT 90**, not-in-map
+  38, refusals 17, dual body 33. Newly DIFFERENT against the head (89): 0x0045c030 only, from RACE-TICK-SRC-00487280: a replay-C4 body
+  (hooks.csv c4=frida-replay, replay IDENTICAL-FOR-2724), checked by L0. Listed unit -> 100% neighbour that fell back to its VS2022
+  body: none.
+
+## 10. Scored arm (rule 28): RO_RFWA-s1, final tree 443c82efc — a stop report
+
+Stack RFWA = ROLOADRWCA (ROAUDINIT knobs, MASHED_CODE_TRAP=1, MASHED_OT_AUDIOTICK=1, MASHED_REPLAY_QPCWRAP=1) + MASHED_OT_RACEFRAME=1
++ MASHED_OT_RENDERFRAME=1; meta.json code_trap {mode 1, armed, off false}; CODEPTR fail-closed in (merge f56625890); `[code-trap]
+armed: 0x0042B000..0x005CBFFF (417 pages)`.
+
+| item | value |
+|---|---|
+| trap lines | **0** (the load passes TRAINING slot 0: 0x005f340c now binds PortTop_Bound_00451280, NOROW-A) |
+| race anchor | **reached, tick 300** (warp + 0), race.n 3335 |
+| load length dn_warp | **3** (ref1 108) |
+| _rand calls by the anchor | **231** (DDK holdrand before the anchor pin 0xEA6BF8E1 = 231 LCG steps from 0x12345678; ref1 202; the 202 fix of RACE-LOAD-RAND-COUNT-231 is in orch/integration 393b2def4, merged there after this branch point, not in this tree) |
+| race ticks completed | **0**: `PORT-TOP-06: first call of the bound race frame 0x004111c0 (arg 50)`, then `rva 0x00538D60: race-load stop (PORT-OT-RACE), call 1, callers 0x00538c80, ... exits` |
+| full-run ref1 compare | 300 records, **IDENTICAL-FOR-N 16 of 300**, first NEW block 0x67e800 at record 16, first divergent record 0 (tick 1) (framewall/fd_ref1_RO_RFWA-s1.md) |
+| anchor-aligned compare | **0 of 0**: no port record after the anchor (orch/integration's detorig_firstdiv.py --align-anchor, REPLAY-ANCHOR-ALIGNED-COMPARE, run read-only from the scratchpad; framewall/fd_ref1_RO_RFWA-s1_aligned.md); declared load-length offset ref 108 vs run 3 |
+| next stop | **0x00538d60** (named race-load stop; caller 0x00538c80, which RACE-TICK-SRC-00487280 binds; 0x00538d60 was not in this row's census list) |
+| D3D 0x8876086C | no |
+
+Rule 28 needs zero stop or trap lines: this arm has one stop line, so it is a stop report. With the trap on and slot 0 bound, the load
+reaches the anchor with the same dn_warp 3 and 231 rand calls as run 59: the [UNCERTAIN] line on run 59's load numbers
+(UNCERTAIN_REGISTER, section 5) now has this trap-on measurement of the same numbers on the RFWA stack; the register line stays until a
+zero-stop arm measures them.
+
+## 11. Checks
+
+| check | result |
+|---|---|
+| mashed_lock.py status before every build, selftest and arm | free or HELD by an ordinary run; builds and one selftest queued by themselves behind merge-train PRIORITY-HOLDs (obj4, the fec8e095e selftest) |
+| test-slot --status / C: free before builds | printed; C: 114-151 GB free, D: ~596 GB |
+| object builds (DDKOBJ, both targets) | 8 builds, all Build OK: head ff689c541 2523/2650 D89; binding 2526/2653 D89 (0 newly DIFFERENT); committed trees 881ca96ed / 42a65bd02 2523/2650 D89; fec8e095e and 9290c5898 2526/2653 D89; merged 0459cfaf2 and final 443c82efc 2533/2661 D90 (+0x0045c030 replay-C4) |
+| ddkobj check | per build above; BYTECHECK: 0x00426030, 0x0041e8f0, 0x0041ea10 IDENTICAL |
+| match.py --bytes / relocheck | re/match/s05/00426030.c BYTE-IDENTICAL 47 B, relocheck OK checked=6; 0x0041e8f0, 0x0041ea10 C4 by match on the head (bound unchanged sources) |
+| c4_reclass refresh dry run | RACE-FRAME-WALL-00426030-refresh.tsv: 1 would-refresh, 0 refused |
+| binder selftest --applied | PASS on fec8e095e, on the merged tree 0459cfaf2 and on the final tree 443c82efc |
+| binder steps for the renderframe bind | write (stable re-run: 0 files changed), externs 0, sync rsp +3 / allowlist +1 (CROSS-TARGET 0x0041e8f0), prune dry 0, samesrc (0x0041e8f0 not listed), bindings dry: updated 0 added 0 (not run for real) |
+| stack lint (trap-2 guard) | PASS on the tree, FAIL on the planted copy, run_arms refusal shown (framewall/stack_lint_check.txt) |
+| PROVISIONAL.tsv duplicate keys on HEAD | none |
+| RULE 14 | `bindings --profile raceload` not run |
+| census arms (ref1, Frida) | w1 312 counters 0 failed, w2 312 / 0, w3 9 / 1 failed (0x0045b350, 1-byte body) |
+| frida-<hash> in %LOCALAPPDATA%\Temp | 0 before the first harness run; 3 created by this row (w1 07:34:56, w2 07:37:22, w3 07:53:24, birth times 0.4-4 s after each arm's log), **3 deleted**; other sessions' folders came and went in between, none deleted by me; 0 left at the end |
+| knob boot kb2 (VS2022 exe vs_g1 = final tree 443c82efc, ROAUDINIT knobs, 600 frames, trap unset = default mode 1) | rc 0, `WinMain 0x00492370 returned 0 after 600 frames`; portstate-image self-test PASS (0 of 8), OT_CODEPTR self-test PASS (0 of 393), 150 unlisted pointers rewritten to named stops, code trap armed 0x0042A000..0x005CBFFF mode 1, trap self-tests ok (D:/MashedWT/RACE-FRAME-WALL-00426030_data/kb/kb2.log) |
+| G-CTRL / B / 12x4 | not run (row kind) |
+| publish.sh dry build | not run: this row changes no build.bat / .rsp of the default build (exe_sources.rsp gains 3 knob-path TUs under MASHED_STANDALONE) [UNCERTAIN] whether exe_sources.rsp counts as default-build input for the merge-bar rule; test: `bash scripts/lan_release/publish.sh` dry build on this branch |
+
+## 12. Unfinished scope
+
+- Next stop 0x00538d60 (race tick, under 0x00487280's callee 0x00538c80): RACE-TICK-SRC-00487280's area, or a new row.
+- 39 class-A walls reached on the MAPPING arm (reached_walls_mp6.tsv) are still stops: 33 c4_unbound (row RACE-TICK-BIND-C4-WALLS-A,
+  merged into integration at 24a84a34e, not in this tree), 0x004c52f0 source_not_c4, 0x00487280 now bound (00487280 row),
+  0x004721e0 / 0x00484360 no_row (NOROW-A), TRAINING slots 2 and 10 (0x00451460, 0x004514f0: trap rows, no exe body).
+- 0x005a8680 (audio-tick callee stop reached through MASHED_OT_AUDIOTICK on the MAPPING arm) was not censused.
+- Track hook table: 62 non-TRAINING slots without a CODEPTR_IMAGE row (row TRACK-HOOK-CODEPTR-ROWS).
+- RACE-LOAD-RAND-COUNT-231's fix and the other integration merges since ff689c541 are not in this tree; the merge train brings them.
+- No publish.sh dry build.
+
+## 13. Files
+
+Committed on orch/RACE-FRAME-WALL-00426030: re/match/s05/00426030.c + re/promotions/RACE-FRAME-WALL-00426030-refresh.tsv (aab80fc99);
+the renderframe binding (fec8e095e); CodeTrap.cpp decoder forms (fec8e095e, 9290c5898); RwCore_Knob.cpp MASHED_RWC_STOPS=count
+(3aab3dd29, PREREG 4bf8872e9); detorig.js nth snap; run_arms.py + stack_lint.py guards; stacks RFWA / RFWCC / RFWRC / RFWRCC /
+RFWCCC / RFWRCT / ROLOADMAP / RFWAMAP / RFWCCCMAP, ROLOAD.txt (trap 1e86dbce9, QPCWRAP/AUDIOTICK 42a65bd02); CODEPTR_EXTRA.tsv +7,
+CODEPTR_IMAGE.tsv, PortTopCodePtrImage.inc, pc_funcs.csv +5 (881ca96ed); CODEPTR_UNLISTED regenerated (443c82efc);
+UNCERTAIN_REGISTER +1; verify/raceload_20261202/framewall/ (census tools and tables, classA_walls.tsv 5366cef9b, reached_walls
+mp5 / mp6, compares, selftest outputs, stack lint check). Live: log/orch/DECISIONS.md +1 (P4 0x00487280). Raw data:
+`D:\MashedWT\RACE-FRAME-WALL-00426030_data` (census/, arms/, build/, exes/; SHA-256 of the cited files in framewall/RAW_SHA256.txt).
