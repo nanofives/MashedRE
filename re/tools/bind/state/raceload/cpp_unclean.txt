@@ -63,3 +63,42 @@
 0055f520	C2664 'int PortTop_Bound_00568c40(int)': el argumento 1 no puede convertirse de 'uint *' a 'int'
 0055f670	C2664 'int PortTop_Bound_005687a0(int)': el argumento 1 no puede convertirse de 'uint *' a 'int'
 0055f800	C2664 'void PortTop_Bound_00564100(undefined4 *,undefined1,uint)': el argumento 1 no puede convertirse de 'undefined
+00406130	C2632 'char' seguido de 'bool' no es vÃ¡lido
+0040df20	C2664 'int RwCore_004c1c80(int,undefined4 *)': el argumento 2 no puede convertirse de 'undefined1 *' a 'undefined4 *
+00412100	C2440 '=': no se puede realizar la conversiÃ³n de 'undefined4 *' a 'int *'
+00412130	C3861 'GetRaceSubMode': no se encontrÃ³ el identificador
+00413a00	C2065 'DAT_00828320': identificador no declarado
+00413a40	C2632 'char' seguido de 'bool' no es vÃ¡lido
+00413c70	C2065 'DAT_0063bc60': identificador no declarado
+00413f20	C2065 'DAT_0063bc60': identificador no declarado
+00413f50	C2632 'char' seguido de 'bool' no es vÃ¡lido
+00413fa0	C3861 'GetDat0067f17c': no se encontrÃ³ el identificador
+00414060	C2065 'DAT_0089a384': identificador no declarado
+00418990	C3861 'PortTop_Bound_004194f0': no se encontrÃ³ el identificador
+004189c0	C2632 'char' seguido de 'bool' no es vÃ¡lido
+00418e50	C2632 'char' seguido de 'bool' no es vÃ¡lido
+00418e70	C2065 'DAT_0063c508': identificador no declarado
+004194f0	C3861 'Orig_004b6520': no se encontrÃ³ el identificador
+00419fd0	C2632 'char' seguido de 'bool' no es vÃ¡lido
+00419ff0	C2065 'DAT_0063c1c8': identificador no declarado
+0041b4d0	C3861 'Orig_004b3fc0': no se encontrÃ³ el identificador
+0041ebb0	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+00421560	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+00457610	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+0045b990	C2440 '=': no se puede realizar la conversiÃ³n de 'void **' a 'undefined **'
+0045be90	C2440 '=': no se puede realizar la conversiÃ³n de 'void **' a 'undefined **'
+004725c0	C2440 '=': no se puede realizar la conversiÃ³n de 'undefined4 *' a 'int *'
+00475e50	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+00486f50	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+00487d70	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+00487de0	C2660 'PortTop_Bound_00487d70': la funciÃ³n no acepta 1 argumentos
+004891f0	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+00489c30	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+0048ad50	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+0048baf0	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+0048fce0	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+0048fd10	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+0048fd40	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+0048fd70	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+00490490	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+004914b0	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
