@@ -7,3 +7,4 @@ rva	route	evidence	result
 0x0048bc20	match	re/match/racepath/0048bc20.c	verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
 0x00489dc0	match	re/match/s14/00489dc0.c	verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
 0x004721e0	match	re/match/racepath/004721e0.c	verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
+0x00472150	match	re/match/racepath/00472150.c	verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
