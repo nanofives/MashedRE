@@ -1,4 +1,15 @@
-not met, stop moved from 0x00538d60 to 0x00412190 on the stack before the 0x00412190 bind (RO_RFWA-t2, object build of dabc9810a, stop report: race ticks completed 0); with 0x00412190 bound (ec596257e) the race load fails earlier: COURSE.LUA raises a Lua error and Lua 4.0's built-in errormessage crashes in fprintf(stderr) (section 6). No scored arm: every arm of this row has stop or crash lines (rule 29).
+not met, stop moved 0x00538d60 -> 0x00559ee0; race load passes on d25d39ccc; race ticks completed 0; stop report arm_RO_RFWA-t6.md (verify/raceload_20261202/ticksrc538d60/, object build of d25d39ccc = this stack rebased on orch/integration 489af4f9e). No scored arm: every arm of this row has stop or crash lines (rule 29).
+
+Merged into this stack (run-61 bind stack, rule 32): 0x00538d60 PROVISIONAL (this row), 0x00484360 (RACE-TICK-SRC-00484360, match),
+SMALL3 (RACE-TICK-SRC-SMALL3-61: 0x005a8680 / 0x00451460 / 0x004514f0, match), 0x004c52f0 (RACE-TICK-SRC-004C52F0, match),
+0x0046b1c0 PROVISIONAL (moved to this row by L0), 0x00412190 replay-C4 (RACE-TICK-REBIND-61 list), then orch/integration 489af4f9e
+(BIND-C-EMIT-MGLOBAL, MATCH-RAISE-00487280).
+
+Cause of the ec596257e race-load crash (section 6, found by LUA-ERR-STDERR-IOB @ 862529304): B16 StandaloneThunks_Install wrote E9
+at 0x0042b8b0, which was the UCRT decimal point once the sections crossed it (B17 pad start 0x0042C240), so strtod("0.7") failed;
+d25d39ccc does not cross it. B17 pad start per object build (`_g_b17_low_arena_pad` in the map): ddk_1 0x0042B1C0, ddk_2
+0x0042B240, ddk_3 / ddk_4 0x0042C240 (crash), ddk_6 0x0042B280 (0x630 bytes below 0x0042b8b0). Any layout whose pad starts above
+0x0042b8b0 hits that crash again.
 
 # RESULT RACE-TICK-SRC-00538D60 (run 61, G1, race-path top-down row; run-61 bind stack, rule 32)
 
@@ -85,6 +96,18 @@ relocheck OK), provisional 2 (0x00538d60, 0x0046b1c0), replay-C4 1 (0x00412190, 
 
 VS2022 builds: OK on 606ca2c16 and dabc9810a; the object build links the VS2022 exe too.
 
-## 6. The race-load crash on ec596257e
+| ddk_6 | d25d39ccc (rebased on 489af4f9e) | IDENTICAL 2588/2732, DIFFERENT 92; vs the drain-1 head (IDENTICAL 2572/2716, DIFFERENT 91, log/orch/run61_drain1.log): newly DIFFERENT 0x00412190 only (replay-C4 body), none gone; no listed unit -> 100% neighbour fallback | RO_RFWA-t6 | stop report: load passes, anchor tick 300, dn_warp 3, stop moved 0x00412190 -> 0x00559ee0 (race-load stop, caller 0x0047d080), race ticks 0, ref1 full-run IDENTICAL-FOR-N 16 of 300 (arm_RO_RFWA-t6.md, fd_ref1_RO_RFWA-t6.md) |
 
-PENDING
+Rebase on 489af4f9e (d25d39ccc): conflicts only in generated bind files (regenerated with the tool, regen_all.py, stable after pass
+2: raceload 433/218/54, raceframe 269/180/103, renderframe 109/139/22, audio 469/95/64) and CHANGELOG.md (union). externs check 0
+unguarded sources in every profile. selftest --applied PASS. PROVISIONAL.tsv duplicate keys none.
+
+## 6. The race-load crash on ec596257e (history)
+
+RO_RFWA-t3, t3b on ddk_3 and d4 / d5 on the diagnostic builds (3 of 3 plus 2): at "Searching piz for COURSE.LUA" (log line 510)
+Lua 4.0's built-in errormessage (deps/lua-4.0/src/lstate.c:36) calls fprintf(stderr, "error: %s\n", s) and UCRT _lock_file AVs on
+the exe's legacy __iob (exe+0x41B430, write to 0x14). Frida cannot run the exe (it terminates at WinMain entry, B17 region map,
+lua_err_probe.py). A droppable diagnostic (orch/RACE-TICK-SRC-00538D60-diag @ 0cffd5736, not on this stack) made the AV handler log
+the strings on the stack: s = 0x10024AB0 with bytes "p\xA9\x07", vfprintf's copy 0x0156727B "" (RO_RFWA-d5.log lines 510-518).
+Cause: see the top of this file (LUA-ERR-STDERR-IOB @ 862529304). The fprintf(stderr) -> UCRT AV on any Lua error is a separate
+defect of the exe's stdio routing, not owned by this row.
