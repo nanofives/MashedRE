@@ -672,9 +672,9 @@ slot	target	ghidra_type	src_label	target_fn	in_codeptr_slots	exe_symbol	bind	evi
 0x005f99f4	0x00454820	pointer	PTR_FUN_005f99f4	FUN_00454820	no		trap	ghidra-ref
 0x005f99f8	0x00454130	pointer	PTR_FUN_005f99f8	FUN_00454130	no	PortTop_Bound_00454130	bound	ghidra-ref
 0x005f99fc	0x0045b350	pointer	PTR_FUN_005f99fc	FUN_0045b350	no	RwInitNullStub	bound	ghidra-ref
-0x005f9a00	0x00454a20	pointer	PTR_thunk_FUN_004548a0_005f9a00	thunk_FUN_004548a0	no		trap	ghidra-ref
+0x005f9a00	0x00454a20	pointer	PTR_thunk_FUN_004548a0_005f9a00	thunk_FUN_004548a0	no	PortTop_Bound_00454a20	bound	ghidra-ref
 0x005f9a04	0x00454790	pointer	PTR_FUN_005f9a04	FUN_00454790	no		trap	ghidra-ref
-0x005f9a08	0x00454a20	pointer	PTR_thunk_FUN_004548a0_005f9a08	thunk_FUN_004548a0	no		trap	ghidra-ref
+0x005f9a08	0x00454a20	pointer	PTR_thunk_FUN_004548a0_005f9a08	thunk_FUN_004548a0	no	PortTop_Bound_00454a20	bound	ghidra-ref
 0x005f9a1c	0x00455060	undefined *	-	FUN_00455060	no		trap	ghidra-ref
 0x005f9a20	0x00455150	undefined *	-	FUN_00455150	no		trap	ghidra-ref
 0x005f9a24	0x00455360	undefined *	-	-	no		trap	ghidra-ref
@@ -683,10 +683,10 @@ slot	target	ghidra_type	src_label	target_fn	in_codeptr_slots	exe_symbol	bind	evi
 0x005f9a30	0x004555d0	undefined *	-	-	no	Orig_004555d0	bound	ghidra-ref
 0x005f9a34	0x00455c90	undefined *	-	-	no		trap	ghidra-ref
 0x005f9a38	0x00455f50	undefined *	-	-	no		trap	ghidra-ref
-0x005f9a3c	0x00455fd0	undefined *	-	-	no		trap	ghidra-ref
-0x005f9a40	0x00455fd0	undefined *	-	-	no		trap	ghidra-ref
-0x005f9a44	0x00455fd0	undefined *	-	-	no		trap	ghidra-ref
-0x005f9a48	0x00455fd0	undefined *	-	-	no		trap	ghidra-ref
+0x005f9a3c	0x00455fd0	undefined *	-	-	no	PortTop_Bound_00455030	bound	ghidra-ref
+0x005f9a40	0x00455fd0	undefined *	-	-	no	PortTop_Bound_00455030	bound	ghidra-ref
+0x005f9a44	0x00455fd0	undefined *	-	-	no	PortTop_Bound_00455030	bound	ghidra-ref
+0x005f9a48	0x00455fd0	undefined *	-	-	no	PortTop_Bound_00455030	bound	ghidra-ref
 0x005f9a4c	0x004553e0	undefined *	-	-	no		trap	ghidra-ref
 0x005f9a50	0x00455c40	undefined *	-	-	no		trap	ghidra-ref
 0x005f9a5c	0x00457a30	undefined *	-	-	no		trap	ghidra-ref
@@ -698,9 +698,9 @@ slot	target	ghidra_type	src_label	target_fn	in_codeptr_slots	exe_symbol	bind	evi
 0x005f9a74	0x004582f0	undefined *	-	-	no		trap	ghidra-ref
 0x005f9a78	0x00457b70	undefined *	-	-	no		trap	ghidra-ref
 0x005f9a7c	0x00457f30	undefined *	-	-	no		trap	ghidra-ref
-0x005f9a80	0x004584d0	undefined *	-	-	no		trap	ghidra-ref
+0x005f9a80	0x004584d0	undefined *	-	-	no	Orig_00458360	bound	ghidra-ref
 0x005f9a84	0x00457ff0	undefined *	-	-	no		trap	ghidra-ref
-0x005f9a88	0x004584d0	undefined *	-	-	no		trap	ghidra-ref
+0x005f9a88	0x004584d0	undefined *	-	-	no	Orig_00458360	bound	ghidra-ref
 0x005f9a8c	0x00457af0	undefined *	-	-	no		trap	ghidra-ref
 0x005f9a90	0x00457e40	undefined *	-	-	no		trap	ghidra-ref
 0x005f9a94	0x00457eb0	undefined *	-	-	no		trap	ghidra-ref
@@ -727,9 +727,9 @@ slot	target	ghidra_type	src_label	target_fn	in_codeptr_slots	exe_symbol	bind	evi
 0x005f9af4	0x0045b700	undefined *	-	-	no		trap	ghidra-ref
 0x005f9af8	0x0045b300	undefined *	-	-	no		trap	ghidra-ref
 0x005f9afc	0x0045b350	undefined *	-	FUN_0045b350	no	RwInitNullStub	bound	ghidra-ref
-0x005f9b00	0x0045b920	undefined *	-	-	no		trap	ghidra-ref
+0x005f9b00	0x0045b920	undefined *	-	-	no	Orig_0045b810	bound	ghidra-ref
 0x005f9b04	0x0045b350	undefined *	-	FUN_0045b350	no	RwInitNullStub	bound	ghidra-ref
-0x005f9b08	0x0045b920	undefined *	-	-	no		trap	ghidra-ref
+0x005f9b08	0x0045b920	undefined *	-	-	no	Orig_0045b810	bound	ghidra-ref
 0x005f9b0c	0x0045b2b0	undefined *	-	-	no		trap	ghidra-ref
 0x005f9b1c	0x00454a40	undefined *	-	-	no		trap	ghidra-ref
 0x005f9b20	0x00454db0	undefined *	-	-	no		trap	ghidra-ref
@@ -740,9 +740,9 @@ slot	target	ghidra_type	src_label	target_fn	in_codeptr_slots	exe_symbol	bind	evi
 0x005f9b34	0x00454e00	undefined *	-	-	no		trap	ghidra-ref
 0x005f9b38	0x00454b30	undefined *	-	-	no		trap	ghidra-ref
 0x005f9b3c	0x0045b350	undefined *	-	FUN_0045b350	no	RwInitNullStub	bound	ghidra-ref
-0x005f9b40	0x00454f70	undefined *	-	-	no		trap	ghidra-ref
-0x005f9b44	0x00454f70	undefined *	-	-	no		trap	ghidra-ref
-0x005f9b48	0x00454f70	undefined *	-	-	no		trap	ghidra-ref
+0x005f9b40	0x00454f70	undefined *	-	-	no	Orig_00454e40	bound	ghidra-ref
+0x005f9b44	0x00454f70	undefined *	-	-	no	Orig_00454e40	bound	ghidra-ref
+0x005f9b48	0x00454f70	undefined *	-	-	no	Orig_00454e40	bound	ghidra-ref
 0x005f9b4c	0x00454ad0	undefined *	-	-	no		trap	ghidra-ref
 0x005f9b5c	0x00456d80	undefined *	-	-	no		trap	ghidra-ref
 0x005f9b60	0x00457800	undefined *	-	-	no		trap	ghidra-ref

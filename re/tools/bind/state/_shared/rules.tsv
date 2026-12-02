@@ -116,3 +116,11 @@ prov_bind	00538d60
 prov_bind	0046b1c0
 # RACE-TICK-SRC-00538D60: race-tick stop under 0x0047d080 (43.9%, NOT-PROVEN call-args past the one pushed argument; in-situ ref1 IDENTICAL-FOR-N 600 of 600 2 of 2; class P4, L-188)
 prov_bind	00559ee0
+# RACE-TICK-SRC-00454A20: 0x0045be90 calls [0x005f99c0 + 0x40*i] (i < 9, count 0x005f9bd8); records 2/3/5/6 hold one-instruction
+# jmp thunks (odis.py): 0x00455fd0 jmp 0x00455030, 0x004584d0 jmp 0x00458360, 0x0045b920 jmp 0x0045b810, 0x00454f70 jmp 0x00454e40.
+# No Ghidra function, so no match score; the slot binds the C4-match jump target (same form as line 75): the existing POWERUPINIT-C exe
+# bodies Orig_00458360 / Orig_0045b810 / Orig_00454e40, and 0x00455030 bound as a raceload root. Census class A.
+alias	00455fd0	PortTop_Bound_00455030	Match/PortTop_00455030.cpp
+alias	004584d0	Orig_00458360	Match/PortTop_00458360.cpp
+alias	0045b920	Orig_0045b810	Match/PortTop_0045b810.cpp
+alias	00454f70	Orig_00454e40	Match/PortTop_00454e40.cpp
