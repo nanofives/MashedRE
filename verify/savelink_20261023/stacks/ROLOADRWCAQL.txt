@@ -1,0 +1,4 @@
+# REPLAY-MENU-BLOCK-7F0C00-WRITER: ROLOADRWCA plus the replay knob's QPC call log (diagnostic, PortTop_Replay.cpp QPCLOG):
+# every main-thread QPC call through the IAT slot from the first wrapped read to tick 2, logged to mashed_re.log.
+@ROLOADRWCA
+MASHED_REPLAY_QPCLOG=1
