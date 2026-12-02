@@ -2619,3 +2619,4 @@ rva	name	kind	exe_symbol	note	level	caller
 0x00476ae0	FUN_00476ae0	matched	Batch476ae0	BIND-C-EMIT-MGLOBAL: existing exe body Match/MatchS12_00476ae0.cpp	4	0x00419ff0
 0x00476c10	FUN_00476c10	matched	Batch476c10	BIND-C-EMIT-MGLOBAL: existing exe body Render/RfxEmitter.cpp	4	0x00419ff0
 0x00499d90	FUN_00499d90	near-match	PortTop_Bound_00499d90	BIND-C-EMIT-MGLOBAL: re/match/s16/00499d90.c (hooks.csv C4 by c4=frida-replay, NOT a byte match; L-126 provisional, re/match/PROVISIONAL.tsv), Match/PortTop_00499d90.cpp	2	0x0048ad50
+0x00547450	FUN_00547450	near-match	PortTop_Bound_00547450	RACE-TICK-SRC-00539EC0: re/match/s24/00547450.c (hooks.csv C4 by c4=frida-replay, NOT a byte match; L-126 provisional, re/match/PROVISIONAL.tsv), Match/PortTop_00547450.cpp	7	0x00539ec0
