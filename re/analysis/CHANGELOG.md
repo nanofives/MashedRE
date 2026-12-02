@@ -26,6 +26,10 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-02  0x004758f0  FUN_004758f0  (none)->C1  added (RACE-TICK-SRC-NOROW-A): callee of 0x00451280 (call 0x0045139f); Ghidra-missed, extent by flow walk; calls 0x0053fbb0 RpMatFXMaterialSetEffects; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
+2026-12-02  0x00475090  FUN_00475090  (none)->C1  added (RACE-TICK-SRC-NOROW-A): callee of 0x00451280 (call 0x004512a3, name water @0x005ce2d0); Ghidra-missed, extent by flow walk; calls 0x004c5c00 RwTexDictionaryFindNamedTexture with sprintf %s%.2d; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
+2026-12-02  0x0048bd90  FUN_0048bd90  (none)->C1  added (RACE-TICK-SRC-NOROW-A): callee of 0x00451280 (call 0x00451292); Ghidra-missed, extent by flow walk; between particle rows 0x0048bc10 and the 0x0048bc20 callee; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
+2026-12-02  0x004511c0  FUN_004511c0  (none)->C1  added (RACE-TICK-SRC-NOROW-A): callee of 0x00451280 (call 0x0045128b); Ghidra-missed, extent by flow walk; calls 0x004c15c0 RwFrameSetIdentity and 0x004e6ab0 RpClumpClone; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
 2026-12-02  0x00451280  FUN_00451280  (none)->C1  added (RACE-TICK-SRC-NOROW-A): TRAINING per-track hook record slot 0: .data 0x005f340c holds 0x00451280 (table 0x005f33f8, as WarzoneSlot0 0x004527f0 for record 0x005f3570); called from PortTop_Bound_00426e10+0x294 (RACE-FRAME-WALL-00426030 trap arm RO_ROLOADRWCA-r1); evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
 2026-12-01  0x0055c580  FUN_0055c580  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl05/0055c580.c; evidence: verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00563020.md
 2026-12-01  0x0055c890  FUN_0055c890  (none)->C1  added (RACE-LOAD-STOP-00563020): x87 table slot: DATA ref at 0x005e4fec (.rdata table 0x005e4fd8 slot +0x14); census arm s1 13 calls in the race load; evidence: verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00563020.md
