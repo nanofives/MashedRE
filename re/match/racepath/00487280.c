@@ -207,7 +207,7 @@ int FUN_00487280(int world, RwMatrix *obj, RwBBox *box, RwMatrix *m, Rec28 *rec)
   if (c[i].x > mx[1]) mx[1] = c[i].x; \
   if (c[i].x < minX) minX = c[i].x;
   MINMAX(0) MINMAX(1) MINMAX(2) MINMAX(3) MINMAX(4) MINMAX(5) MINMAX(6) MINMAX(7)
-  w = DAT_0070305c.x * m->right.x + DAT_0070305c.y * m->right.y + DAT_0070305c.z * m->right.z;
+  w = (DAT_0070305c.x * m->right.x + DAT_0070305c.y * m->right.y) + DAT_0070305c.z * m->right.z;
   mx[0] = mx[0] - minY;
   w2 = (float)(mx[0] / tan(FUN_004a3384(w)));
   scale.x = w2;
