@@ -94,6 +94,7 @@ Bound PROVISIONAL (class P4): PROVISIONAL.tsv one new row, `cut -f1 | sort | uni
 | c4_reclass batch dry run | 5 PASS, 0 refused (`slot00386/c4_reclass_dry.txt`) |
 | frida-<hash> folders | before 0, after 0, none deleted |
 | PROVISIONAL uniq -d | prints nothing |
+| publish dry build (exe_sources.rsp changed) | `verify/luaerr_20261202/publish_dry_build.py 61d2a4c86`: clean git archive, build.bat rc 0, mashed_re.exe present (log D:/MashedWT/RACE-TICK-SRC-SLOT0038-6_data/pubdry.log) |
 | G-CTRL / B / 12x4 | not run (race-path bind row) |
 
 The earlier VS2022 build of the 3e4b04e25 stack failed in 0x00454a20 / 0x00476880 (the stack worker's files); fixed by it in
