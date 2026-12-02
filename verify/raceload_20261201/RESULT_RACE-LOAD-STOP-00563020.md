@@ -162,3 +162,30 @@ and the race anchor (race load), B = calls only after the anchor, C = 0 calls on
 | 0x00623e08 | 0x00551d30 | 11 | - / - | 0 / 1 / 1 | A |
 | 0x00623e14 | 0x0052dda0 | 17 | - / - | 0 / 0 / 0 | C |
 | 0x00623e18 | 0x0052daf0 | 492 | race-load / 5 | - / - / - | A |
+
+## 3. Class-A sources, match, replay, bind (STEP 2)
+
+| rva | slot | source | match.py --bytes (own TOOLCHAIN rw9044, FLAGS /O2 /Ob1 /G5) | relocheck | equiv.py (d1a827e7d) | PROV-INSITU ref1 | bound as |
+|---|---|---|---|---|---|---|---|
+| 0x00563020 | 0x005e5344 | re/match/rwl06/00563020.c | 94.1%, 105 / 107 B, 27 differing | BAD by offset shift only (checked 5; the 2 flagged constants sit after the 2-byte length change; values equal the original's set) | NOT-PROVEN x87-region (fst vs fld st(0)) | a1, a2 IDENTICAL-FOR-N 600 of 600 vs c1 and vs c2 (0 allowed blocks); executed 2 to the anchor / 2 total; install 1 / 0 failed | PROVISIONAL (P4) |
+| 0x0055c890 | 0x005e4fec | re/match/rwl05/0055c890.c | 91.3%, 840 / 850 B, 477 differing | BAD by offset shift only (checked 35, every flagged constant is in the original's set) | NOT-PROVEN x87-region (commutative operand order) | b1, b2 IDENTICAL-FOR-N 600 of 600 vs c1 and vs c2 (0 allowed blocks); executed 13 to the anchor / 14 total; install 1 / 0 failed | PROVISIONAL (P4) |
+| 0x0055c580 | 0x005e4f5c | re/match/rwl05/0055c580.c | **100%, 70 B BYTE-IDENTICAL** | OK (checked 2) | not needed | not run (byte match) | match: re/promotions/RACE-LOAD-STOP-00563020.tsv (c4_reclass batch dry run PASS) |
+| 0x0055cd40 | 0x005e4ff4 | re/match/rwl05/0055cd40.c (existing) | **100%** BYTE-IDENTICAL | OK (checked 9) | not needed | not run (C4 match; class B, not called in the load) | match (C4 on the head) |
+
+- 0x00563020: cylinder-like body (+0x40, +0x4c): a[0] = a[1] = h*h*0x3daaaaab + m*m*0.25, a[2] = m*m*0.5, a[3..5] = 0, a[6] = 1.0,
+  b[0..2] = 0, returns h*m*m*0x40490fdb, h = (r + m*0x3f2bbadc)*2. Residue: the original stores a[0] with `fld st(0); fstp` where cl
+  emits `fst` (0x00563064..0x00563068), same stored value; chained, named float / double / long double temp, CSE, comma, restrict and
+  pointer forms all stay at 94.1%.
+- 0x0055c890: box body (+0x40 / +0x44 / +0x48 / +0x4c), volume in st0 to the ret. Written from the listing: the decompiler (transient
+  function in the read-only MCP session, rolled back) prints void and prints 0x005ccac0 * m * m left-deep, where the listing multiplies
+  0x005ccac0 by m*m (0x0055c996..0x0055c9a4). Residue: commutative operand order and scheduling only.
+- Controls: c1, c2 (no body, same boot window 22:43-22:47); c2 vs c1 IDENTICAL-FOR-N 600 of 600, 0 allowed blocks. Replay root
+  `D:\MashedWT\RACE-LOAD-STOP-00563020_root` (MASHED.exe b9977dab = ref1, mashed_re_dev.asi 906f8601, mashed_image.bin 81cc7775);
+  launcher `verify/raceload_20261201/run_arm_563020.py` (copy of the 00574920 one, own root / data / lock label).
+- Bind: `prov_bind` lines + roots for 0x00563020 / 0x0055c890, roots for 0x0055c580 / 0x0055cd40 (raceload profile, this row's RVAs).
+  `porttop_bind write --profile raceload` bind 361 -> 365, reuse 171, stop 45; `externs` 0; `sync` rsp +4, allowlist +0; `refs` 140
+  caller-less bound bodies (the four slot bodies among them); `prune` dry 0. **RULE 14:** `bindings` ran only as
+  `bindings --profile raceload --rva 00563020 0055c580 0055c890 0055cd40`: updated 0, added 4, no other row changed. Then
+  `re/tools/image/codeptr_image.py --write`: 126 -> 130 CP_IMG_FIX (0x005e5344, 0x005e4fec, 0x005e4f5c, 0x005e4ff4).
+- Trackers: three C1 rows by `re/tools/c1_add.py` (0x00563020, 0x0055c580, 0x0055c890); pc_funcs.csv +3 rows (extents from the
+  listing); PROVISIONAL.tsv +2 rows (new RVAs, no existing line), `cut -f1 | sort | uniq -d` prints nothing.
