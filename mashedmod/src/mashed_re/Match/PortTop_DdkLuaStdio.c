@@ -12,6 +12,7 @@
 ** writes to mashed_re.log (a /SUBSYSTEM:WINDOWS exe has no stderr handle) and OutputDebugString. */
 #include <stdio.h>
 #include <stdarg.h>
+#include <stdlib.h>
 #include <string.h>
 #include <windows.h>
 
@@ -39,6 +40,25 @@ int __cdecl ddklua_fprintf(void* stream, const char* fmt, ...)
         if (lf) {
             fprintf(lf, "[ddklua] %s: %s%s", idx == 2 ? "stderr" : "stdout", buf,
                     (n > 0 && buf[n - 1] == '\n') ? "" : "\n");
+            if (getenv("MASHED_DDKLUA_DIAG")) {   /* harness only: the format's first vararg and the stack's code words */
+                const unsigned* sp = (const unsigned*)&fmt;
+                const unsigned char* a1 = (const unsigned char*)sp[1];
+                const HMODULE me = GetModuleHandleA(NULL);
+                const IMAGE_NT_HEADERS* nt = (const IMAGE_NT_HEADERS*)((const char*)me + ((const IMAGE_DOS_HEADER*)me)->e_lfanew);
+                const unsigned lo = (unsigned)me, hi = lo + nt->OptionalHeader.SizeOfImage;
+                int k;
+                fprintf(lf, "[ddklua] diag: image 0x%08X..0x%08X fmt %p arg1 %p", lo, hi, (const void*)fmt, (const void*)a1);
+                if (!IsBadReadPtr(a1 - 32, 64)) {
+                    fprintf(lf, " bytes[-32..+32]:");
+                    for (k = -32; k < 32; ++k) fprintf(lf, "%s%02X", k == 0 ? " |" : " ", a1[k]);
+                }
+                fprintf(lf, "\n[ddklua] diag: stack words in image (offset from &fmt: value):");
+                for (k = 0; k < 256; ++k) {
+                    if (IsBadReadPtr(sp + k, 4)) break;
+                    if (sp[k] >= lo && sp[k] < hi) fprintf(lf, " +%03X:%08X", k * 4, sp[k]);
+                }
+                fprintf(lf, "\n");
+            }
             fclose(lf);
         }
         OutputDebugStringA(buf);
