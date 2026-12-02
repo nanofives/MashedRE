@@ -1,7 +1,7 @@
 # RACE-LOAD-RAND-COUNT-231: diff the ordered call logs of the original (detorig.py --prov-rlog, rlog_<stage>.bin/.json) and
 # the port (rlog_port.py, <arm>.rlog.bin/.json) over the window warp -> race anchor.
 # Original window: records [at_warp, at_anchor) of rlog_anchor. Port window: from the first _ddkcrt_srand(0x12345678) (the
-# warp pin, PortTop_Replay) to the second (the anchor pin).
+# warp pin, PortTop_Replay PinRngs; the init self-test also seeds it) to the second (the anchor pin).
 # Every return address is named "<callee> <- <caller site>": original = the absolute address in MASHED.exe; port = the map
 # symbol containing it, translated to the original RVA when the symbol names one (8 hex digits after '_' in the name)
 # and the offset is taken from that symbol's start (the DDK object of a matched unit has the original's layout).
@@ -51,7 +51,7 @@ def port_events(d, arm):
         return f"{s[1]}+{off:x}"
 
     r = recs((d / f"{arm}.rlog.bin").read_bytes())
-    pins = [k for k, (i, ret, tid, a0) in enumerate(r) if want[i] == "005c228e" and a0 == PIN]
+    pins = [k for k, (i, ret, tid, a0) in enumerate(r) if want[i] == "005c228e" and a0 == PIN and "PinRngs" in name(ret)]
     lo = pins[0] + 1 if pins else 0
     hi = pins[1] if len(pins) > 1 else len(r)
     ev = [(want[i], name(ret), tid, a0) for i, ret, tid, a0 in r[lo:hi]]

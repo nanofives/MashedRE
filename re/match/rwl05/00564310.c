@@ -30,8 +30,13 @@ typedef int code();
 MGLOBAL(undefined1, DAT_005cc318, 0x005cc318);
 MGLOBAL(undefined1, DAT_005e5418, 0x005e5418);
 int _rand(void);
-MGLOBAL(int, _DAT_005e5418, 0x005e5418);
-MGLOBAL(int, _DAT_005cc318, 0x005cc318);
+/* RACE-LOAD-RAND-COUNT-231: float, not int. The original reads both as float operands (fmul dword ptr [0x005cc318]
+   0x00564329, fmul dword ptr [0x005e5418] 0x00564347; image bytes cccccc3e = 0.4f at 0x005e5418, 9a99193f = 0.6f at
+   0x005cc318). Declared int, the DDK body loaded them with fild (the integer value of those bits), so the octant tests
+   differed and the race load made 231 _rand calls against the original's 202 (verify/raceload_20261202/
+   RESULT_RACE-LOAD-RAND-COUNT-231.md). */
+MGLOBAL(float, _DAT_005e5418, 0x005e5418);
+MGLOBAL(float, _DAT_005cc318, 0x005cc318);
 // MATCH: 0x00564310 FUN_00564310
 /* [C1 2026-05-19] Selects an octree octant (3-bit code in [0..7]) where `param_2` (loose AABB)
    overlaps `param_3` (parent AABB). The

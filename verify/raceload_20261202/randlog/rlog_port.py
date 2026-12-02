@@ -11,8 +11,8 @@ import frida
 
 HERE = Path(__file__).resolve().parent
 W = HERE.parents[2]
-EXE = os.environ["A4_EXE"]
-OUT = Path(os.environ["A4_OUT"])
+EXE = os.environ.get("A4_EXE", "x.exe")
+OUT = Path(os.environ.get("A4_OUT", "."))
 MAP = Path(os.environ.get("RLOG_MAP", str(Path(EXE).with_suffix(".map"))))
 # original RVA (or name) -> port symbol regex; resolved from the map, every one must resolve to exactly one address
 WANT = ["005c229b", "005c228e", "00564310", "00564c80", "00559c40", "0055ab30", "0055ae70",
@@ -35,7 +35,10 @@ def resolve(syms):
     out = {}
     for rva in WANT:
         names = ALIAS.get(rva)
-        hits = [s for s in syms if (s[1] in names if names else (rva in s[1].lower() and s[2]))]
+        if names:
+            hits = [s for s in syms if s[1] in names]
+        else:   # the bound body at the original RVA first, else the hand-path function of that name
+            hits = [s for s in syms if s[1] == f"_PortTop_Bound_{rva}"] or [s for s in syms if s[1] == f"_FUN_{rva}"]
         out[rva] = hits
     return out
 
