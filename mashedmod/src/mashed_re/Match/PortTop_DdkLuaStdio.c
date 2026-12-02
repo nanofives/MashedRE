@@ -13,6 +13,8 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <stdlib.h>
+#include <locale.h>
+#include <ctype.h>
 #include <string.h>
 #include <windows.h>
 
@@ -40,6 +42,13 @@ int __cdecl ddklua_fprintf(void* stream, const char* fmt, ...)
         if (lf) {
             fprintf(lf, "[ddklua] %s: %s%s", idx == 2 ? "stderr" : "stdout", buf,
                     (n > 0 && buf[n - 1] == '\n') ? "" : "\n");
+            {   /* the CRT state the DDK Lua lexer depends on (luaO_str2d: strtod + the legacy isspace data) */
+                const char* lc = setlocale(LC_ALL, NULL);
+                const struct lconv* cv = localeconv();
+                fprintf(lf, "[ddklua] crt: LC_ALL \"%s\" decimal_point \"%s\" __mb_cur_max %d _pctype %p "
+                        "strtod(\"0.7\") %.17g threadlocale %d\n", lc ? lc : "(null)", cv ? cv->decimal_point : "(null)",
+                        ___mb_cur_max_func(), (const void*)__pctype_func(), strtod("0.7", NULL), _configthreadlocale(0));
+            }
             if (getenv("MASHED_DDKLUA_DIAG")) {   /* harness only: the format's first vararg and the stack's code words */
                 const unsigned* sp = (const unsigned*)&fmt;
                 const unsigned char* a1 = (const unsigned char*)sp[1];
