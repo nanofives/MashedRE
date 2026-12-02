@@ -1,0 +1,17 @@
+$ t.exe
+__mb_cur_max 1  pctype['luaO_str2d("0.7") = 1  r=-1
+luaO_str2d("1") = 1  r=-1
+luaO_str2d("12.5") = 1  r=-1
+luaO_str2d("0,7") = 0  r=-1
+$ t.exe ""
+setlocale(LC_ALL, "") -> Spanish_Spain.1252
+__mb_cur_max 1  pctype['luaO_str2d("0.7") = 0  r=-1
+luaO_str2d("1") = 1  r=-1
+luaO_str2d("12.5") = 0  r=-1
+luaO_str2d("0,7") = 1  r=-1
+$ t.exe C
+setlocale(LC_ALL, "C") -> C
+__mb_cur_max 1  pctype['luaO_str2d("0.7") = 1  r=-1
+luaO_str2d("1") = 1  r=-1
+luaO_str2d("12.5") = 1  r=-1
+luaO_str2d("0,7") = 0  r=-1

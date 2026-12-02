@@ -1,0 +1,16 @@
+== D:/MashedWT/LUA-ERR-STDERR-IOB_data/exes/read_1.map
+0042b8b0 ___acrt_lconv_static_decimal libucrt:localeconv.obj
+0042b8b4 ___acrt_lconv_static_W_decimal libucrt:localeconv.obj
+0042b8b8 ___acrt_initial_multibyte_data libucrt:mbctype.obj
+0042c240 _g_b17_low_arena_pad exe_main.obj
+== D:/MashedWT/LUA-ERR-STDERR-IOB_data/exes/read_2.map
+0042b880 $SG16735 qhull_2002_1:io.obj
+0042b8b8 $SG16738 qhull_2002_1:io.obj
+00433260 _g_b17_low_arena_pad exe_main.obj
+== D:/MashedWT/RACE-TICK-SRC-00538D60_data/exes/ddk_3.map
+0042b8b0 ___acrt_lconv_static_decimal libucrt:localeconv.obj
+0042b8b4 ___acrt_lconv_static_W_decimal libucrt:localeconv.obj
+0042b8b8 ___acrt_initial_multibyte_data libucrt:mbctype.obj
+0042c240 _g_b17_low_arena_pad exe_main.obj
+== /c/Users/maria/Desktop/Proyectos/Mashed/.worktrees/LUA-ERR-READ/mashedmod/build/mashed_re.map
+0042afe0 _g_b17_low_arena_pad exe_main.obj

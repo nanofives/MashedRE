@@ -1,0 +1,16 @@
+== object build (MASHED_DDKOBJ=1) of orch/LUA-ERR-STDERR-IOB on 489af4f9e: mashedmod/build/ddkobj/mashed_re_ddk.map
+   B17 pad starts 0x0042A200; exe sections below it: 0x00010000..0x0042A200
+   thunk 0x0042B8B0 -> Standalone_ScreenWidth: IN THE PAD (safe)
+   thunk 0x0042B8C0 -> Standalone_ScreenHeight: IN THE PAD (safe)
+   thunk 0x0042D5A0 -> Standalone_CreditsNoOp: IN THE PAD (safe)
+   thunk 0x00472C60 -> ChromeBaseDraw: IN THE PAD (safe)
+   thunk 0x00472F40 -> TextGradientV0V1Override: IN THE PAD (safe)
+   thunk 0x004730B0 -> TextGradientV2V3Override: IN THE PAD (safe)
+== default exe of orch/LUA-ERR-STDERR-IOB on 489af4f9e: mashedmod/build/mashed_re.map
+   B17 pad starts 0x00429FA0; exe sections below it: 0x00010000..0x00429FA0
+   thunk 0x0042B8B0 -> Standalone_ScreenWidth: IN THE PAD (safe)
+   thunk 0x0042B8C0 -> Standalone_ScreenHeight: IN THE PAD (safe)
+   thunk 0x0042D5A0 -> Standalone_CreditsNoOp: IN THE PAD (safe)
+   thunk 0x00472C60 -> ChromeBaseDraw: IN THE PAD (safe)
+   thunk 0x00472F40 -> TextGradientV0V1Override: IN THE PAD (safe)
+   thunk 0x004730B0 -> TextGradientV2V3Override: IN THE PAD (safe)
