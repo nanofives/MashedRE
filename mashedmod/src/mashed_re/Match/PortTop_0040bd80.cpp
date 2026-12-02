@@ -6,7 +6,7 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_0040bd80 PortTop_Bound_0040bd80
-#define FUN_00412190 PortTop_RFStop_00412190   // named stop
+#define FUN_00412190 PortTop_Bound_00412190   // exe body (Match/PortTop_00412190.cpp)
 #define FUN_00413f20 PortTop_RFStop_00413f20   // named stop
 #define FUN_00421080 Orig_00421080   // exe body (Match/PortTop_00421080.cpp)
 #define FUN_0045b350 RwInitNullStub   // exe body (Match/MatchS09_0045b350.cpp)
@@ -23,7 +23,7 @@
 #define FUN_0048f680 PortTop_Bound_0048f680
 #define FUN_0048f740 PortTop_Bound_0048f740
 #define FUN_004904d0 UtilZeroTable86a4a0   // exe body (Match/MatchS15_004904d0.cpp)
-#define thunk_FUN_00412190 PortTop_RFStop_00412190   // Ghidra thunk name of the jump to 0x00412190: the port calls its exe body
+#define thunk_FUN_00412190 PortTop_Bound_00412190   // Ghidra thunk name of the jump to 0x00412190: the port calls its exe body
 #define thunk_FUN_00475ef0 Orig_00475ef0   // Ghidra thunk name of the jump to 0x00475ef0: the port calls its exe body
 extern "C" {
 #include "../../../../re/match/s02/0040bd80.c"

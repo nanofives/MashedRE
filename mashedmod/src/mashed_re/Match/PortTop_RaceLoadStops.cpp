@@ -42,14 +42,10 @@ int PortTop_RLStop_0040df20(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RLStop_00412100(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00412100u, "", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00412100u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00412130: declared (none found) by ; no matched or admitted source
+// stop rva 00412130: declared int by 0x00412190; no matched or admitted source
 int PortTop_RLStop_00412130(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x00412130u, "", n, _ReturnAddress(), ex);
+    if (n == 1 || ex) RlStopLog(0x00412130u, "0x00412190", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00412130u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00412190: declared (none found) by ; no matched or admitted source
-int PortTop_RLStop_00412190(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x00412190u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00412190u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00413a00: declared (none found) by ; no matched or admitted source
 int PortTop_RLStop_00413a00(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00413a00u, "", n, _ReturnAddress(), ex);
@@ -234,6 +230,18 @@ int PortTop_RLStop_004b04f8(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RLStop_004b3f50(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004b3f50u, "0x00480340", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004b3f50u, 0u, _ReturnAddress()); return 0; }
+// stop rva 004b42c0: declared void by 0x00412190; no matched or admitted source
+int PortTop_RLStop_004b42c0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
+    if (n == 1 || ex) RlStopLog(0x004b42c0u, "0x00412190", n, _ReturnAddress(), ex);
+    if (ex) PortTop_AudioCalleeStop(0x004b42c0u, 0u, _ReturnAddress()); return 0; }
+// stop rva 004b4430: declared void by 0x00412190; no matched or admitted source
+int PortTop_RLStop_004b4430(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
+    if (n == 1 || ex) RlStopLog(0x004b4430u, "0x00412190", n, _ReturnAddress(), ex);
+    if (ex) PortTop_AudioCalleeStop(0x004b4430u, 0u, _ReturnAddress()); return 0; }
+// stop rva 004b4bb0: declared void * by 0x004b4c80; no matched or admitted source
+int PortTop_RLStop_004b4bb0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
+    if (n == 1 || ex) RlStopLog(0x004b4bb0u, "0x004b4c80", n, _ReturnAddress(), ex);
+    if (ex) PortTop_AudioCalleeStop(0x004b4bb0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 004b7d20: declared void by 0x004bb7a0; no matched or admitted source
 int PortTop_RLStop_004b7d20(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004b7d20u, "0x004bb7a0", n, _ReturnAddress(), ex);
