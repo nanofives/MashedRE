@@ -1,4 +1,4 @@
-(first line pending: decision-B line written at the end of the row)
+not met, stop moved from 0x00563020 to 0x005c229b (libcmt _rand, the BIND-DDKCRT-ROUTE CRT wall): committed object build race.n 0, load length not measured (race anchor not reached; ref1 108); on the count-mode arm _rand is the only race-load stop left (the load completes there with race.n 2405, dn_warp 3) and the first render frame stops at RW-core missing 0x00426030; 0 diverging bodies; no ref1 compare (the load did not finish)
 
 # RESULT RACE-LOAD-STOP-00563020 (run 59, G1, race-path row)
 
@@ -204,3 +204,71 @@ MASHED_OT_CODEPTR, plus MASHED_ORIG_TOP, MASHED_OT_RACELOAD, MASHED_RWC_CORE, th
 | meta.json | warp n 2402 tick 300; `race.n` 0, `race.reached` false; ticks 300 (phase 1 only); selftest 16647 checks, 0 fails |
 | load length (`race.dn_warp`) | **not measured**: the race anchor is not reached (ref1 108). The "3" in earlier RESULTs is the run-52 stand-in checkpoint (verify/ro_20261116/RESULT_PORT-OT-RACE.md:162), not this arm |
 | immediate-stop conditions | none: race.n 0, no race anchor, no D3D 0x8876086C (kb1 Present 0x00000000) |
+
+## 5. Chasing the stops (STEP 3, same session)
+
+| arm (object build) | tree | exe sha | result |
+|---|---|---|---|
+| RO_ROLOADRWCA-b1 | d475023e7 (4 slot bodies bound) | 6a837fcd | stop **0x005646c0** (named raceload stop, caller 0x00564c80), race.n 0 |
+| replay 0x005646c0 | | | re/match/rwps/005646c0.c 99.7% (ddk), PROVISIONAL row (RACE-LOAD-WALLS-PHYS-SRC-2/3) with replay "not run": g1, g2 IDENTICAL-FOR-N 600 of 600 vs fresh c3 and vs c4 (0 allowed blocks; c4 vs c3 IDENTICAL), executed 60 to the anchor / 12127, install 1 / 0 failed. Bound PROVISIONAL (P4); its PROVISIONAL line's replay column filled in place (one row per RVA). EQUIV-ADMIT-005646C0 (open text row, admission only) is untouched |
+| RO_ROLOADRWCA-b2 | 8b06c5d2a (+0x005646c0) | (rebuilt) | stop **0x005c229b** (libcmt rand.obj `_rand`, the raceload stop_reason of BIND-DDKCRT-ROUTE: needs `__getptd`, no DDK-CRT route), race.n 0. **Not this row's** (lead's brief) |
+| RO_ROLOADRWCCA-k1 (count mode, mapping only: every named stop logs its first call and returns 0) | 8b06c5d2a | | race-load stops: 0x005c229b (_rand), then **0x00565260** (caller 0x0055ab30); then `0x00426e10: matched course load returned`, `0x0040d270: matched body returned: DAT_0063ba8c = 1`, race anchor at tick 300; meta race.n 2405, dn_warp 3; then `[RWC_CORE] STOP: rva 0x00426030` (first render frame, MASHED_OT_RENDERFRAME off), exit 0x52570007 |
+| replay 0x00565260 | | | re/match/rwps/00565260.c 29.5% (ddk), PROVISIONAL row with replay "not run", no owner (RACE-LOAD-WALLS-PHYS-CRT-3 lists other RVAs): h1, h2 IDENTICAL-FOR-N 600 of 600 vs fresh c5 and vs c6 (0 allowed blocks; c6 vs c5 IDENTICAL), executed 24 to the anchor / 12099, install 1 / 0 failed. Under 50%, so L-168 applies unless there is replay evidence: this replay is that evidence. Bound PROVISIONAL (P4), replay column filled in place. raceframe reuses the body (stop 117 -> 116) |
+| RO_ROLOADRWCA-b3 | 86dfdf4c9 (final) | 8022d24d | stop **0x005c229b** (_rand), race.n 0, race.reached false, warp n 2402 tick 300 |
+| RO_ROLOADRWCCA-k2 (count mode) | 86dfdf4c9 | 8022d24d | race-load stops: **0x005c229b only**; load completes, race anchor tick 300, race.n 2405, dn_warp 3; then the 0x00426030 render-frame stop |
+
+The count-mode race.n 2405 / dn_warp 3 is a mapping number (stops return 0), the same as run 58's m6
+(verify/fix0055f800_20261201/RESULT_FIX-0055F800-CRASH-2.md 2.2), not the decision-B measurement: the committed default arm stops at
+_rand. The first replay-oracle compare on ref1 was not run: no arm on the committed default knobs reaches the anchor, and the
+count arm exits at the first render frame (ticks 300, phase 1 only), so it has no race ticks to compare.
+
+## 6. Wall table (table-slot targets counted as walls)
+
+58 distinct slot targets (section 1). Served on the race-load path after this row: all 7 class A (0x00563020, 0x0055c890, 0x0055c580
+bound here; 0x0055cbf0, 0x00563090 by BINDPASS-59; 0x0052daf0 reuse; 0x00551d30 the lifted RW-core body through RWC_FIX, which the
+count arm passes with no stop) plus 0x0055cd40 (class B, bound here). **Walls left: 50** = 11 class B (row RACE-TICK-SLOT-WALLS-60,
+1998 B) + 39 class C (0 calls on ref1, 11356 B, named stops, no source work). Race-load walls among the table slots: **0**.
+Race-load stop beyond the slots: 0x005c229b (CRT, BIND-DDKCRT-ROUTE).
+
+## 7. Checks
+
+| check | result |
+|---|---|
+| mashed_lock.py status before every build, selftest and arm | free, except the census arm s1 (queued inside mashed_lock behind the drain-3 PRIORITY-HOLD, started after it) |
+| test-slot --status / C: free before builds | printed; C: 157-163 GB free; D: 599 GB |
+| binder selftest --applied | **PASS** every profile on the final tree (stop563020/binder_selftest_applied.txt: raceload bind 367 reuse 171 stop 43; raceframe 269 / 167 / 116; bulk 97 / 227 / 175, 86 moved lines all named; audio, renderframe, gates IDENTICAL; 1 pending promotion applied on the copy). The run after the 0x005646c0 bind first gave FAIL 4 (bulk plan moved 0x005646c0 stop -> reuse, unnamed); fixed by `write --profile bulk` and two moved.tsv lines (diff: `+005646c0 ... stop -> reuse` and the superseding totals line), then PASS |
+| VS2022 build (final tree) | Build OK (exe 513c6760) |
+| knob boot kb2 (VS2022, ROAUDINIT knobs, root with mashed_image.bin) | WinMain 0x00492370 returned 0 after 600 frames, Present 0x00000000 (kb1 on the bind tree: same) |
+| object build + ddkobj check (final tree) | Build OK (exe 8022d24d); IDENTICAL 2523/2650 (head 2521/2648: +2 = 0x0055c580, 0x0055cd40 substituted as DDK objects), DIFFERENT 89, list identical to the merged head's (BINDPASS-59 branch_different.txt, sorted diff empty): 0 newly DIFFERENT; not-in-map 38; refusals 17 (as head); dual body 33 (as head) |
+| listed unit -> 100% neighbour that fell back to VS2022 | none |
+| match.py --bytes on every source this row's binds include | 0x00563020 94.1%; 0x0055c890 91.3%; 0x0055c580 BYTE-IDENTICAL; 0x0055cd40 BYTE-IDENTICAL; 0x005646c0 99.7% (16 bytes); 0x00565260 29.5% |
+| relocheck.py | 0x0055c580 OK, 0x0055cd40 OK; 0x00563020 / 0x0055c890 BAD by offset shift [UNCERTAIN, register line] |
+| match vs replay-C4 (RULE 9) | newly bound: 2 by byte match (0x0055c580 via re/promotions/RACE-LOAD-STOP-00563020.tsv, c4_reclass batch dry run PASS; 0x0055cd40 C4 on the head), 0 replay-C4, 4 PROVISIONAL (0x00563020, 0x0055c890, 0x005646c0, 0x00565260; never C4 by that status) |
+| PROVISIONAL.tsv one row per RVA | `git show HEAD:re/match/PROVISIONAL.tsv`, `cut -f1`, `sort`, `uniq -d` prints nothing |
+| equiv.py (merged, d1a827e7d) | 0x00563020 NOT-PROVEN x87-region; 0x0055c890 NOT-PROVEN x87-region (both PROVISIONAL, P4 on replay) |
+| immediate stop-and-report | not triggered on the decision-B arms (b1, b2, b3: race.n 0, no anchor); no D3D 0x8876086C |
+| frida-<hash> folders in %LOCALAPPDATA%\Temp | 0 before the first harness run, 0 after the last; deleted 0 |
+| Ghidra | read-only pool slot Mashed_pool11 (MCP). A failed first open left Mashed_pool10's lock held by the MCP server process (`release 10` could not remove the busy lock~ file) |
+| G-CTRL / B / 12x4 | not run (row kind; the train runs them) |
+
+## 8. Unfinished scope
+
+- **0x005c229b (_rand)**: the stop of record, BIND-DDKCRT-ROUTE's (open). With it routed, the count arm says the load completes.
+- **First render frame**: RW-core missing 0x00426030 (then run 58's list 2.2: 0x00426670, 0x00410b30, ...), after the anchor;
+  renderframe / RW-core work, not raceload.
+- Class B race-tick slot targets: new row **RACE-TICK-SLOT-WALLS-60** (11 targets, 1998 B).
+- Class C (39 targets): named stops, no source work (lead's order).
+- 0x00563020 at 94.1% (store-form residue) and 0x0055c890 at 91.3%: no match raising past the levers listed in their headers.
+- First ref1 replay-oracle compare: waits for a default-knob arm that reaches the anchor.
+
+## 9. Files
+
+Committed: re/match/rwl06/00563020.c, re/match/rwl05/0055c580.c, re/match/rwl05/0055c890.c; hooks.csv / CHANGELOG.md (3 C1 rows by
+c1_add.py); re/console/pc_funcs.csv (+3); re/match/PROVISIONAL.tsv (+2 rows, 2 replay columns filled); re/promotions/RACE-LOAD-STOP-00563020.tsv;
+re/tools/bind/state/raceload/{rules.tsv,roots.txt,plan.json,newfiles.txt}, state/raceframe/plan.json, state/bulk/{plan.json,moved.tsv};
+generated Match/PortTop_* wrappers / stops / BulkRefs, exe_sources.rsp, dual_copy_allowlist.txt (+2), Compat/PortTopCodePtrImage.inc,
+re/tools/image/CODEPTR_IMAGE.tsv, verify/porttop_20261108/BINDINGS.tsv (4 added, 2 updated, all this row's RVAs); this RESULT,
+run_arm_563020.py, stop563020/{wall_table_step1.tsv, wall_table_classes.tsv, slot_census.py, classify_census.py, binder_selftest_applied.txt,
+RAW_SHA256.txt}; re/orchestrator/UNCERTAIN_REGISTER.md (+1). Live files: log/orch/DECISIONS.md (4 "auto, class P4" lines), ledger row
+RACE-TICK-SLOT-WALLS-60. Raw data: `D:\MashedWT\RACE-LOAD-STOP-00563020_data` (SHA-256 of 42 files in stop563020/RAW_SHA256.txt), root
+`D:\MashedWT\RACE-LOAD-STOP-00563020_root`.
