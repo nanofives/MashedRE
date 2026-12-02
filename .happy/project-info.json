@@ -1,29 +1,29 @@
 {
   "title": "Mashed RE",
-  "updatedAt": "2026-12-01T19:55:00Z",
+  "updatedAt": "2026-12-02T01:55:00Z",
   "sections": [
     {
       "heading": "Roadmap loop",
       "fields": [
         {
           "label": "Last closed run",
-          "value": "Run 58 (2026-12-01): 21 rows merged in 9 drains, gates unchanged, head 3b5f3e347, LAN 20d1f9a18. G1 not met (stop 0x0055F800 -> 0x00574920, walls 82 -> 29, full stop map: 7 stops left), G2 met (audio closure no longer stops), G3 met, G4 2 of 3. Report log/orch/RUN58_REPORT.md",
+          "value": "Run 59 (2026-12-01/02): 12 rows merged in 6 drains, gates unchanged, head e2e6bb606, LAN e2e6bb606. G1: the race load completes on the committed object build (race.n 0 -> 2405, load length dn_warp 3 vs ref1 108, first measured), ref1 compare IDENTICAL-FOR-N 1 of 283 (record 0, menu phase), walls 29 -> 21. Next stop RW-core 0x00426030 at the first render frame. Report log/orch/RUN59_REPORT.md",
           "kind": "text"
         },
         {
           "label": "Current",
-          "value": "No run live. Ready for run 59: log/orch/KICKOFF_run59.md. For Mariano: retention_apply (would delete 18.5 GB on D:).",
+          "value": "No run live. Ready for run 60: log/orch/KICKOFF_run60.md (render-frame census, _rand 231 vs 202, anchor-aligned compare). For Mariano: PFB scope for run 60; retention_apply (18.5 GB on D:).",
           "kind": "text"
         },
         {
-          "label": "Run 58 numbers",
+          "label": "Run 59 numbers",
           "value": [
-            "C4 4757 -> 4773 (match 3412, libid 1128, frida-replay 147)",
-            "Object build IDENTICAL 2521/2648, DIFFERENT 89",
-            "Race-load walls 29: 13 c4_unbound, 10 source_not_c4, 6 no_source",
-            "Console locked 08:29-11:53 held every boot; drain 1 INFRA",
-            "RULE 19: binder selftest with promotions applied",
-            "C: 157 GB free, D: 584 GB free"
+            "C4 by tag: match 3413 -> 3414, libid 1128, frida-replay 147",
+            "PROVISIONAL 1019 -> 1024, ADMITTED 63 -> 62",
+            "Object build IDENTICAL 2523/2650, DIFFERENT 89",
+            "Race-load stops 0, walls on the cut 21",
+            "Headless display fix: rule 24 (ensure-display.ps1)",
+            "C: 160 GB free, D: 596 GB free"
           ],
           "kind": "list"
         },
@@ -48,7 +48,7 @@
         },
         {
           "label": "Head",
-          "value": "race = main = orch/integration, audit commit on b93e68f23",
+          "value": "race = main = orch/integration = e2e6bb606 (pushed)",
           "kind": "text"
         },
         {
@@ -58,7 +58,7 @@
         },
         {
           "label": "LAN release",
-          "value": "b93e68f23 (2026-12-01 07:35)",
+          "value": "e2e6bb606 (2026-12-02 01:42)",
           "kind": "text"
         }
       ]
