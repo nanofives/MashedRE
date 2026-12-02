@@ -5,7 +5,7 @@
 import os, subprocess, sys, time
 from pathlib import Path
 
-WT = Path(__file__).resolve().parent.parent.parent
+WT = Path(__file__).resolve().parents[3]
 LOCK = r"C:\Users\maria\Desktop\Proyectos\Mashed\.worktrees\orch-integration\re\orchestrator\mashed_lock.py"
 D = Path("D:/MashedWT/RACE-TICK-SRC-SLOT0038-6_data/arms")
 ROOT = r"D:\MashedWT\RACE-TICK-SRC-SLOT0038-6_root"
