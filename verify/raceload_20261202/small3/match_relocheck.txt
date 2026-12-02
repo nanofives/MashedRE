@@ -1,0 +1,9 @@
+0x005a8680 _FUN_005a8680: 100.0% (regs 100.0%, ops 100.0%)  7/7 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 19 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x005a8680	OK	checked=0	unchecked=0	005a8680.c	
+0x00451460 _FUN_00451460: 100.0% (regs 100.0%, ops 100.0%)  46/46 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 140 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x00451460	OK	checked=7	unchecked=0	00451460.c	
+0x004514f0 _FUN_004514f0: 100.0% (regs 100.0%, ops 100.0%)  12/12 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 36 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x004514f0	OK	checked=3	unchecked=0	004514f0.c	
