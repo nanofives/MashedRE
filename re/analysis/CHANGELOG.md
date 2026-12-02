@@ -26,6 +26,7 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-02  0x0048bc20  FUN_0048bc20  (none)->C1  added (RACE-TICK-SRC-NOROW-A): callee of 0x0048bd90 (call 0x0048bd9d); Ghidra-missed, extent by flow walk; next to particle rows 0x0048bc10 / 0x00489dc0 with the same 0x00534b60 / 0x004e7e30 / 0x004e8090 call shape; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
 2026-12-02  0x004758f0  FUN_004758f0  (none)->C1  added (RACE-TICK-SRC-NOROW-A): callee of 0x00451280 (call 0x0045139f); Ghidra-missed, extent by flow walk; calls 0x0053fbb0 RpMatFXMaterialSetEffects; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
 2026-12-02  0x00475090  FUN_00475090  (none)->C1  added (RACE-TICK-SRC-NOROW-A): callee of 0x00451280 (call 0x004512a3, name water @0x005ce2d0); Ghidra-missed, extent by flow walk; calls 0x004c5c00 RwTexDictionaryFindNamedTexture with sprintf %s%.2d; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
 2026-12-02  0x0048bd90  FUN_0048bd90  (none)->C1  added (RACE-TICK-SRC-NOROW-A): callee of 0x00451280 (call 0x00451292); Ghidra-missed, extent by flow walk; between particle rows 0x0048bc10 and the 0x0048bc20 callee; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
