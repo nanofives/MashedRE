@@ -26,6 +26,7 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-02  0x00451280  FUN_00451280  (none)->C1  added (RACE-TICK-SRC-NOROW-A): TRAINING per-track hook record slot 0: .data 0x005f340c holds 0x00451280 (table 0x005f33f8, as WarzoneSlot0 0x004527f0 for record 0x005f3570); called from PortTop_Bound_00426e10+0x294 (RACE-FRAME-WALL-00426030 trap arm RO_ROLOADRWCA-r1); evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-NOROW-A.md
 2026-12-01  0x0055c580  FUN_0055c580  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl05/0055c580.c; evidence: verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00563020.md
 2026-12-01  0x0055c890  FUN_0055c890  (none)->C1  added (RACE-LOAD-STOP-00563020): x87 table slot: DATA ref at 0x005e4fec (.rdata table 0x005e4fd8 slot +0x14); census arm s1 13 calls in the race load; evidence: verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00563020.md
 2026-12-01  0x0055c580  FUN_0055c580  (none)->C1  added (RACE-LOAD-STOP-00563020): x87 table slot: DATA ref at 0x005e4f5c (.rdata table 0x005e4f50 slot +0x0c of the type-2 block at 0x005e4f48); census arm s1 24 calls in the race load; evidence: verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00563020.md
