@@ -50,6 +50,13 @@ if [ "$NO_BUILD" = 0 ]; then
     echo "[+] Archive paths: $paths"
     # shellcheck disable=SC2086
     git archive "$REF" $paths | tar -x -C "$BUILD"
+    # FIX-LAN-PUBLISH-DDKCRT: build.bat runs re/tools/bind/ddkcrt_lib.py, which needs two untracked inputs that live only in
+    # the MAIN checkout: tools/vc7ddk (libcmt.lib) and original/MASHED.exe.unpatched (identity check). match.py finds the
+    # main checkout through MASHED_MATCH_MAIN (inside the archive it would look in the archive itself). Fail loudly.
+    for need in "tools/vc7ddk/lib/wxp/i386/libcmt.lib" "original/MASHED.exe.unpatched"; do
+        [ -f "$ROOT/$need" ] || { echo "[!] $ROOT/$need missing: the ddkcrt lib step (mashedmod/build.bat) cannot run"; exit 1; }
+    done
+    export MASHED_MATCH_MAIN="$ROOT"
     export MASHED_NO_DEPLOY=1
     export MASHED_LOCK_WAIT=off   # HB-LOCK-PUBLISH-FIX: the archive has no re/orchestrator/mashed_lock.py
     cmd //c "$(cygpath -w "$BUILD/mashedmod/build.bat")"
