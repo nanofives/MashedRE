@@ -132,6 +132,8 @@
 #pragma comment(linker, "/include:_PortTop_Keep_0054a000")
 #pragma comment(linker, "/include:_PortTop_Keep_0054a0f0")
 #pragma comment(linker, "/include:_PortTop_Keep_00557d90")
+#pragma comment(linker, "/include:_PortTop_Keep_0055cbf0")
+#pragma comment(linker, "/include:_PortTop_Keep_00563090")
 #pragma comment(linker, "/include:_PortTop_Keep_00563e70")
 #pragma comment(linker, "/include:_PortTop_Keep_00563f60")
 #pragma comment(linker, "/include:_PortTop_Keep_0057c2e0")

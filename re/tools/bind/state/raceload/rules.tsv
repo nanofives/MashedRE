@@ -318,3 +318,14 @@ stop_reason	004b04f8	libcmt mantold.obj ___shr_12 (libid identical); callers 0x0
 stop_reason	005c229b	libcmt rand.obj _rand (libid identical); rand.obj needs __getptd (libcmt per-thread data, not in the VS2022 CRT); callers 0x00564310 and 0x004c03b4 (no pc_funcs / hooks.csv row); no DDK-CRT bind route in porttop_bind.py (tool row) and the VS2022 build links no DDK libcmt member (verify/raceload_crtlibid_20261201)
 # RACE-LOAD-STOP-00574920 (run 59, class P4): stop 0x00574920 (caller 0x00574a20), source re/match/rwl06/00574920.c (__try + inline-asm CPUID; match.py --bytes BYTE-IDENTICAL over the 129 B symbol, relocheck OK, not C4: inline asm in a C frame, G26), NOT-PROVEN (equiv.py: cpuid), PROV-INSITU replay IDENTICAL-FOR-600 2 of 2 (verify/raceload_20261201/RESULT_RACE-LOAD-STOP-00574920.md), re/match/PROVISIONAL.tsv
 prov_bind	00574920
+# RACE-LOAD-BINDPASS-59 (run 59, G1d, class P4): the G1 sources of the run 59 stop map (verify/fix0055f800_20261201/RESULT_FIX-0055F800-CRASH-2.md 2.1), each a re/match/PROVISIONAL.tsv row, knob path only, never C4 by this status (verify/raceload_20261201/RESULT_RACE-LOAD-BINDPASS-59.md)
+# 0x005676f0 (caller 0x0055f800): re/match/rwl06/005676f0.c 95.8%, NOT-PROVEN (verify/race-load-src-005676f0_20261201/RESULT_RACE-LOAD-SRC-005676F0.md)
+prov_bind	005676f0
+# 0x00567350 (caller 0x0055f800): re/match/rwl06/00567350.c 83.2%, EQUIV default mode, no caller scan recorded so listed, not admitted (verify/race-load-src-00567350_20261201/RESULT_RACE-LOAD-SRC-00567350.md)
+prov_bind	00567350
+# 0x0055bbf0 (caller 0x0055b940, float return): re/match/rwl05/0055bbf0.c 68.3%, NOT-PROVEN x87-region (verify/race-load-stop-0055bbf0_20261201/RESULT_RACE-LOAD-STOP-0055BBF0.md)
+prov_bind	0055bbf0
+# 0x00563090: .rdata table 0x005e5330 slot +0x18 (0x005e5348), called at 0x0055bdca in 0x0055bd80; re/match/rwl06/00563090.c 53.3%, NOT-PROVEN x87-region; the slot is written by Compat/PortTopCodePtrImage.inc (MASHED_OT_CODEPTR) from BINDINGS.tsv (verify/race-load-x87-slots_20261201/RESULT_RACE-LOAD-X87-SLOTS.md)
+prov_bind	00563090
+# 0x0055cbf0: .rdata table 0x005e4fd8 slot +0x18 (0x005e4ff0), same call site 0x0055bdca; re/match/rwl05/0055cbf0.c 55.3%, NOT-PROVEN x87-region (same RESULT)
+prov_bind	0055cbf0

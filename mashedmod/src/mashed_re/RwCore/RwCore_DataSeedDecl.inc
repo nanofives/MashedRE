@@ -1,3 +1,4 @@
+extern "C" int PortTop_Bound_0057c420();
 extern "C" int RwCoreLift_004db5b0();
 extern "C" int RwCoreLift_004db840();
 extern "C" int RwCoreLift_004dbc90();
@@ -164,7 +165,6 @@ extern "C" int RwCoreLift_005526b0();
 extern "C" int RwCoreLift_0057c5a0();
 extern "C" int RwCoreMissing_0057c3a0();
 extern "C" int RwCoreMissing_0057c3f0();
-extern "C" int RwCoreMissing_0057c590();
 extern "C" int RwCore_004c7a70();
 extern "C" int RwCore_004d6910();
 extern "C" int RwCore_004d7480();
