@@ -326,8 +326,23 @@ bool SeenBefore(std::uint32_t target, std::uint32_t ret) {
     return false;
 }
 
+// B16-GUARD-SECTION-CLASS: va lies in a section of this exe without IMAGE_SCN_MEM_EXECUTE (a DEP execute fault there is a
+// call into exe data: a refused B16 thunk target below the B17 pad, or any other stray pointer into .data / .rdata).
+bool ExeDataVa(std::uintptr_t va) {
+    const auto base = reinterpret_cast<std::uintptr_t>(GetModuleHandleW(nullptr));
+    const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
+    const auto* nt  = reinterpret_cast<const IMAGE_NT_HEADERS*>(base + dos->e_lfanew);
+    const IMAGE_SECTION_HEADER* s = IMAGE_FIRST_SECTION(nt);
+    for (unsigned i = 0; i < nt->FileHeader.NumberOfSections; ++i, ++s) {
+        const std::uintptr_t lo = base + s->VirtualAddress;
+        const std::uintptr_t sz = s->Misc.VirtualSize > s->SizeOfRawData ? s->Misc.VirtualSize : s->SizeOfRawData;
+        if (va >= lo && va < lo + sz) return (s->Characteristics & IMAGE_SCN_MEM_EXECUTE) == 0;
+    }
+    return false;
+}
+
 // Self-test probe state (CodeTrap_Arm): while active the handler records instead of reporting.
-struct Probe { bool active; char kind[16]; std::uint32_t va, slot, ret; bool hasSlot; };
+struct Probe { bool active; char kind[24]; std::uint32_t va, slot, ret; bool hasSlot; bool resume, resumed; };
 Probe s_probe;
 typedef void(__cdecl* ProbeFn)(void);
 ProbeFn volatile s_probeSlot = nullptr;
@@ -349,6 +364,8 @@ LONG CALLBACK CodeTrapVeh(PEXCEPTION_POINTERS ep) {
         const ULONG_PTR op = er->ExceptionInformation[0];
         if (va >= s_lo && va < kHi) kind = op == 8 ? "execute" : op == 1 ? "write" : "read";
         else if (op == 8 && va < 0x10000u) kind = "execute-null";
+        else if (op == 8 && ExeDataVa(va)) kind = "execute-exe-data";   // B16-GUARD-SECTION-CLASS: DEP fault in our own
+                                                                        // non-executable section (a refused B16 target)
     } else if (er->ExceptionCode == EXCEPTION_BREAKPOINT) {
         va = reinterpret_cast<std::uintptr_t>(er->ExceptionAddress);
         if (va >= s_lo && va < kHi) kind = "execute";   // a 0xCC byte of a carved page
@@ -363,6 +380,13 @@ LONG CALLBACK CodeTrapVeh(PEXCEPTION_POINTERS ep) {
         s_probe.slot = st.slot;
         s_probe.hasSlot = st.hasSlot;
         s_probe.ret = r;
+        if (s_probe.resume && hr && kind[0] == 'e') {   // CodeTrap_ProbeExecute: return from the probe call here
+            s_probe.resumed = true;
+            c->Eax = 0;
+            c->Eip = r;
+            c->Esp += 4;
+            return EXCEPTION_CONTINUE_EXECUTION;
+        }
         return EXCEPTION_CONTINUE_SEARCH;
     }
 
@@ -467,6 +491,27 @@ void SelfTest() {
     TrapLog("self-test breakpoint   0x%08X: faulted %d kind %s va 0x%08X slot %s0x%08X; page restored %d %s",
             static_cast<unsigned>(pg + 0x10u), f, s_probe.kind[0] ? s_probe.kind : "-", s_probe.va,
             s_probe.hasSlot ? "" : "none ", s_probe.slot, back, ok && back ? "ok" : "FAIL");
+    // B16-GUARD-SECTION-CLASS: a call into a word of this file's .data (non-executable) reports kind execute-exe-data with
+    // that VA. Probed only with DEP on and the page not executable (otherwise the call would run the word).
+    {
+        static volatile std::uint32_t s_dataWord = 0;
+        const std::uintptr_t a = reinterpret_cast<std::uintptr_t>(&s_dataWord);
+        MEMORY_BASIC_INFORMATION mbi{};
+        const bool pageNx = VirtualQuery(reinterpret_cast<LPCVOID>(a), &mbi, sizeof(mbi)) &&
+            !(mbi.Protect & (PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY));
+        typedef BOOL(WINAPI * GetDep_t)(HANDLE, LPDWORD, PBOOL);
+        const auto dep = reinterpret_cast<GetDep_t>(GetProcAddress(GetModuleHandleA("kernel32.dll"), "GetProcessDEPPolicy"));
+        DWORD flags = 0;
+        BOOL perm = FALSE;
+        const bool depOn = dep && dep(GetCurrentProcess(), &flags, &perm) && (flags & PROCESS_DEP_ENABLE);
+        const bool f2 = pageNx && depOn && ExeDataVa(a) && RunProbe(2, a);
+        const bool ok2 = f2 && std::strcmp(s_probe.kind, "execute-exe-data") == 0 && s_probe.va == a && s_probe.hasSlot &&
+                         s_probe.slot == slot;
+        ++checks; if (!ok2) ++fail;
+        TrapLog("self-test exe-data     0x%08X: page protect 0x%X DEP %d faulted %d kind %s va 0x%08X %s",
+                static_cast<unsigned>(a), static_cast<unsigned>(mbi.Protect), depOn ? 1 : 0, f2,
+                s_probe.kind[0] ? s_probe.kind : "-", s_probe.va, ok2 ? "ok" : "FAIL");
+    }
     TrapLog("self-test %s (%u of %u checks failed)", fail ? "FAIL" : "PASS", fail, checks);
 }
 
@@ -550,6 +595,34 @@ bool CodeTrap_AllowPage(std::uintptr_t page) {
         TrapLog("carved page 0x%08X (RWX, 0xCC-filled) for a B16 thunk", static_cast<unsigned>(page));
     }
     return true;
+}
+
+bool CodeTrap_ProbeExecute(std::uintptr_t addr, char* kind, std::size_t kindLen, std::uint32_t* va) {
+    if (!s_armed) return false;
+    // A second registration at the head of the chain for the probe only: other vectored handlers added after Arm
+    // (RwCore_Veh logs the first AV as an "AV at" line) must not see the deliberate fault. In resume mode the handler
+    // records the report and returns from the probe call itself (eip = [esp], esp + 4), so no handler after it runs.
+    PVOID h = AddVectoredExceptionHandler(1, CodeTrapVeh);
+    std::memset(&s_probe, 0, sizeof(s_probe));
+    s_probe.active = true;
+    s_probe.resume = true;
+    bool faulted = false;
+    __try {
+        s_probeSlot = reinterpret_cast<ProbeFn>(addr);
+        s_probeSlot();
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        faulted = true;
+    }
+    const bool resumed = s_probe.resumed;
+    s_probe.active = false;
+    s_probe.resume = false;
+    s_probeSlot = nullptr;
+    if (h) RemoveVectoredExceptionHandler(h);
+    if (kind && kindLen) std::snprintf(kind, kindLen, "%s", s_probe.kind[0] ? s_probe.kind : "-");
+    if (va) *va = s_probe.va;
+    TrapLog("B16 probe 0x%08X: handler at head %d, resumed %d, seh %d, kind %s va 0x%08X", static_cast<unsigned>(addr),
+            h ? 1 : 0, resumed, faulted, s_probe.kind[0] ? s_probe.kind : "-", s_probe.va);
+    return h && (resumed || faulted) && s_probe.kind[0];
 }
 
 void CodeTrap_Log(const char* logPath) {

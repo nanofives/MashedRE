@@ -22,6 +22,7 @@
 #include "../Core/HookSystem.h"
 #include <cstdint>
 #include <cstring>
+#include "../Compat/ScreenDimRoute.h"   // B16-GUARD-SECTION-CLASS: 0x0042b8b0 / 0x0042b8c0 getters
 
 // ---------------------------------------------------------------------------
 // Callee declarations — all C2+ in hooks.csv
@@ -29,11 +30,11 @@
 
 // 0x0042b8b0  ScreenWidthGet  (C3)
 static auto* const s_ScreenWidthGet =
-    reinterpret_cast<std::uint32_t(__cdecl*)()>(0x0042b8b0);
+    reinterpret_cast<std::uint32_t(__cdecl*)()>(MASHED_FN_0042B8B0);
 
 // 0x0042b8c0  ScreenHeightGet  (C3)
 static auto* const s_ScreenHeightGet =
-    reinterpret_cast<std::uint32_t(__cdecl*)()>(0x0042b8c0);
+    reinterpret_cast<std::uint32_t(__cdecl*)()>(MASHED_FN_0042B8C0);
 
 // 0x0040bb50  SpriteLookupC  (C3) — "Arrow" object lookup / constructor
 static auto* const s_SpriteLookupC =
