@@ -166,10 +166,6 @@ int PortTop_RLStop_0055b800(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RLStop_00562ac0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00562ac0u, "0x00562600", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00562ac0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 005646c0: declared void by 0x00564c80; no matched or admitted source
-int PortTop_RLStop_005646c0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x005646c0u, "0x00564c80", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x005646c0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00565160: declared void by 0x00564c80; no matched or admitted source
 int PortTop_RLStop_00565160(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00565160u, "0x00564c80", n, _ReturnAddress(), ex);

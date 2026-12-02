@@ -189,3 +189,18 @@ and the race anchor (race load), B = calls only after the anchor, C = 0 calls on
   `re/tools/image/codeptr_image.py --write`: 126 -> 130 CP_IMG_FIX (0x005e5344, 0x005e4fec, 0x005e4f5c, 0x005e4ff4).
 - Trackers: three C1 rows by `re/tools/c1_add.py` (0x00563020, 0x0055c580, 0x0055c890); pc_funcs.csv +3 rows (extents from the
   listing); PROVISIONAL.tsv +2 rows (new RVAs, no existing line), `cut -f1 | sort | uniq -d` prints nothing.
+
+## 4. STEP 3: RO_ROLOADRWCA on the committed object build (b1)
+
+Tree d475023e7 (bind commit) + RESULT text only. Object build `mashed_re_ddk.exe` sha 6a837fcd (copy in the data folder). Stack
+`verify/savelink_20261023/stacks/ROLOADRWCA.txt` (ROAUDINIT knobs: MASHED_OT_AUDIOINIT, _AUDIOTHREAD_STANDIN, MASHED_ORIG_TOP_RWMOD,
+MASHED_OT_CODEPTR, plus MASHED_ORIG_TOP, MASHED_OT_RACELOAD, MASHED_RWC_CORE, the replay trace), absolute A4_EXE, root
+`D:\MashedWT\RACE-LOAD-STOP-00563020_root`, test-slot outside, mashed_lock inside.
+
+| item | result |
+|---|---|
+| exit | 5654208 = **0x005646C0**: `[ORIG_TOP] rva 0x005646C0: race-load stop (PORT-OT-RACE), call 1, callers 0x00564c80, return 0005CAF5, exits` (generated `PortTop_RLStop_005646c0`, Match/PortTop_RaceLoadStops.cpp:169) |
+| 0x00563020 | passed: no AV at 0x00563020 (the BINDPASS-59 arm's `[RWC_CORE] AV at 00563020`), the slot now holds `PortTop_Bound_00563020` |
+| meta.json | warp n 2402 tick 300; `race.n` 0, `race.reached` false; ticks 300 (phase 1 only); selftest 16647 checks, 0 fails |
+| load length (`race.dn_warp`) | **not measured**: the race anchor is not reached (ref1 108). The "3" in earlier RESULTs is the run-52 stand-in checkpoint (verify/ro_20261116/RESULT_PORT-OT-RACE.md:162), not this arm |
+| immediate-stop conditions | none: race.n 0, no race anchor, no D3D 0x8876086C (kb1 Present 0x00000000) |
