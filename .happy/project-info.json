@@ -1,66 +1,40 @@
 {
   "title": "Mashed RE",
-  "updatedAt": "2026-12-02T14:20:00Z",
+  "updatedAt": "2026-12-02T23:09:37Z",
   "sections": [
     {
       "heading": "Roadmap loop",
       "fields": [
         {
           "label": "Last closed run",
-          "value": "Run 60 (2026-12-02): 11 rows merged in 3 drains, none bounced, gates unchanged. Head 86dd3c55d, LAN d9fb8b160. Report log/orch/RUN60_REPORT.md",
+          "value": "Run 61 (2026-12-02): 11 rows merged in 5 drains, 1 bounce fixed in-run, gates unchanged. Head 5696ba4e7, LAN b4eccb751. Report log/orch/RUN61_REPORT.md",
           "kind": "text"
         },
         {
           "label": "Current",
-          "value": "No run live. Next: log/orch/KICKOFF_run61.md (budget and licenses: Mariano decides). No open decision blocks it.",
+          "value": "No run live. Next: log/orch/KICKOFF_run62.md (budget: Mariano decides). No open decision blocks it.",
           "kind": "text"
         },
         {
-          "label": "RETRACTED",
-          "value": "Run 59's 'race load completes' was false: the code trap was off and the load ran pad bytes at TRAINING hook slot 0 (0x00451280). Re-established in run 60 with real bodies and the trap on.",
-          "kind": "text"
-        },
-        {
-          "label": "Run 60 result (stop report, trap on, fail-closed in)",
+          "label": "Run 61 result (stop report, trap on, fail-closed)",
           "value": [
-            "Race start reached at tick 300, 0 trap lines",
-            "Race ticks completed: 0. Stops at 0x00538d60 (2961 B) inside the first race tick",
-            "_rand calls before the race: 202 = ref1 (was 231; 0x00564310 int vs float factors)",
-            "Full-run ref1 compare: IDENTICAL-FOR-N 16 of 300 (was 1 of 283; replay clock fix)",
-            "Load length dn_warp 3 vs ref1 108: unexplained",
-            "CODEPTR fail-closed merged: 157 unlisted code pointers now stop by name; trap on by default on the knob path"
+            "Race ticks completed: 0. Honest stop moved 0x00538d60 -> 0x0045ba10 (6 stops passed)",
+            "Full-run ref1 compare IDENTICAL-FOR-N 16 of 300; anchor-aligned 0 of 0; _rand by anchor 202 = ref1",
+            "C4 by match +13 (3436); PROVISIONAL +5 (1030); ADMITTED 63",
+            "Object build IDENTICAL 2597/2744, DIFFERENT 93",
+            "B16 thunk overwrote UCRT decimal point on layouts past 0x0042b8b0: guard + caller fix merged; own .data no longer executable on the armed path"
           ],
           "kind": "list"
         },
         {
-          "label": "Run 61 order",
+          "label": "Run 62 order",
           "value": [
-            "BIND-C-EMIT-MGLOBAL (binder tool fix, unlocks 26 walls) + PROMOTE-RACETICK-4-SOURCED",
-            "0x00538d60, the honest stop",
-            "0x00487280 from its 58.7% checkpoint (PROVISIONAL, replay 600/600)",
-            "then the staffing table verify/raceload_20261202/restack/run61_staffing.tsv: 45 rows, 3 honest, 42 MAPPING"
+            "RACE-TICK-BIND-0045BA10-STATIC (bind to the byte-identical static in the DDK object)",
+            "Next stop the arm names (0x004b5750 named)",
+            "REPLAY-PIZ-PROGRESS-CB-429290 (call the piz progress callback per read)",
+            "HB-EQUIVDYN-SUMORDER before any new equiv_dyn admission"
           ],
           "kind": "list"
-        },
-        {
-          "label": "Open decisions",
-          "value": "L-140 / EQUIV-CRT-FACTS parked. For Mariano: run 61 budget and licenses; D5-DEFAULT-BUILD-NO-DDK (what ships).",
-          "kind": "text"
-        },
-        {
-          "label": "Head",
-          "value": "86dd3c55d (race = main = orch/integration); origin d9fb8b160, 6 first-parent commits unpushed",
-          "kind": "text"
-        },
-        {
-          "label": "Branch",
-          "value": "race/first-frame-parity",
-          "kind": "text"
-        },
-        {
-          "label": "LAN release",
-          "value": "d9fb8b160 (2026-12-02 09:04)",
-          "kind": "text"
         }
       ]
     },
