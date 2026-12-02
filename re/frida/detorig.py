@@ -291,7 +291,8 @@ def run(args):
                                            else args.prov_count.split(",")) if x.strip()]
             snap = [{"rva": r.split(":")[0].strip(), "at": (r.split(":")[1].strip() if ":" in r else "enter")}
                     for r in args.prov_snap.split(",") if r.strip()]
-            cfg["prov"] = {"snap": snap, "bodies": bodies, "count": cnt, "wlog": args.prov_wlog, "wstride": (json.loads(Path(args.prov_wstride).read_text()) if args.prov_wstride else None), "warm": args.prov_warm, "probe": args.prov_probe, "wcap": args.prov_wcap, "wlive": (str(out / "wlive.jsonl").replace("\\", "/") if args.prov_wlog else "")}
+            cfg["prov"] = {"rlog": [x.strip() for x in args.prov_rlog.split(",") if x.strip()],
+                           "snap": snap, "bodies": bodies, "count": cnt, "wlog": args.prov_wlog, "wstride": (json.loads(Path(args.prov_wstride).read_text()) if args.prov_wstride else None), "warm": args.prov_warm, "probe": args.prov_probe, "wcap": args.prov_wcap, "wlive": (str(out / "wlive.jsonl").replace("\\", "/") if args.prov_wlog else "")}
             print(f"  prov: {len(bodies)} bodies, {len(cnt)} counters", flush=True)
         if args.warp_clock:
             cfg["warpClock"] = args.warp_clock
@@ -364,6 +365,11 @@ def run(args):
                 (out / "prov_install.json").write_text(json.dumps(p, indent=0))
                 bad = [x for x in p["installed"] if x.get("err") or x.get("jmp_ok") is False]
                 print(f"  prov install {len(p['installed'])} sites, {len(bad)} failed {bad[:3]}", flush=True)
+            elif p["kind"] == "rlog":
+                # RACE-LOAD-RAND-COUNT-231: ordered call log (records u32 x4: index into names, return address, tid, arg0)
+                (out / f"rlog_{p['stage']}.bin").write_bytes(data or b"")
+                (out / f"rlog_{p['stage']}.json").write_text(json.dumps(p, indent=0))
+                print(f"  rlog {p['stage']}: {p['n']} calls ({p['stored']} stored), at_warp {p['at_warp']} at_anchor {p['at_anchor']}", flush=True)
             elif p["kind"] == "prov":
                 (out / ("prov.json" if p.get("stage", "end") == "end" else f"prov_{p['stage']}.json")).write_text(json.dumps(p, indent=0))
                 meta["prov"] = {"file": "prov.json", "executed": sum(1 for r in p["rows"] if r["calls_total"]),
@@ -592,6 +598,7 @@ if __name__ == "__main__":
     ap.add_argument("--crash-exit", action="store_true", help="T2-RACEPATH-CENSUS: with --crash-catch, record a backtrace at ExitProcess / TerminateProcess / NtTerminateProcess / RtlExitUserProcess")
     ap.add_argument("--prov-snap", default="", help="T2-RACEPATH-CENSUS: comma list rva[:enter|leave]; with --prov-count, copy every counter at the first enter/leave of each (prov.json snaps)")
     ap.add_argument("--prov-probe", action="store_true", help="T2-RACETICK-CENSUS: with --prov-count, attach each counter as a probe (bare onEnter pointer, no return-address replacement)")
+    ap.add_argument("--prov-rlog", default="", help="RACE-LOAD-RAND-COUNT-231: comma list of RVAs whose calls go into an ordered native log (index, return address, tid, arg0): rlog_<stage>.bin/.json; needs --prov-count")
     ap.add_argument("--prov-count", default="", help="comma list or file of RVAs that get a native call counter only (census)")
     ap.add_argument("--warp-at", type=int, default=600, help="N after install at which the warp runs")
     ap.add_argument("--boot", action="store_true", help="RO-MENU-REPLAY: frida-spawn, install at the PE entry point, hash every tick from boot (needs --clock tick)")
