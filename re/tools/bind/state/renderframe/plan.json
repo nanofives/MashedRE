@@ -149,8 +149,15 @@
 []
 ],
 "00426030": [
-"stop",
-"cpp-unclean: C2660 'PortTop_Bound_0041e8f0': la funci\u00c2\u00a2n no acepta 1 argumentos"
+"bind",
+"re/match/s05/00426030.c",
+"match",
+[
+"0041e8f0",
+"0041e9b0",
+"0041ea10"
+],
+[]
 ],
 "00426670": [
 "bind",
@@ -766,6 +773,25 @@
 "stop",
 "cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
 ],
+"0041e8f0": [
+"bind",
+"re/match/s04/0041e8f0.c",
+"match",
+[],
+[]
+],
+"0041e9b0": [
+"reuse",
+"PortTop_Bound_0041e9b0",
+"Match/PortTop_0041e9b0.cpp"
+],
+"0041ea10": [
+"bind",
+"re/match/s04/0041ea10.c",
+"match",
+[],
+[]
+],
 "004e4320": [
 "bind",
 "re/match/s21/004e4320.c",
@@ -1176,11 +1202,6 @@
 "match",
 [],
 []
-],
-"0041e9b0": [
-"reuse",
-"PortTop_Bound_0041e9b0",
-"Match/PortTop_0041e9b0.cpp"
 ],
 "0041ea70": [
 "bind",
