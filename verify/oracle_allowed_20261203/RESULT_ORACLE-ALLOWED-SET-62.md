@@ -143,6 +143,10 @@ prov_ticks_all.py (execs verdict's source) still runs: d2 vs c1 0 diverging tick
 - 0x00912b34: 1984 stores to tick 300, every one by the rep movsd at 0x00552f60 (FUN_00552e40), value 4 in 1983 and 0 in the first.
   Writer measured; the source stack slot's writer is still [UNCERTAIN] (register line).
 
+Watch run wb (13:10-13:15, same root / RAW / display; watch/wb_watch.jsonl): 0x00912bb4 stored only by the rep movsd at 0x004c464e
+(FUN_004c4600's second identity path, a whole copy of src1 0x00912b18), 1999 stores, value 4 (0 in the first). 0x0068bcec: one store,
+of 0, by 0x0045a736 (this run is in the 0 class, so the store of 4 is still not caught).
+
 ## 6. Phase B (not started)
 
 Waits for: new ref1 / ref2 paths from L0 (REF-REFRESH-ON-NEW-BOARD), recorded after the reboot, with the RAW list of section 5.
