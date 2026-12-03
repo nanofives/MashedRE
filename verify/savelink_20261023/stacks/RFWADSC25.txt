@@ -1,0 +1,3 @@
+# STANDIN-CLASS-25 (run 63, L0 measurement): RFWAD with the matched boot stand-ins 0x00403640 / 0x004960e0 (MASHED_OT_SC25_BOOT=1, default OFF)
+@RFWAD
+MASHED_OT_SC25_BOOT=1
