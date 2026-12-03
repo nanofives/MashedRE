@@ -1,11 +1,11 @@
-not met, stop moved from the OT_TIMER call of 0x005b1260 (baseline RO_RFWAD-v3, clean ad4d8c56c) to the code trap on original
-0x005B0F70 called through a table slot by AudioTableDispatchAt8 (exe body of 0x005b10e0, Audio/AudioTableDispatch.cpp) (RO_RFWAD-x2 and
--x1, clean 344fb552d = code of 2d250de43); race ticks completed 0; anchor-aligned compare 0 of 0; full-run IDENTICAL-FOR-N 16 of 300;
-placeholders on path: 43; own-image data pages executable: no
+not met, stop moved from the code trap on original 0x005B0F70 (RO_RFWAD-x2) to the RW core stop of 0x0057C3A0 (RO_RFWAD-x3, clean
+c3ca47deb): the arm completes race tick 1 (record at tick 301, one record after the anchor) and stops in the next frame, so this is a stop
+report (rule 29), not a score; race ticks completed 1 (stop report); anchor-aligned compare: NEW-block IDENTICAL-FOR-N 1 of 1, raw first
+divergent record 0 (tick 1: 229 blocks / 66 raw words differ); full-run IDENTICAL-FOR-N 16 of 301; placeholders on path: 43; own-image
+data pages executable: no
 
-state: (2026-12-03 18:10) display released; baseline v3 and stack arms x1 / x2 run under rule 56a (DISPLAY5 the only screen, port gate
-0x007d40b0 = 0x780). Stack code 344fb552d (= 2d250de43 code) holds 0x005b1260, 0x005ab090, 0x005ab710, 0x005ab100 bound c4=match on
-orch/integration dc19f8b24. Next wall: original 0x005B0F70 (no hooks.csv row, no re/match source). Worktree locked.
+state: (2026-12-03 18:55) stack tip c3ca47deb on orch/integration c917f57da-equivalent content (ec3f95f64 merged by drain 3) + c01c424e4.
+Next wall: 0x0057C3A0 (RwCore_Bodies.tsv: missing, RwCoreMissing_0057c3a0; no hooks.csv row, no re/match source). Worktree locked.
 
 # RESULT RACE-TICK-STACK-63 (run 63, stack worker, orch/RACE-BIND-63)
 
@@ -164,6 +164,26 @@ New wall 0x005B0F70: hooks.csv no row, re/match no source, UNCERTAIN_REGISTER / 
 AudioTableDispatchAt8 (0x005b10e0), which calls the slot at +8 of a table the bound audio code fills; the slot holds the original's
 0x005B0F70 address. [UNCERTAIN] which bound function wrote that slot: test = MASHED_REPLAY_TRACE_WATCH on the slot address.
 No class P4 line: the stop is a code trap on a function with no source (an Opus source worker is needed), not a held gate.
+
+## 7. 0x005b0f70 and RO_RFWAD-x3 (18:40-18:55)
+
+- Merge of orch/RACE-TICK-SRC-005B0F70 @ c01c424e4; 0x005b0f70 bound c4=match as an audio root (state/audio/roots.txt; no direct caller,
+  reached only through table slots): match.py 17 B BYTE-IDENTICAL, relocheck OK 0/0, promotion dry run PASS.
+- Its three slots, the +0x14 word of the static records 0x006348f0 / 0x006357e0 / 0x00636160 (0x00634904, 0x006357f4, 0x00636174),
+  were in no code-pointer table (Ghidra holds no reference: the function was never disassembled). Added to re/tools/image/CODEPTR_EXTRA.tsv
+  (the REACH-5 route), codeptr_image.py --write: PortTopCodePtrImage.inc 155 -> 159 slots, the 4th new slot 0x00618234 -> RwCore_004d6910
+  (that body's BINDINGS.tsv row came with the merged head; the table was not regenerated there). selftest --applied PASS
+  (binder_selftest_applied_13.txt). Write watch on the slot (expected pc 0x005ad28b) not run: the slot is in a heap table, not cheap.
+- Clean build c3ca47deb: ddk 3670c78c..., VS2022 9bc2ce2c..., IDENTICAL 2792/2971 (+1 0x005b0f70, IDENTICAL), DIFFERENT 127,
+  refusals 20, rva-lint NEW 0.
+- RO_RFWAD-x3 (DISPLAY5 only before and after, 0x007d40b0 0x780, 0x00911f80 0x12): anchor tick 300, race frame entered, checkpoint k 3 at
+  tick 301 (N 3348, phase 3), then log 682 [RWC_CORE] STOP: rva 0x0057C3A0 called, no body on the RW core path, exit 0x52570083.
+  meta.json ticks.total 301, tick_phases [[1,0,299],[3,300,300]]. Full-run: IDENTICAL-FOR-N 16 of 301 (first NEW block 0x67e800 at
+  record 16). Anchor-aligned: 1 record after the anchor compared, NEW-block verdict IDENTICAL-FOR-N 1 of 1, raw first divergent record 0
+  (tick 1): 229 blocks, 66 raw words (non-PTR, unmasked) differ (fd_ref1_RO_RFWAD-x3_aligned.md). Placeholders on path 43 (census z2,
+  PLACEHOLDERS_RFWAD_c3ca47deb.tsv, same 44 row keys; qhull entered 0).
+- 0x0057C3A0: verify/rwccorerun_20261111/RwCore_Bodies.tsv missing (RwCoreMissing_0057c3a0); hooks.csv no row; no re/match source;
+  UNCERTAIN_REGISTER / VERDICTS / PROVISIONAL: no hit. A no_source wall for an Opus source worker.
 
 ## Checks run
 
