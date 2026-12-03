@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_004011f0 PortTop_Bound_004011f0
 #define FUN_00429300 HudOverlayFloatGet   // exe body (Match/MatchS06_00429300.cpp)
-#define FUN_004b42c0 PortTop_RRStop_004b42c0   // named stop
+#define FUN_004b42c0 PortTop_Bound_004b42c0   // exe body (Match/PortTop_004b42c0.cpp)
 #define FUN_004c0e50 RwCore_004c0e50   // exe body (RwCore/RwCore_004c0e50.cpp)
 #define FUN_004c1340 PortTop_Bound_004c1340   // exe body (Match/PortTop_004c1340.cpp)
 #define FUN_004c13e0 RwCore_004c13e0   // exe body (RwCore/RwCore_004c13e0.cpp)

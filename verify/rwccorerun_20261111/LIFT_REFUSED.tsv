@@ -1,5 +1,4 @@
 rva	reason
-0x004721e0	unresolved call target 0x004721b0 at 0x004722b8
 0x004a3370	unresolved call target 0x004a7118 at 0x004a3376
 0x004c5eef	inside a known function (a label, not a function start)
 0x004d15f0	inside a known function (a label, not a function start)

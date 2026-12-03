@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_00420050 PortTop_Bound_00420050
 #define FUN_00422570 PortTop_Bound_00422570
-#define FUN_004228f0 PortTop_RRStop_004228f0   // named stop
+#define FUN_004228f0 PortTop_Bound_004228f0
 #define FUN_00422ac0 PortTop_Bound_00422ac0
 #define FUN_00422af0 PortTop_Bound_00422af0
 #define FUN_00426060 PortTop_Bound_00426060   // exe body (Match/PortTop_00426060.cpp)
@@ -17,7 +17,7 @@
 #define FUN_004769f0 ParticleEmitter_SetColour   // exe body (Match/MatchS12_004769f0.cpp)
 #define FUN_00476a10 Copy476a10   // exe body (Match/MatchS12_00476a10.cpp)
 #define FUN_00476d00 MultiArrayScatter476d00   // exe body (Match/MatchS12_00476d00.cpp)
-#define FUN_004b42c0 PortTop_RRStop_004b42c0   // named stop
+#define FUN_004b42c0 PortTop_Bound_004b42c0   // exe body (Match/PortTop_004b42c0.cpp)
 #define FUN_004c0ed0 RwCore_004c0ed0   // exe body (RwCore/RwCore_004c0ed0.cpp)
 #define FUN_004c1340 PortTop_Bound_004c1340   // exe body (Match/PortTop_004c1340.cpp)
 #define FUN_004c1680 PortTop_Bound_004c1680

@@ -32,3 +32,7 @@ unclean_reuse	0048fd40
 unclean_reuse	0048fd70
 unclean_reuse	00490490
 unclean_reuse	004914b0
+# RACE-BIND-62 (run 62, L0 hand-off #3, verify/raceload_20261203/RESULT_RACE-TICK-SRC-FRAME-62.md): 0x004b42c0 PROVISIONAL (ref1 in-situ 600 of 600 2 of 2, 10635 calls; class P4) has one exe body, raceload's prov_bind wrapper; reuse it
+alias	004b42c0	PortTop_Bound_004b42c0	Match/PortTop_004b42c0.cpp
+# RACE-BIND-62 (run 62, L0, orch/RACE-TICK-SRC-FRAME-62 @ 342431055, verify/raceload_20261203/RESULT_RACE-TICK-SRC-FRAME-62.md): class-A render-frame stop 0x004228f0 (caller 0x00420050), PROVISIONAL 90.0%, in-situ ref1 replay IDENTICAL-FOR-N 600 of 600 2 of 2, body executed 10135 times; class P4
+prov_bind	004228f0

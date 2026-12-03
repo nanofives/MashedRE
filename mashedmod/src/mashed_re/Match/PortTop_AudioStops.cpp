@@ -6,11 +6,8 @@
 #include <intrin.h>
 extern "C" {
 void PortTop_AudioCalleeStop(unsigned rva, unsigned caller, void* ret);   // Match/PortTop_00492370.cpp
-void PortTop_AStop_004075a0(void) { PortTop_AudioCalleeStop(0x004075a0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_0045e990(void) { PortTop_AudioCalleeStop(0x0045e990u, 0u, _ReturnAddress()); }
-void PortTop_AStop_0045efe0(void) { PortTop_AudioCalleeStop(0x0045efe0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_00461e90(void) { PortTop_AudioCalleeStop(0x00461e90u, 0u, _ReturnAddress()); }
-void PortTop_AStop_00463640(void) { PortTop_AudioCalleeStop(0x00463640u, 0u, _ReturnAddress()); }
 void PortTop_AStop_00464ca0(void) { PortTop_AudioCalleeStop(0x00464ca0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_004a34b0(void) { PortTop_AudioCalleeStop(0x004a34b0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_004a8815(void) { PortTop_AudioCalleeStop(0x004a8815u, 0u, _ReturnAddress()); }
@@ -41,16 +38,20 @@ void PortTop_AStop_005af670(void) { PortTop_AudioCalleeStop(0x005af670u, 0u, _Re
 void PortTop_AStop_005af690(void) { PortTop_AudioCalleeStop(0x005af690u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005af780(void) { PortTop_AudioCalleeStop(0x005af780u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005af7d0(void) { PortTop_AudioCalleeStop(0x005af7d0u, 0u, _ReturnAddress()); }
-void PortTop_AStop_005af8f0(void) { PortTop_AudioCalleeStop(0x005af8f0u, 0u, _ReturnAddress()); }
+void PortTop_AStop_005afa00(void) { PortTop_AudioCalleeStop(0x005afa00u, 0u, _ReturnAddress()); }
+void PortTop_AStop_005afcf0(void) { PortTop_AudioCalleeStop(0x005afcf0u, 0u, _ReturnAddress()); }
+void PortTop_AStop_005b0bb0(void) { PortTop_AudioCalleeStop(0x005b0bb0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005b0cf0(void) { PortTop_AudioCalleeStop(0x005b0cf0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005b0f40(void) { PortTop_AudioCalleeStop(0x005b0f40u, 0u, _ReturnAddress()); }
+void PortTop_AStop_005b1240(void) { PortTop_AudioCalleeStop(0x005b1240u, 0u, _ReturnAddress()); }
+void PortTop_AStop_005b1250(void) { PortTop_AudioCalleeStop(0x005b1250u, 0u, _ReturnAddress()); }
+void PortTop_AStop_005b1260(void) { PortTop_AudioCalleeStop(0x005b1260u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005b3300(void) { PortTop_AudioCalleeStop(0x005b3300u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005b35e0(void) { PortTop_AudioCalleeStop(0x005b35e0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005b6e60(void) { PortTop_AudioCalleeStop(0x005b6e60u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005b7040(void) { PortTop_AudioCalleeStop(0x005b7040u, 0u, _ReturnAddress()); }
-void PortTop_AStop_005b7750(void) { PortTop_AudioCalleeStop(0x005b7750u, 0u, _ReturnAddress()); }
+void PortTop_AStop_005b78c0(void) { PortTop_AudioCalleeStop(0x005b78c0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005b7980(void) { PortTop_AudioCalleeStop(0x005b7980u, 0u, _ReturnAddress()); }
-void PortTop_AStop_005b7a90(void) { PortTop_AudioCalleeStop(0x005b7a90u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005b92e0(void) { PortTop_AudioCalleeStop(0x005b92e0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005baa60(void) { PortTop_AudioCalleeStop(0x005baa60u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005bb380(void) { PortTop_AudioCalleeStop(0x005bb380u, 0u, _ReturnAddress()); }
@@ -62,7 +63,6 @@ void PortTop_AStop_005bd640(void) { PortTop_AudioCalleeStop(0x005bd640u, 0u, _Re
 void PortTop_AStop_005bd6f0(void) { PortTop_AudioCalleeStop(0x005bd6f0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005c2dd9(void) { PortTop_AudioCalleeStop(0x005c2dd9u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005c2e79(void) { PortTop_AudioCalleeStop(0x005c2e79u, 0u, _ReturnAddress()); }
-void PortTop_AStop_005c7330(void) { PortTop_AudioCalleeStop(0x005c7330u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005c8010(void) { PortTop_AudioCalleeStop(0x005c8010u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005c83a0(void) { PortTop_AudioCalleeStop(0x005c83a0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005c8810(void) { PortTop_AudioCalleeStop(0x005c8810u, 0u, _ReturnAddress()); }

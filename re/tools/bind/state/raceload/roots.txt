@@ -338,3 +338,7 @@
 0045b300
 00457b70
 00455f50
+# RACE-BIND-62 (run 62): 0x004721e0, class-A tick-window wall (RACE-TICK-MAP-62 classA_tickmap.tsv, 335 window calls), the atomic render callback 0x004722e0 stores; re/match/racepath/004721e0.c BYTE-IDENTICAL, relocheck OK 10/0, c4=match. Root so it has one exe body; RwCore_004722e0.cpp binds it (gen_rwcore_tus.py)
+004721e0
+# RACE-BIND-62 (run 62): 0x004075a0 (audio, caller 0x00464a50; class-A tick-window wall) re/match/s01/raw/004075a0.c BYTE-IDENTICAL, relocheck OK, c4=match re-earned (re/promotions/RACE-BIND-62-MATCH.tsv); a C unit (C2632 as C++). Bound here so its C-unit wrapper takes the hdr template (the audio header style keeps and re-adds the C-unit lines); audio aliases it
+004075a0

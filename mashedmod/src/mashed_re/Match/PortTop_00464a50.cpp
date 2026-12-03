@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_00464a50 PortTop_Bound_00464a50
 #define FUN_00405890 Pred405890   // exe body (Match/MatchS01.cpp)
-#define FUN_004075a0 PortTop_AStop_004075a0   // named stop
+#define FUN_004075a0 PortTop_Bound_004075a0   // exe body (Match/PortTop_004075a0.c)
 #define FUN_00407600 PortTop_Bound_00407600
 #define FUN_00425ee0 SlotWordPtrGet   // exe body (Match/MatchS05_00425ee0.cpp)
 #define FUN_00425ef0 ActiveSlotCount   // exe body (Match/MatchS05_00425ef0.cpp)
