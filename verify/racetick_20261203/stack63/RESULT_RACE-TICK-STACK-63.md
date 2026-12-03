@@ -1,10 +1,10 @@
-not met, stop at the race-load stop of 0x00538D60 inside race tick 1 (RO_RFWAD-x5, clean b3c397cc6; unchanged from x4: the folds of
-0x0057c3a0 / 0x0057c3f0 / 0x0055b080 add bodies beyond it); race ticks completed 0; anchor-aligned compare 0 of 0; full-run
-IDENTICAL-FOR-N 16 of 300; placeholders on path: 42; demoted binds bound in this exe: none (0x00407be0, 0x00538d60, 0x00539ec0 are
-named stops); own-image data pages executable: no
+not met, stop at the race-load stop of 0x00538D60 inside race tick 1 (RO_RFWAD-x6, clean 80def5651, with the 0x00462950 byte match
+folded); race ticks completed 0; anchor-aligned compare 0 of 0; full-run IDENTICAL-FOR-N 16 of 300; placeholders on path: 42; demoted
+binds bound in this exe: none (0x00407be0 waits for ORACLE 96dc06c21 to reach orch/integration; 0x00538d60 / 0x00539ec0 refused);
+0x0060cce8 = 0 at ticks 1 / 150 / 299 / 300 (the sim return is not reached); own-image data pages executable: no
 
-state: (2026-12-03 20:25) stack tip b3c397cc6 + records. The 0x00538d60 question is with ORACLE (re-judge; its record-301 dwords are
-RwMatrix pads, verify/equivadmit407_20261203/RESULT_EQUIV-ADMIT-407BE0-DIVERGES.md section 4). Worktree locked.
+state: (2026-12-03 20:55) stack tip 80def5651 + records. Waiting: ORACLE merge (then drop 0x00407be0's stop_force and re-arm), and the
+routing of 0x00538d60 (its record-301/302 differences are stack residue, verify/racetick_20261203/src538d60_63/). Worktree locked.
 
 # RESULT RACE-TICK-STACK-63 (run 63, stack worker, orch/RACE-BIND-63)
 
@@ -216,6 +216,19 @@ No class P4 line: the stop is a code trap on a function with no source (an Opus 
 - RO_RFWAD-x5 (DISPLAY5 only, 0x007d40b0 0x780, 0x00911f80 0x12): anchor tick 300, race frame entered, log 667 race-load stop
   0x00538D60 call 1 from 0x00538c80 (return 00077461), log 668 OT_TIMER STOP; 0 race ticks; full-run 16 of 300, aligned 0 of 0.
   Placeholders 42 (census z4, same 43 table rows as x4, qhull 0).
+
+## 10. Fold of 0x00462950 (08cea490f), RO_RFWAD-x6
+
+- Merge 08cea490f (cut from a newer orch/integration: it brings the applied promotions of 0x005b1260 / 0x005ab090 / 0x005ab710).
+  re/analysis/CHANGELOG.md conflict: both sides only added lines (C1 rows here, C4 promotions there), kept both. Every profile write:
+  0 files changed. BINDINGS: only the 0x00462950 row regenerated (`bindings --profile raceload --rva 00462950` after removing the stale
+  near-match row; matched, level 2 and caller 0x00426e10 as before), no profile-wide bindings run (the source worker reverted one that
+  rewrote 147 rows). selftest --applied PASS (binder_selftest_applied_17.txt). match.py 1137 B BYTE-IDENTICAL, relocheck OK 91/2
+  (__security_check_cookie / ___security_cookie unchecked), promotion dry run PASS.
+- Clean build 80def5651: ddk f3a3b0a3..., VS2022 c60f1937..., IDENTICAL 2796/2973, DIFFERENT 125, refusals 20, rva-lint NEW 0;
+  0x00462950 IDENTICAL.
+- RO_RFWAD-x6 (DISPLAY5 only, 0x007d40b0 0x780, 0x00911f80 0x12): same stop as x5 (0x00538D60 from 0x00538c80, log 667-668), 0 ticks,
+  full-run 16 of 300, aligned 0 of 0. 0x0060cce8 read from the dumps: 0 at ticks 1, 150, 299, 300. Placeholders 42 (census z5).
 
 ## Checks run
 

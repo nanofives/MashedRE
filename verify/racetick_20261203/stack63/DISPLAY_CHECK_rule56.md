@@ -46,3 +46,4 @@ Port 0x00911f80 under DISPLAY5-only: 0x9 in v3 and x2, 0x12 in x1 (two consecuti
 | RO_RFWAD-x3 (stack c3ca47deb) | ddk_clean_c3ca47deb | 18:49:17 | DISPLAY5 only / DISPLAY5 only | 0x12 | 0x3c | 0x280 | 0x780 | pass |
 | RO_RFWAD-x4 (stack e9f0482e7, 3 demoted binds unbound) | ddk_clean_e9f0482e7 | 19:44:55 | DISPLAY5 only / DISPLAY5 only | 0x12 | 0x3c | 0x280 | 0x780 | pass |
 | RO_RFWAD-x5 (stack b3c397cc6) | ddk_clean_b3c397cc6 | 20:17:28 | DISPLAY5 only / DISPLAY5 only | 0x12 | 0x3c | 0x280 | 0x780 | pass |
+| RO_RFWAD-x6 (stack 80def5651) | ddk_clean_80def5651 | 20:47:37 | DISPLAY5 only / DISPLAY5 only | 0x12 | 0x3c | 0x280 | 0x780 | pass |
