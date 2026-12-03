@@ -1,0 +1,140 @@
+# RESULT REPLAY-SIMRETURN-COMPARE-62 (run 62, claude3, Opus 5.5 medium, 2026-12-03)
+
+**DIVERGENT: the first sim-return compare of race state (original vs exe) differs in 231 non-masked blocks with VALUE dwords
+(173 of them equal at the tick-300 record and different at the sim return). First divergent block 0x0060cc00..0x0060d000,
+dword 0x0060cce8 (original 0x00000000, exe 0x006d0000), writer 0x0045de80 on both sides, source bytes = uninitialised
+stack bytes of 0x00462950's `char name[16]`.** This row adds a record; it moves no stop (the render-frame AV of RO_RFWA-d1
+stays, section 3).
+
+Branch orch/REPLAY-SIMRETURN-COMPARE-62, based on orch/RACE-BIND-62 110a3fbd9 (contains cce4a49a3).
+
+## 1. What was added (row kind: race-path harness, trace knob, exe only, default OFF; original-side capture option)
+
+- **Exe:** `MASHED_REPLAY_TRACE_SIMRET=1` (Match/PortTop_ReplayTrace.cpp `ReplayTrace_SimRet`, read only with
+  MASHED_REPLAY_TRACE on). Called from Match/PortTop_RaceFrameKnob.cpp right after `PortTop_Bound_004111c0` returns
+  (the exe's call site of 0x004111c0 from the matched 0x00492d30). No bind-state file touched, no raceframe rule needed.
+  It writes ONE record in the ticks.bin format (same blocks, FNV-1a, heap rule, raw ranges, [tick, N] = the last tick
+  record's) at the first return after the race anchor, into `<trace dir>/simret/` (meta.json with `"simret"` marker,
+  ticks.bin, ckpt00.data.bin = the image at that moment), adds `"simret"` to the main meta.json, re-hashes the dump
+  against the record (counts in the main self-test), and writes watch.jsonl at that point (6a0e24f6e: the trace finish is
+  not reached when the frame faults).
+- **Original:** `re/frida/detorig.py --simret 0x004111c0` (detorig.js `cfg.simret`): a native CModule onEnter/onLeave
+  listener attached at the race anchor (so boot, menu and load run with no listener), which at the return of the first
+  call entered after the anchor stores the same record ([tick counter, N, block hashes, raw words], same code as the tick
+  listener) and copies the image. Written to `<out>/simret/` (meta.json, ticks.bin, ckpt200.data.bin). ref1's argv is
+  unchanged, the option is additive; ref1 is not replaced.
+- Stack `verify/savelink_20261023/stacks/RFWASR.txt` = `@RFWA` + `MASHED_REPLAY_TRACE_SIMRET=1` (RO_RFWA-d1's stack).
+- Scripts (copies, folder names changed): `simret62/clean_build.py` (bind62), `simret62/arm_report.py` (bind62),
+  `simret62/run_orig.py` (verify/provinsitu_ref1_20261121/run_arm.py: argv unchanged). New: `simret62/simret_compare.py`
+  (block-by-block compare of the two one-record directories on detorig_firstdiv.py's loader, masks, PTR and IMGPTR rules).
+
+## 2. Builds (rule 45: clean build = git archive of the commit into a fresh folder)
+
+| commit | object exe sha256 | ddkobj | rva-lint |
+|---|---|---|---|
+| dce52ee7c | 7080153e638aa588f551e58e879b5b64af4fdd5f3f4e18e6bbfce3580847168e | IDENTICAL 2610/2758, DIFFERENT 96, not-in-map 52, refusals 19 | NEW=0 |
+| 6a0e24f6e | 554c41dcfad1c5eafb50a07ad0aaad5bee4c212755aaf6971344f4a993ee2d44 | IDENTICAL 2610/2758, DIFFERENT 96, not-in-map 52, refusals 19 | NEW=0 |
+
+Logs: D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/builds/clean_{dce52ee7c,6a0e24f6e}.log. Same DIFFERENT count as the
+stack's f0e790892 (96); IDENTICAL +1 = the base's 0x00401da0 hand-off. This row adds no unit.
+
+## 3. Exe arms (trap 1, ROAUDINIT knobs via @RFWA -> @ROLOADRWCA, object build, clean build)
+
+| arm | exe | record | stop |
+|---|---|---|---|
+| RO_RFWASR-e1 | dce52ee7c, 7080153e, clean build | simret62/arm_RO_RFWASR-e1.md | AV exe+0x39F5E (render frame), same as RO_RFWA-d1. STOP REPORT |
+| RO_RFWASR-w2 | 6a0e24f6e, 554c41dc, clean build | simret62/arm_RO_RFWASR-w2.md | same AV; watch 0x0060cce0/e8/ec from tick 299 |
+
+Both: code_trap mode 1 armed, self-test 22196 checks 0 fails, own-image data pages executable: no, race anchor tick 300
+(dn_warp 3). Log line order (e1): anchor at tick 300 (:619), first call of the bound race frame (arg 50) (:621), simret
+record tick 300 N 3331 phase 3 (:623), AV (:625). e1's ticks.bin against ref1: IDENTICAL-FOR-N 16 of 300, first NEW
+0x67e800 at record 16 (fd_ref1_RO_RFWASR-e1.md), the same as RO_RFWA-d1: the knob does not move the tick records.
+Not a score (rule 29): the run ends in the AV. RO_RFWASR-w1 (dce52ee7c with the watch) wrote no watch.jsonl (finish not
+reached), which 6a0e24f6e fixed.
+
+## 4. Original-side captures (ref1 recipe, private root D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_oroot = robocopy of PROV-INSITU-REF1_root)
+
+| run | extra args | simret |
+|---|---|---|
+| s1 | `--simret 0x004111c0` | tick 300, N 3632, return 0x00492d8a (inside 0x00492d30), arg 50, 1 call after the anchor, phase 3 |
+| s0 | none (control) | - |
+| sw2 | `--simret 0x004111c0 --watch 0x0060cce0,0x0060cce8 --watch-from install` | same call site, N 3634 |
+| sw1 | as sw2 with the watch from the anchor | no hit after the anchor |
+
+**Control (ref1 reproduced up to and past the anchor):** `prov_compare.py s1 s0 ref1`: IDENTICAL-FOR-N 600 of 600 (menu
+300, race 300; allowed blocks 15) (simret62/ctl_s1_s0_ref1.json). Against ref1/ref2 alone, s1 and s0 both DIVERGE at
+tick 0 in block 0x00911c00 only (s0 also 0x00912800) (ctl_s1_ref1_ref2.json, ctl_s0_ref1_ref2.json): one VALUE dword,
+0x00911f80 = 0x302 here, 0x2b4 in ref1 and ref2. Every original-side ckpt201 on D: written since 2026-12-01 holds 0x302
+(25 runs of 7 rows listed), those of 2026-11-21 hold 0x2b4: an environment value of this machine since the board move,
+not the --simret option (s0 has it too). [UNCERTAIN] what writes 0x00911f80: not watched in this row.
+
+The exe and original call sites agree: the original's first post-anchor 0x004111c0 call returns to 0x00492d8a in
+0x00492d30, the exe's to `_Orig_00492d30+0x5a` (wrapper return 0x15a7a, mashed_re_ddk.map), arg 50 on both.
+
+## 5. Compare (simret62/simret_compare_s1_e1.md / .json)
+
+`py -3.12 verify/raceload_20261203/simret62/simret_compare.py <orig s1>/simret <exe e1>/simret --exe-map
+mashed_re_ddk.map --ref-main <s1> --run-main <e1>`
+
+- record layout equal (3245 blocks x 1024 B, 2304 raw words); both dumps re-hash to their own record (0 blocks differ).
+- tick 300 on both sides; N 3632 (original) vs 3331 (exe): N scopes differ (exe N = the knob's wrapped clock reads).
+- block hashes differ: 387; fully masked left out; 254 remain; 23 of them explained (only MASK / PTR / IMGPTR dwords,
+  e.g. 0x005f3400 and 0x005f9800 hold code pointers, original 0x00451280 / exe 0x000767e0); **231 blocks carry VALUE dwords**.
+- raw words: 86 differ (VALUE 64, PTR 6, IMGPTR 8, MASK 8).
+- split on the record at tick 300 (the last tick record before the call, index 299 on both sides): 3039 of 3245 blocks
+  equal there. Of the 231 VALUE blocks, **173 are equal at that record and different at the sim return**, 58 already
+  differed. The call window (tick-300 record -> sim return) moved 566 blocks on the original and 366 on the exe.
+- **first divergent block: 0x0060cc00..0x0060d000** (lowest address with a VALUE dword; it is also the lowest of the 173
+  new ones). 2 VALUE dwords: 0x0060cce8 original 0x00000000 / exe 0x006d0000, 0x0060ccec 0x00000000 / 0x0ec14758. Its
+  twin 0x0068ec00 has the same pair at 0x0068ecd0 / 0x0068ecd4.
+- next new VALUE blocks (address order): 0x0063c800, 0x0063dc00, 0x0063e000, 0x0063fc00, 0x00640000, 0x00641000,
+  0x00642000, 0x00643000, 0x00644000, 0x0065d400, 0x00663400; 11 new blocks are in the car records 0x008815a0.
+  Many are nonzero on the original and 0 on the exe (table in the .md). Writers for these were not looked for in this row.
+
+### Writer of the first divergent block
+
+- Original (sw2 watch, watch_orig_sw2.jsonl): 8 stores, all at pc 0x0045def5 (the instruction after the store), byte
+  stores, tick 300 after record 300, N 3592 (before the anchor N 3632, so in the frame before the 0x004111c0 call):
+  0x0060cce0 goes 0x74, 0x7274, 0x617274, 0x69617274 ("trai"), then 4 stores into 0x0060cce8 that leave it 0.
+- Exe (RO_RFWASR-w2 watch, watch_exe_RO_RFWASR-w2.jsonl): 3 dword stores, all at `_PortTop_Bound_0045de80+0xb4`, tick
+  300 rec 300: 0x0060cce0 = 0x69617274, 0x0060cce8 = 0x002a0000, 0x0060ccec = 0x100b74f0 (e1 had 0x006d0000 / 0x0ec14758:
+  the values differ run to run).
+- Source: re/match/s10/0045de80.c:81-84 copies 16 bytes `param_1[i]` into `t->name` (t = PTR_DAT_00612f30[param_2]) and
+  into DAT_0068ecc8. Its one caller in re/match, 0x00462950 (re/match/s10/00462950.c:85, :95-96, :171), passes a stack
+  `char name[16]` filled by FUN_004a2b60(name, "") and strcat(name, FUN_0041e980(param_1)): bytes after the NUL of
+  "training" are not written by that code. The original's stack bytes there are 0, the exe's are not.
+  [UNCERTAIN] that the bytes are stack residue rests on reading 00462950.c; test: watch the stack slot of `name` on both
+  sides, or dump param_1[0..15] at the entry of 0x0045de80 (one line in UNCERTAIN_REGISTER.md).
+- Bodies: 0x0045de80 is PROVISIONAL (re/match/PROVISIONAL.tsv:1004, 43.0%, NOT-PROVEN, c4=frida-replay in
+  RACE-LOAD-WALLS-RW-3) and 0x00462950 is PROVISIONAL (PROVISIONAL.tsv:939, 88.8%, NOT-PROVEN). VERDICTS.tsv:283 (0x0045de80
+  DIVERGED@300 before its memset fill fix), :284 (0x00462950 IDENTICAL-FOR-600 in situ). UNCERTAIN_REGISTER.md:51 cites
+  0x00462950 (relocheck BAD at +0x252, RACE-COURSELUA-BODIES).
+
+## 6. Checks run
+
+| check | result |
+|---|---|
+| clean object build dce52ee7c, 6a0e24f6e | rc 0, ddkobj as section 2, rva-lint NEW=0 |
+| exe trace self-test (dump vs record, simret included) | 22196 checks, 0 fails (e1, w2) |
+| exe knob does not move the tick records | e1 vs ref1 = RO_RFWA-d1's numbers (16 of 300, 0x67e800 @16) |
+| original control s1 vs s0 + ref1 | IDENTICAL-FOR-N 600 of 600 |
+| original s0 / s1 vs ref1 + ref2 | DIVERGED at tick 0, block 0x00911c00 (0x00911f80 environment value), section 4 |
+| simret compare | DIVERGENT, section 5 |
+| original / exe write watch | section 5 |
+| node --check detorig.js, py_compile detorig.py | OK |
+| frida-<hash> folders | 4 new (s1, s0, sw1, sw2), 4 deleted; 19 before and after |
+
+Not run: VS2022-only arm (not needed: the compare is on the object build), G-CTRL / B (race-path harness row, knob
+default off), binder selftest (no bind state touched).
+
+## 7. Raw files (D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data)
+
+sha256 lists: simret62/RAW_SHA256_RO_RFWASR-e1.txt, RAW_SHA256_RO_RFWASR-w2.txt (exe arms), RAW_SHA256_orig.txt
+(orig/s1, s0, sw2 and logs). Exe arm data under arms/, original runs under orig/, exes under exes/.
+
+## 8. Not done / next
+
+- The 172 other new VALUE blocks have no writer named. The ones nonzero on the original and 0 on the exe in
+  0x0063c800..0x00644000 and the car records are the race frame's own state; they are the next watch targets.
+- 0x00911f80 environment value: ref1/ref2 differ from every run since 2026-12-01; a refreshed reference or a mask row is
+  L0's call.
