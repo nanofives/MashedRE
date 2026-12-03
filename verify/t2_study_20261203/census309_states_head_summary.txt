@@ -1,0 +1,60 @@
+bound          n  52 bytes   9804 match% 12.6-100.0
+    0x00487280  2679 B C2   calls   36 stop_in                                - raceload:bind,raceframe:reuse
+    0x00412190  1159 B C4   calls    1 stop_in                                - raceload:bind,raceframe:reuse
+    0x0046b1c0   810 B C4   calls    4 stop_in                                97.7 raceload:bind,raceframe:reuse
+    0x00410b30   468 B C4   calls    1 stop_in                                100.0 renderframe:bind
+    0x004c52f0   378 B C4   calls   10 stop_in                                12.6 raceload:bind,raceframe:reuse,renderframe:reuse
+    0x0055cbf0   335 B C1   calls   54 stop_in                                - raceload:bind
+    0x00413a40   310 B C4   calls    1 stop_in renderframe                    100.0 raceload:bind
+    0x00484360   309 B C4   calls   24 stop_in                                - renderframe:bind
+    0x0040dfc0   307 B C4   calls    1 stop_in                                100.0 renderframe:bind
+    0x00559ee0   263 B C3   calls   12 stop_in                                43.9 raceload:bind,raceframe:reuse
+    0x0040de30   229 B C4   calls    1 stop_in                                100.0 renderframe:bind
+    0x00538c80   202 B C4   calls   36 stop_in                                100.0 raceload:bind,raceframe:reuse
+    0x00414060   186 B C4   calls    1 stop_in                                100.0 raceload:reuse,raceframe:reuse
+    0x00563090   169 B C1   calls   18 stop_in                                - raceload:bind
+    0x0048ad50   134 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x0048baf0   117 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x004914b0   115 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x0048fd70    89 B C4   calls    2 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x00475e50    79 B C4   calls    2 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x0041ebb0    76 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x004891f0    72 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x00413a00    64 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x00413f50    64 B C4   calls    1 stop_in renderframe                    100.0 raceload:bind
+    0x0045be90    60 B C4   calls    1 stop_in                                100.0 raceload:bind,raceframe:reuse
+    0x00426670    59 B C4   calls    2 stop_in                                100.0 renderframe:bind
+    0x004266b0    59 B C4   calls    2 stop_in                                100.0 raceload:reuse,renderframe:bind
+    0x00412130    58 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x0040df20    57 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x0040df60    56 B C4   calls    1 stop_in                                100.0 renderframe:bind
+    0x00490490    52 B C4   calls    2 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x004194f0    51 B C4   calls    1 stop_in                                100.0 raceload:bind,raceframe:reuse
+    0x0041b4d0    50 B C4   calls    1 stop_in                                100.0 raceload:bind,raceframe:reuse
+    0x0045b990    50 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x00457610    49 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x00486f50    49 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x0046cbb0    48 B C4   calls   12 stop_in                                100.0 raceload:bind,raceframe:reuse,audio:reuse,gates:reuse
+    0x00426030    47 B C4   calls    1 stop_in                                100.0 renderframe:bind
+    0x00406130    46 B C4   calls    1 stop_in renderframe                    100.0 raceload:bind
+    0x004c3d90    43 B C4   calls    5 stop_in raceframe,renderframe          100.0 raceload:reuse
+    0x004725c0    41 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x00421560    39 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x0048fce0    39 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x0048fd10    39 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x0048fd40    39 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x00412100    38 B C4   calls    1 stop_in                                100.0 raceload:bind,renderframe:reuse
+    0x00413f20    36 B C4   calls    1 stop_in                                78.6 raceload:bind,raceframe:reuse
+    0x0046c7b0    26 B C4   calls   12 stop_in                                100.0 raceload:bind,raceframe:reuse,audio:reuse,gates:reuse
+    0x004189c0    25 B C4   calls    1 stop_in renderframe                    100.0 raceload:bind
+    0x00487de0    12 B C4   calls    1 stop_in renderframe                    100.0 raceload:bind
+    0x00487df0    11 B C4   calls    1 stop_in                                100.0 raceload:bind,raceframe:reuse
+    0x004671c0     6 B C4   calls    4 stop_in                                100.0 renderframe:reuse
+    0x00418990     5 B C4   calls    1 stop_in raceframe                      100.0 raceload:bind
+c4_unbound     n   3 bytes   1098 match% 98.3-98.3
+    0x00404320   802 B C4   calls    1 stop_in raceload,renderframe           98.3 
+    0x004721e0   256 B C4   calls  335 stop_in                                - 
+    0x004a842d    40 B C4   calls   24 stop_in raceload,bulk                  - 
+source_not_c4  n   2 bytes    755 match% 79.2-89.0
+    0x004228f0   399 B C2   calls    4 stop_in renderframe                    79.2 
+    0x004b42c0   356 B C2   calls    4 stop_in raceload,renderframe           89.0 
