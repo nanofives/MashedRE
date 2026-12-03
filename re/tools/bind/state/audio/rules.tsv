@@ -110,3 +110,5 @@ prov_bind	0045efe0
 alias	00420d80	PortTop_Local_00421160_00420d80	Match/PortTop_00421160.cpp
 # RACE-BIND-62: 0x004075a0 binds raceload's C unit (raceload root), one exe body
 alias	004075a0	PortTop_Bound_004075a0	Match/PortTop_004075a0.c
+# RACE-BIND-62 (run 62, L0 run-end item 1, orch/RACE-TICK-SRC-005A75B0 @ 5f1953a40): the RFWAD audio-timer stop (OT_TIMER, caller 0x005a7560); re/match/s25/005a75b0.c 65.1% NOT-PROVEN, in-situ ref1 replay IDENTICAL-FOR-N 600 of 600 for 3 body runs x 3 controls (9 of 9, body executed 55,932 calls), verify/match_20261203/src5a75b0/RESULT_RACE-TICK-SRC-005A75B0.md
+prov_bind	005a75b0
