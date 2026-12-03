@@ -72,3 +72,20 @@ row exists for 0x00463640, so none is dropped.
 
 Variant scratch (not committed): every variant compiled in this row lived in the session scratchpad and is described
 above; the committed source is the best one.
+
+## 2. 0x005af8f0 (caller 0x005af510, 46 calls in 600 ticks): ADMITTED, EQUIV
+
+Source `re/match/s26/005af8f0.c` unchanged (last commit `12234ab8b`), sha256
+`ffb75b8779f7b26603ae229ebf4cc8b29f58b71a2854fb9489b0c75a9694f500`, flags `/O2 /Ob1 /G5`, toolchain ddk.
+
+| check | result |
+|---|---|
+| match.py --bytes | 90.8% (ops 100%, 98/98 instructions), 104 differing unmasked bytes, first at +0x11: branch targets only (cl cross-jumps the fail blocks to the default-case copy, header comment of the source) |
+| equiv.py (default) | `0x005af8f0 EQUIV [ENC]`, mode frame, rules A7-stack-image, call-args-all, jmp-threading |
+| equiv_dyn.py --runs 32 | SAME same=32 inc=0 diff=0 |
+| equiv_dyn.py --runs 32 --seeded | SAME same=32 inc=0 diff=0 |
+| relocheck.py | BAD checked=7 unchecked=1 (`__imp__InterlockedExchange@8`): the 3 BAD entries are `_FUN_005b09c0` +0xa9, `_FUN_005af260` +0xbd, `_FUN_005afa00` +0xfe, offsets moved by the block layout. The original calls all three (`call 0x5b09c0` 0x005af994, `call 0x5af260` 0x005af9a8, `call 0x5afa00` 0x005af9e5) |
+| VS2022 C++ compile (MATCH_PORT) | OK |
+| ref1 replay (prior) | IDENTICAL-FOR-600, 46 calls executed (PROV-INSITU-REF1 VERDICTS.tsv), same source |
+
+Row added to `re/match/ADMITTED.tsv`. Not C4.
