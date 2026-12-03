@@ -30,7 +30,11 @@ def hashes():
 def boot_time():
     k = ctypes.windll.kernel32
     k.GetTickCount64.restype = ctypes.c_ulonglong
-    return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() - k.GetTickCount64() / 1000.0))
+    tick = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() - k.GetTickCount64() / 1000.0))
+    r = subprocess.run(["pwsh", "-NoProfile", "-Command",
+                        "(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToString('yyyy-MM-dd HH:mm:ss')"],
+                       capture_output=True, text=True)
+    return {"LastBootUpTime": r.stdout.strip(), "from_GetTickCount64": tick}
 
 
 def lock_status():

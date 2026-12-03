@@ -1,6 +1,11 @@
 # RESULT REF-REFRESH-ON-NEW-BOARD (run 63, claude3, Opus 5.5 high) — DRAFT
 
-state: (2026-12-03 12:20 local, before the token-leak reboot) static prep done, no capture started. Done: worktree
+state (2026-12-03 12:31): L0 changed the order: pre-reboot controls p1..p3 captured 12:20-12:24 (boot 2026-12-01 18:08:52, runs/p*.md),
+pre-reboot compares committed (pre_ticks.tsv, pre_strict_*.tsv, pre_words_raw.tsv). Waiting for the reboot; then ref1, ref2, c1..c3
+(`test-slot bash -c 'cd D:/MashedWT/REF-REFRESH-ON-NEW-BOARD && py -3.12 verify/refrefresh_20261203/ref_arms.py ref1 ref2 c1 c2 c3'`),
+record.py, then the cross-boot table (pre p vs post c, post vs post, pre vs pre, both scorers).
+
+state (earlier, 12:20 local, before the token-leak reboot) static prep done, no capture started. Done: worktree
 D:\MashedWT\REF-REFRESH-ON-NEW-BOARD (locked), branch orch/REF-REFRESH-ON-NEW-BOARD from 1bd70d44b; old refs copied to dated
 names and checked; ref root re-filled; driver and pair script written; baseline of the old refs against the run-62 controls
 computed (section B). Next, after the reboot: (1) list frida-<hash> folders, (2) `test-slot py -3.12
