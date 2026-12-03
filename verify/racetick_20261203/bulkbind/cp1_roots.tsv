@@ -1,0 +1,97 @@
+rva	kind	source_or_reason
+00406370	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
+00407a40	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
+00407be0	bind	re/match/s01/00407be0.c
+004093b0	bind	re/match/s01/004093b0.c
+00409790	bind	re/match/s01/00409790.c
+004098a0	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
+0040b290	bind	re/match/s02/0040b290.c
+0040ba60	bind	re/match/s02/0040ba60.c
+0040cd90	bind	re/match/s02/0040cd90.c
+00412880	stop	cpp-unclean: C3861 'PortTop_Bound_00412190': no se encontr¢ el identificador
+00412cf0	stop	cpp-unclean: C3861 'RwCore_004c3ac0': no se encontr¢ el identificador
+00413fe0	stop	cpp-unclean: C2065 'DAT_0089a36c': identificador no declarado
+00414030	stop	cpp-unclean: C2065 'DAT_008032d4': identificador no declarado
+00414490	stop	cpp-unclean: C3861 'GetRenderSubMode': no se encontr¢ el identificador
+004148b0	stop	cpp-unclean: C2065 'DAT_0089a368': identificador no declarado
+00414a70	stop	cpp-unclean: C2065 'DAT_005d757c': identificador no declarado
+004150e0	stop	cpp-unclean: C2065 'DAT_007f1a9c': identificador no declarado
+00415190	stop	cpp-unclean: C3861 'AiVehicleFloat4Get': no se encontr¢ el identificador
+00415860	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
+00415880	bind	re/match/racepath/00415880.c
+00415e20	stop	cpp-unclean: C3861 'PtrCompute881ec8': no se encontr¢ el identificador
+004161e0	stop	cpp-unclean: C3861 'PtrCompute881ec8': no se encontr¢ el identificador
+00416230	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
+00416250	bind	re/match/t01g/00416250.c
+00417370	stop	cpp-unclean: C2065 'DAT_0089a4fc': identificador no declarado
+00417640	stop	cpp-unclean: C3861 'GameStateFlagGet': no se encontr¢ el identificador
+004177b0	bind	re/match/racepath/004177b0.c
+00418560	bind	re/match/racepath/00418560.c
+00418860	stop	cpp-unclean: C2065 'DAT_00801ca0': identificador no declarado
+004189a0	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
+004189f0	stop	cpp-unclean: C3861 'PortTop_RFStop_00419760': no se encontr¢ el identificador
+0041b510	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
+0041b540	stop	link-unclean (rules.tsv stop_reason)
+0041ef60	bind	re/match/s04/0041ef60.c
+0041efc0	bind	re/match/s04/0041efc0.c
+0041f060	bind	re/match/s04/0041f060.c
+0041f0d0	bind	re/match/s04/0041f0d0.c
+0041f220	bind	re/match/s04/0041f220.c
+0041f300	bind	re/match/s04/0041f300.c
+00421630	bind	re/match/s05/00421630.c
+00432080	stop	link-unclean (rules.tsv stop_reason)
+00441700	bind	re/match/s08/00441700.c
+00441760	bind	re/match/s08/00441760.c
+00441820	bind	re/match/s08/00441820.c
+00441b30	bind	re/match/s08/00441b30.c
+00441c80	bind	re/match/s08/00441c80.c
+00442410	bind	re/match/s08/00442410.c
+00442420	bind	re/match/s08/00442420.c
+00442440	bind	re/match/s08/00442440.c
+00442600	bind	re/match/s08/00442600.c
+00442a20	bind	re/match/s08/00442a20.c
+00442a60	bind	re/match/s08/00442a60.c
+00446520	bind	re/match/s08/00446520.c
+00454a30	bind	re/match/s09/00454a30.c
+00454c60	bind	re/match/s09/00454c60.c
+00454cd0	bind	re/match/s09/00454cd0.c
+00455fe0	bind	re/match/s09/00455fe0.c
+00456140	bind	re/match/s09/00456140.c
+004568d0	bind	re/match/s09/004568d0.c
+00456c70	stop	link-unclean (rules.tsv stop_reason)
+00456c90	bind	re/match/s09/00456c90.c
+00456ce0	bind	re/match/s09/00456ce0.c
+00456d00	bind	re/match/s09/00456d00.c
+004588c0	bind	re/match/s09/004588c0.c
+00459000	bind	re/match/s09/00459000.c
+0045a190	bind	re/match/s09/0045a190.c
+0045b9d0	stop	cpp-unclean: C2440 '=': no se puede realizar la conversi¢n de 'void **' a 'undefined **'
+0045baa0	bind	re/match/s10/0045bfa0.c
+0045bff0	bind	re/match/s10/0045bff0.c
+0045c010	bind	re/match/s10/0045c010.c
+0045c550	bind	re/match/s10/0045c550.c
+00467350	bind	re/match/s11/00467350.c
+0046c7d0	bind	re/match/s11/0046c7d0.c
+0046cc40	bind	re/match/s11/0046cc40.c
+0046d4d0	bind	re/match/s11/0046d4d0.c
+0046d740	bind	re/match/s11/0046d740.c
+0046d880	bind	re/match/s11/0046d880.c
+0046da80	bind	re/match/s11/0046da80.c
+0046dd90	bind	re/match/s11/0046dd90.c
+00470670	stop	link-unclean (rules.tsv stop_reason)
+004726b0	bind	re/match/s11/004726b0.c
+00475210	bind	re/match/s12/00475210.c
+00475f30	bind	re/match/s12/00475f30.c
+00475f50	bind	re/match/s12/00475f50.c
+00477f00	bind	re/match/s12/00477f00.c
+0047cd50	stop	cpp-unclean: C2664 'void PortTop_Bound_00486460(undefined4 *,undefined4)': el argumento 1 no puede convertirse de 'int' a 'undefi
+0047d240	bind	re/match/s13/0047d240.c
+0047e9c0	bind	re/match/s13/0047e9c0.c
+0047f230	bind	re/match/s13/0047f230.c
+004809e0	bind	re/match/s13/004809e0.c
+00480b70	bind	re/match/s13/00480b70.c
+00481e00	bind	re/match/s13/00481e00.c
+004820e0	bind	re/match/s13/004820e0.c
+00482730	bind	re/match/s13/00482730.c
+00484280	bind	re/match/s14/00484280.c
+00487d60	stop	cpp-unclean: C2664 'void PortTop_Bound_00476df0(int)': el argumento 1 no puede convertirse de 'undefined1 *' a 'int'

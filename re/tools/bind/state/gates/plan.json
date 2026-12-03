@@ -216,8 +216,9 @@
 "Match/PortTop_0040e4b0.cpp"
 ],
 "0041ef60": [
-"stop",
-"outside the gate roots (RVA ownership, BIND-GATES-ALLKNOBS binds only its roots), source re/match/s04/0041ef60.c"
+"reuse",
+"PortTop_Bound_0041ef60",
+"Match/PortTop_0041ef60.cpp"
 ],
 "00434360": [
 "stop"
@@ -230,8 +231,9 @@
 "stop"
 ],
 "00446520": [
-"stop",
-"outside the gate roots (RVA ownership, BIND-GATES-ALLKNOBS binds only its roots), source re/match/s08/00446520.c"
+"reuse",
+"PortTop_Bound_00446520",
+"Match/PortTop_00446520.cpp"
 ],
 "0046b4f0": [
 "reuse",

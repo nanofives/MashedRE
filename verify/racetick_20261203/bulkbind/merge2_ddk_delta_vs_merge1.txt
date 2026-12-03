@@ -1,0 +1,14 @@
+identical 2707 -> 2732
+different 124 -> 124
+not_in_map 54 -> 53
+functions 2885 -> 2909
+units 3049 -> 3068
+units_linked 2725 -> 2744
+refusals {'fail:externalized-static-register-convention': 14, 'fail:static-global-unmapped': 1, 'fail:wrapper-redefines-globals': 4} -> {'fail:externalized-static-register-convention': 14, 'fail:static-global-unmapped': 1, 'fail:wrapper-redefines-globals': 4}
+newly DIFFERENT: 0
+no longer DIFFERENT: 0
+newly not-in-map: 1
+  0x0041a3e0 c4=match size 32 diff_bytes  first_diff  src re/match/s03/h1_0041a1e0.c
+no longer not-in-map: 2
+  0x00419ff0 c4=match size 112 diff_bytes 0 first_diff  src re/match/s03/h1_00419ff0.c
+  0x005555b0 c4=match size 640 diff_bytes 0 first_diff  src re/match/s24/005555b0.c

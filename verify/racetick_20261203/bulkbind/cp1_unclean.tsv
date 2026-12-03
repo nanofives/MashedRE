@@ -1,0 +1,30 @@
+rva	kind	source	first_error
+00406370	cpp-unclean	re/match/s01/raw/00406370.c	C2632 'char' seguido de 'bool' no es v lido
+00407a40	cpp-unclean	re/match/s01/raw/00407a40.c	C2632 'char' seguido de 'bool' no es v lido
+004098a0	cpp-unclean	re/match/s01/raw/004098a0.c	C2632 'char' seguido de 'bool' no es v lido
+00412880	cpp-unclean	re/match/s03/h1_00412880.c	C3861 'PortTop_Bound_00412190': no se encontr¢ el identificador
+00412cf0	cpp-unclean	re/match/s03/h2_00412cf0.c	C3861 'RwCore_004c3ac0': no se encontr¢ el identificador
+00413fe0	cpp-unclean	re/match/s03/h2_00413fe0.c	C2065 'DAT_0089a36c': identificador no declarado
+00414030	cpp-unclean	re/match/s03/h4_00417180.c	C2065 'DAT_008032d4': identificador no declarado
+00414490	cpp-unclean	re/match/s03/h2_00414490.c	C3861 'GetRenderSubMode': no se encontr¢ el identificador
+004148b0	cpp-unclean	re/match/s03/h4_004148b0.c	C2065 'DAT_0089a368': identificador no declarado
+00414a70	cpp-unclean	re/match/s03/h4_00414300.c	C2065 'DAT_005d757c': identificador no declarado
+004150e0	cpp-unclean	re/match/s03/h2_004150e0.c	C2065 'DAT_007f1a9c': identificador no declarado
+00415190	cpp-unclean	re/match/s03/h2_00415190.c	C3861 'AiVehicleFloat4Get': no se encontr¢ el identificador
+00415860	cpp-unclean	re/match/s03/raw_00415860.c	C2632 'char' seguido de 'bool' no es v lido
+00415e20	cpp-unclean	re/match/s03/h2_00415e20.c	C3861 'PtrCompute881ec8': no se encontr¢ el identificador
+004161e0	cpp-unclean	re/match/s03/h3_004161e0.c	C3861 'PtrCompute881ec8': no se encontr¢ el identificador
+00416230	cpp-unclean	re/match/s03/raw_00416230.c	C2632 'char' seguido de 'bool' no es v lido
+00417370	cpp-unclean	re/match/s03/m_00417370.c	C2065 'DAT_0089a4fc': identificador no declarado
+00417640	cpp-unclean	re/match/s03/h3_00417640.c	C3861 'GameStateFlagGet': no se encontr¢ el identificador
+00418860	cpp-unclean	re/match/s03/h3_00418860.c	C2065 'DAT_00801ca0': identificador no declarado
+004189a0	cpp-unclean	re/match/s03/raw_004189a0.c	C2632 'char' seguido de 'bool' no es v lido
+004189f0	cpp-unclean	re/match/s03/h1_004189f0.c	C3861 'PortTop_RFStop_00419760': no se encontr¢ el identificador
+0041b510	cpp-unclean	re/match/s03/raw_0041b510.c	C2632 'char' seguido de 'bool' no es v lido
+0041b540	link-unclean	re/match/s04/0041b540.c	link-unclean: LNK2019 _FUN_0041af50_body unresolved
+00432080	link-unclean	re/match/pilot/a1_00432080.c	link-unclean: LNK2019 _DAT_0067ecac unresolved (plain extern data)
+00456c70	link-unclean	re/match/s09/00456c70.c	link-unclean: LNK2019 _PortTop_Bound_00455fe0 unresolved
+0045b9d0	cpp-unclean	re/match/s10/0045b9d0.c	C2440 '=': no se puede realizar la conversi¢n de 'void **' a 'undefined **'
+00470670	link-unclean	re/match/s11/00470670.c	link-unclean: LNK2019 _PortTop_Local_00470670_0046ddb0 unresolved
+0047cd50	cpp-unclean	re/match/s13/0047cd50.c	C2664 'void PortTop_Bound_00486460(undefined4 *,undefined4)': el argumento 1 no puede convertirse de 'int' a 'undefi
+00487d60	cpp-unclean	re/match/s14/00487d60.c	C2664 'void PortTop_Bound_00476df0(int)': el argumento 1 no puede convertirse de 'undefined1 *' a 'int'

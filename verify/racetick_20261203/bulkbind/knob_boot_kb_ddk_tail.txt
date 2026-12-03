@@ -1,0 +1,12 @@
+[ORIG_TOP] [PIZ_FS] 0x004952f0 unmount d:\toastart\common\powerups\powerups.piz (depth 0)
+[ORIG_TOP] [PIZ_FS] 0x00495280 mount d:\toastart\common\Panel\Panel.piz -> original/toastart/common/Panel/Panel.piz: OK, 15 entries (depth 1)
+[ORIG_TOP] cfglog: Searching piz for panel.txd 
+[RWC_CORE] [RWC-FRAME-TITLE-LOGO] 0x00550b00("pc/panel.txd") call 1: RtFS manager [0x007dc75c] = 0 -> piz/disk (0x004b5350 shim) = 0
+[RWC_CORE] [RWC-FRAME-TITLE-LOGO] 0x00550b00("panel.txd") call 2: RtFS manager [0x007dc75c] = 0 -> piz/disk (0x004b5350 shim) = 1
+[ORIG_TOP] [RW_FS] 0x004cc230(2, 1, "panel.txd"): 81592 bytes from piz -> memory stream 095B37D0
+[RW_BIND] 0x0054f8d0: TXD (81592 bytes) -> rw::TexDictionary 115F2FF8 with 13 of 13 textures
+[ORIG_TOP] cfglog: Searching piz for panel0.dff 
+[RWC_CORE] [RWC-FRAME-TITLE-LOGO] 0x00550b00("pc/panel0.dff") call 3: RtFS manager [0x007dc75c] = 0 -> piz/disk (0x004b5350 shim) = 0
+[RWC_CORE] [RWC-FRAME-TITLE-LOGO] 0x00550b00("panel0.dff") call 4: RtFS manager [0x007dc75c] = 0 -> piz/disk (0x004b5350 shim) = 1
+[ORIG_TOP] [RW_FS] 0x004cc230(2, 1, "panel0.dff"): 9981 bytes from piz -> memory stream 095B37D0
+[RW_BIND] RpClumpStreamRead(0x095B37D0) -> rw::Clump::streamRead 115BF550 (9969 bytes, 17 atomics)
