@@ -1,4 +1,5 @@
 va	origin	reason
+0040e430	p	pc_funcs-only entry whose dword is a .text address (jump-table data)
 004a2fc0	h	in no pc_funcs body
 004a35e0	h	in no pc_funcs body
 004a5e5e	h	in no pc_funcs body

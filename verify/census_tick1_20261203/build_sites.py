@@ -47,6 +47,10 @@ for va in sorted(hooks | entries):
     org = ('h' if va in hooks else '') + ('p' if va in entries else '')
     if not any(lo <= va < hi for lo, hi in xr):
         drop.append((va, org, 'not in an executable section')); continue
+    # a pc_funcs-only entry whose dword is a .text address is switch-table data (0x0040e430 = the table of
+    # jmp [eax*4 + 0x40e430] at 0x0040e3a9; an int3 there sent case 1 to 0x0040e3cc, mid-instruction, run c3)
+    if org == 'p' and any(lo <= int.from_bytes(data[va - IMG:va - IMG + 4], 'little') < hi for lo, hi in xr):
+        drop.append((va, org, 'pc_funcs-only entry whose dword is a .text address (jump-table data)')); continue
     if va in entries:
         keep.append((va, data[va - IMG], org)); continue
     b = boundary(va)

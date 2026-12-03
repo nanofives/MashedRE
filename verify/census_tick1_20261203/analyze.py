@@ -74,7 +74,9 @@ def owner(a):
     i = bisect.bisect_right(bodies, (a, 0xffffffff, '')) - 1
     if i >= 0 and bodies[i][0] <= a < bodies[i][1]:
         return '0x%08x' % bodies[i][0]
-    return 'ext' if not (0x00401000 <= a < 0x005cb451) else '?'
+    if not (0x00401000 <= a < 0x005cb451):
+        return 'ext'
+    return ('~0x%08x' % bodies[i][0]) if i >= 0 else '?'   # outside every pc_funcs body: nearest preceding entry
 
 
 def fmt_state(x):
