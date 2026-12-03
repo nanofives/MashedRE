@@ -11,7 +11,7 @@
 #define FUN_005ad6a0 PortTop_Bound_005ad6a0
 #define FUN_005b0df0 PortTop_Bound_005b0df0
 #define FUN_005b1160 RingHeaderInit   // exe body (Audio/RingHeaderInit.cpp)
-#define FUN_005b1260 PortTop_AStop_005b1260   // named stop
+#define FUN_005b1260 PortTop_Bound_005b1260
 #define FUN_005b78c0 PortTop_AStop_005b78c0   // named stop
 extern "C" {
 #include "../../../../re/match/s27/005b7750.c"

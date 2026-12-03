@@ -1,0 +1,6 @@
+0x005b1260 _FUN_005b1260: 100.0% (regs 100.0%, ops 100.0%)  208/208 ins  flags=/O2 /Ob1 /G5 tc=rw9044
+   bytes: 663 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x005b1260	OK	checked=19	unchecked=0	005b1260.c	
+batch: 1 pass, 0 refused, 0 skipped (already C4), 1 rows  [by route: match=1]
+dry run: nothing written. CHANGELOG lines that --apply would prepend:
+  2026-12-03  0x005b1260  FUN_005b1260  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/s27/005b1260.c; evidence: <RESULT>

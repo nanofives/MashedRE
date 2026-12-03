@@ -77,6 +77,38 @@ is at least 2 higher on tick 1 than the census counts.
 - Count before: RFWAD 41, RFWA 42 (run 62 x4, endrun/ENDRUN.md "Second pass"). Count after: needs the census arms (after the
   reboot).
 
+## 3. 0x005b1260 bound from its byte match (static checkpoint; builds after the reboot)
+
+Merge of orch/RACE-TICK-SRC-005B1260 @ c397b3db4 (re/match/s27/005b1260.c byte-identical, promotion
+re/promotions/RACE-TICK-SRC-005B1260.tsv; rule 20: it merges with this regeneration). Binder checkpoint, profile audio:
+1. `plan --profile audio --listing stack63/plan_audio_005b1260.txt`: bind 482, reuse 102, stop 63. Against the HEAD plan.json 4
+   rvas change: 0x005b1260 stop -> bind (c4=match from the pending promotion), new under it 0x005ab090 stop, 0x005b15e0 stop,
+   0x005b8040 reuse (PortTop_Bound_005b8040, Match/PortTop_005b8040.cpp).
+2. `samesrc --profile audio`: the same 4 pre-existing entries (0x00407600, 0x00411350, 0x0044b000, 0x0047d150), none new.
+3. `write --profile audio`: 3 files changed: Match/PortTop_005b1260.cpp (new), Match/PortTop_005b7750.cpp
+   (`#define FUN_005b1260 PortTop_Bound_005b1260`, was the named stop at :14), Match/PortTop_AudioStops.cpp
+   (PortTop_AStop_005b1260 gone, PortTop_AStop_005ab090 and PortTop_AStop_005b15e0 added).
+4. `externs --profile audio`: sources with unguarded extern data 0.
+5. `sync --profile audio --step RACE-TICK-STACK-63`: rsp +1 (the new TU), allowlist +0.
+7. `prune --profile audio`: allowlist -0.
+8. `bindings --profile audio`: 0x005b1260 -> matched PortTop_Bound_005b1260 (--step RACE-TICK-STACK-63 --rva 005b1260);
+   0x005ab090 / 0x005b15e0 named-stop rows with the profile's own tag (--rva, no --step, as selftest rebuilds them).
+- `refs --profile raceload`: Match/PortTop_BulkRefs.cpp drops the keep include of 0x005b8040 (it has a bound caller now).
+- `verify/portorigtop_20261109/codeptr_inventory.py --write`: no slot change (the files differed only in line ends; restored).
+- `selftest --applied`: PASS (stack63/binder_selftest_applied_3.txt). The first two runs failed on the BINDINGS rows of the two new
+  stops and on PortTop_BulkRefs.cpp (binder_selftest_applied_1.txt, _2.txt), fixed as above.
+- match.py --bytes re/match/s27/005b1260.c: 100.0%, 663 B, 0 differing unmasked bytes, BYTE-IDENTICAL (rw9044 /O2 /Ob1 /G5);
+  relocheck OK checked=19 unchecked=0; c4_reclass batch --tsv (dry run) 1 pass, 0 refused (stack63/match_005b1260.txt).
+- Steps 6 and 9 (VS2022 build, object build + ddkobj check) wait for the reboot (rule 55).
+
+New stops under 0x005b1260 (callee list of the source's RESULT, verify/match_20261203/src5b1260/RESULT_RACE-TICK-SRC-005B1260.md):
+- 0x005ab090: hooks.csv C2, re/match/s25/005ab090.c 85.7% (match_ledger.tsv), no PROVISIONAL / ADMITTED row;
+  verify/provinsitu_ref1_20261121/VERDICTS.tsv: in-situ ref1 replay IDENTICAL-FOR-600 (body run). UNCERTAIN_REGISTER: no hit.
+  A PROVISIONAL bind (rule 33, class P4) only once an arm reaches the stop.
+- 0x005b15e0: no hooks.csv row, no source; 0x005b1260 passes its address to 0x005ab090 (re/match/s27/005b1260.c:145), it is
+  not called there. UNCERTAIN_REGISTER / VERDICTS: no hit.
+- 0x005b1240 / 0x005b1250 (stored as addresses, :99 / :102) stay named stops as before.
+
 ## Checks run
 
 | check | result |

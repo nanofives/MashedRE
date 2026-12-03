@@ -1,0 +1,26 @@
+[selftest] applied mode: re/promotions/RACE-TICK-SRC-005B1260.tsv applied on the copy (wrote hooks.csv (1 rows -> C4) and 1 CHANGELOG lines)
+[selftest] applied mode: 1 pending file(s), 1 row(s) changed by c4_reclass on the copy, overlay IDENTICAL
+[selftest] lib kind: 1 lib roots, 11 profile x rva lib bindings resolve, 0 fail (unit test: re/tools/bind/test_porttop_bind_lib.py)
+[selftest] pending vs applied promotion, same body: frida-replay 0x0045de80 applied replay/C4 pending replay/C4 (no overlay: provisional); frida-replay 0x00401690 applied replay/C4 pending replay/C4 (no overlay: None); frida-replay 0x00407be0 applied replay/C4 pending replay/C4 (no overlay: admitted); match 0x00401000 applied match/C4 pending match/C4 (no overlay: None); match 0x004011f0 applied match/C4 pending match/C4 (no overlay: None); match 0x00401340 applied match/C4 pending match/C4 (no overlay: None)
+[selftest] raceload roots 312: plan IDENTICAL (bind 477 reuse 257 stop 49), wrappers+stops IDENTICAL (478 checked)
+[selftest] raceload refs: 286 caller-less bound bodies, Match/PortTop_BulkRefs.cpp IDENTICAL, 0x0040cea0 (own) drops out with a bound caller 0x00403c60; 0x00406370 (foreign) drops out with a bound caller 0x00403c60 (own 63, foreign 223)
+[selftest] C emit: 102 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] C emit of the 1 held rvas (c_hold.txt, not bound): 1 compile, 0 fail
+[selftest] audio roots 88: plan IDENTICAL (bind 482 reuse 102 stop 63), wrappers+stops IDENTICAL (483 checked)
+[selftest] bulk roots 532: plan IDENTICAL (bind 254 reuse 353 stop 245), wrappers+stops IDENTICAL (255 checked)
+[selftest] bulk listing vs verify/bindbulk_20261121/tools/last_plan.txt: 439 lines moved, all named in state/bulk/moved.tsv
+[selftest] C emit: 31 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] raceframe roots 1: plan IDENTICAL (bind 271 reuse 187 stop 97), wrappers+stops IDENTICAL (272 checked)
+[selftest] C emit: 0 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] renderframe roots 2: plan IDENTICAL (bind 110 reuse 147 stop 13), wrappers+stops IDENTICAL (111 checked)
+[selftest] C emit: 0 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] gates roots 3: plan IDENTICAL (bind 3 reuse 40 stop 4), wrappers+stops IDENTICAL (4 checked)
+[selftest] C emit: 1 cpp-unclean rvas bound as .c units, 0 wrapper-shape failures
+[selftest] C emit fixture: as C compiles, as C++ fails (expected)
+[selftest] BINDINGS.tsv from the audio plan: DIFFERENT (updated 2 added 0)
+[selftest] BINDINGS.tsv from the bulk plan: IDENTICAL (updated 0 added 0)
+[selftest] FAIL 1

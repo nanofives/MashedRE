@@ -2646,7 +2646,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x005b11f0	FUN_005b11f0	matched	PortTop_Bound_005b11f0	PORT-TOP-AUDIOTICK-STOPS: re/match/s27/005b11f0.c (c4=match), Match/PortTop_005b11f0.cpp	3	
 0x005b1240	FUN_005b1240	missing	PortTop_AStop_005b1240	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
 0x005b1250	FUN_005b1250	missing	PortTop_AStop_005b1250	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
-0x005b1260	FUN_005b1260	missing	PortTop_AStop_005b1260	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
+0x005b1260	FUN_005b1260	matched	PortTop_Bound_005b1260	RACE-TICK-STACK-63: re/match/s27/005b1260.c (c4=match), Match/PortTop_005b1260.cpp	3	
 0x005b78c0	FUN_005b78c0	missing	PortTop_AStop_005b78c0	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
 0x00405540	FUN_00405540	missing	PortTop_BulkStop_00405540	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	3	0x00442600
 0x00407be0	FUN_00407be0	matched	PortTop_Bound_00407be0	RACE-BIND-C4-BULK: re/match/s01/00407be0.c (L-126 admitted, re/match/ADMITTED.tsv, not a byte match), Match/PortTop_00407be0.cpp	1	
@@ -2877,3 +2877,5 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0045c510	FUN_0045c510	matched	PortTop_Local_0045cb20_0045c510	RACE-BIND-C4-BULK: existing exe body Match/PortTop_0045cb20.cpp	1	
 0x00550580	FUN_00550580	matched	RwCore_00550580	RACE-BIND-C4-BULK: existing exe body RwCore/RwCore_00550580.cpp	2	0x00550670
 0x005b73b0	FUN_005b73b0	matched	AudioFindExtension	RACE-BIND-62: existing exe body Audio/AudioLeaves_ab3.cpp	3	
+0x005ab090	FUN_005ab090	missing	PortTop_AStop_005ab090	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
+0x005b15e0	FUN_005b15e0	missing	PortTop_AStop_005b15e0	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
