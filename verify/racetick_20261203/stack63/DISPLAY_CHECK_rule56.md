@@ -5,15 +5,23 @@ primary=False. No arm launched after the check.
 
 Values read from each run's tick-1 dump (ckpt00.data.bin, offset = address - 0x005ea000), raw hex:
 
-| run | start | 0x00911f80 | 0x00911f8c | 0x00616028 | 0x007d40b0 | verdict |
-|---|---|---|---|---|---|---|
-| RO_RFWAD-y1 (census) | 13:02 | 0x12 | 0x3c | 0x280 | 0x780 | 0x00911f80 / 0x007d40b0 = refs |
-| RO_RFWA-y1 (census) | 13:10 | 0x9 | 0x3c | 0x280 | 0x780 | 0x00911f80 differs |
-| RO_RFWAD-v1 | 13:21 | 0x9 | 0x3c | 0x280 | 0x780 | D3D Reset 0x8876086C, discarded |
-| RO_RFWAD-v2 (baseline) | 13:24 | 0x1f6 | 0x3c | 0x280 | 0xf00 | display mismatch: re-run |
-| RO_RFWAD-w1 (stack tip) | 13:27 | 0x302 | 0x3c | 0x280 | 0xf00 | display mismatch: re-run |
+Times: the tick-1 dump's file time (ckpt00.data.bin mtime = when tick 1 was reached, a few seconds after launch). The first version of
+this table gave the queue start times of the command lines (13:02 / 13:10 / 13:21 / 13:24 / 13:27) instead: corrected 13:45.
 
-[UNCERTAIN] 0x00616028 reads 0x280 in every run, where L0's rule 56 gives 0x400 for the refs: the dump time (tick 1) or the offset
+| run | tick 1 at | run end (RUNLOG / last file) | 0x00911f80 | 0x00911f8c | 0x00616028 | 0x007d40b0 | verdict |
+|---|---|---|---|---|---|---|---|
+| RO_RFWAD-y1 (census) | 13:10:18 | 13:10:28 | 0x12 | 0x3c | 0x280 | 0x780 | 0x00911f80 / 0x007d40b0 = refs |
+| RO_RFWA-y1 (census) | 13:20:36 | 13:20:49 | 0x9 | 0x3c | 0x280 | 0x780 | 0x00911f80 differs (after the ~13:20 display change) |
+| RO_RFWAD-v1 | 13:23:32 | 13:23:41 | 0x9 | 0x3c | 0x280 | 0x780 | D3D Reset 0x8876086C, discarded |
+| RO_RFWAD-v2 (baseline) | 13:25:27 | 13:25:33 | 0x1f6 | 0x3c | 0x280 | 0xf00 | display mismatch: re-run |
+| RO_RFWAD-w1 (stack tip) | 13:28:24 | 13:29:10 | 0x302 | 0x3c | 0x280 | 0xf00 | display mismatch: re-run |
+
+Offset mapping used here: an exe ckptNN.data.bin (MASHED_REPLAY_TRACE_CKPT) holds the bytes of the original-address range starting at
+DATA_LO = 0x005ea000 (re/frida/detorig.py:23), 3,321,864 B, taken after tick record k (ckpt00 = tick 1); dword at address A = the 4
+bytes at file offset A - 0x005ea000, little-endian. ref1 (D:/MashedWT/RO-REF-NAME_data/ref1/ckpt00.data.bin, the old board) read the
+same way: 0x00911f80 0x2b4, 0x00911f8c 0x78, 0x00616028 0x280, 0x007d40b0 0xf00.
+How REF-REFRESH read 0x00616028 = 0x400 for the new refs (tick, dump or live read): not known to this row.
+[UNCERTAIN] 0x00616028 reads 0x280 in every run and in ref1, where L0's rule 56 gives 0x400 for the refs: the dump time (tick 1) or the offset
 mapping of the exe dump may differ from where the refs were read. Test: read the same addresses from a new ref's ckpt00 with this
 script's mapping.
 Both v2 and w1 are display-mismatch runs (rule 56): their stops (v2: OT_TIMER call of 0x005b1260; w1: OT_TIMER call of 0x005ab090)
