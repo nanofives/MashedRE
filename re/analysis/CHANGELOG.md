@@ -26,6 +26,7 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-03  0x00407be0  FUN_00407be0  ADMITTED suspended->admitted  HB-ORACLE-RWPAD-CLASS: replay IDENTICAL-FOR-600 vs new refs and 7 controls with the RWPAD allowed-set rows (0x00896528/38/48); admitted total 64->65; hooks.csv stays C3 (no C4 re-promotion asked); evidence: verify/oracle_allowed_20261203/RESULT_ORACLE-ALLOWED-SET-62.md section 7
 2026-12-03  0x00407be0  FUN_00407be0  ADMITTED admitted->suspended  EQUIV-ADMIT-407BE0-DIVERGES: replay DIVERGED@302 block 0x00896400, 0 of 4 controls; row commented out in re/match/ADMITTED.tsv (admitted total 65->64); evidence: verify/oracle_allowed_20261203/RESULT_ORACLE-ALLOWED-SET-62.md
 2026-12-03  0x00407be0  FUN_00407be0  C4->C3  demoted: c4=frida-replay withdrawn, body DIVERGED@302 (block 0x00896400) on the new refs, 0 of 4 controls; evidence: verify/oracle_allowed_20261203/RESULT_ORACLE-ALLOWED-SET-62.md
 2026-12-03  0x00538d60  FUN_00538d60  PROVISIONAL provisional->refused  DIVERGED@301 on the new refs, 0 of 4 controls; evidence: verify/oracle_allowed_20261203/RESULT_ORACLE-ALLOWED-SET-62.md

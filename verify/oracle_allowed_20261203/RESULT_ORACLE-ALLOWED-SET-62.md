@@ -1,4 +1,4 @@
-met: allowed set as data (re/frida/oracle_allowed_set.tsv, read by prov_compare), every range justified, neighbour plants caught on both paths, 4 controls per verdict on the new refs, both columns reported. Re-judge of 32 binds: 29 kept, 3 demoted (0x00407be0, 0x00538d60 DIVERGED; 0x00539ec0 crashes the original at the race anchor). 0x00911f80 readers: case A (only 0x00911f80); the display words 0x00616028/2c, 0x00616114, 0x007d40b0/b4/b8, 0x007d4128 are hidden by warp_normalize block masks, not the set, so rule 56a (DISPLAY5 only) is required (section 5f).
+met: allowed set as data (re/frida/oracle_allowed_set.tsv, read by prov_compare), every range justified, neighbour plants caught on both paths, 4 controls per verdict on the new refs, both columns reported. Re-judge of 32 binds: 29 kept, 3 demoted (0x00407be0, 0x00538d60 DIVERGED; 0x00539ec0 crashes the original at the race anchor). 0x00911f80 readers: case A (only 0x00911f80); the display words 0x00616028/2c, 0x00616114, 0x007d40b0/b4/b8, 0x007d4128 are hidden by warp_normalize block masks, not the set, so rule 56a (DISPLAY5 only) is required (section 5f). HB-ORACLE-RWPAD-CLASS (section 7): RWPAD class of 3 addresses, 0x00407be0 IDENTICAL-FOR-600 and reinstated, 0x00538d60 stays refused.
 
 Parent conditions (L0 relay, 2026-12-03 after the 12:41 reboot); no verdict uses the set until all three hold:
 - Condition 1 (every range justified by measured control-vs-control variance or a named per-boot / per-path writer): MET, section 0.
@@ -319,3 +319,69 @@ frida-<hash> folders: 40 created by this row, 40 deleted (state paragraph).
 ## 6b. 0x00407be0 suspended in re/match/ADMITTED.tsv (parent decision, 2026-12-03)
 
 Row EQUIV-ADMIT-407BE0-DIVERGES: the row is kept but commented out (`#0x00407be0 ...`) under a `# SUSPENDED 2026-12-03` note line; every reader of the file skips `#` lines or keeps only rows starting `0x`. admitted_count.py (prov_drop.admitted_rvas, rw_tail_recount tsv, porttop_bind.py:283 and :1664): 65 before, 64 after, 0x00407be0 out in all four (admitted_count_after.txt). ADMITTED and PROVISIONAL dup keys 0, rva-lint NEW=0.
+
+## 7. HB-ORACLE-RWPAD-CLASS (run 63, L0 job 2026-12-03 ~20:00): RwMatrix pad class
+
+Result: class RWPAD = 3 addresses (0x00896528, 0x00896538, 0x00896548), all four parent conditions met for them. 0x00407be0 re-judged
+IDENTICAL-FOR-600 (7 controls + new refs): reinstated in re/match/ADMITTED.tsv. 0x00538d60 still DIVERGED@301: its pad words are NOT
+admitted (they have computing-path readers, condition 2) and it diverges outside the pads too (block 0x0063d800, record 302): stays refused.
+
+Runs (row root, DISPLAY5 the only screen at every launch, rule 56a gate in run_orig.py; data D:/MashedWT/ORACLE-ALLOWED-SET-62_data/orig;
+driver phaseC_batch.py, console phaseC_batch.console.txt): c_r1 (rw watch 0x00896528 + 0x00896538), c_r3 (rw 0x00896548 alone),
+c_r2 (rw 0x00896548 + 0x00882c38, superseded: watch.jsonl does not name the DR slot, so single-address runs were added), c_r4 (rw
+0x00882c38), c_r5 (rw 0x0088393c), c_w538 / c_w538a / c_w538b (body 0x00538d60, write watches), c_wp0..c_wp6 (write watches on the 14
+car-record pad words, controls), and the scoring runs x_k5, x_k6, x_k7, x_b407, x_b538 with RAW_EXT = RAW_NEW plus 0x00881c00-0x00884000
+and 0x00896400-0x00896800 (per-dword compare of those blocks, body vs control).
+
+Condition 1, per address, writer pc and pad offset (rows RWPAD-896528 / -896538 / -896548 of re/frida/oracle_allowed_set.tsv):
+- Writer: FUN_004c4a50 (RwMatrixRotateInner) under RwMatrixRotate 0x004c4d20 (return address 0x004c4db1 in every hit; callers
+  0x00445aa0 -> 0x004464c0 -> 0x00446520 / 0x00448700, watch_pcs_c.txt). Its two exits copy the local matrix [esp+0x70] to the destination
+  ebx with `mov ecx,0x10; rep movsd` (0x004c4c15/0x004c4c1a and 0x004c4cec/0x004c4cf1). The local's flags word +0x0c is stored at
+  0x004c4ce2 (`mov [esp+0x7c],esi`); no instruction of FUN_004c4a50 stores to the local's +0x1c/+0x2c/+0x3c (capstone listing of
+  0x004c4a50..0x004c4d1c), so those three dwords are stack leftovers, as in memory rw-matrix-rotate-pads-are-stack-garbage.
+- Offset: c_r3 (0x00896548 alone) hits at pc 0x004c4c1c / 0x004c4cf3, the instruction after the rep: an x86 data breakpoint inside a rep
+  string op reports EIP = the rep while ECX > 0 and the next instruction after the last iteration, so 0x00896548 is dword 15 of the
+  16-dword copy = +0x3c, and the destination is 0x0089650c (agrees with STACK's stack-window reading, which closes its [UNCERTAIN] base).
+  c_r1 (0x00896528 / 0x00896538) hits only at the rep pcs 0x004c4c1a / 0x004c4cf1 (mid-copy): +0x1c and +0x2c of 0x0089650c.
+- 0x00896518 (+0x0c, flags) is NOT in the class.
+
+Condition 2, read watch over a 600-tick original run (c_r1 and c_r3, --watch-mode rw from install, no body):
+- 0x00896528, 0x00896538, 0x00896548: the only pcs inside MASHED.exe are the writers above. The one other pc, 0x041e0259, lies outside the
+  image (module base changes per run: 0x042e0259 in c_r2), fires at records 0..511 from the frida clock hook chain (backtrace
+  0x005b9293 / 0x005a6d84 / 0x0045e150): it is the harness's own per-tick block hasher, not game code.
+- So no game code reads these three words in the 600 ticks: no reader branches or computes on them. (No whole-matrix copy reads them
+  either.)
+- The car-record pads of 0x00538d60 are different: 0x00882c38 (c_r4) and 0x0088393c (c_r5) are read by FUN_004dc370 (pcs 0x004dc38d /
+  0x004dc39e, after `movups/movaps xmm5,[eax+0x20]`) and FUN_004dc410 (0x004dc42d / 0x004dc43a), the RW SSE transforms. Both replace
+  lane 3 with lane 2 (`shufps x,x,0xa4`, 0x004dc3b0 / 0x004dc448) before any arithmetic, so the pad never enters a result, but these are
+  not whole-matrix copies. Per the parent rule they are NOT admitted: the 14 car-record pad words stay out of the set (STOP for them;
+  the decision to admit an SSE reader that discards lane 3 is L0's).
+
+Condition 3, neighbour plants: checkpoint path (plant_allowed.txt, base c0 vs c1): in IDENTICAL, out DIVERGED, timing DIVERGED, and the
+6 neighbours 0x00896524 / 0x0089652c / 0x00896534 / 0x0089653c / 0x00896544 / 0x0089654c DIVERGED in 0x00896400; PLANT TEST PASS. Raw path
+(plant_raw_x.txt, base x_k5 vs x_k6, block 0x00896400 raw): 3 of 3 entries IDENTICAL, 6 of 6 neighbours DIVERGED; RAW PLANT TEST PASS.
+Allowed set sha256 e82d767bf4a29d3916694d970ee621cde305bce79e0c281e8ff8d59870e95f2f.
+
+Condition 4, listing: rows RWPAD-896528, RWPAD-896538, RWPAD-896548 (one per address, writer pcs as the justification, status WRITER).
+
+Re-judge (phaseC_verdicts.txt; phaseB_summary.txt re-scored with this set):
+| run | calls | vs controls | vs new refs | verdict |
+|---|---|---|---|---|
+| x_b407 (RAW_EXT) | 10823 | IDENTICAL-FOR-600 vs x_k5, x_k6, x_k7 | IDENTICAL-FOR-600 (projected) | |
+| b_00407be0 (phase B) | 10823 | IDENTICAL-FOR-600 vs k1, k2, k3, k4 | IDENTICAL-FOR-600 | 0x00407be0 kept: ADMITTED row reinstated |
+| x_b538 (RAW_EXT) | 14878 | DIVERGED 301 (0x881c00, 0x882800, 0x882c00, 0x883800) vs all 3 | DIVERGED 301 | |
+| b_00538d60 (phase B) | 14878 | DIVERGED 301 vs k1..k4 | DIVERGED 301 | 0x00538d60 stays refused |
+x_k5 / x_k6 / x_k7: IDENTICAL-FOR-600 vs each other and vs the new refs. Phase B re-scored with this set: 30 kept (the 29 plus
+0x00407be0), 2 demoted (0x00538d60 diverged, 0x00539ec0 crash), k1..k4 IDENTICAL vs the new refs.
+
+0x00538d60 per dword (raw_dword_diff_x_b538.txt, body vs 3 controls agreeing): body 0x001af89c (a stack address) where the controls hold 0
+at A +0x1c and B +0x2c of the VehiclePhysicsMatrixSet matrices (FUN_0046d4d0 copies one 64-byte matrix to A = 0x00881ec8 + i*0xd04 at
+0x0046d4f5 and B = 0x00881f08 + i*0xd04 at 0x0046d504; car records 0x008815a0 + i*0xd04 at +0x928 / +0x968): 0x00881ee4, 0x00881f34,
+0x00882be8, 0x00882c38, 0x008838ec, 0x0088393c, and (checkpoint) 0x00884640, with A +0x2c / B +0x3c varying among controls (heap
+pointers). Writers of all 14 (c_wp0..6, c_w538a/b): 0x004c4cf1/f3 (FUN_004c4a50), 0x004c5445/47 (RwMatrixCombine 0x004c52f0, local
+[esp+0x18], flags at 0x004c5436), 0x0046d4f5 / 0x0046d504/06 (FUN_0046d4d0); nothing else. Allowing these in a trial (pad_trial.py)
+still leaves 0x00538d60 DIVERGED at record 302 in block 0x0063d800 [UNCERTAIN] (register).
+
+equiv.py header: the limit "callee reads of dead caller stack are not proven; every admission needs one replay cross-check" added.
+frida-<hash> folders: this job created 22 (creation time inside its run windows) and deleted those 22; 12 others (not in its windows) left.
+Scripts: pad_dwords.py, raw_dword_diff.py, pad_trial.py, watch_pcs.py, phaseC_batch.py, phaseC_score.py, admitted_count.py.

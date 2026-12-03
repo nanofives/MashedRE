@@ -15,6 +15,8 @@ ROOT = os.environ.get("ROOT", r"D:\MashedWT\ORACLE-ALLOWED-SET-62_root")
 RAW = ("0x00603400-0x00603800,0x00614400-0x00614800,0x00618000-0x00618400,0x0068bc00-0x0068c000,0x006dcc00-0x006dd400,"
        "0x00773800-0x00773c00,0x00773c00-0x00774000,0x007dd000-0x007dd400,0x007f0c00-0x007f1400,0x00911c00-0x00912000,"
        "0x00912800-0x00912c00")
+# HB-ORACLE-RWPAD-CLASS: env RAW overrides the list (phaseC_batch.py: RAW_NEW plus the 0x00881c00 / 0x00896400 blocks)
+RAW = os.environ.get("RAW", RAW)
 
 L, extra = sys.argv[1], sys.argv[2:]
 D.mkdir(parents=True, exist_ok=True)
