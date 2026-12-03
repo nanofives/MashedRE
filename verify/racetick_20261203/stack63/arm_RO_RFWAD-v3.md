@@ -4,7 +4,7 @@ exe D:/MashedWT/RACE-BIND-63_data/exes/ddk_clean_ad4d8c56c.exe = object build of
 code_trap {'mode': 1, 'armed': True, 'off': False}  rc 1  selftest {'checks': 16647, 'fails': 0}
 race {'kind': 'race', 'n': 3339, 'dn_warp': 3, 'tick': 300, 'frames_7f101c': 0, 'clk_7f0ff0': 50, 'clk_7f0ff4': 0, 'witness': []}
 own-image data pages executable: no (measured: B16-GUARD-SECTION-CLASS MapRange fix in the tree, execute-exe-data trap kind armed)
-placeholders on path: 43 (PLACEHOLDERS_RFWAD.tsv, census y1 on the same exe; port gate 0x00911f80 = 0x9 not 0x12: display-gate FAIL, see DISPLAY_CHECK_rule56.md)
+placeholders on path: 43 (verify/raceload_20261203/placeholders/PLACEHOLDERS_RFWAD.tsv, census y1 on the same exe)
 end-of-load path: 0x0040d110 executed (MASHED_OT_RL_D110=1)
 stop/trap/AV lines: 1
   11: [code-trap] partial: 0x00401000..0x00441FFF (65 pages) is exe image below the B17 pad 0x00441B00, not trapped

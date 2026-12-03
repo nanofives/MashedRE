@@ -1,15 +1,11 @@
-not met (draft): no stop moved yet; race ticks completed 0 (unchanged from run 62, RO_RFWAD-u1 on the clean build of 3c41d1181,
-verify/raceload_20261203/RESULT_RACE-TICK-BIND-0045BA10-STATIC.md section 0j)
+not met, stop moved from the OT_TIMER call of 0x005b1260 (baseline RO_RFWAD-v3, clean ad4d8c56c) to the code trap on original
+0x005B0F70 called through a table slot by AudioTableDispatchAt8 (exe body of 0x005b10e0, Audio/AudioTableDispatch.cpp) (RO_RFWAD-x2 and
+-x1, clean 344fb552d = code of 2d250de43); race ticks completed 0; anchor-aligned compare 0 of 0; full-run IDENTICAL-FOR-N 16 of 300;
+placeholders on path: 43; own-image data pages executable: no
 
-state: (2026-12-03 12:35 local, reboot pending by ~13:50, rule 55) static work only so far. Worktree .worktrees\RACE-BIND-63 on
-orch/RACE-BIND-63 (cut at 1bd70d44b), locked. Commits: 5e52316a1 (section 1), ad4d8c56c (section 2, census tools; the RFWAD
-baseline arm runs on this code), 217e04eca (0x005b1260 merged @ c397b3db4 and bound, section 3; UNBUILT, not for the train).
-AFTER the reboot, in order: (1) clean object build of ad4d8c56c (git archive), census RO_RFWA / RO_RFWAD with
-stack63/targets_crt_3c41d1181.tsv (regenerate the target list on the new map), build_table -> placeholders/PLACEHOLDERS_RFWA.tsv
-+ PLACEHOLDERS_RFWAD.tsv, RFWAD baseline arm (trap 1, ROAUDINIT) = start-of-run score; (2) clean VS2022 + object builds of the
-stack tip (217e04eca or later), ddkobj check, RFWAD arm: expect the stop to move past the timer call of 0x005b1260 (next named
-stops under it: 0x005ab090, 0x005b15e0); (3) then report the sha for the train. Still waiting on: BIND-ALIAS-EXISTING-118 and
-LIB-ROUTE-166 merges (R48, L0 forwards). No frida run yet.
+state: (2026-12-03 18:10) display released; baseline v3 and stack arms x1 / x2 run under rule 56a (DISPLAY5 the only screen, port gate
+0x007d40b0 = 0x780). Stack code 344fb552d (= 2d250de43 code) holds 0x005b1260, 0x005ab090, 0x005ab710, 0x005ab100 bound c4=match on
+orch/integration dc19f8b24. Next wall: original 0x005B0F70 (no hooks.csv row, no re/match source). Worktree locked.
 
 # RESULT RACE-TICK-STACK-63 (run 63, stack worker, orch/RACE-BIND-63)
 
@@ -143,6 +139,31 @@ re/tools/bind/state/_shared/rules.tsv, and they link the VS2022 /Ox /fp:precise 
   state/bulk/moved.tsv with totals; selftest --applied PASS (binder_selftest_applied_11.txt).
 - Clean build 63c84887e: ddk a246a7dd..., VS2022 ad7f7c71..., IDENTICAL 2791/2970 (head 758210f95 2787/2966, +4: 0x005b1260,
   0x005ab090, 0x005ab710, 0x005ab100, all IDENTICAL in BYTECHECK), DIFFERENT 127, refusals 20 (= head), rva-lint NEW 0.
+
+## 6. Scored arms under rule 56a (18:03-18:06)
+
+| item | RO_RFWAD-v3 (baseline) | RO_RFWAD-x2 (stack, scored record) | RO_RFWAD-x1 (stack, repeat) |
+|---|---|---|---|
+| exe | ddk_clean_ad4d8c56c (f4c86ea0...), clean build | ddk_clean_344fb552d (bf095a68...), clean build of 344fb552d = code of 2d250de43 | same |
+| race ticks completed | 0 | 0 | 0 |
+| anchor | reached (tick 300) | reached (tick 300) | reached (tick 300) |
+| race frame | entered (0x004111c0, arg 50) | entered | entered |
+| stop | OT_TIMER STOP: original 0x005B1260 called, return exe 0x000840F9 | log 681 [RWC_CORE] AV at 005B0F70, log 725 code trap: execute original 0x005B0F70 via mov r,[reg+disp]; call eax, return exe+0x1C7D9F = AudioTableDispatchAt8+0x1f (0x005b10e0 hand exe body, Audio/AudioTableDispatch.cpp:70) | same lines, same return |
+| full-run compare | IDENTICAL-FOR-N 16 of 300 (first NEW block 0x67e800 at record 16) | 16 of 300, same | not run |
+| anchor-aligned compare | 0 of 0 | 0 of 0 | not run |
+| _rand by the anchor | ddkcrt holdrand 0xCEB0657A before the anchor pin (= run 62's 202) | not read | not read |
+| placeholders on path | 43 (PLACEHOLDERS_RFWAD.tsv, census y1) | 43 (stack63/PLACEHOLDERS_RFWAD_344fb552d.tsv, census z1; same row keys as y1; qhull vs2022-lib entered 0) | 43 |
+| own-image data pages executable | no | no | no |
+| display | DISPLAY5 only, 0x007d40b0 0x780, 0x00911f80 0x9 | same, 0x00911f80 0x9 | same, 0x00911f80 0x12 |
+
+Records: stack63/arm_RO_RFWAD-{v3,x1,x2}.md, fd_ref1_RO_RFWAD-{v3,x2}{,_aligned}.md, RAW_SHA256_RO_RFWAD-{v3,x1,x2}.txt,
+DISPLAY_CHECK_rule56.md.
+Port 0x00911f80 = 0x9 under DISPLAY5-only in 2 of 3 runs (v3, x2), 0x12 in x1: [UNCERTAIN] cause in the port's display enumeration
+(row RO-PORT-BOARDWORD-911F80); the original reads 0x12 (REF c4 18:04). 0x00616028 = 0x280 is a port value (original 0x400).
+New wall 0x005B0F70: hooks.csv no row, re/match no source, UNCERTAIN_REGISTER / VERDICTS: no hit. Its exe caller is the hand body
+AudioTableDispatchAt8 (0x005b10e0), which calls the slot at +8 of a table the bound audio code fills; the slot holds the original's
+0x005B0F70 address. [UNCERTAIN] which bound function wrote that slot: test = MASHED_REPLAY_TRACE_WATCH on the slot address.
+No class P4 line: the stop is a code trap on a function with no source (an Opus source worker is needed), not a held gate.
 
 ## Checks run
 
