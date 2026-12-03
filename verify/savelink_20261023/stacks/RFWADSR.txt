@@ -1,0 +1,4 @@
+# REPLAY-SIMRETURN-COMPARE-62 (run 63): the scored RFWAD arm (RFWA + end-of-load 0x0040d110 bound, MASHED_OT_RL_D110) plus ONE trace record
+# at the return of the first post-anchor race-frame call 0x004111c0 (MASHED_REPLAY_TRACE_SIMRET, Match/PortTop_ReplayTrace.cpp), in <trace dir>/simret.
+@RFWAD
+MASHED_REPLAY_TRACE_SIMRET=1
