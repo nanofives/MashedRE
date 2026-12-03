@@ -2649,7 +2649,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x005b1260	FUN_005b1260	matched	PortTop_Bound_005b1260	RACE-TICK-STACK-63: re/match/s27/005b1260.c (c4=match), Match/PortTop_005b1260.cpp	3	
 0x005b78c0	FUN_005b78c0	missing	PortTop_AStop_005b78c0	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
 0x00405540	FUN_00405540	missing	PortTop_BulkStop_00405540	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	3	0x00442600
-0x00407be0	FUN_00407be0	matched	PortTop_Bound_00407be0	RACE-BIND-C4-BULK: re/match/s01/00407be0.c (L-126 admitted, re/match/ADMITTED.tsv, not a byte match), Match/PortTop_00407be0.cpp	1	
+0x00407be0	FUN_00407be0	missing	PortTop_BulkStop_00407be0	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
 0x00408af0	FUN_00408af0	matched	AiVehicleFieldPtrGet	RACE-BIND-C4-BULK: existing exe body Ai/AiVehicleFieldGetters.cpp	3	0x00416250
 0x004093b0	FUN_004093b0	matched	PortTop_Bound_004093b0	RACE-BIND-C4-BULK: re/match/s01/004093b0.c (c4=match), Match/PortTop_004093b0.cpp	2	0x0046c7d0
 0x004096a0	FUN_004096a0	missing	PortTop_BulkStop_004096a0	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	4	0x00409790
@@ -3046,3 +3046,5 @@ rva	name	kind	exe_symbol	note	level	caller
 0x00498be0	FUN_00498be0	matched	PortTop_Bound_00498be0	STANDIN-CLASS-25: re/match/s16/00498be0.c (c4=match), Match/PortTop_00498be0.cpp	3	0x004034a0
 0x004b65c0	FUN_004b65c0	matched	PortTop_Bound_004b65c0	STANDIN-CLASS-25: re/match/s18/004b65c0.c (c4=match), Match/PortTop_004b65c0.cpp	2	0x004952f0
 0x005b0f70	FUN_005b0f70	matched	PortTop_Bound_005b0f70	RACE-TICK-STACK-63: re/match/racepath/005b0f70.c (c4=match), Match/PortTop_005b0f70.cpp	3	
+0x00538d60	FUN_00538d60	missing	PortTop_RLStop_00538d60	PORT-OT-RACE: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	5	0x00538c80
+0x00539ec0	FUN_00539ec0	missing	PortTop_RLStop_00539ec0	PORT-OT-RACE: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	5	0x00538c80

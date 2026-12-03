@@ -51,3 +51,5 @@ ddkcrt	004a877a	fpctrl.obj	__ctrlfp
 ddkcrt	004a879e	fpctrl.obj	__set_statfp
 # BIND-ALIAS-EXISTING-118 (run 63): 0x004a8828 (libcmt tidtable.obj __getptd, PROVISIONAL row) reuses the exe shim the ddkcrt route already links for rand.obj (L-126 provisional, never C4)
 alias	004a8828	ddkcrt__getptd	Match/PortTop_DdkCrt.cpp
+stop_force	00407be0
+stop_reason	00407be0	ORACLE-ALLOWED-SET-62 @ 639dfe1bf demoted (verify/oracle_allowed_20261203/RESULT_ORACLE-ALLOWED-SET-62.md:222): body run DIVERGED 302/600, 0 of 4 controls; the ADMITTED.tsv source is the demoted one; named stop
