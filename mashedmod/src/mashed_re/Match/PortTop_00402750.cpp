@@ -54,7 +54,10 @@
 #define FUN_0047ba00 Orig_0047ba00                          // matched, Match/PortTop_0047ba00.cpp (-> 0x00496940 raster), since PORT-OT-BOOT
 #define FUN_0045bae0 PortTop_PWI_Call0045bae0                 // matched, Match/PortTop_0045bae0.cpp (type-table stand-ins, L-114 Lua binding), since POWERUPINIT-A
 #define FUN_00418980 PortTop_StandIn04E_00418980
-#define FUN_0041b450 PortTop_StandIn04E_0041b450
+// matched (re/match/s03/h1_grp_0041ad60.c, c4=match): the C unit Match/PortTop_0041b4d0.c (raceload) compiles it under this
+// name. Builds the 4 panel records at 0x0063c8d0 the race frame's 0x0041b4d0 -> 0x0041adb0 reads (slot[5] / slot[2]); with
+// the stand-in they stayed 0 and the race frame faulted in 0x004b4130 (RACE-BIND-62, RO_RFWA-b1). Since RACE-BIND-62.
+#define FUN_0041b450 PortTop_Local_0041b4d0_0041b450
 #define FUN_0041bec0 PortTop_StandIn04E_0041bec0
 #define FUN_0041cb10 PortTop_StandIn04E_0041cb10
 #define FUN_0041d6e0 PortTop_StandIn04E_0041d6e0

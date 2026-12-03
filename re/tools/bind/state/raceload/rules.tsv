@@ -361,3 +361,5 @@ extra_pre	0041b4d0	#define RpClumpDestroy RwCore_004e6e00   // 0x0041b444 call 0
 not_local	00413a00	004128f0
 # RACE-TICK-SRC-SLOT0038-6: 0x00455f50 PROVISIONAL (P4), ref1 replay IDENTICAL-FOR-N 600 of 600 2 of 2 (verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md)
 prov_bind	00455f50
+# RACE-BIND-62 (run 62, L0 item from RACE-TICK-MAP-62 @ 422fcb67e DIAG_clean_build_crash.md): re/match/s06/0042a6b0.c:53 passes 1 argument, Orig_004b3d80 takes 3; the VS2022 exe left the 2nd / 3rd slots to RwStreamFindChunk as lenOut / verOut
+callee_override	0042a6b0	004b3d80	MatchS06_0042a6b0_Call004b3d80	Match/MatchS06_0042a6b0.cpp: the source passes 1 argument, Orig_004b3d80 takes 3; declared deviation there, 2nd / 3rd passed as 0
