@@ -1,0 +1,157 @@
+{
+"00403640": [
+"bind",
+"re/match/s01/raw/00403640.c",
+"match",
+[
+"004034a0"
+],
+[]
+],
+"004924f0": [
+"reuse",
+"DataZeroFill",
+"Boot/SubsystemInit.cpp"
+],
+"004960e0": [
+"bind",
+"re/match/s16/004960e0.c",
+"match",
+[],
+[]
+],
+"004b6540": [
+"bind",
+"re/match/s18/004b6540.c",
+"match",
+[
+"004b6640"
+],
+[]
+],
+"00495280": [
+"bind",
+"re/match/s16/00495280.c",
+"match",
+[
+"00402b70",
+"004963e0",
+"00496400",
+"004b6570"
+],
+[]
+],
+"004952f0": [
+"bind",
+"re/match/s16/004952f0.c",
+"match",
+[
+"00496400",
+"004b65c0",
+"004b67a0"
+],
+[]
+],
+"004b68f0": [
+"bind",
+"re/match/s18/004b68f0.c",
+"match",
+[
+"004b302f"
+],
+[]
+],
+"004034a0": [
+"bind",
+"re/match/s01/004034a0.c",
+"match",
+[
+"004963e0",
+"00496400",
+"00498bc0",
+"00498bd0",
+"00498be0",
+"00498bf0",
+"004c77c0"
+],
+[]
+],
+"004b6640": [
+"reuse",
+"PortTop_Bound_004b6640",
+"Match/PortTop_004b6640.cpp"
+],
+"00402b70": [
+"bind",
+"re/match/s01/00402b70.c",
+"match",
+[
+"004987b0"
+],
+[]
+],
+"004963e0": [
+"reuse",
+"Orig_004963e0",
+"Match/PortTop_004963e0.cpp"
+],
+"00496400": [
+"reuse",
+"Orig_00496400",
+"Match/PortTop_00496400.cpp"
+],
+"004b6570": [
+"reuse",
+"PortTop_Bound_004b6570",
+"Match/PortTop_004b6570.cpp"
+],
+"004b65c0": [
+"bind",
+"re/match/s18/004b65c0.c",
+"match",
+[],
+[]
+],
+"004b67a0": [
+"reuse",
+"PortTop_Bound_004b67a0",
+"Match/PortTop_004b67a0.cpp"
+],
+"004b302f": [
+"reuse",
+"PortTop_PizCrt_stricmp_004b302f",
+"Match/PortTop_00402750_Pieces.cpp"
+],
+"00498bc0": [
+"reuse",
+"VideoGetRenderWidth",
+"Match/MatchS16_00498bc0.cpp"
+],
+"00498bd0": [
+"reuse",
+"VideoGetRenderHeight",
+"Match/MatchS16_00498bd0.cpp"
+],
+"00498be0": [
+"bind",
+"re/match/s16/00498be0.c",
+"match",
+[],
+[]
+],
+"00498bf0": [
+"reuse",
+"RwCore_00498bf0",
+"RwCore/RwCore_00498bf0.cpp"
+],
+"004c77c0": [
+"reuse",
+"RwCore_004c77c0",
+"RwCore/RwCore_004c77c0.cpp"
+],
+"004987b0": [
+"reuse",
+"DbgPrintf_004987b0",
+"Match/PortTop_004987b0.cpp"
+]
+}

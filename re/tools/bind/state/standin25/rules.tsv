@@ -1,0 +1,4 @@
+# Profile `standin25` rules (format: state/_shared/rules.tsv header)
+alias	004b302f	PortTop_PizCrt_stricmp_004b302f	Match/PortTop_00402750_Pieces.cpp
+# 0x004924f0: the matched source re/match/topm01/004924f0.c is already the exe body DataZeroFill (Boot/SubsystemInit.cpp:221), samesrc
+alias	004924f0	DataZeroFill	Boot/SubsystemInit.cpp

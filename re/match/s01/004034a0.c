@@ -43,10 +43,22 @@ typedef struct {
 struct IDirect3DDevice9 { DevVtbl *vt; };
 typedef struct RwRaster RwRaster;
 
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_00771a0c (*(IDirect3DDevice9 * *)0x00771a0cu)
+#else
 extern IDirect3DDevice9 *DAT_00771a0c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_00636ad8 (*(int *)0x00636ad8u)
+#else
 extern int DAT_00636ad8;
+#endif
 static IDirect3DDevice9 *DAT_00636b74; /* file-static: see header */
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_00636b70 (*(IDirect3DTexture9 * *)0x00636b70u)
+#else
 extern IDirect3DTexture9 *DAT_00636b70;
+#endif
 void FUN_004963e0(const char *fmt, ...);
 void FUN_00496400(const char *fmt, ...);
 int FUN_00498bc0(void);
