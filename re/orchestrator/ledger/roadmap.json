@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "re/orchestrator/roadmap_seed_20261024.md verified by account2 worker 2026-10-24 + DECISIONS.md W0",
-  "updated": "2026-12-02T23:05:46Z",
+  "updated": "2026-12-03T04:42:54Z",
   "rows": [
     {
       "id": "D1-R1",
@@ -23881,6 +23881,29 @@
       "next": "",
       "note": "",
       "updated": "2026-12-02T23:05:45Z",
+      "run": 61,
+      "runs": [
+        61
+      ]
+    },
+    {
+      "id": "T2-CONTROLLED-ORIGINAL-STUDY",
+      "section": "REPLAY",
+      "title": "Read-only design study, no code: size a CONTROLLED way to let unbound race-path functions run the original's code during development so the tick compare can start before every wall has a body (L-149 ruled out uncontrolled execution; runs 59-61 showed why: pad bytes, executable own-data pages). Answer from the tree: what would have to hold (original .text mapped at its address with an explicit per-function allowlist, every call logged and counted, results labelled non-evidence for the port axis, the object build still the scored build), what breaks (globals at original addresses already hold; CRT / heap / RW state ownership; code pointers), how many functions the race tick still needs by the run 62 map, and an estimate in runs of both routes. Output: one RESULT with a recommendation for Mariano. Opus high, D: worktree, no build.",
+      "stage": "open",
+      "owner": "",
+      "parent": "",
+      "branch": "",
+      "worktree": "",
+      "evidence": "",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 9,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-03T04:42:54Z",
       "run": 61,
       "runs": [
         61
