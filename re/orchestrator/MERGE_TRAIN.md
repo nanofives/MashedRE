@@ -141,3 +141,10 @@ No caller exists in `scripts/` or `mashedmod/`, and none of the gate runners tak
 - `merge_train.ps1 -Gate` (optional `-Override`) reads the queue and exits 0 (START) at `start_gate.min_rows` (3) queued rows or once the oldest has waited `start_gate.max_wait_min` (60), else 3 (WAIT). The L0 conductor calls it before a pass or `-Drain`. Side-effect free. `-QueueFile` / `-GateNow` are for tests.
 - The mashed_lock priority hold now starts in Try-Batch after merge, lints and build, right before the gates (`priority_scope` `games`). `pass` restores the old whole-pass hold. Gate content is unchanged (L-138).
 
+
+## Close step keeps a live worktree (HB-TRAIN-KEEP-LIVE-WORKTREE, 2026-12-03)
+Run 61 drain 2 removed `.worktrees\RACE-TICK-SRC-00538D60` under a worker mid ddkobj check, with its branch already past the merged sha. `Cleanup-Step` now calls `Get-WtKeepReason` before `Remove-Wt` and keeps the worktree AND the branch, logging one line `cleanup <branch>: worktree <path> kept, <reason> (worktree and branch kept)`, when:
+- (a) the branch tip is not the sha the pass merged (`$script:MergedTip[<branch>]`, recorded in `Try-Batch` right after `Merge-One`): the reason names both shas and the commits ahead;
+- (b) any process command line (`Get-CimInstance Win32_Process`, the train's own PID excluded) contains the worktree path, matched on a path boundary so `X-2` does not hold `X`;
+- (c) `git status --porcelain` is non-empty (untracked included).
+Removal itself is unchanged: `py -3.12 scripts/diag.py wt-remove`, never `--force`. A kept row is not retried by the train: the worker (or L0) removes it once its branch is merged. Harness: `py -3.12 re/tools/test_keep_live_worktree.py` (output `re/tools/test_keep_live_worktree.out.txt`: ahead, process, dirty = SKIP, clean-merged = REMOVE).

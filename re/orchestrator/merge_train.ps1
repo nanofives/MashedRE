@@ -197,8 +197,38 @@ function Get-BranchWorktrees([string]$branch) {
   $wl = (Git -C $MAIN worktree list --porcelain) -join "`n"
   @([regex]::Matches($wl, "worktree (.+)\nHEAD \w+\nbranch refs/heads/$([regex]::Escape($branch))(?=\n|$)") | ForEach-Object { $_.Groups[1].Value })
 }
+# HB-TRAIN-KEEP-LIVE-WORKTREE (run 61 drain 2: .worktrees\RACE-TICK-SRC-00538D60 was removed under a live worker mid
+# ddkobj check, its branch tip already past the merged sha). A row's worktree is kept, and the reason logged, when
+#  (a) the branch tip is not the sha the train merged (the worker committed on after the merge),
+#  (b) any process command line holds the worktree path (Win32_Process.CommandLine), or
+#  (c) the worktree has uncommitted changes (git status --porcelain, untracked included).
+# Returns the reason string, or '' when the worktree may go to diag.py wt-remove. $script:ProcCmdLines is the selftest/harness seam.
+# KEEP-LIVE-BEGIN (re/tools/test_keep_live_worktree.py extracts this block)
+function Get-ProcCmdLines {
+  @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine } | ForEach-Object { [pscustomobject]@{ Id = $_.ProcessId; Cmd = [string]$_.CommandLine } })
+}
+function Get-WtKeepReason([string]$w, [string]$branch, [string]$mergedSha) {
+  if ($mergedSha) {
+    $tip = (& git.exe -C $w rev-parse "refs/heads/$branch" 2>$null) | Select-Object -First 1
+    if ($tip -and $tip -ne $mergedSha) {
+      $n = (& git.exe -C $w rev-list --count "$mergedSha..$tip" 2>$null) | Select-Object -First 1
+      return "branch tip $($tip.Substring(0,[math]::Min(9,$tip.Length))) is not the merged sha $($mergedSha.Substring(0,[math]::Min(9,$mergedSha.Length))) ($(if ($n) { "$n commit(s) ahead" } else { 'tip moved' }))"
+    }
+  }
+  $full = [IO.Path]::GetFullPath($w).TrimEnd('\', '/')
+  $alts = @($full, ($full -replace '\\', '/')) | Select-Object -Unique | ForEach-Object { [regex]::Escape($_) }
+  $rx = '(?i)(' + ($alts -join '|') + ')($|[\\/"''\s])'
+  $lister = if ($script:ProcCmdLines) { $script:ProcCmdLines } else { { Get-ProcCmdLines } }
+  $hit = @(& $lister | Where-Object { $_.Cmd -match $rx } | Select-Object -First 1)
+  if ($hit.Count) { return "process $($hit[0].Id) has the worktree path in its command line" }
+  $dirty = @((& git.exe -C $w status --porcelain 2>$null) | Where-Object { $_ })
+  if ($dirty.Count) { return "worktree has $($dirty.Count) uncommitted change(s)" }
+  return ''
+}
+# KEEP-LIVE-END
 # HB-WTCLEAN: after a GREEN fast-forward, drop the step's worktree (diag.py wt-remove) and its branch (git branch -d).
-# Either refusing means skip and log. Never --force, never -D.
+# Either refusing means skip and log. Never --force, never -D. HB-TRAIN-KEEP-LIVE-WORKTREE: Get-WtKeepReason runs first.
+$script:MergedTip = @{}
 function Cleanup-Step([string]$branch, [string]$intBranch) {
   if (-not $branch -or $branch -eq $intBranch) { return }
   $intWt = @(Get-BranchWorktrees $intBranch) | Select-Object -First 1
@@ -208,6 +238,8 @@ function Cleanup-Step([string]$branch, [string]$intBranch) {
     # HB-TRAINCLEAN: only worktrees under .worktrees\ are the loop's to remove
     $wtRoot = [IO.Path]::GetFullPath((Join-Path $MAIN '.worktrees')).TrimEnd('\','/') + '\'
     if (-not [IO.Path]::GetFullPath($w).StartsWith($wtRoot, [StringComparison]::OrdinalIgnoreCase)) { Say "  cleanup $branch`: worktree $w is not under .worktrees\, worktree and branch kept"; return }
+    $keep = Get-WtKeepReason $w $branch $script:MergedTip[$branch]
+    if ($keep) { Say "  cleanup $branch`: worktree $w kept, $keep (worktree and branch kept)"; return }
     if ((Remove-Wt $w) -ne 0) { Say "  cleanup $branch`: worktree removal refused ($w), worktree and branch kept"; return }
   }
   if (-not $intWt) { Say "  cleanup $branch`: no worktree holds $intBranch to judge merged-ness, branch kept"; return }
@@ -751,6 +783,7 @@ function Try-Batch($items) {
       $m = Merge-One $wt $it
       if (-not $m.ok) { $r.ok = $false; $r.why = $m.why; $r.bad = $it; $r.conflict = $true; return $r }   # HB-TRAIN-CONFLICT-SKIP: before build and gates
       Say "  merged $($it.id) ($($it.branch))"
+      $script:MergedTip[$it.branch] = ((Git -C $wt rev-parse "refs/heads/$($it.branch)") | Select-Object -First 1)   # HB-TRAIN-KEEP-LIVE-WORKTREE: the sha this pass merged
       $pr = Apply-Promotions $wt $it
       if (-not $pr.ok) { $r.ok = $false; $r.why = $pr.why; $r.bad = $it; $r.conflict = $true; return $r }
       if ($pr.n -gt 0) { $promoted = $true }
@@ -1031,6 +1064,9 @@ if ($SelfTest) {
   $MAIN = $fake; $DIAG = Join-Path $fake 'scripts\diag.py'; $INT = 'integration'
   New-Item -ItemType Directory -Force -Path (Join-Path $fake 'scripts'), (Join-Path $fake 're\analysis'), (Join-Path $fake 're\orchestrator') | Out-Null
   Copy-Item (Join-Path $HERE '..\..\scripts\diag.py') $DIAG
+  # diag.py imports re/orchestrator/mashed_launch_guard (HB-LOCK-BARE-LAUNCH-SURVEY), which imports mashed_lock: without them
+  # every wt-remove in the fake died with ModuleNotFoundError (rc=1) and 5 cleanup checks failed (found in HB-TRAIN-KEEP-LIVE-WORKTREE).
+  foreach ($m in 'mashed_launch_guard.py', 'mashed_lock.py') { Copy-Item (Join-Path $HERE $m) (Join-Path $fake "re\orchestrator\$m") }
   $null = Git -C $fake init -q -b integration
   Git -C $fake config user.email t@t | Out-Null; Git -C $fake config user.name t | Out-Null
   Git -C $fake config core.autocrlf true | Out-Null   # same as the real checkout
@@ -1208,6 +1244,22 @@ if ($SelfTest) {
   $brs = @((Git -C $fake branch --format '%(refname:short)'))
   Check ((Test-Path $outside) -and ($brs -contains 'step-out')) 'row worktree outside .worktrees\: skipped, worktree and branch kept'
   Remove-Wt $outside | Out-Null
+  # --- HB-TRAIN-KEEP-LIVE-WORKTREE: Cleanup-Step keeps a worktree whose tip is past the merged sha, or that a process holds
+  foreach ($n in 'live', 'held') { Git -C $fake branch "step-$n" integration | Out-Null; Git -C $fake worktree add -q (Join-Path $fake ".worktrees\step-$n") "step-$n" | Out-Null }
+  $liveWt = Join-Path $fake '.worktrees\step-live'
+  $script:MergedTip['step-live'] = (Git -C $fake rev-parse integration) | Select-Object -First 1
+  Set-Content (Join-Path $liveWt 'later.txt') 'x'; Git -C $liveWt add later.txt | Out-Null; Git -C $liveWt commit -q -m later | Out-Null
+  Cleanup-Step 'step-live' $INT
+  Check ((Test-Path $liveWt) -and ((Git -C $fake branch --format '%(refname:short)') -contains 'step-live')) 'keep-live: branch tip past the merged sha, worktree and branch kept'
+  $heldWt = Join-Path $fake '.worktrees\step-held'
+  $script:ProcCmdLines = { @([pscustomobject]@{ Id = 4242; Cmd = "pwsh -File x.ps1 -Root $heldWt\build" }) }
+  $script:MergedTip['step-held'] = (Git -C $fake rev-parse integration) | Select-Object -First 1
+  Cleanup-Step 'step-held' $INT
+  Check ((Test-Path $heldWt) -and ((Git -C $fake branch --format '%(refname:short)') -contains 'step-held')) 'keep-live: a process command line holds the path, worktree and branch kept'
+  $script:ProcCmdLines = { @() }
+  Cleanup-Step 'step-held' $INT
+  Check (-not (Test-Path $heldWt)) 'keep-live: same worktree with no holder and tip = merged sha is removed'
+  $script:ProcCmdLines = $null
 
   # --- HB-TRAINFIX regression: the body assigns $body (the INTEGRATION_LOG update did) and sets $merged/$bounced
   function Old-Guarded([scriptblock]$Body) { try { . $Body } finally { Clear-Temps } }   # the reverted HB-TRAINCLEAN shape
