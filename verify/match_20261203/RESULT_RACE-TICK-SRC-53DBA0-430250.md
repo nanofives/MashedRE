@@ -1,6 +1,6 @@
 # RACE-TICK-SRC-53DBA0-430250 (run 62, claude3, Opus 5.5 medium)
 
-DRAFT. (1) 0x0053dba0 not matched (84.0%); in-situ replay queued. (2) 0x00430250 matched.
+(1) 0x0053dba0: not matched, 84.0%; PROVISIONAL with in-situ ref1 replay IDENTICAL-FOR-N 600 of 600, 2 of 2, body executed 16 calls. (2) 0x00430250: 100% BYTE-IDENTICAL, relocheck OK, promotion TSV.
 
 Branch orch/RACE-TICK-SRC-53DBA0-430250 from orch/integration 94b2963a3. Match-only row; no binding (the stack worker binds).
 
@@ -17,7 +17,7 @@ Branch orch/RACE-TICK-SRC-53DBA0-430250 from orch/integration 94b2963a3. Match-o
   all 71.4% or lower under ddk. rw9044 reached 87.0% at best (did not merge the two returns), not used.
 - Promotion: re/promotions/RACE-TICK-SRC-53DBA0-430250.tsv (route match, no --apply).
 
-## (1) 0x0053dba0 FUN_0053dba0, 679 B, re/match/rwl03/0053dba0.c: 75.6% -> 84.0% rw9044, not matched (in progress)
+## (1) 0x0053dba0 FUN_0053dba0, 679 B, re/match/rwl03/0053dba0.c: 75.6% -> 84.0% rw9044, not matched 
 
 - Extent: 0x0053dba0..0x0053de46 (ret `c3` at 0x0053de46, `90` padding from 0x0053de47, next function 0x0053de50). 679 B = Ghidra body.
 - `match.py re/match/rwl03/0053dba0.c` at c27a60972: 84.0% (regs 84.9%, ops 92.9%), 219/225 ins, /O2 /Ob1 /G5, tc rw9044.
@@ -39,6 +39,18 @@ Branch orch/RACE-TICK-SRC-53DBA0-430250 from orch/integration 94b2963a3. Match-o
   the FUN_0053d5a0 call).
 - In-situ ref1 replay (rule 33): body blob `verify/match_20261203/prov/bodies_53dba0.json` (provlink OK, 672 B, built from
   c27a60972's source), arm `verify/match_20261203/prov/run_arm.py` (PROV-INSITU-REF1 recipe, own data folder
-  D:/MashedWT/RACE-TICK-SRC-53DBA0-430250_data, root D:/MashedWT/PROV-INSITU-REF1_root). Runs dba0_a1 (body) and dba0_c0
-  (control) queued behind the merge train's SOLO hold. Prior evidence for the old 66.2% source:
+  D:/MashedWT/RACE-TICK-SRC-53DBA0-430250_data, root D:/MashedWT/PROV-INSITU-REF1_root). Results:
+  - dba0_a1 (body) vs fresh controls dba0_c0, dba0_c1: IDENTICAL-FOR-N 600 of 600 (allowed blocks 12), menu 300 + race 300.
+  - dba0_a2 (body) vs dba0_c0, dba0_c1: IDENTICAL-FOR-N 600 of 600.
+  - control check dba0_c1 vs dba0_c0 (+ref1): 600 of 600.
+  - install: 1 site, 0 failed, jmp_ok true (prov_install.json); body executed: calls_total 16 per run, calls_to_anchor 16,
+    calls_before_warp 0 (prov.json): all 16 calls in the race load.
+  - Against the old references ref1/ref2 both the body runs and control c0 differ at tick 0 in block 0x911c00 (page
+    0x00911000) only; the controls show it too, so it is environment, not the body. Fresh controls are the compare base,
+    as in the recent PROVISIONAL rows (0x004b42c0, 0x004228f0).
+  - Evidence copied: verify/match_20261203/prov/{a1,a2,c0,c1}/ (meta.json, prov.json, prov_install.json),
+    TICKS_SHA256.txt (sha256 of each ticks.bin), cmp_a1.json, cmp_a2.json.
+  - Write-set leg: not run (not needed for PROVISIONAL; old run WRITESET_TABLE.tsv:152 says escapes, so no replay C4).
+- PROVISIONAL.tsv: one new row 0x0053dba0 (status provisional), differing instructions listed (rule 40, below 90%).
+- frida temp: 0 folders before, 4 new after the arms, 4 deleted. Prior evidence for the old 66.2% source:
   verify/provinsitu_ref1_20261121/VERDICTS.tsv:218 IDENTICAL-FOR-600, 16 calls.

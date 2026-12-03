@@ -1,0 +1,15 @@
+{
+"kind": "provinst",
+"installed": [
+{
+"rva": "0x0053dba0",
+"site_before": "81 ec 18 1 0",
+"site_after": "e9 5b 24 cc 3",
+"jmp_ok": true,
+"stub": "0x4200000",
+"base": "0x4200010",
+"entry": "0x4200010",
+"size": 672
+}
+]
+}
