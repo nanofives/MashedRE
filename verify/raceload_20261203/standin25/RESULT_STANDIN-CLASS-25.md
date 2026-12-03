@@ -89,3 +89,34 @@ MASHED_OT_SC25_BOOT / MASHED_OT_SC25_PIZ (default OFF). 0x004924f0 already runs 
 (MASHED_OT_RACELOAD=1), so the census can drop it now: expected -1 on re-census. Expected once the knobs go into the
 stack: up to -6 more (0x00403640, 0x004960e0 boot, 4 piz FS), after a clean RW-core race-load arm with each knob on, and
 the piz knob after REPLAY-RWFS-DEVICE-ROUTE.
+
+## 6. SC25_BOOT arm pair (L0 measurement, 18:06, STOP REPORT, not a score)
+exe: D:/MashedWT/RACE-BIND-62_data/exes/ddk_clean_0956d7845.exe = object build of 0956d7845, clean build (git archive),
+sha256 70cf973884ae3da6bd80ac13cc5231eb84131f48652b5022d494c9e42bc49f68. Stack RFWAD (OFF) and RFWADSC25 = @RFWAD +
+MASHED_OT_SC25_BOOT=1 (ON, verify/savelink_20261023/stacks/RFWADSC25.txt @ 0065aa055). Both: trap mode 1, ROAUDINIT
+knobs, RW core frame route, root D:/MashedWT/STANDIN-CLASS-25_root. placeholders on path: 43
+(verify/raceload_20261203/placeholders/PLACEHOLDERS_RFWAD.tsv on orch/RACE-BIND-63 @ fc5521564, last changed a8c9e6566).
+own-image data pages executable: no (execute-exe-data trap self-test PASS in both logs).
+
+Rule 56a (pair_screens.txt): \.\DISPLAY5 1920x1080 the only screen before and after each run (18:06:34 / 18:06:52 /
+18:06:53 / 18:07:05).
+
+| item | RO_RFWAD-a1 (OFF) | RO_RFWADSC25-a1 (ON) |
+|---|---|---|
+| code trap | mode 1, self-test PASS 7 of 7, CODEPTR 0 of 415 failed | same |
+| race anchor | reached, tick 300 | not reached |
+| stop / trap lines | 1: [OT_TIMER] STOP, original 0x005B1260, return exe 0x000840F9 (as the head) | trap at boot: execute-null via "call eax", ret exe+0x2A2ADE |
+| port words (ckpt00..ckpt100) | 0x00911f80 0x12, 0x00911f8c 0x3c, 0x00616028 0x280, 0x007d40b0 0x780 | no checkpoint written (trap before tick 1) |
+| port gate 0x007d40b0 = 0x780 | pass | not measurable |
+
+The ON trap: exe+0x2A2ADE = PortTop_Bound_004034a0 + 0x3e (mashed_re_ddk.map of the clean build), the matched
+0x004034a0 called by the matched 0x00403640 at "Calling BackBuffRasterOpen". ecx = 0x00428660 = s_fakeDev
+(PortTop_00402750_Pieces.cpp): [0x00771a0c] holds the stand-in device of 0x004caea0 (PortTop_StandIn04E_004caea0, no
+source), whose vtable fills only slot +0xe4. 0x004034a0's first device call is GetDeviceCaps through +0x1c on
+[0x00771a0c] (re/match/s01/004034a0.c:82), a NULL slot. Caller chain: 0x00402750 -> 0x00403640 -> 0x004034a0 ->
+[[0x00771a0c]+0x1c].
+
+Verdict: SC25_BOOT is not a P4 candidate yet. Its blocker is 0x004caea0 (no source): on the RW core route [0x00771a0c]
+must hold the real D3D9 device before 0x00403640 runs. The OFF arm is unchanged against the head (same stop), so the
+merged binding changes nothing at default.
+Records: pair_stops.txt, portwords_pair.txt, pair_screens.txt, RAW_SHA256_pair.txt (raw under D:/MashedWT/STANDIN-CLASS-25_data/arms).

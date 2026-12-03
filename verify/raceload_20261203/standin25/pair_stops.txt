@@ -1,0 +1,5 @@
+D:/MashedWT/STANDIN-CLASS-25_data/arms/RO_RFWAD-a1.log:669:[ORIG_TOP] [REPLAY] race anchor at tick 300 (warp + 0), 1 input rows at anchor + 0
+D:/MashedWT/STANDIN-CLASS-25_data/arms/RO_RFWAD-a1.log:671:[ORIG_TOP] PORT-TOP-06: first call of the bound race frame 0x004111c0 (arg 50)
+D:/MashedWT/STANDIN-CLASS-25_data/arms/RO_RFWAD-a1.log:686:[ORIG_TOP] [OT_TIMER] STOP: the matched 0x00000000 called original 0x005B1260 (DAT_006904e8 = 1, DAT_006904ec = 1); the exe has no body for it. Return address 000840F9
+D:/MashedWT/STANDIN-CLASS-25_data/arms/RO_RFWADSC25-a1.log:289:[RWC_CORE] AV at 00000000 (exe+0xFFFF0000) write 00000000; eax 00000000 ecx 00428660 edx 0156FCF0 ebx 000000FF esi 00000000 edi 00010000 esp 0156FCC0
+D:/MashedWT/STANDIN-CLASS-25_data/arms/RO_RFWADSC25-a1.log:333:[code-trap] execute-null original 0x00000000 slot ? via "call eax" ret 002B2ADE (ddk_clean_0956d7845.exe+0x2A2ADE) esp 0156FCC0; exit
