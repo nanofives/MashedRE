@@ -160,10 +160,6 @@ int PortTop_BulkStop_004189a0(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
 int PortTop_BulkStop_004189f0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x004189f0u, "", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004189f0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 0041a8d0: declared void by 0x0040d110; cpp-unclean: C2065 'DAT_0063c630': identificador no declarado
-int PortTop_BulkStop_0041a8d0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x0041a8d0u, "0x0040d110", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x0041a8d0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 0041b510: declared (none found) by ; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
 int PortTop_BulkStop_0041b510(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x0041b510u, "", n, _ReturnAddress(), ex);

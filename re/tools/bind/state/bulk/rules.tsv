@@ -27,3 +27,7 @@ stop_reason	00470670	link-unclean: LNK2019 _PortTop_Local_00470670_0046ddb0 unre
 # RACE-TICK-BULK-BIND-62 cp2: roots whose wrapper compiles but does not link (LNK2019, first unresolved symbol)
 stop_reason	00550670	link-unclean: LNK2019 __strncpy unresolved
 stop_reason	005b1030	link-unclean: LNK2019 _thunk_FUN_005b10a0 unresolved
+# RACE-TICK-BULK-BIND-62 (L0, run 62): 0x0041a8d0 reuses raceload's byte-identical C unit Match/PortTop_0041a8d0.c (the D110 closure needs bulk to reuse it, not stop there)
+unclean_reuse	0041a8d0
+# the index carries no 0x0041a8d0 key for that C unit (only its file-local 0x0041a4a0), so unclean_reuse takes this alias
+alias	0041a8d0	PortTop_Bound_0041a8d0	Match/PortTop_0041a8d0.c
