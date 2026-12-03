@@ -49,6 +49,7 @@ int FUN_005b3020(int *p0);
 void FUN_005b30e0(int *p0, int p1, int p2);
 int FUN_005b8130(int *p0, int *p1);
 int FUN_005b8200(int p0);
+typedef struct { int a; int b; int c; int d; int fl; } S27_E;
 // MATCH: 0x005b15e0 FUN_005b15e0
 void FUN_005b15e0(int param_1,int param_2,uint param_3,undefined4 param_4,int *param_5)
 {
@@ -76,14 +77,15 @@ void FUN_005b15e0(int param_1,int param_2,uint param_3,undefined4 param_4,int *p
     }
     while (param_2) {
       iVar3 = param_5[0x52];
-      if (!((*(volatile byte *)(iVar3 + 0x10 + 0x14 * param_5[0x54]) & 0x10) != 0)) {
-        *(volatile int *)(0x10 + iVar3 + param_5[0x54] * 0x14) = 2;
-      } else {
-        *(volatile int *)(0x10 + iVar3 + param_5[0x54] * 0x14) = 0x12;
+      if ((*(volatile byte *)(iVar3 + 0x10 + 0x14 * param_5[0x54]) & 0x10) != 0) {
+        ((S27_E *)param_5[0x52])[param_5[0x54]].fl = 0x12;
         if ((0 != param_5[0x5a]) && (param_5[0x3b] != -1)) {
           puVar1 = (uint *)(0x10 + param_5[0x52] + 0x14 * param_5[0x54]);
           *(volatile uint *)puVar1 = *(volatile uint *)puVar1 | 4;
         }
+      }
+      else {
+        ((S27_E *)param_5[0x52])[param_5[0x54]].fl = 2;
       }
       iVar3 = 1 + param_5[0x54];
       if (iVar3 == param_5[0x59]) {
