@@ -185,11 +185,11 @@ No class P4 line: the stop is a code trap on a function with no source (an Opus 
 
 ## 8. ORACLE demotions: 0x00538d60, 0x00539ec0, 0x00407be0 unbound (e9f0482e7), RO_RFWAD-x4
 
-- 0x00538d60 was bound and executed: raceload plan.json on 2716c648d  (caller 0x00538c80),
-   in the clean c3ca47deb object map; ref1 calls it 36 times inside race tick 1
+- 0x00538d60 was bound and executed: raceload plan.json on 2716c648d "bind re/match/rwl03/00538d60.c provisional" (caller
+  0x00538c80), _PortTop_Bound_00538d60 in the clean c3ca47deb object map; ref1 calls it 36 times inside race tick 1
   (verify/raceload_20261202/RESULT_RACE-TICK-SIBLINGS-538C80.md:41-45); run 61's stack stopped on it before it was bound
   (verify/raceload_20261202/RESULT_RACE-TICK-SRC-00538D60.md:1). The census did not list it because it counts placeholder targets only.
-- Route:  +  (citing RESULT_ORACLE-ALLOWED-SET-62.md:222-224) in state/raceload/rules.tsv (0x00538d60,
+- Route: stop_force + stop_reason lines (citing RESULT_ORACLE-ALLOWED-SET-62.md:222-224) in state/raceload/rules.tsv (0x00538d60,
   0x00539ec0) and state/bulk/rules.tsv (0x00407be0). A forced stop is the binder's first rule, so it also holds after ORACLE's
   hooks.csv C3 change lands (0x00407be0 keeps an ADMITTED.tsv row, which would otherwise bind it). No other matched or admitted source
   exists for the three. The write also drops 0x00547450's wrapper (its only caller was 0x00539ec0). moved.tsv names the bulk move;
