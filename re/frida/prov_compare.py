@@ -145,7 +145,9 @@ def _ckpt_blocks(rundir, lo, size):
     out = {}
     for f in sorted(Path(rundir).glob("ckpt*.data.bin")):
         try:
-            k = int(f.name[4:6])
+            # run 63: the whole number (was f.name[4:6], which read ckpt200..ckpt206, the race-tick dumps, all as 20, so
+            # only the last of them was compared)
+            k = int(f.name[4:].split(".", 1)[0])
             with open(f, "rb") as fh:
                 fh.seek(lo - DATA_LO)
                 b = fh.read(size)
@@ -260,12 +262,12 @@ def verdict(run, ref_a, ref_b, extra_pairs=()):
                     # the hash must also move at the same ticks in both runs (a body writing the block elsewhere shows here)
                     if i and ((x[j] != rr[i - 1][j]) != (y[j] != ra[i - 1][j])):
                         bad.append(j)
-            elif lo in IOBUF_BLOCKS and j not in allowed:
-                if iobuf_ok(rr, ra, i, j, lo, rawpos, n):
-                    notes.append(f"io-buffer block {lo:#010x} ({IOBUF_BLOCKS[lo][2]}): allowed at record {i}")
-                else:
-                    bad.append(j)
             elif j not in allowed and not any(lo <= w < lo + blk for w in MASKED_LIST):
+                # IOBUF after the MASK test: a block a MASK row already drops (MASK:audio covers the 0x007dce08 buffer
+                # today, warp_normalize.tsv) stays dropped; the rule decides only blocks no MASK row touches
+                if lo in IOBUF_BLOCKS and iobuf_ok(rr, ra, i, j, lo, rawpos, n):
+                    notes.append(f"io-buffer block {lo:#010x} ({IOBUF_BLOCKS[lo][2]}): allowed at record {i}")
+                    continue
                 bad.append(j)
         if i == race0 and bad and loadlen_rule(x, y, bad, raw_va, nblk, blk, mr, ma, notes):
             bad = []
