@@ -11,7 +11,7 @@
 #define FUN_0046d6a0 PortTop_Bound_0046d6a0   // exe body (Match/PortTop_0046d6a0.cpp)
 #define FUN_00472650 PortTop_Bound_00472650   // exe body (Match/PortTop_00472650.cpp)
 #define FUN_0048cf90 PortTop_Bound_0048cf90
-#define FUN_004c3d90 PortTop_RFStop_004c3d90   // named stop
+#define FUN_004c3d90 RwCoreLift_004c3d90   // exe body (RwCore/RwCore_Lifted_00.cpp)
 extern "C" {
 #include "../../../../re/match/racepath/0040c690.c"
 }

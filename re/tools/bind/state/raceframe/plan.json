@@ -3844,8 +3844,9 @@
 []
 ],
 "004c3d90": [
-"stop",
-"owned by RACE rows (run 53, race_owned.txt)"
+"reuse",
+"RwCoreLift_004c3d90",
+"RwCore/RwCore_Lifted_00.cpp"
 ],
 "0047f1e0": [
 "bind",

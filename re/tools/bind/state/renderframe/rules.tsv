@@ -44,3 +44,11 @@ alias	00403db0	PortTop_Bound_00403db0	Match/PortTop_00403db0.cpp
 alias	00403ed0	PortTop_Bound_00403ed0	Match/PortTop_00403ed0.cpp
 alias	004041c0	PortTop_Bound_004041c0	Match/PortTop_004041c0.cpp
 alias	00427ad0	PortTop_Bound_00427ad0	Match/PortTop_00427ad0.cpp
+# RACE-BIND-62 (run 62): render-frame stops reached by RO_RFWA-e1 / f1 (0x00487de0, caller 0x0040bde0) and the other cpp-unclean stops of RACE-TICK-MAP-62 classA_tickmap.tsv that raceload links as byte-identical C units (Match/PortTop_<rva>.c): reuse them
+unclean_reuse	00487de0
+unclean_reuse	00413f50
+unclean_reuse	004189c0
+unclean_reuse	00413a40
+unclean_reuse	00406130
+# RACE-BIND-62 (run 62): 0x004c3d90 (class-A tick window, RACE-TICK-MAP-62 classA_tickmap.tsv) reuses the one exe body raceload binds (alias of RACE-LOAD-004E99B0); the run-53 race_owned.txt reason no longer blocks (rule 8)
+alias	004c3d90	RwCoreLift_004c3d90	RwCore/RwCore_Lifted_00.cpp
