@@ -98,7 +98,7 @@ knobs, RW core frame route, root D:/MashedWT/STANDIN-CLASS-25_root. placeholders
 (verify/raceload_20261203/placeholders/PLACEHOLDERS_RFWAD.tsv on orch/RACE-BIND-63 @ fc5521564, last changed a8c9e6566).
 own-image data pages executable: no (execute-exe-data trap self-test PASS in both logs).
 
-Rule 56a (pair_screens.txt): \.\DISPLAY5 1920x1080 the only screen before and after each run (18:06:34 / 18:06:52 /
+Rule 56a (pair_screens.txt): \\.\DISPLAY5 1920x1080 the only screen before and after each run (18:06:34 / 18:06:52 /
 18:06:53 / 18:07:05).
 
 | item | RO_RFWAD-a1 (OFF) | RO_RFWADSC25-a1 (ON) |
