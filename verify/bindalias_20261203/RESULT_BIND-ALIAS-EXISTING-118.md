@@ -1,8 +1,9 @@
 # RESULT BIND-ALIAS-EXISTING-118 (run 63, claude3, Opus 5.5 medium)
 
-state: DRAFT 12:20 local. Steps 1-8 done and committed (2a7adf988 roots + listing, 6e9fa501a write + VS2022 build + BINDINGS).
-Running: object build (MASHED_DDKOBJ=1) -> ddkobj check -> porttop_bind.py selftest (--applied). Resume: re-run those three from
-the worktree .worktrees/BIND-ALIAS-EXISTING-118 (branch orch/BIND-ALIAS-EXISTING-118), then fill sections 4-5.
+state: DONE 12:30 local. Steps 1-9 and the selftest ran; every check green. Commits 2a7adf988 (roots + listing), 6e9fa501a
+(write + VS2022 build), then this commit (moved.tsv, BINDINGS.tsv in the selftest's form, object build, ddkobj check, selftest).
+GREEN: 130 of 130 bound (plan `reuse`), ddkobj IDENTICAL 2778 / DIFFERENT 127 (same 127 rvas as the head) / refusals 19,
+binder selftest --applied PASS. No arm, no G-CTRL / B (top-down binding row).
 
 Row kind: top-down binding, data rows only (rule 1: porttop_bind.py not edited). Base 1bd70d44b.
 
@@ -45,20 +46,56 @@ PortTop_BulkStops.cpp lost the stops of the bound rvas. PortTop_BulkRefs.cpp gai
 5. sync --profile bulk: rsp +0 -0, allowlist +0 -0 (no new TU: every body already compiles).
 6. VS2022 build: OK (build_vs2022.log, 2 min 23 s, 0 errors).
 7. prune --profile bulk: allowlist -0.
-8. bindings --profile bulk: the tool updated 264 and added 104 rows, re-tagging every bulk row with this step (the rule 14 drift).
-   Kept the base rows and took the tool's rows only for this row's rvas (bindings_keep.py): 5 replaced (missing -> bound), 104 added,
-   2 of the added are not this row's (0x00407580 SubsystemARecordKey, 0x00482140 named stop: bulk plan rows the head's BINDINGS.tsv
-   lacked).
-9. object build + ddkobj check: PENDING.
+8. bindings --profile bulk: with `--step` the tool re-tags every bulk row (264, the rule 14 drift), so the committed file is the
+   selftest's own form, `bindings --profile bulk` with no `--step` on the base file: updated 6 (missing -> bound: 0x00415020,
+   0x00458920, 0x0045bfa0, 0x004a842d, 0x004a8828, and 0x00420870 whose row was a raceframe named stop and now names the bulk
+   reuse of Match/PortTop_00420870.cpp; the raceframe plan itself is unchanged, selftest IDENTICAL), added 104 (102 of this row's
+   rvas, plus 0x00407580 SubsystemARecordKey and 0x00482140 named stop, new bulk listing lines). bindings_keep.py is the discarded
+   first attempt.
+9. Object build (MASHED_DDKOBJ=1, build_ddkobj.log, 8 min 10 s, Build OK) and ddkobj check (ddkobj_check.log): section 4.
+moved.tsv: the selftest names every listing line that moved from cp1's last_plan.txt. 136 lines appended (moved_add.py from the
+selftest log): 129 of this row's roots (- or stop -> reuse), 6 new
+listing lines that are not roots of this row (0x00407580, 0x00420870, 0x00465ca0, 0x00482140, 0x004950b0, 0x00496930, all absent
+from the head plan; cause written as that, without naming a caller), and the totals line. Only rows for these rvas changed.
 
 ## 3. Binding numbers
 
-PENDING (units reachable, pre-bound keep-alive, bindable left unbound).
+- Bound (plan `reuse`): 130 of 130 (118 race526 + 12 tick-1). Bindable rows of the list left unbound: 0.
+- Executing or reachable from a bound caller on the top-down path, newly: 3 call sites changed from a named stop to the exe body
+  (0x00416250 -> 0x00415020, 0x00459000 -> 0x00458920, 0x0045c010 -> 0x0045bfa0). The other 127 already had their exe body
+  compiled and called by name from the exe code that uses them; this row records them in a plan (state `bound` for
+  wall_states.py), it adds no new body. No knob arm was run (top-down binding row; no game run in scope), so no execution count.
+- Pre-bound keep-alive (PortTop_BulkRefs.cpp): +1 (_PortTop_Keep_0045bfa0); bulk refs 288 caller-less bound bodies (raceload refs
+  selftest IDENTICAL).
+- ddkcrt: the 8 FP members are linked in the object build (mashed_re_ddk.map: _ddkcrt__set_errno, _ddkcrt__handle_exc,
+  _ddkcrt__ctrlfp, ... present through the existing CRT closure). The VS2022 build pulls no member (mashed_re.map: 0 hits): no
+  VS2022 exe object calls them, their callers are CRT bodies (raceload rules.tsv:313 for 0x004a842d). They are plan rows there.
+- Non-C4 bodies bound: 0x004a8828 (PROVISIONAL row, shim, never C4), 0x004dc410 (C2 row, RW core TU), 0x004b5300 (source_not_c4,
+  RW core TU).
 
-## 4. ddkobj check
+## 4. ddkobj check (ddkobj_check.log, object build of the 6e9fa501a sources)
 
-PENDING. Head numbers: IDENTICAL 2777, DIFFERENT 127, refusals 19.
+IDENTICAL 2778/2957 (head 2777), DIFFERENT 127 (head 127), not-in-map 52 (head 53), refusals 19 (head 19: register-convention 14,
+static-global-unmapped 1, wrapper-redefines-globals 4), units linked 2789/3118, provisional kept VS2022 310 units + 8 fns, dual body
+39, fn-addr refs ok 66 bad 0. Head reference: the run 62 drain pass 1 (D:/MashedWT/mtrain_data/drain_20261203_111017/
+pass1.result.json, IDENTICAL 2777/2957, DIFFERENT 127). The DIFFERENT rva list is the same 127 rvas (sorted diff empty): no newly
+DIFFERENT unit, so no pair "listed unit -> 100% neighbour that fell back to its VS2022 body" is added by this row. The +1 IDENTICAL
+is 0x0045bfa0 (_PortTop_Bound_0045bfa0, 48 B, BYTECHECK.tsv), now exported from Match/PortTop_0045baa0.cpp (was file-local, not in
+the map). The build ran incremental in this worktree (not a scored arm, so rule 45 does not apply).
 
-## 5. Binder selftest
+## 5. Binder selftest (selftest_applied.log)
 
-PENDING.
+`py -3.12 re/tools/bind/porttop_bind.py selftest --applied`: PASS (0 pending promotion files, the tree is its own applied copy).
+Plans IDENTICAL for raceload (bind 477 reuse 257 stop 49), audio, bulk (roots 660: bind 254 reuse 487 stop 241), raceframe,
+renderframe, gates; BINDINGS.tsv from audio and bulk IDENTICAL; bulk listing moves all named.
+
+## 6. Other checks
+
+- PROVISIONAL.tsv not touched; `git show HEAD:re/match/PROVISIONAL.tsv | cut -f1 | sort | uniq -d` prints nothing.
+- No re/match source, hooks.csv or tracker changed; no promotion TSV. porttop_bind.py not edited.
+- No harness or game run: no frida-<hash> folders created (count 0).
+- R48 / merge: the branch changes only bulk state (roots.txt, rules.tsv: merge=union; moved.tsv, plan.json, disposition.json),
+  six generated wrappers / stop / refs files and BINDINGS.tsv; nothing under state/raceload. On a merged head with the stack
+  regenerate with `write --profile bulk`, `refs --profile raceload`, `bindings --profile bulk` (no --step).
+- The 8 tick-1 rows whose member is "not linked" (__chkstk, __lock_file2, __stbuf, __isatty, _write_char, __ftbuf, __unlock_file2,
+  __SEH_epilog) are not in this row's 12 and stay unbound.
