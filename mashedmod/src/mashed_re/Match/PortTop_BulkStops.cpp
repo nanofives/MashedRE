@@ -940,10 +940,6 @@ int PortTop_BulkStop_00578610(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
 int PortTop_BulkStop_0057ca30(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x0057ca30u, "0x00481e00", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x0057ca30u, 0u, _ReturnAddress()); return 0; }
-// stop rva 005aa180: declared void by 0x005a9ff0; no matched or admitted source
-int PortTop_BulkStop_005aa180(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x005aa180u, "0x005a9ff0", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x005aa180u, 0u, _ReturnAddress()); return 0; }
 // stop rva 005aa8d0: declared void by 0x005aa8a0; no matched or admitted source
 int PortTop_BulkStop_005aa8d0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x005aa8d0u, "0x005aa8a0", n, _ReturnAddress(), ex);

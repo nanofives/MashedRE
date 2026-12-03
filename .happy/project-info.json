@@ -1,38 +1,39 @@
 {
   "title": "Mashed RE",
-  "updatedAt": "2026-12-02T23:09:37Z",
+  "updatedAt": "2026-12-03T14:50:00Z",
   "sections": [
     {
       "heading": "Roadmap loop",
       "fields": [
         {
           "label": "Last closed run",
-          "value": "Run 61 (2026-12-02): 11 rows merged in 5 drains, 1 bounce fixed in-run, gates unchanged. Head 5696ba4e7, LAN b4eccb751. Report log/orch/RUN61_REPORT.md",
+          "value": "Run 62 (2026-12-03): 27 rows merged in 10 drains, gates unchanged. Head 874fa89dc (pushed), LAN 3d7f08ea6. Report log/orch/RUN62_REPORT.md",
           "kind": "text"
         },
         {
           "label": "Current",
-          "value": "No run live. Next: log/orch/KICKOFF_run62.md (budget: Mariano decides). No open decision blocks it.",
+          "value": "No run live. Next: log/orch/KICKOFF_run63.md. Mariano decision first: REF-REFRESH-ON-NEW-BOARD (parent recommends yes).",
           "kind": "text"
         },
         {
-          "label": "Run 61 result (stop report, trap on, fail-closed)",
+          "label": "Run 62 result (stop report, scored arm RFWAD, clean build)",
           "value": [
-            "Race ticks completed: 0. Honest stop moved 0x00538d60 -> 0x0045ba10 (6 stops passed)",
-            "Full-run ref1 compare IDENTICAL-FOR-N 16 of 300; anchor-aligned 0 of 0; _rand by anchor 202 = ref1",
-            "C4 by match +13 (3436); PROVISIONAL +5 (1030); ADMITTED 63",
-            "Object build IDENTICAL 2597/2744, DIFFERENT 93",
-            "B16 thunk overwrote UCRT decimal point on layouts past 0x0042b8b0: guard + caller fix merged; own .data no longer executable on the armed path"
+            "Race ticks completed 0; race tick sim 1 and render frame 1 now return",
+            "Honest stop 0x0045ba10 -> 0x005b1260 (OT_TIMER path); placeholders on path 50 -> 41 (RFWAD) / 42 (RFWA)",
+            "Full-run ref1 compare 16 of 300; anchor-aligned 0 of 0; _rand by anchor 202 = ref1",
+            "C4 by match +12 (3448); ADMITTED 65 (+3); PROVISIONAL 1034",
+            "Object build IDENTICAL 2777/2957, DIFFERENT 127, refusals 19",
+            "Oracle not repeatable on the new board: control vs ref1 0 of 10, control vs control 28 of 45"
           ],
           "kind": "list"
         },
         {
-          "label": "Run 62 order",
+          "label": "Run 63 order",
           "value": [
-            "RACE-TICK-BIND-0045BA10-STATIC (bind to the byte-identical static in the DDK object)",
-            "Next stop the arm names (0x004b5750 named)",
-            "REPLAY-PIZ-PROGRESS-CB-429290 (call the piz progress callback per read)",
-            "HB-EQUIVDYN-SUMORDER before any new equiv_dyn admission"
+            "REF-REFRESH-ON-NEW-BOARD (Mariano) and ORACLE-ALLOWED-SET-62",
+            "Pad-first link layout (untrapped below-pad range now to 0x00441FFF)",
+            "35 tick-1 functions with no exe body; next wall 0x005b1260 (86.1%)",
+            "BIND-ALIAS-EXISTING-118; 25 pre-anchor hand stand-ins; libid route for 166"
           ],
           "kind": "list"
         }
