@@ -9,7 +9,7 @@
 #define FUN_005ab090 PortTop_Bound_005ab090
 #define FUN_00550670 PortTop_Bound_00550670   // exe body (Match/PortTop_00550670.cpp)
 #define FUN_005ab100 PortTop_AStop_005ab100   // named stop
-#define FUN_005ab710 PortTop_AStop_005ab710   // named stop
+#define FUN_005ab710 PortTop_Bound_005ab710
 extern "C" {
 #include "../../../../re/match/s25/005ab090.c"
 }
