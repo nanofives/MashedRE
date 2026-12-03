@@ -113,18 +113,18 @@ LAB_005b16e4:
   }
   if ((*(volatile byte *)(param_5 + 0x62) & 0x10) != 0) {
     *(volatile int *)(param_5 + 0x62) = 0xffffffef & *(volatile int *)(param_5 + 0x62);
-    if (4 != param_3) {
-      FUN_005ab2f0(param_5[10],10 + param_5,param_5[0x20],0x20 + param_5,FUN_005b15e0,param_5);
-      *(volatile int *)(param_5 + 0x62) = 4 | *(volatile int *)(param_5 + 0x62);
-      *(volatile int *)(param_5 + 0x62) = 0x40 | *(volatile int *)(param_5 + 0x62);
-      return;
+    if (4 == param_3) {
+      if ((S27_cb3)param_5[0x44]) {
+        (*(S27_cb3)param_5[0x44])(param_5,6,param_5[0x45]);
+        FUN_005b1500(param_5);
+        return;
+      }
+      goto LAB_005b1eed;
     }
-    if ((S27_cb3)param_5[0x44]) {
-      FUN_005b1500(param_5);
-      (*(S27_cb3)param_5[0x44])(param_5,6,param_5[0x45]);
-      return;
-    }
-    goto LAB_005b1eed;
+    *(volatile int *)(param_5 + 0x62) = 4 | *(volatile int *)(param_5 + 0x62);
+    *(volatile int *)(param_5 + 0x62) = 0x40 | *(volatile int *)(param_5 + 0x62);
+    FUN_005ab2f0(param_5[10],10 + param_5,param_5[0x20],0x20 + param_5,FUN_005b15e0,param_5);
+    return;
   }
   if (!((*(volatile byte *)(param_5 + 0x62) & 0x40) == 0)) {
     *(volatile int *)(param_5 + 0x62) = 0xffffffbf & *(volatile int *)(param_5 + 0x62);
