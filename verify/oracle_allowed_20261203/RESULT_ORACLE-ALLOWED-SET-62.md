@@ -1,9 +1,34 @@
 not met: phase A (allowed set as data, writers, compare tool, offline repeat and plant tests) is done; phase B (at least 3 controls per verdict on the new refs, re-judge of the run-62 replay PROVISIONAL binds) waits for REF-REFRESH-ON-NEW-BOARD's new ref1 / ref2.
 
-state: (2026-12-03 12:35 local, claude3, Opus 5.5 high) branch orch/ORACLE-ALLOWED-SET-62, worktree D:\MashedWT\ORACLE-ALLOWED-SET-62
-(locked). Phase A committed and pushed. No game run, no build, no Frida harness in this row so far (reboot pending, rule 55). Next
-step after the reboot: when L0 forwards the new ref paths, (1) the --watch-write runs listed under "Open" (optional, they settle the
-[UNCERTAIN] lines, not the compare), (2) phase B as in section 6. Resume from this file and section 6.
+Parent conditions (L0 relay, 2026-12-03 after the 12:41 reboot); no verdict uses the set until all three hold:
+- Condition 1 (every range justified by measured control-vs-control variance or a named per-boot / per-path writer): MET, section 0.
+  The IOBUF entry is out of the active set (see condition 2); every active range has its justification there.
+- Condition 2 (neighbour word on both sides of each range caught): MET. Checkpoint path: plant_allowed.txt, 26 of 26 neighbours
+  DIVERGED in their block, entry words IDENTICAL. Raw path (RAW_NEW, base p4 vs p5): plant_raw.txt, 26 of 26 neighbours DIVERGED,
+  5 of 5 entries IDENTICAL. IOBUF-7DCE08 made inactive (commented in the file): its neighbours 0x007dce04 / 0x007dd400 lie inside
+  MASK:audio (warp_normalize.tsv:36), so no plant can catch them through this set; it changed no verdict.
+- Condition 3 (re-judge against the new refs and the old refs, both columns): NOT MET yet, the new refs have not landed. Section 6.
+
+state: (2026-12-03 13:00 local, claude3, Opus 5.5 high, boot of 12:41) branch orch/ORACLE-ALLOWED-SET-62, worktree
+D:\MashedWT\ORACLE-ALLOWED-SET-62 (locked). Row root D:\MashedWT\ORACLE-ALLOWED-SET-62_root (robocopy of the refs' root
+RO-REF-FIXED-LOAD_root, MASHED.exe sha256 equal); data D:\MashedWT\ORACLE-ALLOWED-SET-62_data. Arm script
+verify/oracle_allowed_20261203/run_orig.py (ref1 recipe, RAW_NEW). In flight: watch run wa (0x00911f80, 0x00912b34, from install,
+stack 16); bodies_phaseB.json (33 bodies) being linked. Next: watch run wb (0x00912bb4, 0x0068bcec), 3 controls + 33 body runs on this
+boot, the 0x005ab090 write-log run, then both columns once L0 forwards the new ref paths. frida-* folders before the first harness
+run: 78 (D:/MashedWT/ORACLE-ALLOWED-SET-62_data/frida_before.txt).
+
+## 0. Justification per active range (parent condition 1)
+
+| entry | range | justification | kind |
+|---|---|---|---|
+| BOOT-EXEPATH | 0x00773c40..0x00773d43 | named per-path writer: GetModuleFileNameA at 0x004abeb0 fills the 0x104-byte buffer 0x00773c40 (esi at 0x004abea9) with the install path, which carries the root folder name; measured: 0x00773c4c..0x00773c80 differ in every control vs ref1 / ref2 (ORACLE_REPEATABILITY.md s2), root-dependent, not run-dependent | per-path writer |
+| BOOT-K32PTR | 0x00773d60 | named per-boot writer: 0x004ae2d8 stores the GetProcAddress result (a kernel32 address, fixed per machine boot); measured: changed at the 2026-11-12 and 2026-12-01 reboots (RESULT_RO-CONTROL-DRIFT, RESULT_RACE-LOAD-STOP-00574920.md:91), and 75d8e8c0 (refs) vs 74b3e8c0 (controls) | per-boot writer |
+| BOARD-MODECOUNT | 0x00911f80 | named per-machine writer: FUN_004c7a70 sums the eax of [0x007d4108] vtable +0x18 over 3 formats (stores 0x004c7eb4/0x004c7ee5 or 0x004c8070/0x004c80a1); measured: 0x2b4 on the old board (ref1, ref2, p1..p3 vs old refs), 0x302 on this board in every control (ORACLE_REPEATABILITY.md s2; REF-REFRESH pre_strict_pairs.tsv) | per-machine writer |
+| PAD-68BC | 0x0068bc0c, 0x0068bc1c, 0x0068bcec, 0x0068bcfc | measured control-vs-control variance: 0x0068bcec / 0x0068bcfc differ between no-body controls d2 and the 9 others (ORACLE_REPEATABILITY.md s2; repeat_allowed.tsv OLD column: 9 control pairs DIVERGED at 0x0068bc00); 0x0068bc0c / 0x0068bc1c: 160 vs 35 of 195 recorded runs (RO-CTL-68BC0C) | measured control-vs-control |
+| FONTPAD-912B | 0x00912b34, b44, b54, bb4, bc4, bd4 | measured control-vs-control variance: x1 (no body, counter only) holds 4 / 0x1b / 0x3e and the 9 plain controls 0, all from one root (repeat_allowed.tsv OLD column: 9 pairs DIVERGED at 0x00912800); REF-REFRESH: root-dependent as well (p1..p3 and the old refs 4/0x1b/0x3e) | measured control-vs-control |
+
+Narrowed: BOOT-EXEPATH keeps the whole 0x104-byte buffer, not only the measured 0x00773c4c..0x00773c80, because the named writer
+fills the whole buffer from the path (a longer or shorter root moves the terminator). No range rests on "ref1 differs there" alone.
 
 # ORACLE-ALLOWED-SET-62 (run 63)
 
