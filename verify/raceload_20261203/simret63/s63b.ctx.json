@@ -1,0 +1,55 @@
+{
+ "label": "s63b",
+ "out": "D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/orig63/s63b",
+ "root": "D:\\MashedWT\\RO-REF-FIXED-LOAD_root",
+ "harness_head": "8691b82b7ed601aa2aa4a5d9ffbd8426732b17a0",
+ "boot_time": "2026-12-03 12:41:25",
+ "start": "2026-12-03 13:20:27",
+ "lock_before": [
+  "HELD 'mashed_machine' pid=12940 alive=True label=RACE-TICK-STACK-63 since=2026-12-03T13:20:27  (C:\\Users\\maria\\AppData\\Local\\Temp\\mashed_machine.lock)"
+ ],
+ "root_hashes_before": {
+  "MASHED.exe": "b9977dab70607720cf58bc7832937c203b1e0b33ff5896da586baf56aa79fe87",
+  "MASHED.exe.unpatched": "bdcae093a30fbf226bdd852b9c36798a987aee33b3ae82bf7404b0336efd3c0e",
+  "gamesave.bin": "bd18788182b2343e5203eb983fddd8bd947a5f3385e9fcaa46a152a9ec002a70",
+  "videocfg.bin": "f87df3c8b03bab30511934fb6d729423898f9425b8b298b2bd76d0909a1611ec",
+  "mashed_re_dev.asi": "906f8601201f69b4670bfef68b438b719e515e0e4e523f892d92c9f095b8a8ad",
+  "mashed_qol.asi": "1567c95b4fdb38f27a1313f3857983f707867c0700b5ec99cc4988b57bf59df0",
+  "d3d9.dll": "479019513e752bf68b6c4cb77fa2cc36d69fdcfb5be2c56fb87b295d0c88c7be",
+  "d3d9_real.dll": "4e1255dc8307456f20774ac07fccb8cd84af0724e8c6887337316ece8509e423",
+  "dinput8.dll": "5f850f2909837bab9cebb3ade430a8c583f5b69c7b1e8fb4e1fc9609cff05dea",
+  "dinput8_real.dll": "2a746ccf3922aecced0387f3c6e21e55c6df786df8164c482f2a2e6165edd395"
+ },
+ "display": {
+  "pnp_monitors": [
+   "Generic Monitor | DISPLAY\\DEFAULT_MONITOR\\1&28A6823A&0&UID256 | OK",
+   "Generic Monitor (Philips FTV) | DISPLAY\\PHL04C3\\5&88E4EAE&0&UID37120 | OK"
+  ],
+  "screens": [
+   "\\\\.\\DISPLAY5 primary=True 1920x1080@0,0 bpp=32"
+  ],
+  "desktop_monitors": [
+   "Monitor gen\u201arico que no es PnP | DISPLAY\\DEFAULT_MONITOR\\1&28A6823A&0&UID256 | OK",
+   "Monitor PnP gen\u201arico | DISPLAY\\PHL04C3\\5&88E4EAE&0&UID37120 | OK"
+  ],
+  "video": [
+   "USB Mobile Monitor Virtual Display | 1920x1080@60Hz bpp=32 | OK",
+   "NVIDIA GeForce RTX 3070 | x@Hz bpp= | OK"
+  ]
+ },
+ "argv": "py -3.12 re/frida/detorig.py --label s63b --out D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/orig63/s63b --clock tick --boot --q0 0x40000000 --tick-raw 0x00603400-0x00603800,0x00614400-0x00614800,0x00618000-0x00618400,0x0068bc00-0x0068c000,0x006dcc00-0x006dd400,0x00773800-0x00773c00,0x00773c00-0x00774000,0x007dd000-0x007dd400,0x007f0c00-0x007f1400,0x00911c00-0x00912000,0x00912800-0x00912c00 --timeout 600 --tick-cap 600 --warp-tick 300 --warp-clock 300 --normalize re/frida/warp_normalize.tsv --load-sleep-ms 0 --boot-sleep-ms 0 --call-log-boot --call-log --read-wait --read-wait-rtfs --ckpt-ticks 0,1,17,18,299,301,600 --simret 0x004111c0",
+ "end": "2026-12-03 13:25:14",
+ "rc": 0,
+ "root_hashes_after": {
+  "MASHED.exe": "b9977dab70607720cf58bc7832937c203b1e0b33ff5896da586baf56aa79fe87",
+  "MASHED.exe.unpatched": "bdcae093a30fbf226bdd852b9c36798a987aee33b3ae82bf7404b0336efd3c0e",
+  "gamesave.bin": "bd18788182b2343e5203eb983fddd8bd947a5f3385e9fcaa46a152a9ec002a70",
+  "videocfg.bin": "f87df3c8b03bab30511934fb6d729423898f9425b8b298b2bd76d0909a1611ec",
+  "mashed_re_dev.asi": "906f8601201f69b4670bfef68b438b719e515e0e4e523f892d92c9f095b8a8ad",
+  "mashed_qol.asi": "1567c95b4fdb38f27a1313f3857983f707867c0700b5ec99cc4988b57bf59df0",
+  "d3d9.dll": "479019513e752bf68b6c4cb77fa2cc36d69fdcfb5be2c56fb87b295d0c88c7be",
+  "d3d9_real.dll": "4e1255dc8307456f20774ac07fccb8cd84af0724e8c6887337316ece8509e423",
+  "dinput8.dll": "5f850f2909837bab9cebb3ade430a8c583f5b69c7b1e8fb4e1fc9609cff05dea",
+  "dinput8_real.dll": "2a746ccf3922aecced0387f3c6e21e55c6df786df8164c482f2a2e6165edd395"
+ }
+}

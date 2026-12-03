@@ -468,6 +468,86 @@ ${rawCopy}
 }
 const tickNow = () => (TK ? TK.st.add(8).readU32() : null);
 
+// REPLAY-SIMRETURN-COMPARE-62 (cfg.simret = {va}, detorig.py --simret): ONE extra record, in the ticks.bin record format of
+// the tick listener above ([tick, N, hash per block, raw words], same blocks, heap rule and raw ranges), taken at the
+// RETURN of the first call of cfg.simret.va (default 0x004111c0, the race frame) entered after the race anchor, plus a
+// full-image copy at that moment. A native listener (CModule onEnter / onLeave), attached at the race anchor, so ref1's
+// boot, menu and load run with no listener there. sst: 0 armed, 1 done, 2 depth, 3 return address of the first call,
+// 4 arg 0, 5 thread id, 6 calls entered after the anchor (first call only is recorded; nested calls counted by depth).
+// rec[0] = the tick counter (tst[2]) and rec[1] = N (dblk[12]) at the return, the tick listener's own fields.
+const SIMRET = (CFG.simret && TK) ? CFG.simret : null;
+let SR = null;
+if (SIMRET) {
+  const nw = (DATA_HI - DATA_LO) >>> 2;
+  const bw = TICK.block >>> 2;
+  const nblk = TK.nblk, recw = TK.recw;
+  const raw = (TICK.raw || []).map(([lo, hi]) => [lo, (hi - lo) >>> 2]);
+  const rawCopy = raw.map(([lo, n]) => `  { const unsigned int *s = (const unsigned int *)0x${ga(lo).toString(16).replace('0x', '')}; for (i = 0; i < ${n}u; i++) rec[o++] = s[i]; }`).join(' ');
+  const sbuf = K(Memory.alloc(recw * 4));
+  const simg = K(Memory.alloc(nw * 4));
+  const sst = K(Memory.alloc(64));
+  for (let i = 0; i < 16; i++) sst.add(i * 4).writeU32(0);
+  const src = `
+#include <gum/guminterceptor.h>
+extern volatile unsigned int dblk[16];
+extern volatile unsigned int tst[16];
+extern volatile unsigned int sst[16];
+extern unsigned int sbuf[];
+extern unsigned int simg[];
+void onEnter(GumInvocationContext *ic) {
+  if (!sst[0] || sst[1]) return;
+  if (sst[2]++ == 0) {
+    sst[6]++;
+    sst[3] = (unsigned int)(gsize)gum_invocation_context_get_return_address(ic);
+    sst[4] = (unsigned int)(gsize)gum_invocation_context_get_nth_argument(ic, 0);
+    sst[5] = (unsigned int)gum_invocation_context_get_thread_id(ic);
+  }
+}
+void onLeave(GumInvocationContext *ic) {
+  if (!sst[0] || sst[1] || !sst[2]) return;
+  if (--sst[2]) return;
+  unsigned int *rec = sbuf;
+  rec[0] = tst[2]; rec[1] = dblk[12];
+  const unsigned int *p = (const unsigned int *)0x${ga(DATA_LO).toString(16).replace('0x', '')};
+  unsigned int b, i, w = 0;
+  for (b = 0; b < ${nblk}u; b++) {
+    unsigned int h = 2166136261u;
+    for (i = 0; i < ${bw}u && w < ${nw}u; i++, w++) {
+      unsigned int v = p[w];
+      if (v >= 0x00995000u && v < 0x30000000u && !(v & 3u)) v = 0;
+      h = (h ^ v) * 16777619u;
+    }
+    rec[2 + b] = h;
+  }
+  { unsigned int o = 2 + ${nblk}u;
+${rawCopy}
+  }
+  for (w = 0; w < ${nw}u; w++) simg[w] = p[w];
+  sst[7] = *(const unsigned char *)0x${ga(0x00771968).toString(16).replace('0x', '')};
+  sst[1] = 1;
+}
+`;
+  const cmS = K(new CModule(src, { dblk: D, tst: TK.st, sst, sbuf, simg }));
+  SR = { st: sst, buf: sbuf, img: simg, cm: cmS, recw, nblk, nw, va: SIMRET.va >>> 0, attached: false };
+}
+function simretArm() {   // at the race anchor, on the main thread
+  if (!SR || SR.attached) return;
+  try { keep.push(Interceptor.attach(ga(SR.va), SR.cm)); SR.attached = true; SR.st.writeU32(1); }
+  catch (e) { send({ kind: 'err', msg: 'simret attach ' + e }); }
+}
+function simretDump() {
+  if (!SR) return;
+  const r = (i) => SR.st.add(i * 4).readU32();
+  const done = r(1) === 1;
+  const imgVa = (x) => (x ? '0x' + ((x - M.base.toUInt32() + IMG) >>> 0).toString(16) : null);
+  const info = { kind: 'simret', va: '0x' + SR.va.toString(16), attached: SR.attached, done, depth: r(2),
+                 ret: imgVa(r(3)), ret_raw: '0x' + r(3).toString(16), arg0: r(4), tid: r(5), calls: r(6), phase: r(7),
+                 tick: done ? SR.buf.readU32() : null, n: done ? SR.buf.add(4).readU32() : null,
+                 nblk: SR.nblk, recw: SR.recw, block: TICK.block, raw: TICK.raw || [] };
+  send(info, done ? SR.buf.readByteArray(SR.recw * 4) : new ArrayBuffer(0));
+  if (done) send({ kind: 'simret_img', tick: info.tick, n: info.n }, SR.img.readByteArray(SR.nw * 4));
+}
+
 // Tick events (RO-MENU-REPLAY): {t, s, fn} run on the main thread in the first clock call of tick t or later.
 const tevents = [];
 function tickSchedule(t, fn) {
@@ -1208,6 +1288,7 @@ function install() {
       else rlogReport('anchor');
       if (TK) TK.st.writeU32(1);
       if (PZ) PZ.st.writeU32(1);
+      simretArm();   // REPLAY-SIMRETURN-COMPARE-62: the first race-frame return after the anchor (cfg.simret)
       if (CFG.callLog && !CFG.callLogRace) {
         D.add(0x34).writeU32(0);
         const cnt = D.add(0x38).readU32();
@@ -1251,6 +1332,7 @@ function install() {
           send({ kind: 'calllog', count: cnt, rec: LOGREC }, LOG.readByteArray(cnt * LOGREC));
         }
         tickDump();
+        simretDump();
         provReport();
         wsDump();
         if (PZ) { PZ.st.writeU32(0); send({ kind: 'info', msg: 'poison listener calls ' + PZ.st.add(4).readU32() }); }

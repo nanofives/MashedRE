@@ -1,0 +1,4 @@
+# REPLAY-SIMRETURN-COMPARE-62: the RFWA arm (RACE-BIND-62's RO_RFWA-d1 stack) plus ONE trace record at the return of the first
+# post-anchor race-frame call 0x004111c0 (MASHED_REPLAY_TRACE_SIMRET, Match/PortTop_ReplayTrace.cpp), in <trace dir>/simret.
+@RFWA
+MASHED_REPLAY_TRACE_SIMRET=1

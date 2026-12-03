@@ -1,0 +1,8 @@
+{"kind": "watch", "n": 3590, "tick": 300, "rec": 300, "cnt": 1, "mode": "w", "tid": 19100, "pc": "0x45def5", "bt": "0x74c|0x45def5", "values": ["0x74", "0x0"]}
+{"kind": "watch", "n": 3590, "tick": 300, "rec": 300, "cnt": 2, "mode": "w", "tid": 19100, "pc": "0x45def5", "bt": "0x74c|0x45def5", "values": ["0x7274", "0x0"]}
+{"kind": "watch", "n": 3590, "tick": 300, "rec": 300, "cnt": 3, "mode": "w", "tid": 19100, "pc": "0x45def5", "bt": "0x74c|0x45def5", "values": ["0x617274", "0x0"]}
+{"kind": "watch", "n": 3590, "tick": 300, "rec": 300, "cnt": 4, "mode": "w", "tid": 19100, "pc": "0x45def5", "bt": "0x74c|0x45def5", "values": ["0x69617274", "0x0"]}
+{"kind": "watch", "n": 3590, "tick": 300, "rec": 300, "cnt": 5, "mode": "w", "tid": 19100, "pc": "0x45def5", "bt": "0x74c|0x45def5", "values": ["0x69617274", "0x0"]}
+{"kind": "watch", "n": 3590, "tick": 300, "rec": 300, "cnt": 6, "mode": "w", "tid": 19100, "pc": "0x45def5", "bt": "0x74c|0x45def5", "values": ["0x69617274", "0x0"]}
+{"kind": "watch", "n": 3590, "tick": 300, "rec": 300, "cnt": 7, "mode": "w", "tid": 19100, "pc": "0x45def5", "bt": "0x74c|0x45def5", "values": ["0x69617274", "0x0"]}
+{"kind": "watch", "n": 3590, "tick": 300, "rec": 300, "cnt": 8, "mode": "w", "tid": 19100, "pc": "0x45def5", "bt": "0x74c|0x45def5", "values": ["0x69617274", "0x0"]}
