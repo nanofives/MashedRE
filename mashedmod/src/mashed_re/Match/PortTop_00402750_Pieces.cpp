@@ -310,6 +310,29 @@ SI(004113b0, "0x24a3c block alloc")
 SI(00558240, "RW raster create, no source")
 SI(004841d0, "0x006ce840 table init; 0 skips Rec18Create, DAT_007f0a30 stays 0")
 SI(00484170, "Rec18Create, unreached")
+// RACE-BIND-62 (run 62): the panel / powerups / particle-emitter inits of the boot run their matched bodies (c4=match,
+// raceload roots; 0x0041b450 is the raceload C unit's copy) only on the RW core frame route (RwCore_FrameRoute:
+// MASHED_RWC_CORE + MASHED_RWC_FRAME, set by every race arm). The race frame reads what they build (RO_RFWA-b1: panel
+// records 0x0063c8d0; RO_RFWA-d1: DAT_0063e49c / DAT_0063e4a0 of 0x0041eaa0). On the librw knob path (MASHED_ORIG_TOP=1
+// alone) the bodies loaded their dff through librw and the boot faulted after panel0.dff / target.dff (knob-on menu walk,
+// verify/raceload_20261203/bind62/RESULT section 0), so that path keeps the stand-in and its captures are unchanged.
+#define SEL(rva, body, job)                                                                                           \
+    void body(void);                                                                                                  \
+    void PortTop_Sel04E_##rva(void) {                                                                                 \
+        if (RwCore_FrameRoute()) { body(); return; }                                                                  \
+        static int once; StandInLog("0x" #rva, job, &once);                                                           \
+    }
+SEL(0041b450, PortTop_Local_0041b4d0_0041b450, "Panel family (matched body on the RW core frame route only)")
+SEL(00418980, PortTop_Bound_00418980, "powerups family (matched body on the RW core frame route only)")
+SEL(0041bec0, PortTop_Bound_0041bec0, "Panel family (matched body on the RW core frame route only)")
+SEL(0041cb10, PortTop_Bound_0041cb10, "Panel family (matched body on the RW core frame route only)")
+SEL(0041d6e0, PortTop_Bound_0041d6e0, "Panel family (matched body on the RW core frame route only)")
+SEL(0041def0, PortTop_Bound_0041def0, "Panel family (matched body on the RW core frame route only)")
+SEL(0041c100, PortTop_Bound_0041c100, "Panel family (matched body on the RW core frame route only)")
+SEL(0041db90, PortTop_Bound_0041db90, "Panel family (matched body on the RW core frame route only)")
+SEL(0041a1e0, PortTop_Bound_0041a1e0, "Panel family (matched body on the RW core frame route only)")
+SEL(0041eaa0, PortTop_Bound_0041eaa0, "particle emitters (matched body on the RW core frame route only)")
+#undef SEL
 #undef SI
 }  // extern "C"
 #endif  // MASHED_STANDALONE

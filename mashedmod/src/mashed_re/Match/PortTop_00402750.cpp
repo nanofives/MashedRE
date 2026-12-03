@@ -56,20 +56,20 @@
 // RACE-BIND-62 (run 62, L0 decision (2)): the boot stand-ins below with C4 match sources now call their matched bodies
 // (raceload roots). 0x0041eaa0 writes DAT_0063e49c / DAT_0063e4a0, which the render frame 0x0041ebb0 passes to 0x00476df0
 // (RO_RFWA-d1 AV with the stand-in). The rest: the boot panel / powerups families of the original 0x00402750.
-#define FUN_00418980 PortTop_Bound_00418980   // matched (c4=match), raceload root Match/PortTop_00418980.cpp, since RACE-BIND-62
+#define FUN_00418980 PortTop_Sel04E_00418980   // matched body on the RW core frame route, else the stand-in (Pieces), RACE-BIND-62
 // matched (re/match/s03/h1_grp_0041ad60.c, c4=match): the C unit Match/PortTop_0041b4d0.c (raceload) compiles it under this
 // name. Builds the 4 panel records at 0x0063c8d0 the race frame's 0x0041b4d0 -> 0x0041adb0 reads (slot[5] / slot[2]); with
 // the stand-in they stayed 0 and the race frame faulted in 0x004b4130 (RACE-BIND-62, RO_RFWA-b1). Since RACE-BIND-62.
-#define FUN_0041b450 PortTop_Local_0041b4d0_0041b450
-#define FUN_0041bec0 PortTop_Bound_0041bec0   // matched (c4=match), raceload root Match/PortTop_0041bec0.cpp, since RACE-BIND-62
-#define FUN_0041cb10 PortTop_Bound_0041cb10   // matched (c4=match), raceload root Match/PortTop_0041cb10.cpp, since RACE-BIND-62
-#define FUN_0041d6e0 PortTop_Bound_0041d6e0   // matched (c4=match), raceload root Match/PortTop_0041d6e0.cpp, since RACE-BIND-62
-#define FUN_0041def0 PortTop_Bound_0041def0   // matched (c4=match), raceload root Match/PortTop_0041def0.cpp, since RACE-BIND-62
+#define FUN_0041b450 PortTop_Sel04E_0041b450   // the C unit copy PortTop_Local_0041b4d0_0041b450 on the RW core frame route, else the stand-in (Pieces)
+#define FUN_0041bec0 PortTop_Sel04E_0041bec0   // matched body on the RW core frame route, else the stand-in (Pieces), RACE-BIND-62
+#define FUN_0041cb10 PortTop_Sel04E_0041cb10   // matched body on the RW core frame route, else the stand-in (Pieces), RACE-BIND-62
+#define FUN_0041d6e0 PortTop_Sel04E_0041d6e0   // matched body on the RW core frame route, else the stand-in (Pieces), RACE-BIND-62
+#define FUN_0041def0 PortTop_Sel04E_0041def0   // matched body on the RW core frame route, else the stand-in (Pieces), RACE-BIND-62
 #define FUN_0041d8b0 Orig_0041d8b0                           // matched, Match/PortTop_0041d8b0.cpp (startlights.dff -> DAT_0063d57c), since PORT-TOP-04K
-#define FUN_0041c100 PortTop_Bound_0041c100   // matched (c4=match), raceload root Match/PortTop_0041c100.cpp, since RACE-BIND-62
-#define FUN_0041db90 PortTop_Bound_0041db90   // matched (c4=match), raceload root Match/PortTop_0041db90.cpp, since RACE-BIND-62
-#define FUN_0041a1e0 PortTop_Bound_0041a1e0   // matched (c4=match), raceload root Match/PortTop_0041a1e0.cpp, since RACE-BIND-62
-#define FUN_0041eaa0 PortTop_Bound_0041eaa0   // matched (c4=match), raceload root Match/PortTop_0041eaa0.cpp, since RACE-BIND-62
+#define FUN_0041c100 PortTop_Sel04E_0041c100   // matched body on the RW core frame route, else the stand-in (Pieces), RACE-BIND-62
+#define FUN_0041db90 PortTop_Sel04E_0041db90   // matched body on the RW core frame route, else the stand-in (Pieces), RACE-BIND-62
+#define FUN_0041a1e0 PortTop_Sel04E_0041a1e0   // matched body on the RW core frame route, else the stand-in (Pieces), RACE-BIND-62
+#define FUN_0041eaa0 PortTop_Sel04E_0041eaa0   // matched body on the RW core frame route, else the stand-in (Pieces), RACE-BIND-62
 #define FUN_00420d00 Orig_00420d00                          // matched, Match/PortTop_00420d00.cpp (PanelSortInit), since PORT-OT-BOOT
 #define FUN_00412890 Orig_00412890                          // matched, Match/PortTop_00412890.cpp (quad index table, headlight), since PORT-OT-BOOT
 #define FUN_00471eb0 Orig_00471eb0                          // matched, Match/PortTop_00471eb0.cpp (thunk -> 0x00471df0), since PORT-OT-BOOT
