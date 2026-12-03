@@ -25,7 +25,7 @@ Clean build of 0376fbbbd: object exe sha256 515adabb246e7d7f74e9c750e45f684698dc
 IDENTICAL 2776/2956, DIFFERENT 127, refusals 19, units linked 2788/3117; rva-lint NEW 0; selftest --applied PASS
 (bind62/binder_selftest_applied_17.txt). PROVISIONAL.tsv duplicate rvas: none. (6d89772f9, the same tree before the refs / BINDINGS
 fix: arms RO_RFWAD-s1 / RO_RFWA-s1 with the same stops, menu walk s10 8 of 8 = head.)
-Menu walk s11_vs / s11_ddk (0376fbbbd): @WALK@
+Menu walk s11_vs / s11_ddk (0376fbbbd, clean exes, OFF/ON/OFF/ON): 8 of 8 runs rc 0, the head's 12 hashes (the same 203-char list as s7 to s10).
 
 | item | RO_RFWAD-t1 (scored arm) | RO_RFWA-t1 |
 |---|---|---|
@@ -47,6 +47,8 @@ for q1, r1, s1 and t1 are regenerated with no (the measured value above). The 0h
 End-of-run checks (L0): endrun/ENDRUN.md. (a) placeholder census on 7320290be, RFWA 50 -> 42, RFWAD 41, 8 rows gone, none new;
 (b) tick-1 re-join on 7320290be, unchanged from 681cf20ef: bound 134 / 181 (26414 of 29888 B), 47 without an exe body, 4 of them
 with an open ledger row.
+Second pass on the final code 0376fbbbd (ENDRUN.md, last section): the same 42 / 41 placeholders (no row differs) and the same 
+tick-1 states.
 
 ## 0h. 7320290be (on c3af30c6f; hand-off #11, run end): 0x005a75b0 bound, RO_RFWAD-r1 stops at the next timer callee 0x005afa00
 

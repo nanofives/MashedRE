@@ -58,7 +58,7 @@ replaces it: 41 (RFWAD) / 42 (RFWA).
 `make_tick1.py` writes `tick1_distance_7320290be.py`, a copy of verify/tick1_distance_20261203/tick1_distance.py with HEAD =
 c3af30c6f, STACK = 7320290be, the RW core body list of 7320290be (`rwcore_bodies_7320290be.tsv`: tu 851, lift 681, hand 14) and
 the 7320290be object-build map. Output: `tick1_states.tsv`, `race526_reconcile.tsv`, `tick1_summary_7320290be.txt`,
-`tick1_nobody_7320290be.tsv`.
+`tick1_nobody_7320290be.tsv` (tick1_states / race526_reconcile carry the sha in the name).
 
 | state (tick-1, 181 functions, 29888 B) | 681cf20ef (TICK1-DISTANCE-62) | 7320290be |
 |---|---|---|
@@ -87,3 +87,15 @@ no_row 0x00474d30; c4_unbound 0x004b64e0, 0x00413fa0, 0x0042fe80, 0x004547c0, 0x
 
 race_run c4_unbound (526 at f60937fba) on 7320290be: bound 161 (was 159), reuse 17 (15), held 0 (2), failed link 4, failed C++ 3,
 dual copy dropped 21, library identity 165 (166), no re/match source 21, never attempted 134 (135); lane C binds 2.
+
+## Second pass on the final code 0376fbbbd (0x005afa00 bound, refs / BINDINGS fix)
+
+Clean object build `ddk_clean_0376fbbbd.exe` sha256 515adabb246e7d7f74e9c750e45f684698dc8c39d8730f8d4d9ae153d8c12e40.
+
+(a) targets.py 753 rows, targets_ext 1019 (`targets_ext_0376fbbbd.tsv`; 0x005afa00's named stop is gone from the list), census
+RO_RFWA-x4 / RO_RFWAD-x4 (829 attached, 189 / 191 entered), build_table `PLACEHOLDERS_RFWA-x4.tsv` / `PLACEHOLDERS_RFWAD-x4.tsv`:
+42 rows by the table rule on both, the same row keys as x3 (no row added or removed). RFWAD 41 with 0x0040d110 run, RFWA 42.
+
+(b) `make_tick1.py 0376fbbbd` -> `tick1_distance_0376fbbbd.py`, `tick1_summary_0376fbbbd.txt`, `tick1_states_0376fbbbd.tsv`,
+`race526_reconcile_0376fbbbd.tsv`: tick-1 states identical to 7320290be (bound 134 / 26414 B, 47 without an exe body). race_run
+c4_unbound: reuse 18 / 4638 B (was 17), never attempted 133 / 26859 B (was 134), the rest unchanged.
