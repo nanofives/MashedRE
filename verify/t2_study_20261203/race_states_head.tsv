@@ -1,0 +1,2415 @@
+rva	phase	class	state	confidence	size	provisional	named_stop	subsystem
+0x00401570	load_only	game	bound	C4	37			frontend
+0x00401da0	load_only	game	source_not_c4	C2	309		y	frontend
+0x00401ee0	load_only	game	bound	C4	40			frontend
+0x00402b70	load_only	game	c4_unbound	C4	960			util
+0x00404320	run	game	c4_unbound	C4	802		y	render
+0x00404650	run	game	bound	C4	79			render
+0x00404e00	load_only	game	bound	C4	27			vehicle
+0x00404e20	load_only	game	bound	C4	36			vehicle
+0x004053d0	load_only	game	bound	C4	45			render
+0x00405430	run	game	c4_unbound	C4	39		y	gameplay
+0x00405460	run	game	bound	C4	223			util
+0x00405540	run	game	source_not_c4	C2	495			gameplay
+0x00405890	run	game	bound	C4	26			vehicle
+0x00406130	run	game	bound	C4	46		y	gameplay
+0x00406370	run	game	c4_unbound	C4	153		y	gameplay
+0x004072e0	run	game	bound	C4	198			render
+0x004073b0	run	game	bound	C4	237			util
+0x004074a0	load_only	game	bound	C4	167			gameplay
+0x004075a0	run	game	c4_unbound	C4	6		y	gameplay
+0x00407a20	run	game	bound	C4	17			gameplay
+0x00407a40	run	game	c4_unbound	C4	17		y	ai
+0x00407a60	load_only	game	bound	C4	40			util
+0x00407b00	run	game	bound	C4	99			gameplay
+0x00407b70	run	game	bound	C4	98			gameplay
+0x00407be0	run	game	c4_unbound	C4	225			gameplay
+0x00407cd0	run	game	c4_unbound	C4	157			gameplay
+0x00407d70	run	game	c4_unbound	C4	60			gameplay
+0x00407db0	run	game	c4_unbound	C4	111			gameplay
+0x00407e20	run	game	source_not_c4	C2	1895		y	gameplay
+0x00408590	run	game	bound	C4	121			gameplay
+0x00408610	run	game	bound	C4	1066			gameplay
+0x00408a50	run	game	bound	C4	17			frontend
+0x00408a70	run	game	bound	C4	96			frontend
+0x00408ad0	run	game	bound	C4	17			frontend
+0x00408b00	run	game	source_not_c4	C2	1883	y	y	util
+0x00409290	run	game	bound	C4	110			util
+0x00409300	load_only	game	bound	C4	48			gameplay
+0x00409330	run	game	bound	C4	120			gameplay
+0x004093b0	run	game	c4_unbound	C4	496			gameplay
+0x004095a0	load_only	game	bound	C4	211			gameplay
+0x00409680	load_only	game	bound	C4	20			render
+0x00409710	load_only	game	bound	C4	119			render
+0x00409790	run	game	c4_unbound	C4	248			gameplay
+0x004098a0	run	game	c4_unbound	C4	6			gameplay
+0x0040aef0	run	game	source_not_c4	C2	409		y	gameplay
+0x0040b090	run	game	bound	C4	236			render
+0x0040b180	load_only	game	bound	C4	195			util
+0x0040b250	run	game	bound	C4	52			util
+0x0040b290	run	game	c4_unbound	C4	378			frontend
+0x0040b410	run	game	bound	C4	12			util
+0x0040b420	run	game	bound	C4	12			gameplay
+0x0040b540	run	game	bound	C4	221			gameplay
+0x0040b6d0	run	game	bound	C4	12			util
+0x0040b890	run	game	bound	C4	66			gameplay
+0x0040b8e0	run	game	bound	C4	66			gameplay
+0x0040b930	run	game	bound	C4	51			gameplay
+0x0040b970	run	game	bound	C4	41			gameplay
+0x0040b9a0	run	game	bound	C4	92			gameplay
+0x0040ba00	run	game	bound	C4	91			gameplay
+0x0040ba60	run	game	c4_unbound	C4	46			gameplay
+0x0040bb30	load_only	game	bound	C4	21			boot
+0x0040bb70	load_only	game	c4_unbound	C4	21			frontend
+0x0040bd80	run	game	bound	C4	85			util
+0x0040bde0	run	game	bound	C4	110			render
+0x0040be50	run	game	no_source	C2	1850			gameplay
+0x0040c5b0	run	game	bound	C4	209			gameplay
+0x0040c690	run	game	bound	C4	874			gameplay
+0x0040ca00	run	game	bound	C4	905			gameplay
+0x0040cd90	run	game	c4_unbound	C4	5			gameplay
+0x0040ce00	run	game	bound	C4	126			util
+0x0040ce80	run	game	bound	C4	17			gameplay
+0x0040cea0	load_only	game	bound	C4	158			track
+0x0040cf80	load_only	game	c4_unbound	C4	78			boot
+0x0040d020	load_only	game	bound	C4	21			track
+0x0040d110	load_only	game	bound	C4	320			track
+0x0040d250	load_only	game	bound	C4	17			frontend
+0x0040d270	load_only	game	c4_unbound	C4	441			track
+0x0040d440	load_only	game	c4_unbound	C4	34			track
+0x0040d470	run	game	bound	C4	285			util
+0x0040d8f0	run	game	bound	C4	337			gameplay
+0x0040da50	run	game	bound	C4	265			util
+0x0040dba0	run	game	bound	C4	41			util
+0x0040dbd0	run	game	bound	C4	123			util
+0x0040dc70	run	game	bound	C4	6			gameplay
+0x0040dc90	run	game	bound	C4	24			util
+0x0040de30	run	game	bound	C4	229			render
+0x0040df20	run	game	bound	C4	57			render
+0x0040df60	run	game	bound	C4	56			render
+0x0040dfc0	run	game	bound	C4	307			hud
+0x0040e180	run	game	c4_unbound	C4	423		y	vehicle
+0x0040e340	run	game	bound	C4	6			util
+0x0040e350	run	game	bound	C4	6			ai
+0x0040e370	run	game	bound	C4	34			util
+0x0040e3a0	run	game	bound	C4	142			frontend
+0x0040e450	run	game	bound	C4	6			util
+0x0040e470	run	game	bound	C4	15			frontend
+0x0040e480	run	game	bound	C4	19			frontend
+0x0040e4a0	run	game	bound	C4	6			ai
+0x0040e4b0	run	game	bound	C4	73			util
+0x0040e500	run	game	bound	C4	95			gameplay
+0x0040e590	run	game	bound	C4	2360			util
+0x0040eee0	run	game	c4_unbound	C4	3337		y	frontend
+0x0040fc00	run	game	c4_unbound	C4	621			util
+0x004102f0	run	game	c4_unbound	C4	172			util
+0x004103a0	run	game	bound	C4	360			util
+0x00410510	run	game	bound	C4	812			save
+0x00410860	run	game	bound	C4	592			util
+0x00410b30	run	game	bound	C4	468			render
+0x00410d10	run	game	bound	C4	1075			vehicle
+0x00411170	run	game	bound	C4	70			vehicle
+0x004111c0	run	game	bound	C4	1498			util
+0x00411600	run	game	bound	C4	334			vehicle
+0x00411750	load_only	game	bound	C4	88			vehicle
+0x00411ae0	run	game	bound	C4	497			vehicle
+0x00411ce0	run	game	bound	C4	127			vehicle
+0x00411d90	load_only	game	bound	C4	407			vehicle
+0x00412050	load_only	game	bound	C4	165			render
+0x00412100	run	game	bound	C4	38			render
+0x00412130	run	game	bound	C4	58			gameplay
+0x00412190	run	game	bound	C4	1159			render
+0x00412620	run	game	source_not_c4	C2	606		y	render
+0x00412880	run	game	c4_unbound	C4	5			render
+0x004128f0	run	game	no_source	C2	1015		y	hud
+0x00412cf0	run	game	c4_unbound	C4	313			hud
+0x00412f30	run	game	c4_unbound	C4	2762		y	util
+0x00413a00	run	game	bound	C4	64			render
+0x00413a40	run	game	bound	C4	310		y	render
+0x00413bc0	run	game	c4_unbound	C4	173			hud
+0x00413c70	run	game	bound	C4	59			vehicle
+0x00413cb0	run	game	c4_unbound	C4	612		y	hud
+0x00413f20	run	game	bound	C4	36			util
+0x00413f50	run	game	bound	C4	64		y	hud
+0x00413fa0	load_only	game	c4_unbound	C4	49			gameplay
+0x00413fe0	run	game	c4_unbound	C4	73			ai
+0x00414030	run	game	c4_unbound	C4	48			ai
+0x00414060	load_only	game	bound	C4	186			util
+0x00414180	run	game	c4_unbound	C4	155		y	util
+0x00414300	run	game	c4_unbound	C4	398			ai
+0x00414490	run	game	c4_unbound	C4	214			ai
+0x00414570	run	game	source_not_c4	C2	821			ai
+0x004148b0	run	game	c4_unbound	C4	441			ai
+0x00414a70	run	game	c4_unbound	C4	447			ai
+0x00414c30	run	game	source_not_c4	C2	698			ai
+0x00415020	run	game	c4_unbound	C4	183			ai
+0x004150e0	run	game	c4_unbound	C4	176			ai
+0x00415190	run	game	c4_unbound	C4	105			ai
+0x00415220	run	game	c4_unbound	C4	1547			ai
+0x00415860	run	game	c4_unbound	C4	18		y	ai
+0x00415880	run	game	c4_unbound	C4	1137			ai
+0x00415e20	run	game	c4_unbound	C4	551			ai
+0x00416060	run	game	c4_unbound	C4	381			ai
+0x004161e0	run	game	c4_unbound	C4	70			ai
+0x00416230	run	game	c4_unbound	C4	18			gameplay
+0x00416250	run	game	c4_unbound	C4	2015			ai
+0x00417180	run	game	c4_unbound	C4	486			ai
+0x00417370	run	game	c4_unbound	C4	44		y	gameplay
+0x00417640	run	game	c4_unbound	C4	237			ai
+0x004177b0	run	game	c4_unbound	C4	1332			ai
+0x00418560	run	game	c4_unbound	C4	741			ai
+0x00418860	run	game	c4_unbound	C4	280		y	ai
+0x00418990	run	game	bound	C4	5		y	hud
+0x004189a0	run	game	c4_unbound	C4	25		y	util
+0x004189c0	run	game	bound	C4	25		y	render
+0x004189f0	run	game	c4_unbound	C4	5			frontend
+0x00418a30	run	game	c4_unbound	C4	50			vehicle
+0x00418de0	run	game	c4_unbound	C4	73			vehicle
+0x00418e30	run	game	c4_unbound	C4	26			render
+0x00418e50	run	game	bound	C4	20			render
+0x004190f0	run	game	c4_unbound	C4	9			gameplay
+0x004194f0	run	game	bound	C4	51			gameplay
+0x00419760	run	game	c4_unbound	C4	113		y	vehicle
+0x0041a400	load_only	game	bound	C4	156	y		gameplay
+0x0041a8d0	load_only	game	bound	C4	135		y	gameplay
+0x0041adb0	load_only	game	c4_unbound	C4	102			render
+0x0041ae20	run	game	c4_unbound	C4	52			render
+0x0041ae60	run	game	c4_unbound	C4	145			render
+0x0041af00	run	game	c4_unbound	C4	78			render
+0x0041af50	run	game	c4_unbound	C4	998			render
+0x0041b340	run	game	c4_unbound	C4	246			hud
+0x0041b4d0	load_only	game	bound	C4	50			hud
+0x0041b510	run	game	c4_unbound	C4	11		y	hud
+0x0041b520	run	game	bound	C4	22			render
+0x0041b540	run	game	c4_unbound	C4	230		y	hud
+0x0041b630	run	game	c4_unbound	C4	33		y	hud
+0x0041c380	load_only	game	c4_unbound	C4	130			render
+0x0041c410	run	game	c4_unbound	C4	1294	y		hud
+0x0041c9a0	run	game	c4_unbound	C4	316			hud
+0x0041cb80	load_only	game	bound	C4	53			util
+0x0041cbc0	run	game	bound	C4	133			util
+0x0041cc50	run	game	bound	C4	101			hud
+0x0041ccc0	run	game	bound	C4	39			hud
+0x0041d910	run	game	bound	C4	21			render
+0x0041d930	run	game	bound	C4	336			hud
+0x0041da90	run	game	bound	C4	17			ai
+0x0041db80	run	game	c4_unbound	C4	10		y	hud
+0x0041e870	load_only	game	bound	C4	49			render
+0x0041e8b0	load_only	game	bound	C4	9			render
+0x0041e8c0	run	game	bound	C4	9			render
+0x0041e8d0	run	game	bound	C4	9			gameplay
+0x0041e8f0	run	game	bound	C4	9			render
+0x0041e920	load_only	game	bound	C4	9			gameplay
+0x0041e950	run	game	bound	C4	9			gameplay
+0x0041e980	load_only	game	bound	C4	39			render
+0x0041e9b0	run	game	bound	C4	21			render
+0x0041e9d0	load_only	game	bound	C4	9			render
+0x0041e9e0	run	game	bound	C4	9			render
+0x0041e9f0	run	game	bound	C4	9			gameplay
+0x0041ea00	run	game	bound	C4	9			gameplay
+0x0041ea10	run	game	bound	C4	9			render
+0x0041ea30	run	game	bound	C4	9			gameplay
+0x0041ea40	load_only	game	bound	C4	9			gameplay
+0x0041ea70	run	game	bound	C4	9			gameplay
+0x0041ea80	run	game	bound	C4	9			ai
+0x0041ea90	load_only	game	bound	C4	9			render
+0x0041ebb0	run	game	bound	C4	76			render
+0x0041ecc0	load_only	game	bound	C4	173			render
+0x0041eda0	run	game	bound	C4	49			util
+0x0041ede0	run	game	bound	C4	112			util
+0x0041ee50	run	game	bound	C4	89			util
+0x0041eeb0	run	game	bound	C4	172			gameplay
+0x0041ef60	run	game	c4_unbound	C4	21		y	util
+0x0041ef80	run	game	bound	C4	55			util
+0x0041efc0	run	game	c4_unbound	C4	23			util
+0x0041efe0	run	game	bound	C4	24			gameplay
+0x0041f000	run	game	bound	C4	37			util
+0x0041f060	run	game	c4_unbound	C4	46			gameplay
+0x0041f090	run	game	c4_unbound	C4	54			util
+0x0041f0d0	run	game	c4_unbound	C4	33			gameplay
+0x0041f100	run	game	bound	C4	17			gameplay
+0x0041f120	run	game	bound	C4	150			util
+0x0041f1c0	run	game	bound	C4	24			util
+0x0041f1e0	run	game	bound	C4	51			util
+0x0041f220	run	game	c4_unbound	C4	51			gameplay
+0x0041f260	run	game	bound	C4	43			util
+0x0041f290	run	game	bound	C4	36			gameplay
+0x0041f300	run	game	c4_unbound	C4	17			gameplay
+0x0041f320	load_only	game	c4_unbound	C4	12			util
+0x0041f330	load_only	game	bound	C4	47			gameplay
+0x0041f360	run	game	bound	C4	44			gameplay
+0x0041f3d0	run	game	bound	C4	281			gameplay
+0x0041f4f0	run	game	c4_unbound	C4	158			gameplay
+0x0041f590	run	game	c4_unbound	C4	384			gameplay
+0x0041f710	run	game	c4_unbound	C4	88			gameplay
+0x0041f770	run	game	c4_unbound	C4	257			gameplay
+0x0041f880	run	game	c4_unbound	C4	112			gameplay
+0x0041f8f0	run	game	c4_unbound	C4	500			render
+0x0041faf0	run	game	c4_unbound	C4	458			render
+0x0041fcc0	run	game	c4_unbound	C4	329			render
+0x0041fe10	load_only	game	bound	C4	384			gameplay
+0x00420050	run	game	bound	C2	474			render
+0x00420230	load_only	game	bound	C4	83			track
+0x00420290	run	game	source_not_c4	C2	168		y	gameplay
+0x00420340	run	game	c4_unbound	C4	217			gameplay
+0x00420420	load_only	game	bound	C4	1099			track
+0x00420870	run	game	bound	C4	970			gameplay
+0x00420d40	run	game	bound	C4	55			util
+0x00420d80	run	game	c4_unbound	C4	25			gameplay
+0x00420da0	run	game	bound	C4	30			gameplay
+0x00420dc0	run	game	bound	C4	31			gameplay
+0x00420de0	run	game	c4_unbound	C4	31			vehicle
+0x00420e00	run	game	c4_unbound	C4	594			gameplay
+0x00421080	run	game	bound	C4	34			gameplay
+0x00421100	run	game	c4_unbound	C4	83			render
+0x00421160	run	game	bound	C4	327			render
+0x004212b0	run	game	bound	C4	685			render
+0x00421560	run	game	bound	C4	39			render
+0x004215a0	run	game	bound	C4	24			util
+0x004215c0	run	game	bound	C4	30			frontend
+0x004215e0	run	game	c4_unbound	C4	65			render
+0x00421630	run	game	c4_unbound	C4	95			render
+0x004216b0	run	game	c4_unbound	C4	97			render
+0x00421720	run	game	c4_unbound	C4	33			render
+0x00421750	run	game	bound	C4	165			render
+0x00421800	run	game	bound	C4	164			render
+0x004218b0	load_only	game	bound	C4	31			render
+0x004218d0	load_only	game	bound	C4	87			render
+0x00421930	load_only	game	bound	C4	35			render
+0x00421960	run	game	c4_unbound	C4	30			audio
+0x00421980	run	game	c4_unbound	C4	26		y	render
+0x004219a0	run	game	c4_unbound	C4	20			ai
+0x004219c0	run	game	bound	C4	42			render
+0x004219f0	run	game	bound	C4	155			util
+0x00421a90	load_only	game	bound	C4	256			render
+0x00421ba0	load_only	game	bound	C4	99			render
+0x00421c10	run	game	bound	C4	64			render
+0x00421c50	run	game	c4_unbound	C4	37			render
+0x00421d20	run	game	bound	C4	936			util
+0x004220d0	load_only	game	bound	C4	80			render
+0x00422120	run	game	bound	C4	29			util
+0x00422160	run	game	c4_unbound	C4	289			render
+0x00422290	run	game	c4_unbound	C4	33			render
+0x004222c0	load_only	game	bound	C4	5			util
+0x004222d0	run	game	bound	C4	29			util
+0x004223b0	load_only	game	bound	C4	51			render
+0x004223f0	run	game	c4_unbound	C4	72			gameplay
+0x00422440	run	game	bound	C4	45			gameplay
+0x00422470	run	game	bound	C4	94			frontend
+0x004224d0	load_only	game	bound	C4	158			frontend
+0x00422570	run	game	bound	C4	890			render
+0x004228f0	run	game	source_not_c4	C2	399		y	render
+0x00422aa0	run	game	bound	C4	21			frontend
+0x00422ac0	run	game	bound	C4	42			render
+0x00422af0	run	game	bound	C4	21			render
+0x00422b10	load_only	game	bound	C4	17			util
+0x00422b50	run	game	bound	C4	75			ai
+0x00422ba0	run	game	bound	C4	1071			ai
+0x00422fd0	run	game	bound	C4	99			frontend
+0x004233e0	run	game	bound	C4	157			ai
+0x00423480	load_only	game	bound	C4	171			ai
+0x004235b0	load_only	game	bound	C4	117			render
+0x00423630	load_only	game	bound	C4	53			render
+0x00423b00	run	game	bound	C4	30			frontend
+0x00424eb0	run	game	source_not_c4	C2	1039	y	y	util
+0x004252c0	run	game	bound	C4	1889			ai
+0x00425a40	run	game	bound	C4	104			util
+0x00425ab0	load_only	game	bound	C4	88			render
+0x00425b10	load_only	game	bound	C4	81			util
+0x00425b70	load_only	game	bound	C4	28			frontend
+0x00425b90	load_only	game	bound	C4	41			frontend
+0x00425bf0	load_only	game	bound	C4	12			frontend
+0x00425c00	load_only	game	bound	C4	156			frontend
+0x00425ca0	run	game	bound	C4	175			frontend
+0x00425d50	run	game	bound	C4	236			util
+0x00425e40	run	game	bound	C4	86			render
+0x00425ee0	run	game	bound	C4	13			frontend
+0x00425ef0	run	game	bound	C4	175			frontend
+0x00426030	run	game	bound	C4	47			render
+0x00426060	run	game	bound	C4	6			render
+0x00426070	run	game	bound	C4	6			render
+0x00426080	run	game	bound	C4	6			frontend
+0x00426090	run	game	bound	C4	6			frontend
+0x004260a0	run	game	bound	C4	6			frontend
+0x004260b0	run	game	bound	C4	6			frontend
+0x004260c0	run	game	bound	C4	6			render
+0x004260e0	load_only	game	bound	C4	525			render
+0x004262f0	load_only	game	bound	C4	73			render
+0x00426460	load_only	game	bound	C4	111			frontend
+0x004264d0	load_only	game	bound	C4	351			track
+0x00426640	run	game	bound	C4	45			render
+0x00426670	run	game	bound	C4	59			render
+0x004266b0	run	game	bound	C4	59			render
+0x00426700	run	game	bound	C4	118			render
+0x00426780	run	game	bound	C4	133			render
+0x00426810	run	game	source_not_c4	C2	672		y	render
+0x00426ab0	run	game	bound	C4	132			render
+0x00426ba0	run	game	bound	C4	6			hud
+0x00426bb0	run	game	bound	C4	6			camera
+0x00426bc0	run	game	bound	C4	6			frontend
+0x00426bd0	run	game	bound	C4	35			frontend
+0x00426c00	run	game	bound	C4	6			ai
+0x00426c10	load_only	game	bound	C4	28			util
+0x00426c30	run	game	bound	C4	23			util
+0x00426c90	run	game	bound	C4	23			ai
+0x00426cb0	run	game	c4_unbound	C4	13			frontend
+0x00426cc0	run	game	bound	C4	13			vehicle
+0x00426cd0	load_only	game	bound	C4	23			render
+0x00426cf0	run	game	bound	C4	6			frontend
+0x00426d00	run	game	bound	C4	22			frontend
+0x00426d20	run	game	bound	C4	106			frontend
+0x00426d90	run	game	bound	C4	34			frontend
+0x00426dc0	run	game	bound	C4	29			frontend
+0x00426de0	run	game	bound	C4	7			frontend
+0x00426df0	run	game	bound	C4	7			frontend
+0x00426e00	run	game	bound	C4	7			render
+0x00426e10	load_only	game	bound	C4	723			render
+0x004270f0	run	game	bound	C4	690			render
+0x00427680	run	game	c4_unbound	C4	248			hud
+0x00427780	run	game	bound	C4	17			hud
+0x004277a0	run	game	c4_unbound	C4	147			frontend
+0x00427e00	run	game	bound	C4	246			frontend
+0x00428450	load_only	game	bound	C4	306	y		hud
+0x00428610	load_only	game	c4_unbound	C4	324			hud
+0x00428760	load_only	game	bound	C4	41			hud
+0x00428d30	load_only	game	bound	C4	1292			frontend
+0x00429240	load_only	game	bound	C4	51			frontend
+0x00429290	load_only	game	bound	C4	40			frontend
+0x00429310	run	game	bound	C4	644			util
+0x00429820	run	game	bound	C4	21			hud
+0x00429860	run	game	bound	C4	6			ai
+0x00429b30	run	game	bound	C4	62			frontend
+0x00429e10	run	game	bound	C4	1594			render
+0x0042a470	load_only	game	bound	C4	167			render
+0x0042a530	load_only	game	bound	C4	160			render
+0x0042a5d0	load_only	game	bound	C4	103			render
+0x0042a640	load_only	game	bound	C4	103			frontend
+0x0042a6b0	load_only	game	bound	C4	129			vehicle
+0x0042a740	load_only	game	bound	C4	174			render
+0x0042a860	load_only	game	bound	C4	103			render
+0x0042a8d0	load_only	game	bound	C4	76			render
+0x0042aab0	run	game	bound	C4	21			util
+0x0042aae0	run	game	bound	C4	287			frontend
+0x0042b8b0	run	game	bound	C4	7			hud
+0x0042b8c0	run	game	bound	C4	7			hud
+0x0042b8d0	run	game	bound	C4	14			util
+0x0042b930	run	game	bound	C4	6			frontend
+0x0042c1c0	run	game	c4_unbound	C4	6			util
+0x0042c1d0	run	game	c4_unbound	C4	17			util
+0x0042c220	run	game	c4_unbound	C4	87			util
+0x0042e590	load_only	game	bound	C4	29			frontend
+0x0042f0b0	load_only	game	bound	C4	9			frontend
+0x0042f500	run	game	bound	C4	6			util
+0x0042f510	load_only	game	bound	C4	6			render
+0x0042f6a0	run	game	bound	C4	6			util
+0x0042f760	run	game	bound	C4	6			audio
+0x0042f770	run	game	bound	C4	6			audio
+0x0042f780	run	game	bound	C4	6			audio
+0x0042f7a0	load_only	game	bound	C4	11			util
+0x0042fe30	load_only	game	bound	C4	21			frontend
+0x0042fe50	run	game	bound	C4	21			frontend
+0x0042fe70	run	game	c4_unbound	C4	6			vehicle
+0x0042fe80	load_only	game	c4_unbound	C4	6			frontend
+0x00430790	run	game	bound	C4	6			util
+0x00431b20	run	game	bound	C4	15			audio
+0x00431b50	run	game	bound	C4	15			util
+0x00431b60	run	game	bound	C4	15			util
+0x00431b70	run	game	bound	C4	6			frontend
+0x00431d70	run	game	bound	C4	6			util
+0x00432080	run	game	c4_unbound	C4	417			vehicle
+0x00432230	run	game	bound	C4	35			audio
+0x00432260	run	game	bound	C4	35			audio
+0x00432290	run	game	bound	C4	37			util
+0x00432ad0	run	game	bound	C4	92			frontend
+0x00440bc0	load_only	game	bound	C4	1063			track
+0x00441700	run	game	c4_unbound	C4	83			util
+0x00441760	run	game	c4_unbound	C4	117			util
+0x004417e0	run	game	bound	C4	62			util
+0x00441820	run	game	c4_unbound	C4	357			util
+0x00441b30	run	game	c4_unbound	C4	329			camera
+0x00441c80	run	game	c4_unbound	C4	179			util
+0x00441d40	run	game	source_not_c4	C2	1730	y		util
+0x00442410	run	game	c4_unbound	C4	16			camera
+0x00442420	run	game	c4_unbound	C4	17			camera
+0x00442440	run	game	c4_unbound	C4	391			util
+0x004425d0	load_only	game	bound	C4	36			util
+0x00442600	run	game	c4_unbound	C4	349			util
+0x00442a20	run	game	c4_unbound	C4	51			util
+0x00442a60	run	game	c4_unbound	C4	531			util
+0x00442c80	run	game	c4_unbound	C4	63			util
+0x00442cc0	run	game	c4_unbound	C4	24			ai
+0x00442ce0	run	game	c4_unbound	C4	249			vehicle
+0x00442df0	run	game	bound	C4	7			vehicle
+0x00442e00	run	game	source_not_c4	C2	627	y	y	util
+0x00443080	run	game	bound	C4	6			ai
+0x004430a0	run	game	bound	C4	10			util
+0x004430b0	run	game	bound	C4	6			util
+0x004430c0	run	game	bound	C4	24			frontend
+0x00443300	run	game	c4_unbound	C4	307			ai
+0x00443440	run	game	source_not_c4	C2	2225	y		ai
+0x00443dc0	run	game	source_not_c4	C2	3464	y		ai
+0x00445aa0	run	game	source_not_c4	C3	2579	y		util
+0x004464c0	run	game	c4_unbound	C4	92		y	util
+0x00446520	run	game	c4_unbound	C4	7412		y	util
+0x00448220	run	game	bound	C2	2184	y		frontend
+0x00448700	run	game	bound	C4	43			vehicle
+0x00448730	run	game	bound	C4	52			render
+0x0044d6e0	load_only	game	bound	C4	10			render
+0x00450b10	run	game	bound	C3	391	y		hud
+0x004516d0	load_only	game	bound	C4	87			render
+0x004522d0	run	game	bound	C4	12			audio
+0x00454130	run	game	bound	C4	58			render
+0x00454170	load_only	game	c4_unbound	C4	97			gameplay
+0x00454350	run	game	source_not_c4	C2	994			gameplay
+0x004547c0	load_only	game	c4_unbound	C4	84			gameplay
+0x00454820	run	game	c4_unbound	C4	118			gameplay
+0x004548a0	load_only	game	bound	C4	51			vehicle
+0x00454a20	load_only	game	bound	C4	5			gameplay
+0x00454a30	run	game	c4_unbound	C4	15			gameplay
+0x00454bd0	load_only	game	c4_unbound	C4	44			render
+0x00454c00	load_only	game	c4_unbound	C4	12			render
+0x00454c60	run	game	c4_unbound	C4	109			render
+0x00454cd0	run	game	c4_unbound	C4	222			render
+0x00454e40	load_only	game	c4_unbound	C4	48			render
+0x00454fa0	run	game	c4_unbound	C4	75			render
+0x00454ff0	run	game	c4_unbound	C4	64			render
+0x00455030	run	game	bound	C4	48			render
+0x00455fe0	run	game	c4_unbound	C4	82			render
+0x00456140	run	game	c4_unbound	C4	123			gameplay
+0x004568d0	run	game	c4_unbound	C4	856			gameplay
+0x00456c30	run	game	bound	C4	55			gameplay
+0x00456c70	run	game	c4_unbound	C4	24			gameplay
+0x00456c90	run	game	c4_unbound	C4	5			gameplay
+0x00456ce0	run	game	c4_unbound	C4	21			gameplay
+0x00456d00	run	game	c4_unbound	C4	28			gameplay
+0x00457100	run	game	source_not_c4	C2	1285			gameplay
+0x00457610	run	game	bound	C4	49			gameplay
+0x004576b0	run	game	bound	C4	56			gameplay
+0x00457ba0	load_only	game	c4_unbound	C4	110			gameplay
+0x00458020	load_only	game	c4_unbound	C4	90			gameplay
+0x00458080	run	game	c4_unbound	C4	615			gameplay
+0x00458360	load_only	game	c4_unbound	C4	51			gameplay
+0x004584e0	run	game	c4_unbound	C4	138			gameplay
+0x00458630	run	game	bound	C4	274			frontend
+0x004588c0	run	game	c4_unbound	C4	82			gameplay
+0x00458920	run	game	c4_unbound	C4	276			gameplay
+0x00458a40	run	game	c4_unbound	C4	207			gameplay
+0x00458b10	run	game	bound	C4	219			gameplay
+0x00458bf0	load_only	game	bound	C4	128			util
+0x00458c70	load_only	game	bound	C4	136			gameplay
+0x00458dd0	load_only	game	bound	C4	38			gameplay
+0x00458e00	load_only	game	bound	C4	274			gameplay
+0x00458fa0	load_only	game	bound	C4	38			gameplay
+0x00458fd0	load_only	game	bound	C4	33			gameplay
+0x00459000	run	game	c4_unbound	C4	655			gameplay
+0x00459560	load_only	game	bound	C4	81			util
+0x0045a130	run	game	bound	C4	81			gameplay
+0x0045a190	run	game	c4_unbound	C4	515			gameplay
+0x0045a3a0	run	game	c4_unbound	C4	115	y		gameplay
+0x0045ac40	run	game	source_not_c4	C2	295			gameplay
+0x0045ae80	run	game	source_not_c4	C2	886			gameplay
+0x0045b350	run	game	bound	C4	1			render
+0x0045b360	load_only	game	c4_unbound	C4	46			gameplay
+0x0045b810	load_only	game	c4_unbound	C4	24			gameplay
+0x0045b990	run	game	bound	C4	50			render
+0x0045b9d0	run	game	c4_unbound	C4	36		y	powerups
+0x0045ba00	run	game	bound	C4	16			frontend
+0x0045ba10	load_only	game	c4_unbound	C4	140		y	vehicle
+0x0045baa0	run	game	c4_unbound	C4	32			powerups
+0x0045bac0	run	game	c4_unbound	C4	28			powerups
+0x0045bba0	run	game	bound	C4	856			util
+0x0045be90	load_only	game	bound	C4	60			powerups
+0x0045bfa0	run	game	c4_unbound	C4	35			powerups
+0x0045bfd0	run	game	bound	C4	5			gameplay
+0x0045bfe0	run	game	bound	C4	6			util
+0x0045bff0	run	game	c4_unbound	C4	26			gameplay
+0x0045c010	run	game	c4_unbound	C4	25			powerups
+0x0045c030	run	game	bound	C4	211			gameplay
+0x0045c110	run	game	bound	C4	537			gameplay
+0x0045c330	run	game	c4_unbound	C4	19			gameplay
+0x0045c350	run	game	bound	C4	303			util
+0x0045c4e0	run	game	c4_unbound	C4	36			gameplay
+0x0045c510	run	game	c4_unbound	C4	54			gameplay
+0x0045c550	run	game	c4_unbound	C4	232			gameplay
+0x0045c640	run	game	bound	C4	97			gameplay
+0x0045c6b0	run	game	bound	C4	108			audio
+0x0045c720	run	game	bound	C4	169			audio
+0x0045c7f0	run	game	bound	C4	19			audio
+0x0045c810	run	game	bound	C4	7			util
+0x0045c820	run	game	c4_unbound	C4	34			audio
+0x0045c880	run	game	bound	C4	372			gameplay
+0x0045cab0	run	game	bound	C4	62			gameplay
+0x0045caf0	run	game	bound	C4	48			gameplay
+0x0045cb20	run	game	bound	C4	191			gameplay
+0x0045cbe0	run	game	bound	C4	102			gameplay
+0x0045cc50	run	game	bound	C4	47			audio
+0x0045cc80	run	game	bound	C4	169			audio
+0x0045cd30	run	game	bound	C4	563	y		audio
+0x0045cfe0	run	game	bound	C4	147			audio
+0x0045d080	run	game	bound	C4	85			gameplay
+0x0045d0e0	run	game	bound	C4	247			gameplay
+0x0045d1e0	run	game	bound	C4	106			util
+0x0045d250	run	game	bound	C4	220			audio
+0x0045d330	run	game	bound	C4	95			util
+0x0045d3a0	run	game	bound	C4	68			util
+0x0045d3f0	run	game	bound	C4	53			util
+0x0045d430	run	game	bound	C4	39			util
+0x0045d7a0	run	game	bound	C2	702	y		util
+0x0045da90	run	game	bound	C4	94			audio
+0x0045daf0	run	game	bound	C4	95			audio
+0x0045db50	run	game	bound	C4	122			util
+0x0045dbe0	load_only	game	bound	C4	146			util
+0x0045dd50	run	game	bound	C4	12			gameplay
+0x0045dd60	run	game	bound	C2	272	y		audio
+0x0045de80	load_only	game	bound	C4	236	y		render
+0x0045df70	run	game	bound	C4	71			util
+0x0045dfc0	run	game	bound	C4	46			util
+0x0045e0f0	run	game	bound	C4	112			audio
+0x0045efe0	run	game	source_not_c4	C2	1540		y	audio
+0x004623e0	run	game	bound	C4	213			audio
+0x00462500	load_only	game	bound	C4	11			track
+0x00462510	load_only	game	bound	C4	11			track
+0x00462760	run	game	bound	C4	79			audio
+0x004627b0	run	game	bound	C4	34			audio
+0x00462950	load_only	game	bound	C2	1122	y		render
+0x00462dd0	run	game	bound	C4	240			audio
+0x00462ec0	load_only	game	bound	C4	132			audio
+0x00462f50	run	game	bound	C4	482			audio
+0x00463150	run	game	bound	C4	147			audio
+0x004631f0	run	game	bound	C4	476			audio
+0x00463590	run	game	bound	C4	161			audio
+0x00463640	run	game	source_not_c4	C2	1521		y	audio
+0x00463c80	run	game	bound	C4	695			audio
+0x00463f40	run	game	bound	C4	932			audio
+0x004642f0	run	game	bound	C4	422			audio
+0x004644a0	run	game	bound	C4	278			audio
+0x004645c0	run	game	bound	C4	171			audio
+0x00464670	run	game	bound	C4	369			audio
+0x004647f0	run	game	bound	C4	186	y		audio
+0x004648b0	run	game	bound	C4	346			audio
+0x00464a50	run	game	bound	C4	584			audio
+0x004656e0	run	game	bound	C4	206			audio
+0x004657b0	run	game	bound	C4	374			util
+0x00465c10	run	game	bound	C4	133			audio
+0x00465ca0	run	game	bound	C4	252			audio
+0x00466000	run	game	bound	C4	250			audio
+0x00466100	run	game	bound	C4	149			audio
+0x004661a0	run	game	bound	C4	74			audio
+0x00466b50	run	game	bound	C4	1077			util
+0x004671a0	run	game	bound	C4	28			render
+0x004671c0	run	game	bound	C4	6			render
+0x004671d0	run	game	bound	C4	54			render
+0x00467210	run	game	bound	C4	54			render
+0x00467350	run	game	c4_unbound	C4	767			vehicle
+0x00467650	run	game	source_not_c4	C3	4908			vehicle
+0x00468980	run	game	source_not_c4	C3	437			vehicle
+0x00468b40	run	game	c4_unbound	C4	53			vehicle
+0x00468d80	run	game	source_not_c4	C2	1871	y		vehicle
+0x004694e0	run	game	source_not_c4	C2	1465			vehicle
+0x00469aa0	run	game	source_not_c4	C2	841	y		vehicle
+0x00469df0	run	game	source_not_c4	C2	5060	y		vehicle
+0x0046b1c0	run	game	bound	C4	810	y		vehicle
+0x0046b4f0	run	game	bound	C4	72			util
+0x0046b540	run	game	bound	C4	1368			vehicle
+0x0046baa0	run	game	bound	C4	569			util
+0x0046bce0	run	game	bound	C4	54			gameplay
+0x0046bd20	run	game	bound	C4	54			gameplay
+0x0046bd60	run	game	bound	C4	50			gameplay
+0x0046bda0	run	game	bound	C4	104			gameplay
+0x0046be50	run	game	bound	C4	219			gameplay
+0x0046bf50	run	game	bound	C4	104			gameplay
+0x0046c570	run	game	c4_unbound	C4	75			vehicle
+0x0046c5c0	run	game	bound	C4	48			frontend
+0x0046c5f0	run	game	c4_unbound	C4	210			vehicle
+0x0046c730	run	game	bound	C4	25			ai
+0x0046c750	run	game	bound	C4	25			ai
+0x0046c770	run	game	bound	C4	26			vehicle
+0x0046c790	run	game	bound	C4	32			frontend
+0x0046c7b0	run	game	bound	C4	26			vehicle
+0x0046c7d0	run	game	c4_unbound	C4	852			vehicle
+0x0046cb30	run	game	bound	C4	126			util
+0x0046cbb0	run	game	bound	C4	48			vehicle
+0x0046cbe0	run	game	bound	C4	44			vehicle
+0x0046cc10	run	game	bound	C4	41			ai
+0x0046cc40	run	game	c4_unbound	C4	1687			vehicle
+0x0046d2e0	run	game	bound	C4	50			gameplay
+0x0046d320	run	game	bound	C4	50			gameplay
+0x0046d360	run	game	bound	C4	50			gameplay
+0x0046d400	run	game	bound	C4	153			render
+0x0046d4a0	run	game	bound	C4	46			ai
+0x0046d4d0	run	game	c4_unbound	C4	62			vehicle
+0x0046d510	run	game	bound	C4	84			ai
+0x0046d570	run	game	bound	C4	228			ai
+0x0046d660	run	game	bound	C4	54			gameplay
+0x0046d6a0	run	game	bound	C4	36			ai
+0x0046d6d0	run	game	bound	C4	36			ai
+0x0046d700	run	game	c4_unbound	C4	54			vehicle
+0x0046d740	run	game	c4_unbound	C4	54			gameplay
+0x0046d780	run	game	bound	C4	109			ai
+0x0046d7f0	run	game	bound	C4	144			ai
+0x0046d880	run	game	c4_unbound	C4	508			gameplay
+0x0046da80	run	game	c4_unbound	C4	339			vehicle
+0x0046dbe0	run	game	c4_unbound	C4	17			vehicle
+0x0046dd80	run	game	c4_unbound	C4	7			gameplay
+0x0046dd90	run	game	c4_unbound	C4	21			gameplay
+0x0046ddb0	run	game	c4_unbound	C4	3102			vehicle
+0x0046e9e0	run	game	source_not_c4	C2	1419	y		vehicle
+0x0046ef70	run	game	source_not_c4	C2	1872	y		vehicle
+0x0046f6c0	run	game	source_not_c4	C2	3581	y	y	vehicle
+0x004704c0	run	game	bound	C4	420			vehicle
+0x00470670	run	game	c4_unbound	C4	802			vehicle
+0x004709a0	run	game	source_not_c4	C2	705	y		vehicle
+0x00470c70	run	game	source_not_c4	C2	1950		y	vehicle
+0x004715a0	load_only	game	bound	C4	456			ai
+0x00471ac0	run	game	bound	C4	541			camera
+0x00471cf0	load_only	game	bound	C4	245			camera
+0x00471ec0	run	game	source_not_c4	C2	634		y	camera
+0x004722e0	run	game	bound	C4	37			gameplay
+0x00472500	run	game	bound	C4	31			gameplay
+0x004725c0	run	game	bound	C4	41			render
+0x00472650	run	game	bound	C4	51			util
+0x00472690	run	game	bound	C4	32			util
+0x004726b0	run	game	c4_unbound	C4	64			gameplay
+0x004726f0	run	game	bound	C4	72			gameplay
+0x00472740	run	game	bound	C4	210			gameplay
+0x00472820	run	game	bound	C4	121			util
+0x004728a0	run	game	bound	C4	74			util
+0x00472c60	run	game	bound	C4	347			frontend
+0x00472f40	load_only	game	bound	C4	362			frontend
+0x004730b0	load_only	game	bound	C4	362			frontend
+0x00473220	load_only	game	bound	C4	391			render
+0x004744a0	load_only	game	bound	C4	998			render
+0x00474d60	run	game	bound	C4	28			vehicle
+0x00474d80	run	game	bound	C4	34			render
+0x00474de0	run	game	bound	C4	119			render
+0x00474f30	load_only	game	bound	C4	32			render
+0x00474f90	run	game	bound	C4	32			render
+0x00474fb0	run	game	bound	C4	28			render
+0x00474fd0	load_only	game	bound	C4	50			render
+0x00475010	run	game	bound	C4	45			render
+0x00475210	run	game	c4_unbound	C4	182			render
+0x004752f0	run	game	source_not_c4	C2	997		y	render
+0x00475a60	run	game	bound	C4	74			util
+0x00475c10	run	game	bound	C4	274			util
+0x00475d30	run	game	bound	C4	81			render
+0x00475e50	run	game	bound	C4	79			render
+0x00475ef0	run	game	bound	C4	49			render
+0x00475f30	run	game	c4_unbound	C4	32			render
+0x00475f50	run	game	c4_unbound	C4	58			render
+0x00475f90	run	game	source_not_c4	C2	804		y	render
+0x004762c0	run	game	bound	C4	93			util
+0x00476320	run	game	bound	C4	103			render
+0x00476430	run	game	bound	C4	5			util
+0x00476440	run	game	bound	C4	147			util
+0x004764e0	run	game	c4_unbound	C4	16			util
+0x004764f0	run	game	c4_unbound	C4	341			util
+0x00476650	run	game	bound	C4	182			render
+0x00476710	run	game	c4_unbound	C4	153		y	render
+0x00476860	run	game	bound	C4	26			render
+0x00476880	run	game	bound	C4	31		y	util
+0x004769a0	run	game	bound	C4	39			render
+0x004769d0	run	game	bound	C4	31			render
+0x004769f0	run	game	bound	C4	30			render
+0x00476a10	run	game	bound	C4	30			render
+0x00476a30	run	game	bound	C4	10			render
+0x00476a40	run	game	bound	C4	49			render
+0x00476d00	run	game	bound	C4	238			render
+0x00476df0	run	game	bound	C4	680			render
+0x004770a0	run	game	bound	C4	31			render
+0x004773f0	run	game	c4_unbound	C4	84			render
+0x00477730	run	game	bound	C4	48			render
+0x004777d0	run	game	bound	C4	59			util
+0x00477810	run	game	bound	C4	94			render
+0x004778e0	run	game	c4_unbound	C4	56			render
+0x00477920	run	game	bound	C4	228			util
+0x00477a10	run	game	bound	C4	287			render
+0x00477b40	run	game	bound	C4	31			util
+0x00477b60	run	game	bound	C4	117			render
+0x00477be0	run	game	source_not_c4	C2	535		y	render
+0x00477e00	run	game	bound	C4	21			render
+0x00477e60	run	game	bound	C4	154			render
+0x00477f00	run	game	c4_unbound	C4	70			render
+0x00477f50	run	game	bound	C4	213			render
+0x00478030	run	game	bound	C4	130			render
+0x004780c0	run	game	bound	C4	80			render
+0x00478110	load_only	game	bound	C4	156			render
+0x004781b0	load_only	game	bound	C4	80			vehicle
+0x004783f0	load_only	game	bound	C4	482			ai
+0x004785e0	load_only	game	bound	C4	121			util
+0x00478660	load_only	game	bound	C4	1606	y		ai
+0x00478cb0	load_only	rwphys	bound	C4	16			physics
+0x00478cc0	load_only	game	bound	C4	16			render
+0x00478cd0	run	game	bound	C4	19			render
+0x00479030	load_only	game	bound	C4	174			track
+0x004790e0	load_only	game	bound	C4	17			track
+0x00479100	run	game	source_not_c4	C2	551	y	y	render
+0x00479330	load_only	game	bound	C2	2888	y		track
+0x0047a020	load_only	game	bound	C4	196	y		vehicle
+0x0047a0f0	load_only	game	bound	C4	59			track
+0x0047a180	load_only	game	bound	C4	38			render
+0x0047a1b0	load_only	game	bound	C4	47			track
+0x0047a1e0	load_only	game	bound	C4	154			track
+0x0047a280	load_only	game	bound	C4	155			track
+0x0047a320	load_only	game	bound	C4	121			track
+0x0047a3a0	load_only	game	bound	C4	155			track
+0x0047a440	load_only	game	bound	C4	88			track
+0x0047a540	load_only	game	bound	C4	59			track
+0x0047a5b0	load_only	game	bound	C4	47			track
+0x0047a6b0	load_only	game	bound	C4	59			track
+0x0047a6f0	load_only	game	bound	C4	45			track
+0x0047a720	load_only	game	bound	C4	42			track
+0x0047a750	load_only	game	bound	C4	64			track
+0x0047a790	load_only	game	bound	C4	56			track
+0x0047a7d0	load_only	game	bound	C4	31			track
+0x0047a810	load_only	game	bound	C4	103			track
+0x0047a8b0	load_only	game	bound	C4	155			track
+0x0047aa20	load_only	game	bound	C4	47			track
+0x0047aaa0	load_only	game	bound	C4	47			render
+0x0047ab30	load_only	game	bound	C4	150			track
+0x0047ac80	load_only	game	bound	C4	66			vehicle
+0x0047ade0	load_only	game	bound	C4	145			render
+0x0047ae80	load_only	game	bound	C4	104			render
+0x0047afa0	load_only	game	bound	C4	88			render
+0x0047b000	load_only	game	bound	C4	145			render
+0x0047b110	load_only	game	bound	C4	71			render
+0x0047b160	load_only	game	bound	C4	66			render
+0x0047b860	load_only	game	bound	C4	22			track
+0x0047b880	load_only	game	bound	C4	25			track
+0x0047b8a0	load_only	game	bound	C4	47			track
+0x0047b8d0	load_only	game	bound	C4	168			track
+0x0047b980	load_only	game	bound	C4	44			track
+0x0047b9b0	load_only	game	bound	C4	39			track
+0x0047ba20	run	game	source_not_c4	C2	230			gameplay
+0x0047bb10	run	game	source_not_c4	C2	370		y	gameplay
+0x0047bc90	load_only	game	bound	C4	36			gameplay
+0x0047bcc0	load_only	game	bound	C4	431			track
+0x0047be80	load_only	game	c4_unbound	C4	235		y	track
+0x0047bf70	load_only	game	bound	C4	309			track
+0x0047c0b0	load_only	game	bound	C4	63			track
+0x0047c0f0	load_only	game	bound	C4	111			track
+0x0047c160	run	game	bound	C4	133			camera
+0x0047c1f0	run	game	c4_unbound	C4	53			camera
+0x0047c230	run	game	c4_unbound	C4	54			camera
+0x0047c270	run	game	bound	C4	85			camera
+0x0047c2d0	run	game	bound	C4	85			camera
+0x0047cd50	run	game	c4_unbound	C4	103		y	gameplay
+0x0047cdc0	load_only	game	bound	C4	20			render
+0x0047cea0	run	rwphys	bound	C4	127			physics
+0x0047d080	run	rwphys	bound	C4	105			physics
+0x0047d100	run	rwphys	bound	C4	36			physics
+0x0047d150	run	game	bound	C4	41			gameplay
+0x0047d240	run	game	c4_unbound	C4	236			vehicle
+0x0047d3c0	run	game	source_not_c4	C2	638			vehicle
+0x0047d640	run	game	source_not_c4	C2	2181			hud
+0x0047def0	run	game	source_not_c4	C2	2738			hud
+0x0047e9c0	run	game	c4_unbound	C4	118			vehicle
+0x0047ea40	run	game	c4_unbound	C4	23			vehicle
+0x0047ea60	run	game	bound	C4	204			vehicle
+0x0047eb30	run	game	source_not_c4	C3	1705			vehicle
+0x0047f1e0	run	game	bound	C4	80			gameplay
+0x0047f230	run	game	c4_unbound	C4	82			gameplay
+0x0047f4c0	load_only	rwphys	bound	C4	523			physics
+0x0047f6d0	run	game	source_not_c4	C2	251			gameplay
+0x0047f7d0	run	rwphys	source_not_c4	C1	105		y	physics
+0x0047f840	load_only	rwphys	bound	C4	254			physics
+0x0047fad0	load_only	game	bound	C4	356			gameplay
+0x0047fc40	load_only	rwphys	bound	C4	435			physics
+0x0047ff70	load_only	rwphys	bound	C4	386			physics
+0x00480100	run	rwphys	bound	C4	562			physics
+0x00480340	load_only	game	bound	C4	983			render
+0x00480720	run	game	bound	C4	703			vehicle
+0x004809e0	run	game	c4_unbound	C4	398			vehicle
+0x00480b70	run	game	c4_unbound	C4	493			vehicle
+0x00480d60	run	game	source_not_c4	C2	2494		y	vehicle
+0x00481780	run	game	bound	C4	142			vehicle
+0x004818d0	run	game	bound	C4	339			vehicle
+0x00481a30	run	game	bound	C4	855	y		vehicle
+0x00481e00	run	game	c4_unbound	C4	550	y		vehicle
+0x004820e0	run	game	c4_unbound	C4	91			vehicle
+0x00482140	run	game	source_not_c4	C2	1405			vehicle
+0x004826d0	run	game	c4_unbound	C4	83			vehicle
+0x00482730	run	game	c4_unbound	C4	107			vehicle
+0x00482ae0	run	game	bound	C4	301			vehicle
+0x00484280	run	game	c4_unbound	C4	45			debug-overlay
+0x004842b0	run	game	bound	C4	23			debug-overlay
+0x004844a0	run	game	c4_unbound	C4	205			debug-overlay
+0x00484580	run	game	bound	C4	504			debug-overlay
+0x00484c70	run	game	c4_unbound	C4	18			ai
+0x00484c90	load_only	game	bound	C4	83			util
+0x00484cf0	run	game	bound	C4	231			world-objects
+0x00484f70	run	game	bound	C4	254			world-objects
+0x00485070	run	game	bound	C4	52			util
+0x00485360	run	game	c4_unbound	C4	6			vehicle
+0x00485370	run	game	c4_unbound	C4	6			vehicle
+0x00485c20	run	game	c4_unbound	C4	353			smplfzx
+0x00485e50	run	game	bound	C4	158			particle
+0x00485ef0	run	game	bound	C4	800			particle
+0x00486220	run	game	bound	C4	70			particle
+0x00486270	run	game	bound	C4	96			particle
+0x00486370	run	game	c4_unbound	C4	228			particle
+0x00486460	run	game	bound	C4	131			particle
+0x004864f0	run	game	bound	C4	273			particle
+0x00486610	run	game	bound	C4	21			particle
+0x00486830	run	game	bound	C4	1809			particle
+0x00486f50	run	game	bound	C4	49			particle
+0x00486f90	run	game	bound	C4	134			particle
+0x00487020	run	game	bound	C4	284			render
+0x00487180	run	game	bound	C1	247	y		render
+0x00487280	run	game	bound	C2	2679	y		render
+0x00487d00	run	game	c4_unbound	C4	83		y	particle
+0x00487d60	run	game	c4_unbound	C4	12		y	particle
+0x00487d70	run	game	bound	C4	111			particle
+0x00487de0	run	game	bound	C4	12		y	particle
+0x00487df0	run	game	bound	C4	11			particle
+0x00487e20	run	game	bound	C4	5			render
+0x00487e30	run	game	c4_unbound	C4	5			render
+0x004883b0	run	game	no_source	C2	2738			sky
+0x00488e70	run	game	source_not_c4	C2	888		y	util
+0x004891f0	run	game	bound	C4	72			render
+0x004893b0	run	game	bound	C4	31			gameplay
+0x004893d0	run	game	bound	C4	119			frontend
+0x00489450	run	game	bound	C4	35			gameplay
+0x00489480	run	game	bound	C4	24			gameplay
+0x004894a0	run	game	bound	C4	65			gameplay
+0x004894f0	run	game	bound	C4	16			gameplay
+0x00489500	run	game	source_not_c4	C2	907		y	gameplay
+0x00489890	run	game	bound	C4	55			gameplay
+0x00489910	run	game	bound	C4	33			gameplay
+0x00489ce0	load_only	game	bound	C4	187			particle
+0x00489da0	load_only	game	bound	C4	30			particle
+0x00489dc0	load_only	game	bound	C4	657			particle
+0x0048a060	run	game	c4_unbound	C4	194			particle
+0x0048a130	run	game	source_not_c4	C2	656			particle
+0x0048a430	run	game	bound	C4	34			particle
+0x0048a5d0	run	game	bound	C4	87			particle
+0x0048a780	run	game	source_not_c4	C2	164		y	particle
+0x0048a850	run	game	bound	C4	457			particle
+0x0048aa20	run	game	bound	C4	44			render
+0x0048aa50	run	game	c4_unbound	C4	272			particle
+0x0048ab70	run	game	bound	C4	435			particle
+0x0048ad50	run	game	bound	C4	134			particle
+0x0048ade0	run	game	bound	C4	19			particle
+0x0048aff0	run	game	c4_unbound	C4	541			particle
+0x0048b230	run	game	c4_unbound	C4	519			particle
+0x0048b440	run	game	bound	C4	483			particle
+0x0048b650	run	game	bound	C4	355			particle
+0x0048b7c0	run	game	bound	C4	407			particle
+0x0048b960	run	game	bound	C4	387			particle
+0x0048baf0	run	game	bound	C4	117			particle
+0x0048bb70	run	game	bound	C4	104			particle
+0x0048cf90	run	game	bound	C4	337			particle
+0x0048d0f0	run	game	c4_unbound	C4	80			particle
+0x0048d360	run	game	bound	C4	434			particle
+0x0048d540	run	game	bound	C4	434			particle
+0x0048e5f0	run	game	bound	C4	373			particle
+0x0048e7b0	run	game	bound	C4	97			particle
+0x0048f260	run	game	bound	C4	26			util
+0x0048f590	run	game	bound	C4	235			particle
+0x0048f680	run	game	bound	C4	24			util
+0x0048f6b0	run	game	bound	C4	24			util
+0x0048f6e0	run	game	bound	C4	24			util
+0x0048f710	run	game	bound	C4	24			util
+0x0048f740	run	game	bound	C4	39			util
+0x0048f780	run	game	c4_unbound	C4	287			particle
+0x0048f8a0	run	game	bound	C4	332			particle
+0x0048f9f0	run	game	bound	C4	275			particle
+0x0048fb10	run	game	bound	C4	456			particle
+0x0048fce0	run	game	bound	C4	39			particle
+0x0048fd10	run	game	bound	C4	39			particle
+0x0048fd40	run	game	bound	C4	39			particle
+0x0048fd70	run	game	bound	C4	89			render
+0x00490020	run	game	source_not_c4	C2	864		y	render
+0x00490380	run	game	bound	C4	272			util
+0x00490490	run	game	bound	C4	52			render
+0x004904d0	run	game	bound	C4	24			util
+0x00490500	run	game	bound	C4	2353			render
+0x00491340	run	game	source_not_c4	C2	323		y	render
+0x00491490	run	game	bound	C4	19			render
+0x004914b0	run	game	bound	C4	115			render
+0x00491780	load_only	game	bound	C4	23			render
+0x004922e0	run	game	bound	C4	82			vehicle
+0x00492440	run	game	bound	C4	125			render
+0x004924c0	load_only	game	bound	C4	30			render
+0x004924e0	run	game	bound	C4	6			render
+0x004926c0	run	game	c4_unbound	C4	173			boot
+0x004927c0	run	game	c4_unbound	C4	500			vehicle
+0x004929d0	run	game	c4_unbound	C4	790			util
+0x00492d10	run	game	bound	C4	6			util
+0x00492d20	run	game	c4_unbound	C4	11			frontend
+0x00492d30	run	game	c4_unbound	C4	266			util
+0x00492e90	run	game	bound	C4	1237			boot
+0x00493390	run	game	c4_unbound	C4	239			util
+0x00493480	run	game	c4_unbound	C4	178			util
+0x004935d0	load_only	game	c4_unbound	C4	34			render
+0x00493f70	load_only	game	bound	C4	6			frontend
+0x004943f0	load_only	game	bound	C4	108			audio
+0x004950b0	run	game	bound	C4	81			util
+0x00495280	load_only	game	bound	C4	99			render
+0x00095280	load_only	game	no_source	C2				util
+0x004952f0	load_only	game	bound	C4	84			render
+0x000952f0	load_only	game	no_source	C2				util
+0x00495790	run	game	bound	C4	6			input
+0x00495fe0	run	game	bound	C4	42			input
+0x00496100	run	game	bound	C4	531			input
+0x004963e0	load_only	game	bound	C4	24			save
+0x00496400	load_only	game	bound	C4	104			save
+0x00496530	run	game	bound	C4	687			input
+0x004967e0	run	game	bound	C2	284	y	y	input
+0x00496900	run	game	c4_unbound	C4	5			vehicle
+0x00496920	run	game	c4_unbound	C4	12			util
+0x00496930	run	game	bound	C4	12			util
+0x004972b0	run	game	bound	C4	85			input
+0x00497310	run	game	bound	C4	294			input
+0x00497450	run	game	bound	C4	31			input
+0x004987b0	load_only	game	bound	C4	90			input
+0x00498bf0	run	game	bound	C4	6			render
+0x00499690	run	game	c4_unbound	C4	89			boot
+0x00499d90	run	game	bound	C4	779			render
+0x0049c790	run	other-lib	c4_unbound	C4	92		y	third-party-library[directshow-baseclasses]
+0x0049c800	run	other-lib	c4_unbound	C4	8		y	third-party-library[directshow-baseclasses]
+0x0049c810	run	other-lib	c4_unbound	C4	48		y	third-party-library[directshow-baseclasses]
+0x0049c840	run	other-lib	c4_unbound	C4	124		y	third-party-library[directshow-baseclasses]
+0x0049c8c0	run	other-lib	c4_unbound	C4	63		y	third-party-library[directshow-baseclasses]
+0x0049c990	run	other-lib	c4_unbound	C4	97		y	third-party-library[directshow-baseclasses]
+0x0049d0a0	run	other-lib	c4_unbound	C4	23		y	third-party-library[directshow-baseclasses]
+0x0049d0c0	run	other-lib	c4_unbound	C4	268		y	third-party-library[directshow-baseclasses]
+0x0049d1d0	run	other-lib	c4_unbound	C4	44		y	third-party-library[directshow-baseclasses]
+0x0049d240	run	other-lib	c4_unbound	C4	43		y	third-party-library[directshow-baseclasses]
+0x0049d270	run	other-lib	c4_unbound	C4	85		y	third-party-library[directshow-baseclasses]
+0x0049d320	run	other-lib	c4_unbound	C4	359		y	third-party-library[directshow-baseclasses]
+0x0049d490	run	other-lib	c4_unbound	C4	1105		y	third-party-library[directshow-baseclasses]
+0x0049d8f0	run	other-lib	c4_unbound	C4	38		y	third-party-library[directshow-baseclasses]
+0x0049e0d0	run	other-lib	c4_unbound	C4	99		y	third-party-library[directshow-baseclasses]
+0x0049e6c0	run	other-lib	c4_unbound	C4	386		y	third-party-library[directshow-baseclasses]
+0x0049e850	run	other-lib	c4_unbound	C4	363		y	third-party-library[directshow-baseclasses]
+0x0049e9d0	run	other-lib	c4_unbound	C4	154		y	third-party-library[directshow-baseclasses]
+0x0049eae0	run	other-lib	c4_unbound	C4	213		y	third-party-library[directshow-baseclasses]
+0x0049fcc0	run	other-lib	c4_unbound	C4	331		y	third-party-library[directshow-baseclasses]
+0x0049ffb0	run	other-lib	c4_unbound	C4	45		y	third-party-library[directshow-baseclasses]
+0x004a21a0	run	other-lib	c4_unbound	C4	169		y	third-party-library[directshow-baseclasses]
+0x004a2b60	run	crt	bound	C4	88			third-party-library[msvc-crt-main]
+0x004a2be9	run	game	c4_unbound	C4	14			boot
+0x004a2c48	run	crt	bound	C4	117			third-party-library[msvc-crt-main]
+0x004a2cbd	run	crt	bound	C4	86			third-party-library[msvc-crt-main]
+0x004a2d18	run	game	no_source	C2	11			render
+0x004a2d30	run	crt	bound	C4	72			third-party-library[msvc-crt-main]
+0x004a2fd0	load_only	crt	no_source	C2	195			third-party-library[msvc-crt-main]
+0x004a3090	run	crt	c4_unbound	C4	498			third-party-library[msvc-crt-main]
+0x004a30d0	run	crt	c4_unbound	C4				third-party-library[msvc-crt-main]
+0x004a3384	run	game	bound	C2	9			util
+0x004a338d	run	crt	no_source	C2	174			third-party-library[msvc-crt-main]
+0x004a3440	run	crt	c4_unbound	C4	61			third-party-library[msvc-crt-main]
+0x004a34b0	load_only	game	bound	C2	292		y	boot
+0x004a3620	run	crt	no_source	C2	79			third-party-library[msvc-crt-main]
+0x004a3700	run	game	no_source	C2	20			util
+0x004a371d	run	crt	no_source	C2	145			third-party-library[msvc-crt-main]
+0x004a3860	load_only	crt	no_source	C2	134			third-party-library[msvc-crt-main]
+0x004a3907	run	crt	bound	C4	21	y		third-party-library[msvc-crt-main]
+0x004a3a90	run	crt	bound	C2	57			third-party-library[msvc-crt-main]
+0x004a4170	run	crt	c4_unbound	C4	170			third-party-library[msvc-crt-main]
+0x004a4220	run	crt	c4_unbound	C4	52			third-party-library[msvc-crt-main]
+0x004a42c5	load_only	crt	c4_unbound	C4	87			third-party-library[msvc-crt-main]
+0x004a4554	run	crt	c4_unbound	C4	111		y	third-party-library[msvc-crt-main]
+0x004a45cf	run	crt	c4_unbound	C4	44		y	third-party-library[msvc-crt-main]
+0x004a45fb	run	crt	bound	C4	18			third-party-library[msvc-crt-main]
+0x004a460d	run	crt	bound	C4	104			third-party-library[msvc-crt-main]
+0x004a467e	run	game	bound	C4	175			boot
+0x004a4739	load_only	crt	no_source	C2	412			third-party-library[msvc-crt-main]
+0x004a4da0	run	crt	c4_unbound	C4	149		y	third-party-library[msvc-crt-main]
+0x004a4e40	run	crt	bound	C4	104			third-party-library[msvc-crt-main]
+0x004a4fc1	run	crt	c4_unbound	C4	51		y	third-party-library[msvc-crt-main]
+0x004a4ff4	run	crt	c4_unbound	C4	36		y	third-party-library[msvc-crt-main]
+0x004a5018	run	crt	c4_unbound	C4	55		y	third-party-library[msvc-crt-main]
+0x004a504f	run	game	bound	C4	1909			render
+0x004a5984	run	game	no_source	C2	59			boot
+0x004a59bf	run	crt	c4_unbound	C4	17		y	third-party-library[msvc-crt-main]
+0x004a5a0c	run	crt	c4_unbound	C4	75			third-party-library[msvc-crt-main]
+0x004a5aaf	run	crt	c4_unbound	C4	29		y	third-party-library[msvc-crt-main]
+0x004a5acc	run	crt	c4_unbound	C4	174			third-party-library[msvc-crt-main]
+0x004a5bee	run	crt	c4_unbound	C4	156		y	third-party-library[msvc-crt-main]
+0x004a5c8a	run	crt	no_source	C2	104			third-party-library[msvc-crt-main]
+0x004a5cf2	run	crt	no_source	C2	160			third-party-library[msvc-crt-main]
+0x004a5d92	run	crt	c4_unbound	C4	81		y	third-party-library[msvc-crt-main]
+0x004a5f4a	run	crt	c4_unbound	C4	35		y	third-party-library[msvc-crt-main]
+0x004a5f9c	run	crt	c4_unbound	C4	35		y	third-party-library[msvc-crt-main]
+0x004a5fbf	run	crt	c4_unbound	C4	136		y	third-party-library[msvc-crt-main]
+0x004a6047	run	crt	c4_unbound	C4	42		y	third-party-library[msvc-crt-main]
+0x004a6119	run	crt	no_source	C2	2861			third-party-library[msvc-crt-main]
+0x004a7047	run	crt	c4_unbound	C4	60			third-party-library[msvc-crt-main]
+0x004a70a5	run	crt	c4_unbound	C4	23			third-party-library[msvc-crt-main]
+0x004a70d5	run	crt	c4_unbound	C4	67			third-party-library[msvc-crt-main]
+0x004a7118	run	crt	c4_unbound	C4	22			third-party-library[msvc-crt-main]
+0x004a713b	run	crt	c4_unbound	C4	42			third-party-library[msvc-crt-main]
+0x004a77eb	run	game	bound	C4	21			boot
+0x004a787f	run	game	bound	C4	49			boot
+0x004a7940	run	crt	c4_unbound	C4	24			third-party-library[msvc-crt-main]
+0x004a795e	run	crt	no_source	C2	717			third-party-library[msvc-crt-main]
+0x004a7e12	run	crt	c4_unbound	C4	42			third-party-library[msvc-crt-main]
+0x004a7e3c	run	crt	c4_unbound	C4	21			third-party-library[msvc-crt-main]
+0x004a7eac	run	crt	c4_unbound	C4	186			third-party-library[msvc-crt-main]
+0x004a820b	run	crt	c4_unbound	C4	546			third-party-library[msvc-crt-main]
+0x004a842d	run	crt	c4_unbound	C4	40		y	third-party-library[msvc-crt-main]
+0x004a877a	run	crt	c4_unbound	C4	36			third-party-library[msvc-crt-main]
+0x004a879e	run	crt	c4_unbound	C4	89			third-party-library[msvc-crt-main]
+0x004a8828	run	crt	c4_unbound	C4	113	y	y	third-party-library[msvc-crt-main]
+0x004a9410	run	game	no_source	C2	139		y	boot
+0x004aaf90	run	game	no_source	C2	96		y	boot
+0x004ac3ab	run	crt	c4_unbound	C4	42		y	third-party-library[msvc-crt-main]
+0x004ac560	run	game	no_source	C2	7			boot
+0x004ac570	load_only	game	no_source	C2	232			boot
+0x004ac777	load_only	crt	c4_unbound	C4	58		y	third-party-library[msvc-crt-main]
+0x004ac7f0	load_only	crt	c4_unbound	C4	58		y	third-party-library[msvc-crt-main]
+0x004ac953	load_only	crt	c4_unbound	C4	50		y	third-party-library[msvc-crt-main]
+0x004ac985	load_only	crt	c4_unbound	C4	77		y	third-party-library[msvc-crt-main]
+0x004ac9d2	load_only	crt	c4_unbound	C4	114		y	third-party-library[msvc-crt-main]
+0x004aca44	load_only	crt	c4_unbound	C4	27		y	third-party-library[msvc-crt-main]
+0x004aca5f	load_only	crt	c4_unbound	C4	25			third-party-library[msvc-crt-main]
+0x004aca78	load_only	crt	c4_unbound	C4	123		y	third-party-library[msvc-crt-main]
+0x004acaf3	load_only	crt	c4_unbound	C4	344		y	third-party-library[msvc-crt-main]
+0x004acc4b	load_only	crt	no_source	C2	22		y	third-party-library[msvc-crt-main]
+0x004acd00	run	game	no_source	C2	672			boot
+0x004ad03d	run	crt	no_source	C2	119			third-party-library[msvc-crt-main]
+0x004ad0b4	run	crt	c4_unbound	C4	186		y	third-party-library[msvc-crt-main]
+0x004ad16e	run	crt	no_source	C2	114			third-party-library[msvc-crt-main]
+0x004ae17b	run	crt	no_source	C2	254			third-party-library[msvc-crt-main]
+0x004af340	run	crt	no_source	C2	135			third-party-library[msvc-crt-main]
+0x004b044b	run	crt	c4_unbound	C4	33		y	third-party-library[msvc-crt-main]
+0x004b046c	run	crt	c4_unbound	C4	94		y	third-party-library[msvc-crt-main]
+0x004b04ca	run	crt	c4_unbound	C4	46		y	third-party-library[msvc-crt-main]
+0x004b04f8	run	crt	c4_unbound	C4	45		y	third-party-library[msvc-crt-main]
+0x004b0525	load_only	crt	no_source	C2	228			third-party-library[msvc-crt-main]
+0x004b0609	load_only	crt	no_source	C2	1034		y	third-party-library[msvc-crt-main]
+0x004b0a43	run	crt	no_source	C2	660			third-party-library[msvc-crt-main]
+0x004b2bdd	run	crt	no_source	C2	568			third-party-library[msvc-crt-main]
+0x004b2e15	run	crt	no_source	C2	140			third-party-library[msvc-crt-main]
+0x004b2eb0	load_only	crt	no_source	C2	78			third-party-library[msvc-crt-main]
+0x004b302f	load_only	crt	bound	C4	105			third-party-library[msvc-crt-main]
+0x004b3bf0	load_only	game	bound	C4	98			vehicle
+0x004b3c60	load_only	game	bound	C4	82			render
+0x004b3d80	load_only	game	bound	C4	82			render
+0x004b3de0	load_only	game	bound	C4	82			render
+0x004b3f20	load_only	game	bound	C4	34			render
+0x004b3f90	load_only	crt	bound	C4	40			third-party-library[msvc-crt-main]
+0x004b3fc0	load_only	game	bound	C4	55			render
+0x004b4010	load_only	game	bound	C4	55			render
+0x004b4050	load_only	game	bound	C4	29			render
+0x004b4080	load_only	game	bound	C4	53			render
+0x004b40c0	load_only	game	bound	C4	40			render
+0x004b40f0	run	game	bound	C4	47			render
+0x004b4130	load_only	game	bound	C4	16			render
+0x004b4140	load_only	game	bound	C4	16			render
+0x004b41b0	load_only	game	bound	C4	60			render
+0x004b4280	load_only	game	bound	C4	60			render
+0x004b42c0	run	game	source_not_c4	C2	356		y	render
+0x004b44f0	run	game	bound	C4	26			util
+0x004b4510	run	game	bound	C4	51			util
+0x004b4550	load_only	game	bound	C3	247	y		util
+0x004b46b0	load_only	game	bound	C4	54			render
+0x004b4a80	run	game	bound	C4	72			render
+0x004b4ad0	run	game	bound	C4	71			render
+0x004b4b60	run	game	bound	C4	68			render
+0x004b4c80	run	game	bound	C4	72			render
+0x004b4cd0	run	game	bound	C4	57			util
+0x004b4eb0	load_only	game	bound	C1	384	y		render
+0x004b5030	load_only	game	bound	C4	71			render
+0x004b5080	run	game	source_not_c4	C2	260		y	render
+0x004b5190	load_only	game	bound	C4	49			vehicle
+0x004b51d0	load_only	game	bound	C4	95			render
+0x004b5240	run	game	bound	C4	29			vehicle
+0x004b5260	load_only	game	bound	C4	87			render
+0x004b52c0	load_only	game	bound	C4	35			render
+0x004b52f0	load_only	game	bound	C4	16			render
+0x004b5320	load_only	game	bound	C4	43			vehicle
+0x004b5350	load_only	game	bound	C4	5			render
+0x004b5360	load_only	game	bound	C4	5			render
+0x004b5370	load_only	game	bound	C4	5			render
+0x004b5380	load_only	game	bound	C4	5			render
+0x004b5390	load_only	game	bound	C4	5			render
+0x004b53a0	load_only	game	bound	C4	5			render
+0x004b53b0	load_only	game	bound	C4	431			render
+0x004b6480	run	game	bound	C4	89			util
+0x004b64e0	run	game	c4_unbound	C4	58			util
+0x004b6520	run	game	bound	C4	21			util
+0x000b6570	load_only	game	no_source	C2				util
+0x004b6570	load_only	game	bound	C4	20			render
+0x004b6590	load_only	game	bound	C4	5			render
+0x004b65c0	load_only	game	c4_unbound	C4	25			render
+0x004b65e0	load_only	game	bound	C4	33			render
+0x000b6710	load_only	game	no_source	C2				util
+0x004b6710	load_only	game	c4_unbound	C4	87			render
+0x000b6770	load_only	game	no_source	C2				util
+0x004b6770	load_only	game	bound	C4	48			render
+0x004b67a0	load_only	game	bound	C4	54			render
+0x000b67e0	load_only	game	no_source	C2				util
+0x004b67e0	load_only	game	bound	C4	241			render
+0x000b6940	load_only	game	no_source	C2				util
+0x004b6940	load_only	game	bound	C4	448			render
+0x004b6b00	load_only	game	c4_unbound	C4	3			render
+0x004b6b10	load_only	crt	bound	C2	5			third-party-library[msvc-crt]
+0x004b6b20	load_only	game	c4_unbound	C4	110			render
+0x004b6b90	load_only	game	bound	C4	7			render
+0x004b6fc0	load_only	lua	bound	C4	15			third-party-library[lua-4.0]
+0x004b6ff0	load_only	lua	no_source	C2	39			third-party-library[lua-4.0]
+0x004b7090	load_only	lua	bound	C2	56			third-party-library[lua-4.0]
+0x004b70d0	load_only	lua	bound	C2	59			third-party-library[lua-4.0]
+0x004b7140	load_only	lua	bound	C4	56			third-party-library[lua-4.0]
+0x004b7200	load_only	lua	bound	C4	5			third-party-library[lua-4.0]
+0x004b7210	load_only	lua	c4_unbound	C4	56		y	third-party-library[lua-4.0]
+0x004b7250	load_only	lua	bound	C4	37			third-party-library[lua-4.0]
+0x004b7280	load_only	lua	c4_unbound	C4	173		y	third-party-library[lua-4.0]
+0x004b7330	load_only	lua	bound	C2	161			third-party-library[lua-4.0]
+0x004b7480	load_only	lua	bound	C2	163			third-party-library[lua-4.0]
+0x004b7530	load_only	lua	c4_unbound	C4	62		y	third-party-library[lua-4.0]
+0x004b7570	load_only	lua	no_source	C2	85			third-party-library[lua-4.0]
+0x004b75d0	load_only	lua	c4_unbound	C4	70		y	third-party-library[lua-4.0]
+0x004b7740	load_only	lua	no_source	C2	352			third-party-library[lua-4.0]
+0x004b78e0	load_only	lua	no_source	C2	116			third-party-library[lua-4.0]
+0x004b7960	load_only	lua	c4_unbound	C4	64		y	third-party-library[lua-4.0]
+0x004b79a0	load_only	lua	c4_unbound	C4	25		y	third-party-library[lua-4.0]
+0x004b79c0	load_only	lua	no_source	C2	92			third-party-library[lua-4.0]
+0x004b7a20	load_only	lua	c4_unbound	C4	68		y	third-party-library[lua-4.0]
+0x004b7a70	load_only	lua	bound	C2	47			third-party-library[lua-4.0]
+0x004b7aa0	load_only	lua	no_source	C2	87			third-party-library[lua-4.0]
+0x004b7be0	load_only	lua	no_source	C2	132			third-party-library[lua-4.0]
+0x004b7ca0	load_only	lua	c4_unbound	C4	20		y	third-party-library[lua-4.0]
+0x004b7cc0	load_only	lua	c4_unbound	C4	72		y	third-party-library[lua-4.0]
+0x004b7d20	load_only	lua	c4_unbound	C4	58		y	third-party-library[lua-4.0]
+0x004b7d60	load_only	lua	no_source	C2	131			third-party-library[lua-4.0]
+0x004b7fd0	load_only	game	bound	C4	31			render
+0x004b7ff0	load_only	lua	no_source	C2	137		y	third-party-library[lua-4.0]
+0x004b8080	load_only	game	bound	C4	31			render
+0x004b82a0	load_only	lua	c4_unbound	C4	148		y	third-party-library[lua-4.0]
+0x004b8340	load_only	lua	c4_unbound	C4	282		y	third-party-library[lua-4.0]
+0x004b87e0	load_only	lua	no_source	C2	2775			third-party-library[lua-4.0]
+0x004b9540	load_only	lua	c4_unbound	C4	34		y	third-party-library[lua-4.0]
+0x004b9570	load_only	lua	no_source	C2	79			third-party-library[lua-4.0]
+0x004b95c0	load_only	lua	no_source	C2	51			third-party-library[lua-4.0]
+0x004b9600	load_only	lua	no_source	C2	33			third-party-library[lua-4.0]
+0x004b9630	load_only	lua	c4_unbound	C4	28		y	third-party-library[lua-4.0]
+0x004b9650	load_only	lua	no_source	C2	99			third-party-library[lua-4.0]
+0x004b96c0	load_only	lua	no_source	C2	98			third-party-library[lua-4.0]
+0x004b9730	load_only	lua	no_source	C2	185			third-party-library[lua-4.0]
+0x004b97f0	load_only	lua	c4_unbound	C4	85		y	third-party-library[lua-4.0]
+0x004b9850	load_only	lua	c4_unbound	C4	55		y	third-party-library[lua-4.0]
+0x004b9890	load_only	lua	c4_unbound	C4	177		y	third-party-library[lua-4.0]
+0x004b9950	load_only	lua	no_source	C2	180		y	third-party-library[lua-4.0]
+0x004b9a10	load_only	lua	no_source	C2	56			third-party-library[lua-4.0]
+0x004b9a50	load_only	lua	no_source	C2	70			third-party-library[lua-4.0]
+0x004b9aa0	load_only	lua	no_source	C2	34			third-party-library[lua-4.0]
+0x004b9b00	load_only	lua	c4_unbound	C4	63		y	third-party-library[lua-4.0]
+0x004b9bb0	load_only	lua	c4_unbound	C4	53		y	third-party-library[lua-4.0]
+0x004b9dc0	load_only	lua	no_source	C2	85			third-party-library[lua-4.0]
+0x004b9e20	load_only	lua	no_source	C2	140			third-party-library[lua-4.0]
+0x004b9eb0	load_only	lua	c4_unbound	C4	60		y	third-party-library[lua-4.0]
+0x004b9ef0	load_only	lua	no_source	C2	231			third-party-library[lua-4.0]
+0x004b9fe0	load_only	lua	no_source	C2	164			third-party-library[lua-4.0]
+0x004ba090	load_only	lua	no_source	C2	31			third-party-library[lua-4.0]
+0x004ba140	load_only	lua	c4_unbound	C4	97		y	third-party-library[lua-4.0]
+0x004ba1b0	load_only	lua	no_source	C2	91			third-party-library[lua-4.0]
+0x004ba210	load_only	lua	no_source	C2	54			third-party-library[lua-4.0]
+0x004ba250	load_only	lua	no_source	C2	58			third-party-library[lua-4.0]
+0x004ba290	load_only	lua	no_source	C2	53			third-party-library[lua-4.0]
+0x004ba2d0	load_only	lua	no_source	C2	53			third-party-library[lua-4.0]
+0x004ba310	load_only	lua	no_source	C2	129			third-party-library[lua-4.0]
+0x004ba3a0	load_only	lua	no_source	C2	54			third-party-library[lua-4.0]
+0x004ba3e0	load_only	lua	no_source	C2	140			third-party-library[lua-4.0]
+0x004ba470	load_only	lua	no_source	C2	118			third-party-library[lua-4.0]
+0x004ba570	load_only	lua	no_source	C2	79			third-party-library[lua-4.0]
+0x004ba9a0	load_only	lua	no_source	C2	54			third-party-library[lua-4.0]
+0x004ba9e0	load_only	lua	c4_unbound	C4	62		y	third-party-library[lua-4.0]
+0x004bab00	load_only	lua	c4_unbound	C4	149		y	third-party-library[lua-4.0]
+0x004baba0	load_only	lua	no_source	C2	1231			third-party-library[lua-4.0]
+0x004bb160	load_only	lua	no_source	C2	76		y	third-party-library[lua-4.0]
+0x004bb1b0	load_only	lua	no_source	C2	174			third-party-library[lua-4.0]
+0x004bb260	load_only	lua	no_source	C2	703			third-party-library[lua-4.0]
+0x004bb7a0	load_only	lua	bound	C4	701			third-party-library[lua-4.0]
+0x004bc440	load_only	lua	c4_unbound	C4	46		y	third-party-library[lua-4.0]
+0x004bc500	load_only	lua	no_source	C2	140			third-party-library[lua-4.0]
+0x004bc590	load_only	lua	no_source	C2	78			third-party-library[lua-4.0]
+0x004bc5e0	load_only	lua	no_source	C2	27			third-party-library[lua-4.0]
+0x004bc600	load_only	lua	no_source	C2	97			third-party-library[lua-4.0]
+0x004bc670	load_only	lua	no_source	C2	211			third-party-library[lua-4.0]
+0x004bc750	load_only	lua	no_source	C2	53			third-party-library[lua-4.0]
+0x004bc790	load_only	lua	no_source	C2	48			third-party-library[lua-4.0]
+0x004bc7c0	load_only	lua	no_source	C2	33			third-party-library[lua-4.0]
+0x004bc7f0	load_only	lua	no_source	C2	38			third-party-library[lua-4.0]
+0x004bc840	load_only	lua	no_source	C2	234			third-party-library[lua-4.0]
+0x004bca50	load_only	lua	no_source	C2	153			third-party-library[lua-4.0]
+0x004bccc0	load_only	lua	c4_unbound	C4	21		y	third-party-library[lua-4.0]
+0x004bcce0	load_only	lua	no_source	C2	178			third-party-library[lua-4.0]
+0x004bcda0	load_only	lua	no_source	C2	258			third-party-library[lua-4.0]
+0x004bcfc0	load_only	lua	bound	C4	31			third-party-library[lua-4.0]
+0x004bcfe0	load_only	lua	no_source	C2	90		y	third-party-library[lua-4.0]
+0x004bd040	load_only	lua	no_source	C2	106			third-party-library[lua-4.0]
+0x004bd0b0	load_only	lua	no_source	C2	49			third-party-library[lua-4.0]
+0x004bd0f0	load_only	lua	no_source	C2	78			third-party-library[lua-4.0]
+0x004bd140	load_only	lua	no_source	C2	102			third-party-library[lua-4.0]
+0x004bd2c0	load_only	lua	no_source	C2	228			third-party-library[lua-4.0]
+0x004bd4d0	load_only	lua	no_source	C2	159			third-party-library[lua-4.0]
+0x004bd570	load_only	lua	no_source	C2	102			third-party-library[lua-4.0]
+0x004bda10	load_only	lua	no_source	C2	26			third-party-library[lua-4.0]
+0x004bda30	load_only	lua	no_source	C2	116			third-party-library[lua-4.0]
+0x004bdd50	load_only	lua	no_source	C2	70			third-party-library[lua-4.0]
+0x004bdda0	load_only	lua	no_source	C2	71			third-party-library[lua-4.0]
+0x004bdea0	load_only	lua	no_source	C2	53			third-party-library[lua-4.0]
+0x004be0a0	load_only	lua	no_source	C2	97			third-party-library[lua-4.0]
+0x004be110	load_only	lua	no_source	C2	94			third-party-library[lua-4.0]
+0x004be220	load_only	lua	no_source	C2	102			third-party-library[lua-4.0]
+0x004bee20	load_only	lua	c4_unbound	C4	57		y	third-party-library[lua-4.0]
+0x004bee60	load_only	lua	c4_unbound	C4	89		y	third-party-library[lua-4.0]
+0x004beec0	load_only	lua	no_source	C2	35			third-party-library[lua-4.0]
+0x004beef0	load_only	lua	no_source	C2	44			third-party-library[lua-4.0]
+0x004bef20	load_only	lua	no_source	C2	123			third-party-library[lua-4.0]
+0x004befa0	load_only	lua	no_source	C2	41			third-party-library[lua-4.0]
+0x004bf080	load_only	lua	c4_unbound	C4	44		y	third-party-library[lua-4.0]
+0x004bf0b0	load_only	lua	c4_unbound	C4	61		y	third-party-library[lua-4.0]
+0x004bf0f0	load_only	lua	bound	C4	24		y	third-party-library[lua-4.0]
+0x004bf110	load_only	lua	c4_unbound	C4	102		y	third-party-library[lua-4.0]
+0x004bf180	load_only	lua	c4_unbound	C4	121		y	third-party-library[lua-4.0]
+0x004bf200	load_only	lua	c4_unbound	C4	44		y	third-party-library[lua-4.0]
+0x004bf230	load_only	lua	no_source	C2	44			third-party-library[lua-4.0]
+0x004bf260	load_only	lua	no_source	C2	27			third-party-library[lua-4.0]
+0x004bf280	load_only	lua	c4_unbound	C4	65		y	third-party-library[lua-4.0]
+0x004bf320	load_only	lua	no_source	C2	57			third-party-library[lua-4.0]
+0x004bf360	load_only	lua	no_source	C2	131			third-party-library[lua-4.0]
+0x004bf600	load_only	lua	no_source	C2	94			third-party-library[lua-4.0]
+0x004bf6e0	load_only	lua	no_source	C2	319			third-party-library[lua-4.0]
+0x004bfa40	load_only	lua	c4_unbound	C4	23		y	third-party-library[lua-4.0]
+0x004bfa60	load_only	lua	c4_unbound	C4	26		y	third-party-library[lua-4.0]
+0x004bfa80	load_only	lua	no_source	C2	812			third-party-library[lua-4.0]
+0x004bfe30	load_only	lua	no_source	C2	119			third-party-library[lua-4.0]
+0x004c0510	load_only	lua	bound	C4	76			third-party-library[lua-4.0]
+0x004c06c0	load_only	lua	c4_unbound	C4	58		y	third-party-library[lua-4.0]
+0x004c0740	run	game	bound	C4	76			render
+0x004c0790	load_only	rw	c4_unbound	C4	29			third-party-library[renderware]
+0x004c0870	load_only	rw	bound	C4	153			third-party-library[renderware]
+0x004c0910	load_only	rw	bound	C4	334			third-party-library[renderware]
+0x004c0a60	load_only	rw	bound	C4	98			third-party-library[renderware]
+0x004c0ad0	load_only	game	c4_unbound	C4	49			unknown
+0x004c0b10	run	game	bound	C4	17			render
+0x004c0b30	run	rw	bound	C4	51			third-party-library[renderware]
+0x004c0b70	run	game	c4_unbound	C4	167			unknown
+0x004c0d70	load_only	rw	c4_unbound	C4	107			third-party-library[renderware]
+0x004c0de0	load_only	rw	c4_unbound	C4	112			third-party-library[renderware]
+0x004c0e50	run	game	bound	C4	125			render
+0x004c0ed0	run	game	bound	C4	31			render
+0x004c0ef0	load_only	game	c4_unbound	C4	11			unknown
+0x004c1040	load_only	rw	bound	C4	461			third-party-library[renderware]
+0x004c1210	load_only	rw	bound	C4	232			third-party-library[renderware]
+0x004c1340	run	game	bound	C4	146			render
+0x004c13e0	run	game	bound	C4	146			render
+0x004c1480	run	game	bound	C4	146			render
+0x004c1520	run	game	bound	C4	151			render
+0x004c15c0	run	rw	bound	C4	180			third-party-library[renderware]
+0x004c1680	run	game	bound	C4	137			render
+0x004c1740	run	game	c4_unbound	C4	190			unknown
+0x004c1800	load_only	game	bound	C4	52			unknown
+0x004c1840	load_only	game	bound	C4	125			unknown
+0x004c19f0	run	game	bound	C4	11			frontend
+0x004c1a00	run	game	bound	C4	11			frontend
+0x004c1a70	run	game	c4_unbound	C4	150	y		render
+0x004c1b10	load_only	game	bound	C4	44			render
+0x004c1b40	run	game	bound	C4	104			unknown
+0x004c1bb0	run	game	bound	C4	40			frontend
+0x004c1be0	run	game	bound	C4	35			frontend
+0x004c1c10	run	game	bound	C4	102			util
+0x004c1c80	run	game	bound	C4	64			hud
+0x004c1de0	run	rw	no_source	C1	401	y		third-party-library[renderware]
+0x004c1f80	run	game	source_not_c4	C2	1682	y		render
+0x004c2620	run	game	source_not_c4	C2	1040	y		render
+0x004c2a30	run	game	source_not_c4	C2	334	y		render
+0x004c2b80	run	rw	c4_unbound	C4	47	y		third-party-library[renderware]
+0x004c2bb0	run	rw	c4_unbound	C4	57	y		third-party-library[renderware]
+0x004c2dc0	load_only	game	bound	C4	19			render
+0x004c39b0	run	game	bound	C4	271	y		render
+0x004c3ac0	run	game	bound	C4	112			util
+0x004c3b30	run	game	bound	C4	84			util
+0x004c3b90	run	game	bound	C4	87			util
+0x004c3bf0	run	game	bound	C4	101			render
+0x004c3c60	run	game	c4_unbound	C4	250			render
+0x004c3d60	run	game	bound	C4	38			render
+0x004c3d90	run	game	bound	C4	43	y	y	render
+0x004c3df0	run	game	bound	C4	43			render
+0x004c4220	load_only	rw	c4_unbound	C4	69	y		third-party-library[renderware]
+0x004c4270	run	game	c4_unbound	C4	91			render
+0x004c42d0	run	game	c4_unbound	C4	137			render
+0x004c4360	run	game	c4_unbound	C4	200	y		render
+0x004c4530	run	game	c4_unbound	C4	179			render
+0x004c45f0	run	game	bound	C4	12			render
+0x004c4600	run	game	bound	C4	111			render
+0x004c4670	run	game	bound	C4	5			render
+0x004c4680	run	game	source_not_c4	C2	968	y		render
+0x004c4a50	run	game	source_not_c4	C3	717	y		render
+0x004c4d20	run	game	bound	C4	155	y		render
+0x004c4dc0	run	game	bound	C3	225	y		util
+0x004c4eb0	run	game	c4_unbound	C4	338	y		render
+0x004c5010	run	game	bound	C3	398	y		render
+0x004c51a0	run	game	bound	C3	323	y		render
+0x004c52f0	run	game	bound	C4	378			render
+0x004c57a0	load_only	rw	bound	C4	83			third-party-library[renderware]
+0x004c5800	load_only	game	c4_unbound	C4	26			render
+0x004c5820	load_only	game	c4_unbound	C4	16			render
+0x004c5830	load_only	game	c4_unbound	C4	26			render
+0x004c5850	load_only	game	c4_unbound	C4	16			render
+0x004c5860	load_only	game	c4_unbound	C4	47			render
+0x004c5890	load_only	game	c4_unbound	C4	152			render
+0x004c59c0	load_only	game	bound	C4	64			render
+0x004c5a00	load_only	rw	c4_unbound	C4	90			third-party-library[renderware]
+0x004c5a60	run	rw	bound	C4	121			third-party-library[renderware]
+0x004c5ae0	load_only	game	c4_unbound	C4	110			render
+0x004c5b50	load_only	game	c4_unbound	C4	110			render
+0x004c5bc0	load_only	game	c4_unbound	C4	58			render
+0x004c5c00	run	game	bound	C4	115			frontend
+0x004c5c80	load_only	game	bound	C4	21			render
+0x004c5ca0	load_only	game	c4_unbound	C4	16			render
+0x004c5cb0	load_only	game	bound	C4	231			render
+0x004c6140	load_only	game	c4_unbound	C4	112			render
+0x004c6750	load_only	game	c4_unbound	C4	1092			render
+0x004c7600	load_only	game	c4_unbound	C4	28			render
+0x004c76f0	load_only	game	c4_unbound	C4	54			render
+0x004c7730	run	game	c4_unbound	C4	47			render
+0x004c77c0	load_only	rw	c4_unbound	C4	154			third-party-library[renderware]
+0x004c7860	load_only	game	c4_unbound	C4	54			render
+0x004c9290	run	rw	source_not_c4	C1	2107	y		third-party-library[renderware]
+0x004ca160	run	rw	source_not_c4	C1	2482	y		third-party-library[renderware]
+0x004cab30	run	rw	no_source	C1	223	y		third-party-library[renderware]
+0x004cac10	run	rw	bound	C4	639	y		third-party-library[renderware]
+0x004cb070	run	game	bound	C4	56			render
+0x004cb0b0	run	game	bound	C4	51			render
+0x004cb0f0	run	game	bound	C4	51			render
+0x004cb130	run	game	bound	C4	90			render
+0x004cb190	run	game	bound	C4	298			render
+0x004cb2c0	run	game	c4_unbound	C4	36			render
+0x004cb330	run	rw	bound	C4	344			third-party-library[renderware]
+0x004cb4c0	run	game	bound	C4	320			render
+0x004cb600	run	rw	c4_unbound	C4	236			third-party-library[renderware]
+0x004cb740	run	game	c4_unbound	C4	244			render
+0x004cb840	run	game	bound	C4	41			render
+0x004cb8a0	run	rw	c4_unbound	C4	480			third-party-library[renderware]
+0x004cbb70	run	game	bound	C4	82			render
+0x004cbbd0	run	game	c4_unbound	C4	130			render
+0x004cbd30	load_only	game	bound	C4	318			render
+0x004cc160	load_only	game	bound	C4	179			frontend
+0x004cc230	load_only	game	bound	C2	440	y		frontend
+0x004cc400	load_only	game	c4_unbound	C4	231			render
+0x004cc4f0	load_only	game	c4_unbound	C4	28			render
+0x004cc5e0	load_only	game	bound	C2	244	y		render
+0x004cc790	load_only	game	bound	C4	80			render
+0x004cc7f0	run	rw	c4_unbound	C4	33			third-party-library[renderware]
+0x004cc820	run	rw	c4_unbound	C4	433			third-party-library[renderware]
+0x004cca80	run	rw	no_source	C1	286	y		third-party-library[renderware]
+0x004ccba0	run	rw	c4_unbound	C4	169			third-party-library[renderware]
+0x004ccc50	load_only	rw	bound	C4	138			third-party-library[renderware]
+0x004ccde0	load_only	rw	bound	C4	51			third-party-library[renderware]
+0x004ccef0	run	rw	bound	C1	14	y		third-party-library[renderware]
+0x004ccf00	run	rw	no_source	C1	19	y		third-party-library[renderware]
+0x004cd070	run	game	bound	C4	196			render
+0x004cd140	run	game	bound	C4	47			render
+0x004cd170	run	game	bound	C4	318			render
+0x004cd2d0	run	game	bound	C4	319			render
+0x004cdca0	load_only	rw	c4_unbound	C4	87			third-party-library[renderware]
+0x004cdd00	load_only	rw	c4_unbound	C4	86			third-party-library[renderware]
+0x004cdd60	load_only	rw	c4_unbound	C4	188			third-party-library[renderware]
+0x004ce390	load_only	game	c4_unbound	C4	240			render
+0x004ce480	load_only	game	c4_unbound	C4	333			render
+0x004ce5d0	load_only	rw	c4_unbound	C4	179	y		third-party-library[renderware]
+0x004ce690	load_only	game	c4_unbound	C4	45			render
+0x004ce6c0	load_only	game	c4_unbound	C4	39			render
+0x004ce6f0	load_only	rw	c4_unbound	C4	145	y		third-party-library[renderware]
+0x004ce970	load_only	game	c4_unbound	C4	375			render
+0x004cee90	load_only	rw	c4_unbound	C4	320			third-party-library[renderware]
+0x004cefd0	load_only	game	c4_unbound	C4	395			render
+0x004cf2b0	load_only	rw	bound	C2	378	y		third-party-library[renderware]
+0x004cf5a0	load_only	rw	source_not_c4	C2	545	y		third-party-library[renderware]
+0x004cfdd0	load_only	rw	no_source	C1	19	y		third-party-library[renderware]
+0x004cfee0	run	game	c4_unbound	C4	28			render
+0x004cff00	run	game	c4_unbound	C4	18			render
+0x004cff20	load_only	game	source_not_c4	C2	842	y		render
+0x004d0290	load_only	game	bound	C4	632			render
+0x004d1640	load_only	game	bound	C4	1735			render
+0x004d1d20	load_only	game	bound	C4	67			render
+0x004d2340	load_only	game	source_not_c4	C2	1548	y		render
+0x004d2980	load_only	rw	bound	C4	758			third-party-library[renderware]
+0x004d3450	load_only	rw	bound	C4	117	y		third-party-library[renderware]
+0x004d34d0	load_only	rw	bound	C4	16	y		third-party-library[renderware]
+0x004d38b0	load_only	game	bound	C4	51			render
+0x004d40c0	run	game	bound	C4	6			render
+0x004d40d0	run	game	bound	C4	159			render
+0x004d5310	load_only	game	c4_unbound	C4	48			render
+0x004d5340	load_only	game	c4_unbound	C4	107			render
+0x004d53b0	run	game	bound	C4	195			render
+0x004d5480	run	game	bound	C4	67			render
+0x004d54d0	run	game	bound	C4	18			render
+0x004d54f0	run	game	bound	C4	90			render
+0x004d55b0	run	game	c4_unbound	C4	1552			render
+0x004d6910	run	game	c4_unbound	C4	517			render
+0x004d6b90	run	game	bound	C4	176			render
+0x004d6c40	run	game	bound	C4	78			render
+0x004d6c90	run	game	bound	C4	78			render
+0x004d6ce0	run	game	bound	C4	375			render
+0x004d6e60	run	game	bound	C4	15			render
+0x004d6e70	run	game	bound	C4	643			render
+0x004d7100	run	game	bound	C4	235			render
+0x004d71f0	run	game	bound	C4	6			render
+0x004d7480	run	game	bound	C4	1479			render
+0x004d7ac0	run	game	bound	C4	253			render
+0x004d7c10	run	game	bound	C4	78			render
+0x004d7db0	load_only	game	bound	C4	34			render
+0x004d7ff0	run	game	bound	C4	5			render
+0x004d8000	run	game	bound	C4	83			frontend
+0x004d8060	load_only	game	c4_unbound	C4	45			render
+0x004d8090	load_only	game	c4_unbound	C4	52	y		render
+0x004d80d0	run	game	c4_unbound	C4	425			render
+0x004d8280	run	game	c4_unbound	C4	122			render
+0x004d8300	run	game	source_not_c4	C2	80	y		render
+0x004d8350	run	game	c4_unbound	C4	127			render
+0x004d83d0	run	game	c4_unbound	C4	88			render
+0x004d8480	load_only	game	bound	C4	86			render
+0x004d84e0	load_only	game	bound	C4	74			render
+0x004d8560	run	game	bound	C4	6			util
+0x004d8680	run	game	c4_unbound	C4	72			render
+0x004d8750	load_only	game	c4_unbound	C4	26			render
+0x004d8810	load_only	rw	source_not_c4	C2	609	y		third-party-library[renderware]
+0x004d8c40	run	game	source_not_c4	C3	118	y		frontend
+0x004db770	run	game	bound	C4	206			render
+0x004dba60	run	game	bound	C4	534			render
+0x004dc370	run	rw	source_not_c4	C2	154	y		third-party-library[renderware]
+0x004dc410	run	rw	source_not_c4	C2	139	y		third-party-library[renderware]
+0x004dc4a0	run	rw	c4_unbound	C4	137	y		third-party-library[renderware]
+0x004dc5b0	run	rw	bound	C4	404			third-party-library[renderware]
+0x004dc8a0	run	rw	bound	C4	49	y		third-party-library[renderware]
+0x004dcaa0	run	rw	c4_unbound	C4	220			third-party-library[renderware]
+0x004dcbb0	run	rw	bound	C4	369			third-party-library[renderware]
+0x004dcd30	run	rw	bound	C4	20			third-party-library[renderware]
+0x004ddcb0	load_only	rw	source_not_c4	C2	176	y		third-party-library[renderware]
+0x004dee40	load_only	rw	c4_unbound	C4	491	y		third-party-library[renderware]
+0x004df030	load_only	rw	no_source	C1	204	y		third-party-library[renderware]
+0x004df120	load_only	rw	source_not_c4	C2	1420	y		third-party-library[renderware]
+0x004df750	load_only	rw	bound	C4	119			third-party-library[renderware]
+0x004df8a0	load_only	rw	bound	C4	39			third-party-library[renderware]
+0x004df910	load_only	game	bound	C4	50			render
+0x004e1a90	load_only	rw	c4_unbound	C4	41			third-party-library[renderware]
+0x004e1b60	load_only	rw	bound	C4	299			third-party-library[renderware]
+0x004e1df0	load_only	game	c4_unbound	C4	113			render
+0x004e3bd0	run	rw	bound	C4	48	y		third-party-library[renderware]
+0x004e3dc0	load_only	rw	no_source	C1	119	y		third-party-library[renderware]
+0x004e3e40	load_only	rw	source_not_c4	C1	40	y		third-party-library[renderware]
+0x004e3e70	load_only	rw	bound	C4	41	y		third-party-library[renderware]
+0x004e3ea0	load_only	rw	bound	C4	32	y		third-party-library[renderware]
+0x004e41b0	load_only	rw	bound	C4	36			third-party-library[renderware]
+0x004e42d0	load_only	rw	bound	C4	42			third-party-library[renderware]
+0x004e4320	run	game	bound	C4	39			render
+0x004e4350	run	game	bound	C4	33			render
+0x004e4380	load_only	rw	bound	C4	38			third-party-library[renderware]
+0x004e4440	load_only	rw	c4_unbound	C4	14			third-party-library[renderware]
+0x004e4450	run	rw	bound	C4	143			third-party-library[renderware]
+0x004e44e0	run	rw	c4_unbound	C4	52	y		third-party-library[renderware]
+0x004e45b0	run	rw	bound	C4	160			third-party-library[renderware]
+0x004e4650	run	rw	no_source	C1	155	y		third-party-library[renderware]
+0x004e47b0	run	rw	bound	C4	71			third-party-library[renderware]
+0x004e4800	run	rw	bound	C4	14			third-party-library[renderware]
+0x004e4810	load_only	rw	bound	C4	71			third-party-library[renderware]
+0x004e4900	run	rw	bound	C4	77			third-party-library[renderware]
+0x004e4c30	load_only	rw	bound	C4	338			third-party-library[renderware]
+0x004e4dd0	load_only	rw	bound	C4	144			third-party-library[renderware]
+0x004e5190	run	rw	c4_unbound	C4	72			third-party-library[renderware]
+0x004e51e0	load_only	rw	bound	C2	156	y		third-party-library[renderware]
+0x004e5280	load_only	rw	bound	C4	122			third-party-library[renderware]
+0x004e5300	load_only	rw	bound	C2	710	y		third-party-library[renderware]
+0x004e55d0	run	rw	bound	C4	129			third-party-library[renderware]
+0x004e5660	run	rw	bound	C4	31			third-party-library[renderware]
+0x004e5680	run	rw	bound	C4	118			third-party-library[renderware]
+0x004e5820	run	rw	bound	C4	21			third-party-library[renderware]
+0x004e5840	run	rw	bound	C4	8			third-party-library[renderware]
+0x004e5c70	load_only	rw	bound	C4	89			third-party-library[renderware]
+0x004e5f90	run	rw	bound	C4	47			third-party-library[renderware]
+0x004e5fc0	run	rw	bound	C4	318			third-party-library[renderware]
+0x004e6100	run	rw	bound	C2	327	y		third-party-library[renderware]
+0x004e6630	load_only	rw	source_not_c4	C1	23	y		third-party-library[renderware]
+0x004e6650	load_only	rw	bound	C4	43			third-party-library[renderware]
+0x004e6680	run	game	bound	C4	65			render
+0x004e66d0	run	game	bound	C4	57			render
+0x004e6710	run	rw	c4_unbound	C4	67			third-party-library[renderware]
+0x004e6760	run	rw	bound	C4	67			third-party-library[renderware]
+0x004e67b0	run	rw	c4_unbound	C4	201			third-party-library[renderware]
+0x004e6880	run	rw	c4_unbound	C4	32			third-party-library[renderware]
+0x004e68a0	run	rw	bound	C4	124			third-party-library[renderware]
+0x004e6920	load_only	rw	bound	C4	127			third-party-library[renderware]
+0x004e69a0	load_only	rw	bound	C4	258			third-party-library[renderware]
+0x004e6ab0	load_only	rw	bound	C2	592	y		third-party-library[renderware]
+0x004e6d80	load_only	rw	c4_unbound	C4	113			third-party-library[renderware]
+0x004e6e00	load_only	rw	bound	C4	377			third-party-library[renderware]
+0x004e6f80	load_only	rw	bound	C4	37			third-party-library[renderware]
+0x004e6fb0	load_only	rw	bound	C4	33			third-party-library[renderware]
+0x004e7060	load_only	rw	source_not_c4	C2	952	y		third-party-library[renderware]
+0x004e7420	load_only	rw	source_not_c4	C2	2207	y		third-party-library[renderware]
+0x004e7e10	load_only	rw	bound	C4	19			third-party-library[renderware]
+0x004e7e30	run	rw	bound	C4	31			third-party-library[renderware]
+0x004e7fa0	run	rw	bound	C4	131			third-party-library[renderware]
+0x004e8030	run	rw	c4_unbound	C4	94			third-party-library[renderware]
+0x004e8090	run	rw	bound	C4	39			third-party-library[renderware]
+0x004e8120	load_only	rw	source_not_c4	C2	724	y		third-party-library[renderware]
+0x004e8640	run	rw	source_not_c4	C2	269			third-party-library[renderware]
+0x004e8750	run	rw	c4_unbound	C4	443			third-party-library[renderware]
+0x004e8910	run	rw	c4_unbound	C4	35			third-party-library[renderware]
+0x004e8940	run	rw	bound	C4	82			third-party-library[renderware]
+0x004e89a0	run	rw	bound	C4	62	y		third-party-library[renderware]
+0x004e8a10	run	rw	source_not_c4	C2	595	y		third-party-library[renderware]
+0x004e8c70	run	rw	source_not_c4	C2	543	y		third-party-library[renderware]
+0x004e8e90	run	rw	c4_unbound	C4	9			third-party-library[renderware]
+0x004e8ea0	run	rw	bound	C4	165			third-party-library[renderware]
+0x004e9330	load_only	rw	source_not_c4	C2	1303	y		third-party-library[renderware]
+0x004e99b0	load_only	rw	bound	C2	1156	y		third-party-library[renderware]
+0x004e9e40	load_only	rw	bound	C2	980	y		third-party-library[renderware]
+0x004ea220	load_only	rw	bound	C2	663	y		third-party-library[renderware]
+0x004ea9a0	run	rw	source_not_c4	C2	2430	y		third-party-library[renderware]
+0x004eb320	run	rw	bound	C4	39	y		third-party-library[renderware]
+0x004ebb00	run	rw	c4_unbound	C4	296			third-party-library[renderware]
+0x004ec130	run	game	c4_unbound	C4	81			render
+0x004f0900	run	game	bound	C4	11			render
+0x004f0970	run	rw	c4_unbound	C4	26			third-party-library[renderware]
+0x004f0ae0	run	rw	c4_unbound	C4	234			third-party-library[renderware]
+0x004f0bd0	run	rw	c4_unbound	C4	64			third-party-library[renderware]
+0x004f0c10	load_only	rw	c4_unbound	C4	58			third-party-library[renderware]
+0x004f0c50	run	rw	c4_unbound	C4	291			third-party-library[renderware]
+0x004f0d80	run	game	c4_unbound	C4	58			render
+0x004f0f10	load_only	rw	source_not_c4	C2	462	y		third-party-library[renderware]
+0x004f36c0	run	rw	source_not_c4	C2	497	y		third-party-library[renderware]
+0x004f3b00	run	rw	c4_unbound	C4	93			third-party-library[renderware]
+0x004f3b60	load_only	rw	c4_unbound	C4	86			third-party-library[renderware]
+0x004f3bc0	run	game	c4_unbound	C4	15			render
+0x004f3bd0	run	game	c4_unbound	C4	14			render
+0x004f3be0	run	rw	c4_unbound	C4	193			third-party-library[renderware]
+0x004f3cb0	run	game	bound	C4	39			render
+0x004f3e90	load_only	rw	bound	C2	870	y		third-party-library[renderware]
+0x004f4200	run	rw	c4_unbound	C4	99			third-party-library[renderware]
+0x004f57e0	run	game	source_not_c4	C2	1700	y		render
+0x004f6870	run	game	source_not_c4	C2	2370	y		render
+0x004f71f0	run	game	source_not_c4	C2	1467	y		render
+0x004f77f0	run	game	bound	C4	85			render
+0x004f8660	run	game	bound	C4	14			render
+0x004f8690	run	game	c4_unbound	C4	14			render
+0x00514330	load_only	rw	no_source	C2	1039			third-party-library[renderware]
+0x00515680	load_only	other-lib	c4_unbound	C4	35		y	third-party-library[libpng-1.0.12]
+0x00515fd0	load_only	other-lib	no_source	C2	464		y	third-party-library[libpng-1.0.12]
+0x005163a0	load_only	other-lib	no_source	C2	131		y	third-party-library[libpng-1.0.12]
+0x00516870	load_only	other-lib	no_source	C2	162			third-party-library[libpng-1.0.12]
+0x00516c40	load_only	game	bound	C4	128			util
+0x00516cc0	load_only	other-lib	c4_unbound	C4	96		y	third-party-library[libpng-1.0.12]
+0x00516d20	load_only	game	bound	C4	5			util
+0x00516d30	load_only	other-lib	c4_unbound	C4	25		y	third-party-library[libpng-1.0.12]
+0x00516d50	load_only	game	bound	C4	69			util
+0x00516da0	load_only	game	bound	C4	55			util
+0x00516de0	load_only	game	bound	C4	946			util
+0x005171a0	load_only	game	bound	C4	85			util
+0x00517200	load_only	game	bound	C4	70			util
+0x005173d0	load_only	other-lib	c4_unbound	C4	26		y	third-party-library[libpng-1.0.12]
+0x005173f0	load_only	game	bound	C4	437			util
+0x005175d0	load_only	other-lib	c4_unbound	C4	878		y	third-party-library[libpng-1.0.12]
+0x00517940	load_only	game	bound	C4	1082			util
+0x00517da0	load_only	game	bound	C4	83			util
+0x00517e00	load_only	other-lib	c4_unbound	C4	632		y	third-party-library[libpng-1.0.12]
+0x00518080	load_only	game	bound	C4	183			util
+0x00518140	load_only	game	bound	C4	594			util
+0x005183a0	load_only	other-lib	c4_unbound	C4	29		y	third-party-library[libpng-1.0.12]
+0x005183c0	load_only	other-lib	c4_unbound	C4	229		y	third-party-library[libpng-1.0.12]
+0x005184b0	load_only	other-lib	c4_unbound	C4	56		y	third-party-library[libpng-1.0.12]
+0x005184f0	load_only	other-lib	c4_unbound	C4	116		y	third-party-library[libpng-1.0.12]
+0x00518570	load_only	game	bound	C4	14			util
+0x005185a0	load_only	game	source_not_c4	C2	3242			util
+0x00519270	load_only	game	bound	C4	1137			util
+0x0051c9f0	load_only	other-lib	c4_unbound	C4	32		y	third-party-library[libpng-1.0.12]
+0x0051ca10	load_only	game	bound	C4	70			util
+0x005207c0	load_only	other-lib	no_source	C2	139		y	third-party-library[libpng]
+0x00520870	load_only	other-lib	no_source	C2	72		y	third-party-library[libpng]
+0x005208c0	load_only	other-lib	no_source	C2	98		y	third-party-library[libpng]
+0x00520930	load_only	other-lib	no_source	C2	44		y	third-party-library[libpng]
+0x00520960	load_only	other-lib	c4_unbound	C4	35		y	third-party-library[libpng-1.0.12]
+0x00520990	load_only	other-lib	c4_unbound	C4	49		y	third-party-library[libpng-1.0.12]
+0x005209d0	load_only	game	bound	C4	35			util
+0x00522970	load_only	game	bound	C4	309			util
+0x00522ab0	load_only	other-lib	c4_unbound	C4	66		y	third-party-library[zlib-1.1.3]
+0x00522b00	load_only	other-lib	c4_unbound	C4	72		y	third-party-library[zlib-1.1.3]
+0x00522b50	load_only	game	bound	C4	364			util
+0x00522cc0	load_only	other-lib	c4_unbound	C4	26		y	third-party-library[zlib-1.1.3]
+0x00522ce0	load_only	game	source_not_c4	C2	1005		y	util
+0x00523110	load_only	other-lib	no_source	C3	39		y	third-party-library[libpng-1.0.12]
+0x00523140	load_only	other-lib	c4_unbound	C4	38		y	third-party-library[libpng-1.0.12]
+0x00523170	load_only	game	bound	C4	324			util
+0x005232c0	load_only	game	bound	C4	147			util
+0x00523640	load_only	game	bound	C4	602			util
+0x005238c0	load_only	game	bound	C4	1034			util
+0x00523cd0	load_only	game	bound	C4	356			util
+0x00525bd0	load_only	game	source_not_c4	C2	988			util
+0x00527ee0	load_only	game	bound	C4	785			util
+0x00528810	load_only	game	bound	C4	912			util
+0x00528ba0	load_only	other-lib	c4_unbound	C4	606		y	third-party-library[libpng-1.0.12]
+0x0052a890	load_only	other-lib	c4_unbound	C4	302		y	third-party-library[zlib-1.1.3]
+0x0052a9c0	load_only	other-lib	c4_unbound	C4	123		y	third-party-library[zlib-1.1.3]
+0x0052aa40	load_only	game	source_not_c4	C2	190		y	util
+0x0052ab00	load_only	game	source_not_c4	C2	3084			util
+0x0052b750	load_only	game	bound	C4	132			util
+0x0052b7e0	load_only	other-lib	c4_unbound	C4	57		y	third-party-library[zlib-1.1.3]
+0x0052b820	load_only	game	bound	C4	1749			util
+0x0052bf20	load_only	other-lib	c4_unbound	C4	20		y	third-party-library[zlib-1.1.3]
+0x0052bf40	load_only	game	bound	C4	163			util
+0x0052bff0	load_only	game	bound	C4	1198			util
+0x0052c4a0	load_only	game	bound	C4	393			util
+0x0052c660	load_only	other-lib	c4_unbound	C4	306		y	third-party-library[zlib-1.1.3]
+0x0052c7a0	load_only	game	bound	C4	849			util
+0x0052daf0	load_only	rw	bound	C2	492	y		third-party-library[renderware]
+0x0052ddc0	load_only	game	bound	C4	35			util
+0x0052ddf0	load_only	rw	bound	C4	108			third-party-library[renderware]
+0x0052de60	run	game	bound	C4	189			util
+0x0052e0e0	run	rw	source_not_c4	C2	471			third-party-library[renderware]
+0x0052e4e0	run	rw	bound	C4	18	y		third-party-library[renderware]
+0x0052e500	load_only	rw	bound	C4	96	y		third-party-library[renderware]
+0x0052e560	run	rw	source_not_c4	C1	19	y		third-party-library[renderware]
+0x0052e580	load_only	rw	source_not_c4	C1	24	y		third-party-library[renderware]
+0x0052e5a0	load_only	rw	source_not_c4	C1	21	y		third-party-library[renderware]
+0x0052e5c0	load_only	rw	source_not_c4	C1	142	y		third-party-library[renderware]
+0x005333a0	load_only	rw	bound	C4	116			third-party-library[renderware]
+0x00533820	run	rw	source_not_c4	C1	26	y		third-party-library[renderware]
+0x00533840	load_only	rw	bound	C4	188	y		third-party-library[renderware]
+0x00533900	load_only	rw	source_not_c4	C1	154	y		third-party-library[renderware]
+0x00534870	run	rw	bound	C4	166			third-party-library[renderware]
+0x00534ad0	run	rw	bound	C4	18	y		third-party-library[renderware]
+0x00534af0	load_only	rw	bound	C4	107	y		third-party-library[renderware]
+0x00534b60	load_only	rw	bound	C4	402			third-party-library[renderware]
+0x00534d00	load_only	rw	source_not_c4	C2	1569	y		third-party-library[renderware]
+0x00535330	load_only	rw	source_not_c4	C2	859	y		third-party-library[renderware]
+0x00535690	run	rw	c4_unbound	C4	88	y		third-party-library[renderware]
+0x00535700	run	rw	bound	C4	248			third-party-library[renderware]
+0x00535910	run	rw	bound	C4	34			third-party-library[renderware]
+0x00536780	load_only	rw	source_not_c4	C1		y		third-party-library[renderware]
+0x00536e90	run	rw	c4_unbound	C4	330	y		third-party-library[renderware]
+0x00536fe0	run	rw	no_source	C1		y		third-party-library[renderware]
+0x00537b20	run	rw	c4_unbound	C4	84			third-party-library[renderware]
+0x00537d70	run	rw	c4_unbound	C4	106			third-party-library[renderware]
+0x00537e60	run	rw	c4_unbound	C4	105			third-party-library[renderware]
+0x00538310	load_only	rw	bound	C4	329			third-party-library[renderware]
+0x005386b0	load_only	rw	bound	C4	195	y		third-party-library[renderware]
+0x00538800	load_only	rw	source_not_c4	C1	43	y		third-party-library[renderware]
+0x00538a80	load_only	rw	bound	C4	19			third-party-library[renderware]
+0x00538bd0	load_only	rw	bound	C4	88			third-party-library[renderware]
+0x00538c30	load_only	rw	bound	C4	66	y		third-party-library[renderware]
+0x00538c80	run	rw	bound	C4	202			third-party-library[renderware]
+0x00538d60	run	rw	bound	C2	2961	y		third-party-library[renderware]
+0x00539900	run	rw	source_not_c4	C2	1469		y	third-party-library[renderware]
+0x00539ec0	run	rw	bound	C2	2033	y		third-party-library[renderware]
+0x0053d040	load_only	rw	bound	C4	18			third-party-library[renderware]
+0x0053d090	load_only	rw	bound	C4	20			third-party-library[renderware]
+0x0053d200	load_only	rw	bound	C4	38			third-party-library[renderware]
+0x0053d2b0	load_only	rw	source_not_c4	C1	292	y		third-party-library[renderware]
+0x0053d3e0	run	rw	bound	C4	18	y		third-party-library[renderware]
+0x0053d400	load_only	rw	bound	C4	85			third-party-library[renderware]
+0x0053d460	load_only	rw	bound	C4	318			third-party-library[renderware]
+0x0053d5a0	load_only	rw	bound	C4	231			third-party-library[renderware]
+0x0053d820	load_only	rw	bound	C4	244	y		third-party-library[renderware]
+0x0053dba0	load_only	rw	source_not_c4	C2	679		y	third-party-library[renderware]
+0x0053de50	load_only	rw	bound	C4	66			third-party-library[renderware]
+0x0053dea0	load_only	rw	source_not_c4	C2	1416			third-party-library[renderware]
+0x0053e430	load_only	rw	bound	C4	391			third-party-library[renderware]
+0x0053e5d0	load_only	rw	bound	C4	182			third-party-library[renderware]
+0x0053e690	load_only	rw	bound	C4	51			third-party-library[renderware]
+0x0053e6d0	load_only	rw	bound	C4	27			third-party-library[renderware]
+0x0053e6f0	load_only	rw	bound	C4	63			third-party-library[renderware]
+0x0053e730	load_only	rw	bound	C4	48			third-party-library[renderware]
+0x0053e760	load_only	rw	bound	C4	44			third-party-library[renderware]
+0x0053e790	load_only	rw	bound	C4	94			third-party-library[renderware]
+0x0053e7f0	load_only	rw	bound	C4	64			third-party-library[renderware]
+0x0053ec40	run	rw	bound	C4	18	y		third-party-library[renderware]
+0x0053ec60	load_only	rw	bound	C4	64	y		third-party-library[renderware]
+0x0053f150	load_only	rw	bound	C4	76			third-party-library[renderware]
+0x0053f3c0	load_only	rw	no_source	C1	1361	y		third-party-library[renderware]
+0x0053f9b0	run	rw	bound	C4	18	y		third-party-library[renderware]
+0x0053f9d0	load_only	rw	source_not_c4	C1	29	y		third-party-library[renderware]
+0x0053fa20	load_only	rw	bound	C4	80			third-party-library[renderware]
+0x0053fa90	load_only	rw	bound	C4	18	y		third-party-library[renderware]
+0x0053fb00	load_only	rw	bound	C4	80			third-party-library[renderware]
+0x0053fb70	load_only	rw	bound	C4	48			third-party-library[renderware]
+0x0053fba0	load_only	rw	bound	C4	14			third-party-library[renderware]
+0x0053fbb0	load_only	rw	bound	C2	356	y		third-party-library[renderware]
+0x0053fd30	load_only	rw	bound	C4	355			third-party-library[renderware]
+0x0053fea0	load_only	rw	bound	C4	22			third-party-library[renderware]
+0x00540100	run	rw	bound	C4	95			third-party-library[renderware]
+0x00540160	run	rw	bound	C4	97			third-party-library[renderware]
+0x005401d0	load_only	rw	bound	C4	134			third-party-library[renderware]
+0x00540260	load_only	rw	bound	C4	112			third-party-library[renderware]
+0x005402d0	run	rw	c4_unbound	C4	100			third-party-library[renderware]
+0x00540340	run	rw	c4_unbound	C4	454			third-party-library[renderware]
+0x005405c0	run	rw	source_not_c4	C2	3340	y		third-party-library[renderware]
+0x005412d0	run	rw	source_not_c4	C2	2161	y		third-party-library[renderware]
+0x00541b50	run	rw	c4_unbound	C4	490			third-party-library[renderware]
+0x00543500	run	rw	c4_unbound	C4	504	y		third-party-library[renderware]
+0x00543950	run	rw	c4_unbound	C4	116			third-party-library[renderware]
+0x005439d0	run	rw	c4_unbound	C4	101			third-party-library[renderware]
+0x00543b10	load_only	rw	bound	C4	14			third-party-library[renderware]
+0x00543b20	load_only	rw	bound	C4	14			third-party-library[renderware]
+0x00543b90	load_only	rw	bound	C4	21			third-party-library[renderware]
+0x00543bb0	load_only	rw	bound	C4	392			third-party-library[renderware]
+0x00543d40	load_only	rw	bound	C4	41			third-party-library[renderware]
+0x00543d70	load_only	rw	bound	C4	35			third-party-library[renderware]
+0x00543da0	load_only	rw	bound	C4	21			third-party-library[renderware]
+0x00543dc0	run	rw	bound	C4	35			third-party-library[renderware]
+0x00543df0	load_only	rw	bound	C4	15			third-party-library[renderware]
+0x00543e00	run	rw	bound	C4	15			third-party-library[renderware]
+0x00543e10	load_only	rw	bound	C4	19			third-party-library[renderware]
+0x00543e30	load_only	rw	bound	C4	19			third-party-library[renderware]
+0x005440e0	run	rw	c4_unbound	C4	24	y		third-party-library[renderware]
+0x00544100	load_only	rw	source_not_c4	C1	239	y		third-party-library[renderware]
+0x005441f0	load_only	rw	source_not_c4	C1	682	y		third-party-library[renderware]
+0x005444a0	load_only	rw	bound	C4	588	y		third-party-library[renderware]
+0x005449f0	load_only	rw	bound	C4	121			third-party-library[renderware]
+0x00544a70	load_only	rw	source_not_c4	C2	96		y	third-party-library[renderware]
+0x00544ad0	load_only	rw	source_not_c4	C2	281		y	third-party-library[renderware]
+0x00544bf0	run	rw	source_not_c4	C2	291		y	third-party-library[renderware]
+0x00544de0	run	rw	source_not_c4	C1	23	y		third-party-library[renderware]
+0x00544e00	load_only	rw	bound	C4	261	y		third-party-library[renderware]
+0x00544f10	load_only	rw	bound	C4	56	y		third-party-library[renderware]
+0x005451f0	run	rw	no_source	C1	33	y		third-party-library[renderware]
+0x00546b10	run	game	bound	C4	214			vehicle
+0x00546c50	run	rw	bound	C4	93			third-party-library[renderware]
+0x00546e70	run	game	source_not_c4	C2	949			vehicle
+0x00547230	run	rw	source_not_c4	C2	529		y	third-party-library[renderware]
+0x00547450	run	game	bound	C4	1951			track
+0x00547bf0	run	game	c4_unbound	C4	5807			track
+0x005492b0	run	rw	no_source	C1	27	y		third-party-library[renderware]
+0x005492d0	load_only	rw	bound	C4	56	y		third-party-library[renderware]
+0x00549310	load_only	rw	bound	C4	55	y		third-party-library[renderware]
+0x00549350	load_only	rw	source_not_c4	C1	56	y		third-party-library[renderware]
+0x00549fe0	run	rw	source_not_c4	C1	26	y		third-party-library[renderware]
+0x0054a000	load_only	rw	bound	C4	48	y		third-party-library[renderware]
+0x0054a0f0	load_only	rw	bound	C4	33	y		third-party-library[renderware]
+0x0054f8d0	load_only	rw	source_not_c4	C2	1154	y		third-party-library[renderware]
+0x00550130	load_only	rw	source_not_c4	C2	533	y		third-party-library[renderware]
+0x00550580	run	rw	c4_unbound	C4	237			third-party-library[renderware]
+0x00550670	run	rw	c4_unbound	C4	200			third-party-library[renderware]
+0x00550740	run	rw	bound	C4	6			third-party-library[renderware]
+0x00550790	load_only	game	bound	C4	10			util
+0x005507a0	load_only	rw	bound	C4	6			third-party-library[renderware]
+0x005507b0	load_only	rw	bound	C4	341			third-party-library[renderware]
+0x00550910	load_only	game	bound	C4	53			save
+0x00550950	run	game	bound	C4	41			audio
+0x005509b0	run	game	bound	C4	101			audio
+0x00550af0	load_only	game	c4_unbound	C4	14			audio
+0x00550b00	load_only	game	bound	C4	187			save
+0x00550bc0	run	game	bound	C4	8			save
+0x00550be0	run	game	bound	C4	74			util
+0x00150c30	run	game	no_source	C2				util
+0x00550c30	run	game	bound	C4	28			util
+0x00150c50	run	game	no_source	C2				util
+0x00150d80	load_only	game	no_source	C2				util
+0x00550d80	load_only	game	bound	C4	22			util
+0x00150da0	run	game	no_source	C2				util
+0x00151050	run	game	no_source	C2				util
+0x00551050	run	game	bound	C4	62			util
+0x00151090	run	game	no_source	C2				util
+0x00551090	run	rw	bound	C4	240			third-party-library[renderware]
+0x00551410	run	rw	bound	C4	66			third-party-library[renderware]
+0x00551460	run	rw	bound	C2	127	y		third-party-library[renderware]
+0x001514e0	load_only	game	no_source	C2				util
+0x005514e0	load_only	game	bound	C4	40			util
+0x00551550	run	rw	bound	C4	77			third-party-library[renderware]
+0x005516c0	run	rw	source_not_c4	C1	29	y		third-party-library[renderware]
+0x005516e0	load_only	rw	source_not_c4	C1	130	y		third-party-library[renderware]
+0x005518f0	load_only	rw	bound	C4	339			third-party-library[renderware]
+0x00551a50	load_only	rw	bound	C4	121			third-party-library[renderware]
+0x00551c40	load_only	rw	bound	C4	94			third-party-library[renderware]
+0x00551cf0	load_only	rw	bound	C4	56			third-party-library[renderware]
+0x00551d40	run	rw	source_not_c4	C2	649			third-party-library[renderware]
+0x00551fd0	load_only	rw	bound	C4	8			third-party-library[renderware]
+0x00551fe0	run	rw	c4_unbound	C4	55			third-party-library[renderware]
+0x00552020	run	rw	bound	C4	39			third-party-library[renderware]
+0x00552750	run	game	c4_unbound	C4	238			hud
+0x00552b50	run	rw	c4_unbound	C4	6			third-party-library[renderware]
+0x00552d10	run	game	bound	C4	87			hud
+0x00552d70	run	game	bound	C4	39			render
+0x00552da0	run	game	c4_unbound	C4	73			hud
+0x00552df0	run	game	c4_unbound	C4	73			hud
+0x00552e40	run	game	c4_unbound	C4	350			hud
+0x00554940	run	game	source_not_c4	C2	2187	y		hud
+0x005554d0	run	game	bound	C4	219			hud
+0x00556ca0	run	game	c4_unbound	C4	22	y		hud
+0x00556e90	run	game	bound	C2	631	y		render
+0x00557cb0	load_only	rw	no_source	C1	209	y		third-party-library[renderware]
+0x00557d90	load_only	rw	bound	C4	181	y		third-party-library[renderware]
+0x00558ca0	load_only	rwphys	bound	C4	12			third-party-library[RenderWare-Physics-3.7]
+0x00558cb0	load_only	rwphys	bound	C4	114	y		third-party-library[RenderWare-Physics-3.7]
+0x00558df0	load_only	rw	bound	C2	579	y		third-party-library[renderware]
+0x00559040	run	rwphys	source_not_c4	C3	675			third-party-library[RenderWare-Physics-3.7]
+0x00559560	load_only	rwphys	bound	C4	107			third-party-library[RenderWare-Physics-3.7]
+0x005595d0	load_only	rwphys	bound	C3	1396	y		third-party-library[RenderWare-Physics-3.7]
+0x00559b50	load_only	rwphys	bound	C4	73			third-party-library[RenderWare-Physics-3.7]
+0x00559bc0	run	rwphys	c4_unbound	C4	23			third-party-library[RenderWare-Physics-3.7]
+0x00559be0	run	rwphys	c4_unbound	C4	27			third-party-library[RenderWare-Physics-3.7]
+0x00559c40	run	rwphys	bound	C4	660			third-party-library[RenderWare-Physics-3.7]
+0x00559ee0	run	rwphys	bound	C3	263	y		third-party-library[RenderWare-Physics-3.7]
+0x0055a1f0	run	rwphys	c4_unbound	C4	1957			third-party-library[RenderWare-Physics-3.7]
+0x0055ab30	run	rwphys	bound	C4	117			third-party-library[RenderWare-Physics-3.7]
+0x0055abb0	run	rwphys	c4_unbound	C4	73			third-party-library[RenderWare-Physics-3.7]
+0x0055ac00	run	rwphys	bound	C4	78			third-party-library[RenderWare-Physics-3.7]
+0x0055ad20	load_only	rwphys	bound	C4	12			third-party-library[RenderWare-Physics-3.7]
+0x0055ade0	run	rwphys	bound	C4	102			third-party-library[RenderWare-Physics-3.7]
+0x0055ae50	run	rwphys	c4_unbound	C4	27			third-party-library[RenderWare-Physics-3.7]
+0x0055ae70	run	rwphys	bound	C4	199			third-party-library[RenderWare-Physics-3.7]
+0x0055af40	load_only	rwphys	bound	C4	25			third-party-library[RenderWare-Physics-3.7]
+0x0055b030	run	rwphys	c4_unbound	C4	46			third-party-library[RenderWare-Physics-3.7]
+0x0055b060	run	rwphys	c4_unbound	C4	22			third-party-library[RenderWare-Physics-3.7]
+0x0055b080	run	rwphys	source_not_c4	C3	1047			third-party-library[RenderWare-Physics-3.7]
+0x0055b4a0	run	rwphys	source_not_c4	C3	425			third-party-library[RenderWare-Physics-3.7]
+0x0055b650	run	rwphys	bound	C4	251			third-party-library[RenderWare-Physics-3.7]
+0x0055b750	run	rwphys	c4_unbound	C4	173			third-party-library[RenderWare-Physics-3.7]
+0x0055b800	run	rwphys	c4_unbound	C4	93		y	third-party-library[RenderWare-Physics-3.7]
+0x0055b860	run	rwphys	bound	C4	203			third-party-library[RenderWare-Physics-3.7]
+0x0055b940	run	rwphys	bound	C4	329			third-party-library[RenderWare-Physics-3.7]
+0x0055bab0	run	rwphys	bound	C4	12			third-party-library[RenderWare-Physics-3.7]
+0x0055bac0	load_only	rwphys	bound	C4	14			third-party-library[RenderWare-Physics-3.7]
+0x0055bbf0	run	rwphys	bound	C3	379	y		third-party-library[RenderWare-Physics-3.7]
+0x0055bd70	run	rwphys	c4_unbound	C4	14			third-party-library[RenderWare-Physics-3.7]
+0x0055bd80	run	rwphys	bound	C4	85			third-party-library[RenderWare-Physics-3.7]
+0x0055c000	run	rwphys	source_not_c4	C3	230			third-party-library[RenderWare-Physics-3.7]
+0x0055c0f0	run	rwphys	c4_unbound	C4	318			third-party-library[RenderWare-Physics-3.7]
+0x0055c230	run	rwphys	c4_unbound	C4	154			third-party-library[RenderWare-Physics-3.7]
+0x0055c2d0	run	rwphys	c4_unbound	C4	175			third-party-library[RenderWare-Physics-3.7]
+0x0055c380	run	rwphys	bound	C4	88			third-party-library[RenderWare-Physics-3.7]
+0x0055c490	load_only	rwphys	bound	C4	12			third-party-library[RenderWare-Physics-3.7]
+0x0055c4a0	run	rwphys	bound	C4	76			third-party-library[RenderWare-Physics-3.7]
+0x0055c4f0	run	game	bound	C4	76			vehicle
+0x0055c540	load_only	rwphys	bound	C4	30			third-party-library[RenderWare-Physics-3.7]
+0x0055c810	run	game	bound	C4	44			vehicle
+0x0055cd40	run	rwphys	bound	C4	130			third-party-library[RenderWare-Physics-3.7]
+0x0055dc70	load_only	rwphys	bound	C4	43			third-party-library[RenderWare-Physics-3.7]
+0x0055dca0	load_only	rwphys	bound	C4	184			third-party-library[RenderWare-Physics-3.7]
+0x0055ddd0	load_only	rwphys	bound	C4	69			third-party-library[RenderWare-Physics-3.7]
+0x0055deb0	run	rwphys	bound	C4	8			third-party-library[RenderWare-Physics-3.7]
+0x0055dec0	run	game	bound	C4	7			util
+0x0055ded0	run	rwphys	bound	C4	183			third-party-library[RenderWare-Physics-3.7]
+0x0055dff0	run	rwphys	bound	C4	83			third-party-library[RenderWare-Physics-3.7]
+0x0055e050	run	rwphys	c4_unbound	C4	44			third-party-library[RenderWare-Physics-3.7]
+0x0055e200	run	rwphys	c4_unbound	C4	11			third-party-library[RenderWare-Physics-3.7]
+0x0055f450	load_only	rwphys	bound	C4	46			third-party-library[RenderWare-Physics-3.7]
+0x0055f480	load_only	rwphys	bound	C4	147			third-party-library[RenderWare-Physics-3.7]
+0x0055f520	load_only	rwphys	bound	C3	324	y		third-party-library[RenderWare-Physics-3.7]
+0x0055f670	load_only	rwphys	bound	C3	400	y		third-party-library[RenderWare-Physics-3.7]
+0x0055f800	load_only	rwphys	bound	C3	1486	y		third-party-library[RenderWare-Physics-3.7]
+0x0055fe10	load_only	rwphys	bound	C4	31			third-party-library[RenderWare-Physics-3.7]
+0x0055fe30	load_only	rwphys	bound	C4	12			third-party-library[RenderWare-Physics-3.7]
+0x0055fe40	load_only	rwphys	bound	C4	12			third-party-library[RenderWare-Physics-3.7]
+0x0055fe50	run	rwphys	c4_unbound	C4	77			third-party-library[RenderWare-Physics-3.7]
+0x0055fea0	run	rwphys	c4_unbound	C4	203			third-party-library[RenderWare-Physics-3.7]
+0x0055ff70	run	rwphys	c4_unbound	C4	28			third-party-library[RenderWare-Physics-3.7]
+0x0055ff90	run	rwphys	c4_unbound	C4	603			third-party-library[RenderWare-Physics-3.7]
+0x005601f0	run	rwphys	c4_unbound	C4	109			third-party-library[RenderWare-Physics-3.7]
+0x00560260	run	rwphys	c4_unbound	C4	3537			third-party-library[RenderWare-Physics-3.7]
+0x00561040	run	rwphys	c4_unbound	C4	566			third-party-library[RenderWare-Physics-3.7]
+0x00561390	run	rwphys	c4_unbound	C4	2239			third-party-library[RenderWare-Physics-3.7]
+0x00561c50	run	rwphys	c4_unbound	C4	517			third-party-library[RenderWare-Physics-3.7]
+0x00561e60	run	rwphys	c4_unbound	C4	31			third-party-library[RenderWare-Physics-3.7]
+0x00561e80	run	rwphys	c4_unbound	C4	31			third-party-library[RenderWare-Physics-3.7]
+0x00561f40	run	rwphys	no_source	C1	16	y		third-party-library[RenderWare-Physics-3.7]
+0x00562520	load_only	rwphys	bound	C4	60			third-party-library[RenderWare-Physics-3.7]
+0x00562580	load_only	rwphys	bound	C4	85			third-party-library[RenderWare-Physics-3.7]
+0x005625e0	load_only	rwphys	bound	C4	30			third-party-library[RenderWare-Physics-3.7]
+0x00562600	load_only	rwphys	bound	C4	56			third-party-library[RenderWare-Physics-3.7]
+0x00562fd0	load_only	rwphys	bound	C4	45			third-party-library[RenderWare-Physics-3.7]
+0x00563810	run	rwphys	c4_unbound	C4	45			third-party-library[RenderWare-Physics-3.7]
+0x00563840	run	rwphys	source_not_c4	C2	246			third-party-library[RenderWare-Physics-3.7]
+0x00563940	run	rwphys	source_not_c4	C2	445			third-party-library[RenderWare-Physics-3.7]
+0x00563de0	load_only	rwphys	bound	C4	16			third-party-library[RenderWare-Physics-3.7]
+0x00563df0	load_only	rwphys	bound	C4	114			third-party-library[RenderWare-Physics-3.7]
+0x00563e70	run	rwphys	bound	C4	239			third-party-library[RenderWare-Physics-3.7]
+0x00563f60	run	rwphys	bound	C4	221			third-party-library[RenderWare-Physics-3.7]
+0x00564040	run	rwphys	source_not_c4	C3	187			third-party-library[RenderWare-Physics-3.7]
+0x00564100	load_only	rwphys	bound	C4	47			third-party-library[RenderWare-Physics-3.7]
+0x00564130	run	rwphys	bound	C4	81			third-party-library[RenderWare-Physics-3.7]
+0x005641b0	run	rwphys	bound	C4	351			third-party-library[RenderWare-Physics-3.7]
+0x00564310	run	rwphys	bound	C4	663	y		third-party-library[RenderWare-Physics-3.7]
+0x005645b0	load_only	rwphys	bound	C4	267			third-party-library[RenderWare-Physics-3.7]
+0x005646c0	run	rwphys	bound	C4	1465	y		third-party-library[RenderWare-Physics-3.7]
+0x00564c80	run	rwphys	bound	C4	1179			third-party-library[RenderWare-Physics-3.7]
+0x00565120	run	rwphys	bound	C4	60			third-party-library[RenderWare-Physics-3.7]
+0x005651b0	run	rwphys	bound	C4	70			third-party-library[RenderWare-Physics-3.7]
+0x00565200	run	rwphys	c4_unbound	C4	94		y	third-party-library[RenderWare-Physics-3.7]
+0x00565260	run	rwphys	bound	C4	747	y		third-party-library[RenderWare-Physics-3.7]
+0x00565550	run	rwphys	c4_unbound	C4	22			third-party-library[RenderWare-Physics-3.7]
+0x00565570	run	rwphys	bound	C4	28			third-party-library[RenderWare-Physics-3.7]
+0x00565590	load_only	rwphys	bound	C4	15			third-party-library[RenderWare-Physics-3.7]
+0x005655a0	run	rwphys	source_not_c4	C3	468			third-party-library[RenderWare-Physics-3.7]
+0x00565c20	run	rwphys	c4_unbound	C4	174			third-party-library[RenderWare-Physics-3.7]
+0x005663a0	run	rwphys	c4_unbound	C4	128			third-party-library[RenderWare-Physics-3.7]
+0x005667c0	run	rwphys	source_not_c4	C3	109			third-party-library[RenderWare-Physics-3.7]
+0x005672c0	load_only	rwphys	bound	C4	133			third-party-library[RenderWare-Physics-3.7]
+0x00567350	load_only	rwphys	bound	C3	640	y		third-party-library[RenderWare-Physics-3.7]
+0x005675d0	run	rwphys	c4_unbound	C4	91			third-party-library[RenderWare-Physics-3.7]
+0x00567630	load_only	rwphys	bound	C4	178			third-party-library[RenderWare-Physics-3.7]
+0x005676f0	load_only	rwphys	bound	C3	1289	y		third-party-library[RenderWare-Physics-3.7]
+0x00567c00	run	rwphys	c4_unbound	C4	49			third-party-library[RenderWare-Physics-3.7]
+0x00567c40	load_only	rwphys	bound	C4	18			third-party-library[RenderWare-Physics-3.7]
+0x00567c60	run	rwphys	c4_unbound	C4	670			third-party-library[RenderWare-Physics-3.7]
+0x00567f00	run	rwphys	c4_unbound	C4	1460			third-party-library[RenderWare-Physics-3.7]
+0x005684c0	run	rwphys	c4_unbound	C4	149			third-party-library[RenderWare-Physics-3.7]
+0x00568560	run	rwphys	c4_unbound	C4	143			third-party-library[RenderWare-Physics-3.7]
+0x005687a0	load_only	rwphys	bound	C4	36			third-party-library[RenderWare-Physics-3.7]
+0x005687d0	load_only	rwphys	bound	C4	129			third-party-library[RenderWare-Physics-3.7]
+0x00568860	load_only	rwphys	bound	C4	292			third-party-library[RenderWare-Physics-3.7]
+0x00568990	run	rwphys	source_not_c4	C3	675			third-party-library[RenderWare-Physics-3.7]
+0x00568c40	load_only	rwphys	bound	C4	64			third-party-library[RenderWare-Physics-3.7]
+0x00568c80	load_only	rwphys	bound	C4	109			third-party-library[RenderWare-Physics-3.7]
+0x00568cf0	load_only	rwphys	bound	C4	47			third-party-library[RenderWare-Physics-3.7]
+0x00568d20	load_only	rwphys	bound	C4	175			third-party-library[RenderWare-Physics-3.7]
+0x00568dd0	run	rwphys	c4_unbound	C4	505			third-party-library[RenderWare-Physics-3.7]
+0x00568fd0	run	rwphys	c4_unbound	C4	354			third-party-library[RenderWare-Physics-3.7]
+0x0056a450	run	rwphys	source_not_c4	C3	836		y	third-party-library[RenderWare-Physics-3.7]
+0x0056a7a0	run	rwphys	source_not_c4	C2	826			third-party-library[RenderWare-Physics-3.7]
+0x0056aae0	run	rwphys	c4_unbound	C4	342			third-party-library[RenderWare-Physics-3.7]
+0x0056ac40	run	rwphys	source_not_c4	C2	357			third-party-library[RenderWare-Physics-3.7]
+0x0056adb0	run	rwphys	source_not_c4	C2	1370		y	third-party-library[RenderWare-Physics-3.7]
+0x0056b310	run	rwphys	no_source	C1	1157		y	third-party-library[RenderWare-Physics-3.7]
+0x0056b7a0	run	rwphys	c4_unbound	C4	546			third-party-library[RenderWare-Physics-3.7]
+0x0056ba30	run	rwphys	c4_unbound	C4	244			third-party-library[RenderWare-Physics-3.7]
+0x0056bb30	run	rwphys	c4_unbound	C4	67			third-party-library[RenderWare-Physics-3.7]
+0x0056bce0	run	rwphys	c4_unbound	C4	260			third-party-library[RenderWare-Physics-3.7]
+0x0056bdf0	run	rwphys	c4_unbound	C4	135			third-party-library[RenderWare-Physics-3.7]
+0x0056c0a0	run	rwphys	c4_unbound	C4	618			third-party-library[RenderWare-Physics-3.7]
+0x0056c310	run	rwphys	c4_unbound	C4	614			third-party-library[RenderWare-Physics-3.7]
+0x0056c580	run	rwphys	c4_unbound	C4	861			third-party-library[RenderWare-Physics-3.7]
+0x0056c8e0	run	rwphys	c4_unbound	C4	434			third-party-library[RenderWare-Physics-3.7]
+0x0056caa0	run	rwphys	c4_unbound	C4	1262			third-party-library[RenderWare-Physics-3.7]
+0x0056cf90	run	rwphys	c4_unbound	C4	216			third-party-library[RenderWare-Physics-3.7]
+0x0056d070	run	rwphys	c4_unbound	C4	724			third-party-library[RenderWare-Physics-3.7]
+0x0056dd40	run	rwphys	source_not_c4	C3	2357			third-party-library[RenderWare-Physics-3.7]
+0x0056e680	run	rwphys	c4_unbound	C4	1756			third-party-library[RenderWare-Physics-3.7]
+0x0056ed60	run	rwphys	c4_unbound	C4	463			third-party-library[RenderWare-Physics-3.7]
+0x0056ef30	run	rwphys	c4_unbound	C4	133			third-party-library[RenderWare-Physics-3.7]
+0x0056efc0	run	rwphys	c4_unbound	C4	83			third-party-library[RenderWare-Physics-3.7]
+0x0056f020	run	rwphys	c4_unbound	C4	113			third-party-library[RenderWare-Physics-3.7]
+0x0056f0a0	run	rwphys	c4_unbound	C4	328			third-party-library[RenderWare-Physics-3.7]
+0x0056f1f0	run	rwphys	c4_unbound	C4	338			third-party-library[RenderWare-Physics-3.7]
+0x0056f350	run	rwphys	source_not_c4	C2	1918			third-party-library[RenderWare-Physics-3.7]
+0x0056fad0	run	rwphys	source_not_c4	C3	186			third-party-library[RenderWare-Physics-3.7]
+0x00574920	load_only	rwphys	bound	C3	94	y		third-party-library[RenderWare-Physics-3.7]
+0x005749b0	load_only	rwphys	bound	C4	77			third-party-library[RenderWare-Physics-3.7]
+0x00574a20	load_only	rwphys	bound	C3	148	y		third-party-library[RenderWare-Physics-3.7]
+0x00574ac0	load_only	rwphys	bound	C4	6			third-party-library[RenderWare-Physics-3.7]
+0x00574ad0	run	rwphys	source_not_c4	C2	1615			third-party-library[RenderWare-Physics-3.7]
+0x00575120	run	rwphys	source_not_c4	C3	208			third-party-library[RenderWare-Physics-3.7]
+0x005751f0	run	rwphys	c4_unbound	C4	181			third-party-library[RenderWare-Physics-3.7]
+0x005752b0	run	rwphys	source_not_c4	C2	680			third-party-library[RenderWare-Physics-3.7]
+0x00575560	run	rwphys	source_not_c4	C2	618			third-party-library[RenderWare-Physics-3.7]
+0x005757d0	run	rwphys	c4_unbound	C4	170			third-party-library[RenderWare-Physics-3.7]
+0x00575880	run	rwphys	source_not_c4	C3	732			third-party-library[RenderWare-Physics-3.7]
+0x00575c60	run	rwphys	source_not_c4	C3	890			third-party-library[RenderWare-Physics-3.7]
+0x00575fe0	run	rwphys	source_not_c4	C3	1632			third-party-library[RenderWare-Physics-3.7]
+0x00576640	run	rwphys	c4_unbound	C4	563			third-party-library[RenderWare-Physics-3.7]
+0x00576880	run	rwphys	source_not_c4	C2	4958			third-party-library[RenderWare-Physics-3.7]
+0x00577be0	run	rwphys	c4_unbound	C4	196			third-party-library[RenderWare-Physics-3.7]
+0x00577cb0	run	rwphys	source_not_c4	C2	513			third-party-library[RenderWare-Physics-3.7]
+0x00577ec0	run	rwphys	source_not_c4	C3	1497			third-party-library[RenderWare-Physics-3.7]
+0x005784a0	run	rwphys	source_not_c4	C3	366			third-party-library[RenderWare-Physics-3.7]
+0x00578610	run	rwphys	source_not_c4	C3	1287			third-party-library[RenderWare-Physics-3.7]
+0x00578b20	run	rwphys	c4_unbound	C4	176			third-party-library[RenderWare-Physics-3.7]
+0x00578bd0	run	rwphys	source_not_c4	C3	213			third-party-library[RenderWare-Physics-3.7]
+0x00578cb0	run	rwphys	source_not_c4	C3	212			third-party-library[RenderWare-Physics-3.7]
+0x00578e50	run	rwphys	c4_unbound	C4	105			third-party-library[RenderWare-Physics-3.7]
+0x00578ff0	run	rwphys	source_not_c4	C2	2899			third-party-library[RenderWare-Physics-3.7]
+0x00579b50	run	rwphys	c4_unbound	C4	165			third-party-library[RenderWare-Physics-3.7]
+0x0057c1b0	run	rwphys	bound	C4	23			third-party-library[RenderWare-Physics-3.7]
+0x0057c210	run	rwphys	bound	C4	14			third-party-library[RenderWare-Physics-3.7]
+0x0057c220	run	rwphys	bound	C4	74			third-party-library[RenderWare-Physics-3.7]
+0x0057c2b0	run	rwphys	c4_unbound	C4	37			third-party-library[RenderWare-Physics-3.7]
+0x0057c2e0	run	rwphys	bound	C4	18	y		third-party-library[RenderWare-Physics-3.7]
+0x0057c300	run	rwphys	bound	C4	102			third-party-library[RenderWare-Physics-3.7]
+0x0057c420	run	rwphys	bound	C4	30			third-party-library[RenderWare-Physics-3.7]
+0x0057c440	run	rwphys	c4_unbound	C4	103			third-party-library[RenderWare-Physics-3.7]
+0x0057c4b0	load_only	other-lib	bound	C4	71			third-party-library[qhull-2002.1]
+0x0057c500	run	rwphys	bound	C4	75			third-party-library[RenderWare-Physics-3.7]
+0x0057c550	run	rwphys	bound	C4	62			third-party-library[RenderWare-Physics-3.7]
+0x0057c670	run	other-lib	no_source	C2	960			third-party-library[qhull-2002.1]
+0x0057ca30	run	other-lib	no_source	C2	169			third-party-library[qhull-2002.1]
+0x0057ce90	run	other-lib	no_source	C2	1241			third-party-library[qhull-2002.1]
+0x0057d370	run	other-lib	no_source	C2	519			third-party-library[qhull-2002.1]
+0x0057d990	run	other-lib	no_source	C2	1231			third-party-library[qhull-2002.1]
+0x0057de60	run	other-lib	no_source	C2	2273			third-party-library[qhull-2002.1]
+0x0057e820	run	other-lib	no_source	C2	1092			third-party-library[qhull-2002.1]
+0x0057ee00	run	other-lib	no_source	C2	557			third-party-library[qhull-2002.1]
+0x0057f970	run	other-lib	no_source	C2	1816			third-party-library[qhull-2002.1]
+0x00580090	run	other-lib	c4_unbound	C4	782			third-party-library[qhull-2002.1]
+0x005803a0	run	other-lib	no_source	C2	1274			third-party-library[qhull-2002.1]
+0x005808a0	run	other-lib	no_source	C2	531			third-party-library[qhull-2002.1]
+0x00580ea0	run	other-lib	c4_unbound	C4	278			third-party-library[qhull-2002.1]
+0x00581120	run	other-lib	c4_unbound	C4	72			third-party-library[qhull-2002.1]
+0x00581170	run	other-lib	c4_unbound	C4	108			third-party-library[qhull-2002.1]
+0x00581320	run	other-lib	no_source	C2	539			third-party-library[qhull-2002.1]
+0x005815f0	run	other-lib	c4_unbound	C4	140			third-party-library[qhull-2002.1]
+0x00581930	run	other-lib	c4_unbound	C4	258			third-party-library[qhull-2002.1]
+0x005824a0	run	other-lib	no_source	C2	176			third-party-library[qhull-2002.1]
+0x00582550	run	other-lib	no_source	C2	299			third-party-library[qhull-2002.1]
+0x00582680	run	other-lib	c4_unbound	C4	74			third-party-library[qhull-2002.1]
+0x005826d0	run	other-lib	no_source	C2	284			third-party-library[qhull-2002.1]
+0x005827f0	run	other-lib	c4_unbound	C4	76			third-party-library[qhull-2002.1]
+0x00582840	run	other-lib	no_source	C2	238			third-party-library[qhull-2002.1]
+0x00582930	run	other-lib	no_source	C2	228			third-party-library[qhull-2002.1]
+0x00582a60	run	other-lib	no_source	C2	90			third-party-library[qhull-2002.1]
+0x00582ac0	run	other-lib	c4_unbound	C4	68			third-party-library[qhull-2002.1]
+0x00582e10	run	other-lib	c4_unbound	C4	86			third-party-library[qhull-2002.1]
+0x00582e70	run	other-lib	c4_unbound	C4	96			third-party-library[qhull-2002.1]
+0x00582ed0	run	other-lib	c4_unbound	C4	48			third-party-library[qhull-2002.1]
+0x00582f00	run	other-lib	c4_unbound	C4	44			third-party-library[qhull-2002.1]
+0x00582f30	run	other-lib	no_source	C2	58			third-party-library[qhull-2002.1]
+0x00582f70	run	other-lib	no_source	C2	251			third-party-library[qhull-2002.1]
+0x00583070	run	other-lib	no_source	C2	35			third-party-library[qhull-2002.1]
+0x005830a0	run	other-lib	c4_unbound	C4	163			third-party-library[qhull-2002.1]
+0x00583150	run	other-lib	no_source	C2	435			third-party-library[qhull-2002.1]
+0x005833c0	run	other-lib	no_source	C2	223			third-party-library[qhull-2002.1]
+0x005834a0	run	other-lib	no_source	C2	181			third-party-library[qhull-2002.1]
+0x00583560	run	other-lib	no_source	C2	316			third-party-library[qhull-2002.1]
+0x005836a0	run	other-lib	no_source	C2	704			third-party-library[qhull-2002.1]
+0x00583960	run	other-lib	no_source	C2	211			third-party-library[qhull-2002.1]
+0x00583a40	run	other-lib	no_source	C2	513			third-party-library[qhull-2002.1]
+0x00583c50	run	other-lib	no_source	C2	495			third-party-library[qhull-2002.1]
+0x00583e40	run	other-lib	no_source	C2	204			third-party-library[qhull-2002.1]
+0x00583f10	run	other-lib	no_source	C2	111			third-party-library[qhull-2002.1]
+0x00583f80	run	other-lib	no_source	C2	239			third-party-library[qhull-2002.1]
+0x00584070	run	other-lib	c4_unbound	C4	440			third-party-library[qhull-2002.1]
+0x00584430	run	other-lib	c4_unbound	C4	680			third-party-library[qhull-2002.1]
+0x00584950	run	other-lib	no_source	C2	758			third-party-library[qhull-2002.1]
+0x00584d80	run	other-lib	no_source	C2	438			third-party-library[qhull-2002.1]
+0x00585660	run	other-lib	no_source	C2	545			third-party-library[qhull-2002.1]
+0x00585890	run	other-lib	no_source	C2	720			third-party-library[qhull-2002.1]
+0x00585d70	run	other-lib	no_source	C2	366			third-party-library[qhull-2002.1]
+0x00585ee0	run	other-lib	no_source	C2	348			third-party-library[qhull-2002.1]
+0x00586040	run	other-lib	no_source	C2	334			third-party-library[qhull-2002.1]
+0x00586340	run	other-lib	c4_unbound	C4	755			third-party-library[qhull-2002.1]
+0x00586b90	run	other-lib	c4_unbound	C4	510			third-party-library[qhull-2002.1]
+0x005874f0	run	other-lib	no_source	C2	1495			third-party-library[qhull-2002.1]
+0x00587e00	run	other-lib	no_source	C2	1241			third-party-library[qhull-2002.1]
+0x005886e0	run	other-lib	no_source	C2	521			third-party-library[qhull-2002.1]
+0x005888f0	run	other-lib	c4_unbound	C4	412			third-party-library[qhull-2002.1]
+0x00588a90	run	other-lib	no_source	C2	581			third-party-library[qhull-2002.1]
+0x00589080	run	other-lib	no_source	C2	789			third-party-library[qhull-2002.1]
+0x00589500	run	other-lib	c4_unbound	C4	330			third-party-library[qhull-2002.1]
+0x00589650	run	other-lib	c4_unbound	C4	232			third-party-library[qhull-2002.1]
+0x005898d0	run	other-lib	no_source	C2	548			third-party-library[qhull-2002.1]
+0x00589b00	run	other-lib	no_source	C2	698			third-party-library[qhull-2002.1]
+0x00589dc0	run	other-lib	c4_unbound	C4	88			third-party-library[qhull-2002.1]
+0x00589e20	run	other-lib	no_source	C2	375			third-party-library[qhull-2002.1]
+0x00589fa0	run	other-lib	no_source	C2	13348			third-party-library[qhull-2002.1]
+0x0058d6d0	run	other-lib	c4_unbound	C4	319			third-party-library[qhull-2002.1]
+0x0058d810	run	other-lib	no_source	C2	3991			third-party-library[qhull-2002.1]
+0x0058e7b0	run	other-lib	no_source	C2	394			third-party-library[qhull-2002.1]
+0x0058e940	run	other-lib	no_source	C2	950			third-party-library[qhull-2002.1]
+0x0058ed00	run	other-lib	no_source	C2	236			third-party-library[qhull-2002.1]
+0x0058ee50	run	other-lib	no_source	C2	434			third-party-library[qhull-2002.1]
+0x0058f010	run	other-lib	no_source	C2	136			third-party-library[qhull-2002.1]
+0x0058f0a0	run	other-lib	no_source	C2	159			third-party-library[qhull-2002.1]
+0x0058f140	run	other-lib	c4_unbound	C4	26			third-party-library[qhull-2002.1]
+0x0058f160	run	other-lib	no_source	C2	222			third-party-library[qhull-2002.1]
+0x0058f240	run	other-lib	no_source	C2	257			third-party-library[qhull-2002.1]
+0x0058f360	run	other-lib	c4_unbound	C4	137			third-party-library[qhull-2002.1]
+0x0058f520	run	other-lib	no_source	C2	370			third-party-library[qhull-2002.1]
+0x0058fae0	run	other-lib	c4_unbound	C4	601			third-party-library[qhull-2002.1]
+0x0058fd40	run	other-lib	no_source	C2	1185			third-party-library[qhull-2002.1]
+0x005903e0	run	other-lib	no_source	C2	484			third-party-library[qhull-2002.1]
+0x005905d0	run	other-lib	c4_unbound	C4	815			third-party-library[qhull-2002.1]
+0x00590930	run	other-lib	no_source	C2	1157			third-party-library[qhull-2002.1]
+0x00590dc0	run	other-lib	no_source	C2	608			third-party-library[qhull-2002.1]
+0x00591020	run	other-lib	c4_unbound	C4	923			third-party-library[qhull-2002.1]
+0x00591710	run	other-lib	no_source	C2	867			third-party-library[qhull-2002.1-continuation]
+0x00591a80	run	other-lib	no_source	C2	512			third-party-library[qhull-2002.1-continuation]
+0x00592690	run	other-lib	c4_unbound	C4	308			third-party-library[qhull-2002.1-continuation]
+0x005929c0	run	other-lib	no_source	C2	1532			third-party-library[qhull-2002.1-continuation]
+0x00592fc0	run	other-lib	no_source	C2	236			third-party-library[qhull-2002.1-continuation]
+0x00593e30	run	other-lib	no_source	C2	578			third-party-library[qhull-2002.1-continuation]
+0x005940e0	run	other-lib	no_source	C2	944			third-party-library[qhull-2002.1-continuation]
+0x00594c70	run	other-lib	c4_unbound	C4	84			third-party-library[qhull-2002.1-continuation]
+0x00594cd0	run	other-lib	c4_unbound	C4	43			third-party-library[qhull-2002.1-continuation]
+0x00595f10	run	other-lib	no_source	C2	406			third-party-library[qhull-2002.1-continuation]
+0x005960d0	run	other-lib	no_source	C2	1039			third-party-library[qhull-2002.1-continuation]
+0x005964e0	run	other-lib	c4_unbound	C4	879			third-party-library[qhull-2002.1-continuation]
+0x00596850	run	other-lib	no_source	C2	827			third-party-library[qhull-2002.1-continuation]
+0x00596f60	run	other-lib	no_source	C2	138			third-party-library[qhull-2002.1-continuation]
+0x00596ff0	run	other-lib	no_source	C2	159			third-party-library[qhull-2002.1-continuation]
+0x00597090	run	other-lib	no_source	C2	370			third-party-library[qhull-2002.1-continuation]
+0x00597350	run	other-lib	no_source	C2	768			third-party-library[qhull-2002.1-continuation]
+0x005976c0	run	other-lib	no_source	C2	1346			third-party-library[qhull-2002.1-continuation]
+0x00597c10	run	other-lib	no_source	C2	1119			third-party-library[qhull-2002.1-continuation]
+0x005981c0	run	other-lib	c4_unbound	C4	783			third-party-library[qhull-2002.1-continuation]
+0x005984d0	run	other-lib	c4_unbound	C4	1197			third-party-library[qhull-2002.1-continuation]
+0x00598980	run	other-lib	c4_unbound	C4	1298			third-party-library[qhull-2002.1-continuation]
+0x00598ea0	run	other-lib	c4_unbound	C4	1001			third-party-library[qhull-2002.1-continuation]
+0x00599290	run	other-lib	c4_unbound	C4	515			third-party-library[qhull-2002.1-continuation]
+0x005994a0	run	other-lib	c4_unbound	C4	689			third-party-library[qhull-2002.1-continuation]
+0x00599760	run	other-lib	c4_unbound	C4	1166			third-party-library[qhull-2002.1-continuation]
+0x00599bf0	run	other-lib	c4_unbound	C4	878			third-party-library[qhull-2002.1-continuation]
+0x00599f60	run	other-lib	c4_unbound	C4	1075			third-party-library[qhull-2002.1-continuation]
+0x0059a3a0	run	other-lib	c4_unbound	C4	887			third-party-library[qhull-2002.1-continuation]
+0x0059abe0	run	other-lib	no_source	C2	240			third-party-library[qhull-2002.1-continuation]
+0x0059b360	run	other-lib	c4_unbound	C4	117			third-party-library[qhull-2002.1-continuation]
+0x0059b3e0	run	other-lib	c4_unbound	C4	117			third-party-library[qhull-2002.1-continuation]
+0x0059b6d0	run	other-lib	no_source	C2	215			third-party-library[qhull-2002.1]
+0x0059b7b0	run	other-lib	no_source	C2	488			third-party-library[qhull-2002.1]
+0x0059b9a0	run	other-lib	c4_unbound	C4	263			third-party-library[qhull-2002.1]
+0x0059bab0	run	other-lib	c4_unbound	C4	365			third-party-library[qhull-2002.1]
+0x0059bc20	run	other-lib	c4_unbound	C4	241			third-party-library[qhull-2002.1]
+0x0059bd30	run	other-lib	c4_unbound	C4	98			third-party-library[qhull-2002.1]
+0x0059bda0	run	other-lib	no_source	C2	1019			third-party-library[qhull-2002.1]
+0x0059c1a0	run	other-lib	no_source	C2	715			third-party-library[qhull-2002.1]
+0x0059c470	run	other-lib	no_source	C2	887			third-party-library[qhull-2002.1]
+0x0059c7f0	run	other-lib	c4_unbound	C4	775			third-party-library[qhull-2002.1]
+0x0059cb00	run	other-lib	c4_unbound	C4	185			third-party-library[qhull-2002.1]
+0x0059cbc0	run	other-lib	c4_unbound	C4	222			third-party-library[qhull-2002.1]
+0x0059cca0	run	other-lib	no_source	C2	203			third-party-library[qhull-2002.1]
+0x0059cd70	run	other-lib	no_source	C2	108			third-party-library[qhull-2002.1]
+0x0059cde0	run	other-lib	c4_unbound	C4	127			third-party-library[qhull-2002.1]
+0x0059ce60	run	other-lib	c4_unbound	C4	107			third-party-library[qhull-2002.1]
+0x0059ced0	run	other-lib	no_source	C2	760			third-party-library[qhull-2002.1]
+0x005a60b0	run	game	bound	C4	36			audio
+0x005a60e0	run	game	bound	C4	38			audio
+0x005a6670	run	game	bound	C4	75			audio
+0x005a66d0	run	game	bound	C4	62			audio
+0x005a6710	load_only	game	bound	C4	86			audio
+0x005a6d60	run	game	bound	C4	48	y		audio
+0x005a6d90	run	game	bound	C4	47			audio
+0x005a6dc0	run	game	bound	C4	34			audio
+0x005a6df0	run	game	bound	C4	18			audio
+0x005a6e10	run	game	bound	C4	50			audio
+0x005a6ea0	run	game	bound	C4	129	y		audio
+0x005a6f30	run	game	bound	C2	690	y		audio
+0x005a7460	run	game	bound	C4	185			audio
+0x005a7520	run	game	bound	C4	61			audio
+0x005a7560	run	game	bound	C4	78			audio
+0x005a75b0	run	game	source_not_c4	C2	593	y	y	audio
+0x005a7a40	run	game	bound	C4	31			audio
+0x005a7aa0	load_only	game	bound	C4	67			audio
+0x005a7af0	load_only	game	bound	C4	16			audio
+0x005a7b00	run	game	bound	C4	51			audio
+0x005a7b40	load_only	crt	bound	C4	16			third-party-library[msvc-crt]
+0x005a7b50	run	game	bound	C4	6			audio
+0x005a7b60	load_only	game	bound	C4	770			audio
+0x005a7e70	run	game	bound	C4	46			audio
+0x005a7ee0	load_only	game	bound	C4	135			audio
+0x005a7f70	run	game	bound	C4	39			audio
+0x005a8390	run	game	bound	C4	195			audio
+0x005a8560	run	game	bound	C4	215			audio
+0x005a86a0	run	game	bound	C4	176			audio
+0x005a8750	run	game	bound	C4	250			audio
+0x005a8890	run	game	bound	C2	207			audio
+0x005a8960	run	game	bound	C4	55			audio
+0x005a89a0	run	game	bound	C4	11			audio
+0x005a89b0	run	game	bound	C4	11			audio
+0x005a89d0	run	game	bound	C4	76			audio
+0x005a9280	run	game	source_not_c4	C2	1036		y	audio
+0x005a9e40	run	game	bound	C4	32			audio
+0x005a9e60	run	game	bound	C4	161			audio
+0x005a9f10	run	game	bound	C4	65	y		audio
+0x005a9ff0	run	game	c4_unbound	C4	58			audio
+0x005aa030	run	game	bound	C4	38			audio
+0x005aa060	run	game	bound	C4	82			audio
+0x005aa0c0	run	game	bound	C3	177	y		audio
+0x005aa1e0	run	game	bound	C4	26			audio
+0x005aa560	run	game	bound	C2	568	y		audio
+0x005aa7a0	run	game	bound	C4	60			audio
+0x005aa7e0	run	game	bound	C4	177			audio
+0x005aa8a0	run	game	c4_unbound	C4	42			audio
+0x005aa900	run	game	bound	C4	192			audio
+0x005aaac0	run	game	bound	C4	53			audio
+0x005aab00	run	game	bound	C4	97			audio
+0x005aab70	run	game	bound	C4	97	y		audio
+0x005aabe0	run	game	bound	C4	24			audio
+0x005aad40	run	game	bound	C4	6			audio
+0x005ab040	run	game	bound	C4	41			util
+0x005ab070	run	game	bound	C4	21			audio
+0x005ab090	run	game	source_not_c4	C2	106			audio
+0x005ab180	run	game	bound	C4	5			audio
+0x005ab190	run	game	c4_unbound	C4	42			audio
+0x005ab1c0	run	game	source_not_c4	C2	56			audio
+0x005ab2f0	run	game	c4_unbound	C4	71			audio
+0x005ab340	run	game	c4_unbound	C4	48			audio
+0x005ab370	run	game	c4_unbound	C4	8			audio
+0x005ab380	load_only	game	bound	C3	137	y		audio
+0x005ab410	load_only	game	bound	C3	140			audio
+0x005ab560	run	game	c4_unbound	C4	185			audio
+0x005ab620	run	game	source_not_c4	C2	233		y	audio
+0x005ab710	run	game	source_not_c4	C2	617			audio
+0x005ab980	run	game	c4_unbound	C4	78			audio
+0x005aba20	run	game	bound	C2	642	y		audio
+0x005abd30	run	game	bound	C2	255	y		audio
+0x005abf80	run	game	bound	C4	17			audio
+0x005abfa0	load_only	game	bound	C4	620	y		audio
+0x005ac210	load_only	game	bound	C2	804	y		audio
+0x005ac5f0	run	game	bound	C4	91			audio
+0x005ac650	run	game	bound	C4	240			audio
+0x005ac770	load_only	game	bound	C4	59			audio
+0x005ac7b0	load_only	game	bound	C4	47			audio
+0x005ac980	run	game	bound	C4	93			audio
+0x005ac9e0	run	game	bound	C4	89			audio
+0x005aca80	run	game	bound	C4	32			audio
+0x005acaa0	run	game	bound	C2	610	y		audio
+0x005acd10	run	game	bound	C4	74			audio
+0x005acd60	run	game	bound	C4	50			audio
+0x005acda0	run	game	bound	C4	202	y		audio
+0x005ace70	run	game	bound	C4	374			audio
+0x005ad0b0	run	game	bound	C2	545	y		audio
+0x005ad320	run	game	bound	C4	251			audio
+0x005ad6a0	run	game	bound	C4	67			audio
+0x005addd0	run	game	bound	C4	49			audio
+0x005ade10	run	game	bound	C4	66			audio
+0x005ade60	run	game	bound	C4	36			audio
+0x005ade90	run	game	bound	C4	50			audio
+0x005aded0	load_only	game	bound	C4	22			audio
+0x005adef0	run	game	bound	C4	53			audio
+0x005adf30	run	game	bound	C4	38			audio
+0x005adf60	load_only	game	bound	C4	34			audio
+0x005adfe0	run	game	bound	C4	33			audio
+0x005ae010	run	game	bound	C4	32			audio
+0x005ae050	run	game	bound	C4	39			audio
+0x005ae080	run	game	bound	C4	43			audio
+0x005ae0b0	run	game	bound	C4	15			audio
+0x005ae0c0	run	game	bound	C4	166			audio
+0x005ae170	run	game	c4_unbound	C4	81			audio
+0x005ae250	run	game	bound	C2	162	y		audio
+0x005ae300	run	game	bound	C4	43			audio
+0x005ae3a0	run	game	bound	C4	93			audio
+0x005ae470	run	game	bound	C4	55			audio
+0x005ae4c0	run	game	bound	C3	139	y		audio
+0x005ae650	run	game	bound	C3	292	y		audio
+0x005ae800	run	game	bound	C3	279	y		audio
+0x005ae920	run	game	bound	C3	211			audio
+0x005aea00	run	game	bound	C4	12			audio
+0x005aea10	run	game	bound	C4	43			audio
+0x005aea40	run	game	bound	C4	16			audio
+0x005aea50	run	game	bound	C4	11			audio
+0x005aeb90	run	game	bound	C4	98			audio
+0x005aed20	run	game	c4_unbound	C4	119			audio
+0x005aeda0	run	game	source_not_c4	C3	128			audio
+0x005aeea0	run	game	bound	C4	33			audio
+0x005aeed0	run	game	c4_unbound	C4	33			audio
+0x005aefa0	run	game	bound	C4	21			audio
+0x005aefc0	run	game	bound	C4	71			audio
+0x005af010	run	game	bound	C4	46			audio
+0x005af040	run	game	bound	C4	42			audio
+0x005af070	run	game	bound	C4	207			audio
+0x005af180	run	game	bound	C4	120			audio
+0x005af200	run	game	bound	C4	35			audio
+0x005af230	run	game	bound	C4	47			audio
+0x005af260	run	game	bound	C4	56			audio
+0x005af2d0	run	game	bound	C4	47			audio
+0x005af300	run	game	bound	C4	274			audio
+0x005af430	run	game	bound	C4	44			audio
+0x005af470	run	game	bound	C4	127			audio
+0x005af510	run	game	bound	C4	236			audio
+0x005af600	run	game	bound	C4	109			audio
+0x005af690	run	game	source_not_c4	C2	97		y	audio
+0x005af700	run	game	bound	C4	63			audio
+0x005af740	run	game	bound	C4	63			audio
+0x005af8f0	run	game	source_not_c4	C2	268		y	audio
+0x005afa00	run	game	source_not_c4	C2	751			audio
+0x005afcf0	run	game	source_not_c4	C2	1635			audio
+0x005b0360	run	game	c4_unbound	C4	121			audio
+0x005b03e0	run	game	c4_unbound	C4	199			audio
+0x005b04b0	run	game	source_not_c4	C2	584			audio
+0x005b0970	run	game	c4_unbound	C4	77			audio
+0x005b09c0	run	game	c4_unbound	C4	161			audio
+0x005b0a90	run	game	c4_unbound	C4	115			audio
+0x005b0b10	run	game	c4_unbound	C4	34			audio
+0x005b0b40	run	game	c4_unbound	C4	31			audio
+0x005b0b60	run	game	c4_unbound	C4	37			audio
+0x005b0b90	run	game	bound	C4	32			audio
+0x005b0bb0	run	game	source_not_c4	C3	190			audio
+0x005b0c70	run	game	bound	C4	44			audio
+0x005b0ca0	run	game	bound	C4	19			audio
+0x005b0cf0	run	game	source_not_c4	C3	170		y	audio
+0x005b0dc0	run	game	bound	C4	19			audio
+0x005b0df0	run	game	c4_unbound	C4	116			audio
+0x005b0e70	run	game	c4_unbound	C4	71			audio
+0x005b0ec0	run	game	c4_unbound	C4	71			audio
+0x005b0f10	run	game	bound	C4	43			audio
+0x005b0f90	run	game	source_not_c4	C3	104			audio
+0x005b1030	run	game	c4_unbound	C4	65			audio
+0x005b1080	run	game	c4_unbound	C4	18			audio
+0x005b10a0	run	game	bound	C4	38			audio
+0x005b10d0	run	game	bound	C4	5			audio
+0x005b10e0	run	game	bound	C4	38			audio
+0x005b1110	run	game	bound	C4	33			audio
+0x005b1140	run	game	bound	C4	29			audio
+0x005b1160	run	game	c4_unbound	C4	29			audio
+0x005b1180	run	game	source_not_c4	C3	67			audio
+0x005b11d0	run	game	c4_unbound	C4	31			audio
+0x005b11f0	run	game	c4_unbound	C4	65			audio
+0x005b1260	run	game	source_not_c4	C2	663			audio
+0x005b2080	run	game	source_not_c4	C2	266			audio
+0x005b2190	run	game	source_not_c4	C2	139			audio
+0x005b2820	run	game	source_not_c4	C2	439			audio
+0x005b29e0	run	game	source_not_c4	C2	277			audio
+0x005b2b00	run	game	source_not_c4	C2	736			audio
+0x005b3020	run	game	c4_unbound	C4	177			audio
+0x005b30e0	run	game	source_not_c4	C2	540			audio
+0x005b3300	run	game	source_not_c4	C2	354		y	audio
+0x005b36f0	run	game	bound	C4	102			audio
+0x005b3760	run	game	bound	C2	668	y		audio
+0x005b3a00	run	game	bound	C2	291	y		audio
+0x005b3b30	run	game	bound	C4	38			audio
+0x005b3b60	run	game	bound	C4	28			audio
+0x005b3b80	run	game	bound	C2	726	y		audio
+0x005b6710	run	game	c4_unbound	C4	79			audio
+0x005b6760	run	game	c4_unbound	C4	185			audio
+0x005b6b00	run	game	source_not_c4	C3	123			audio
+0x005b73b0	run	game	c4_unbound	C4	38			audio
+0x005b7980	run	game	source_not_c4	C2	264		y	audio
+0x005b7b30	run	game	c4_unbound	C4	76			audio
+0x005b7e20	run	game	bound	C4	23			audio
+0x005b8040	run	game	c4_unbound	C4	58			audio
+0x005b8090	run	game	c4_unbound	C4	159			audio
+0x005b8130	run	game	c4_unbound	C4	147			audio
+0x005b81d0	run	game	c4_unbound	C4	47			audio
+0x005b8200	run	game	no_source	C2	877			audio
+0x005b8570	run	game	bound	C4	39			audio
+0x005b8c40	run	game	bound	C2	1676	y		audio
+0x005b92e0	run	game	source_not_c4	C2	64		y	audio
+0x005b9320	run	game	bound	C4	118			audio
+0x005b93a0	run	game	bound	C4	102			audio
+0x005b9410	run	game	bound	C4	74			audio
+0x005b9460	run	game	bound	C4	190			audio
+0x005ba7f0	run	game	bound	C2	591	y		audio
+0x005baf00	run	game	bound	C3	62	y		audio
+0x005bb820	run	game	c4_unbound	C4	39			audio
+0x005bba60	run	game	bound	C4	87	y		audio
+0x005c192c	load_only	crt	no_source	C2	253			third-party-library[msvc-crt-tail]
+0x005c1a40	run	crt	c4_unbound	C4	631			third-party-library[msvc-crt-tail]
+0x005c1cb7	run	crt	c4_unbound	C4	29			third-party-library[msvc-crt-tail]
+0x005c1dac	load_only	crt	c4_unbound	C4	39			third-party-library[msvc-crt-tail]
+0x005c1f1c	run	crt	c4_unbound	C4	123		y	third-party-library[msvc-crt-tail]
+0x005c1f97	load_only	game	source_not_c4	C2	142			boot
+0x005c229b	run	crt	bound	C4	34		y	third-party-library[msvc-crt-tail]
+0x005c2300	run	game	source_not_c4	C2	309			boot
+0x005c2470	run	crt	c4_unbound	C4	106		y	third-party-library[msvc-crt-tail]
+0x005c24e0	run	crt	c4_unbound	C4	643			third-party-library[msvc-crt-tail]
+0x005c29cb	run	crt	c4_unbound	C4	67			third-party-library[msvc-crt-tail]
+0x005c2f84	run	game	source_not_c4	C2	9			boot
+0x005c2f8d	run	game	source_not_c4	C2	157			boot
+0x005c31d0	load_only	game	bound	C4	155			boot
+0x005c47b0	load_only	game	c4_unbound	C4	34			boot
+0x005c47e0	load_only	game	source_not_c4	C2	710	y		boot
+0x005c4ad0	load_only	game	bound	C4	205			boot
+0x005c4bb0	load_only	game	bound	C4	166			boot
+0x005c4d30	run	game	c4_unbound	C4	17			boot
+0x005c4e10	load_only	game	bound	C4	16			boot
+0x005c6b40	run	game	bound	C4	21			boot
+0x005c6b60	run	game	bound	C3	75	y		boot
+0x005c6bb0	run	game	bound	C4	36			boot
+0x005c7330	run	game	source_not_c4	C2	449		y	audio
+0x005c7500	run	game	bound	C4	101			audio
+0x005c7570	run	game	bound	C4	53			audio
+0x005c75b0	run	game	bound	C4	11			audio
+0x005c75c0	run	game	bound	C4	71			audio
+0x005c7fe0	run	game	bound	C4	46			audio
+0x005c8910	run	game	source_not_c4	C2	98			audio
+0x005c8980	run	game	bound	C4	20			audio
+0x005c8eb0	run	game	bound	C4	62			audio
+0x005c90a0	run	game	c4_unbound	C4	116			audio
+0x005c9120	run	game	c4_unbound	C4	39			audio
+0x005c91f0	run	game	bound	C4	39			audio
+0x005c9d00	run	game	bound	C4	3			util
+0x005cb2a0	run	game	source_not_c4	C3	355	y		render
+0x005cb432	run	crt	no_source	C2	31	y		third-party-library[msvc-crt-tail]
