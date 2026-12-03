@@ -1,5 +1,13 @@
 // TOOLCHAIN rw9044
 // FLAGS: /O2 /Ob1 /G5
+/* RACE-TICK-SRC-53DBA0-430250 (run 62, 2026-12-03): 75.6% -> 84.0% rw9044 (regs 84.9, ops 92.9, 219/225 ins). Not 100%.
+   Lever: nested allocation ifs (`if (param) { verts; if (verts) { sorted; if (sorted) { tris; if (!tris) { free;
+   return result; } ... free; return result; } } free(param); } return 0;`). This gives the original's exit topology:
+   verts/sorted failures share the free block 0x0053de31 that falls into the bare `return 0` tail 0x0053de3a (also the
+   param-NULL target), and the tris failure keeps its own inline `free; return result` (0x0053dc49). Semantics unchanged:
+   result is 0 on every early exit. Residual: the original has two zero registers at entry (esi for the hints, compares
+   and the +0x30/+0x10 stores, ebx for result = 0 at 0x0053dbb6 and `mov eax, ebx` at 0x0053de3c), ours one (ebx); after
+   the FUN_0053d5a0 call the original zeroes esi (0x0053dd03) and compares tree / map / numTris / root->type against it. */
 /* RACE-LOAD-WALLS-RW-3 (run 58, 2026-12-01): 74.2% -> 75.6% rw9044. Not 100%, not admitted. Three edits, each semantics-
    preserving: (1) the original stores the root index through `lea ecx, [esp+0x10]` (0x0053dd55), the same frame slot
    that holds result (stored at 0x0053dbb6, returned at 0x0053dc45 and 0x0053de1f), so stack[0].dst points at result's
@@ -89,93 +97,90 @@ CollTree *FUN_0053dba0(int numVerts, V3 *verts, int numTris, unsigned short *tri
   unsigned short *m;
   StackEntry stack[33];
 
-  param = (BuildParam *)RwMalloc(sizeof(BuildParam), 0);
   result = 0;
-  if (!param) {
-    return result;
-  }
-  param->verts = (CVert *)RwMalloc(numVerts * sizeof(CVert), 0);
-  if (!param->verts) {
-    FUN_0053e790(param);
-    return result;
-  }
-  param->sorted = (CVert **)RwMalloc(numVerts * sizeof(CVert *), 0);
-  if (!param->sorted) {
-    FUN_0053e790(param);
-    return result;
-  }
-  param->tris = (CTri *)RwMalloc(numTris * sizeof(CTri), 0);
-  if (!param->tris) {
-    FUN_0053e790(param);
-    return result;
-  }
-  param->firstTri = 0;
-  param->depth = 0;
-  param->numTris = numTris;
-  param->numVerts = numVerts;
-  param->triBase = tris;
-  FUN_004c1800(&param->bbox, verts);
-  for (i = 0; i < numVerts; i++) {
-    FUN_004c1840(&param->bbox, &verts[i]);
-    param->verts[i].pos = &verts[i];
-  }
-  for (i = 0; i < numTris; i++) {
-    param->tris[i].idx = &tris[i * 4];
-  }
-  root = FUN_0053dea0(param);
-  if (root) {
-    m = map;
-  numNodes = FUN_0053e7f0(root) - 1;
-    tree = FUN_0053d5a0((unsigned short)param->numTris, (unsigned short)numNodes, &param->bbox, m == 0);
-    if (tree) {
-      unsigned int j;
-      if (!m) {
-        m = tree->map;
-      }
-      for (j = 0; j < param->numTris; j++) {
-        m[j] = (unsigned short)(((int)param->tris[j].idx - (int)param->triBase) >> 3);
-      }
-      if (root->type >= 0) {
-        top = 0;
-        stack[0].dst = (unsigned short *)&result;
-        nodeIndex = 0;
-        stack[0].node = root;
-        do {
-          out = &tree->nodes[nodeIndex];
-          node = stack[top].node;
-          *stack[top].dst = (unsigned short)nodeIndex;
-          out->right.type = (unsigned char)node->type;
-          out->left.type = (unsigned char)(node->type | 1);
-          out->left.value = node->leftValue;
-          out->right.value = node->rightValue;
-          child = node->right;
-          if (child->type < 0) {
-            out->right.leafPolygons = *(unsigned char *)&((unsigned short *)child)[2];
-            out->right.index = ((unsigned short *)child)[3];
-          } else {
-            out->right.leafPolygons = 0xff;
-            stack[top].node = node->right;
-            stack[top].dst = &out->right.index;
-            top++;
+  param = (BuildParam *)RwMalloc(sizeof(BuildParam), 0);
+  if (param) {
+    param->verts = (CVert *)RwMalloc(numVerts * sizeof(CVert), 0);
+    if (param->verts) {
+      param->sorted = (CVert **)RwMalloc(numVerts * sizeof(CVert *), 0);
+      if (param->sorted) {
+        param->tris = (CTri *)RwMalloc(numTris * sizeof(CTri), 0);
+        if (!param->tris) {
+          FUN_0053e790(param);
+          return result;
+        }
+        param->firstTri = 0;
+        param->depth = 0;
+        param->numTris = numTris;
+        param->numVerts = numVerts;
+        param->triBase = tris;
+        FUN_004c1800(&param->bbox, verts);
+        for (i = 0; i < numVerts; i++) {
+          FUN_004c1840(&param->bbox, &verts[i]);
+          param->verts[i].pos = &verts[i];
+        }
+        for (i = 0; i < numTris; i++) {
+          param->tris[i].idx = &tris[i * 4];
+        }
+        root = FUN_0053dea0(param);
+        if (root) {
+          m = map;
+        numNodes = FUN_0053e7f0(root) - 1;
+          tree = FUN_0053d5a0((unsigned short)param->numTris, (unsigned short)numNodes, &param->bbox, m == 0);
+          if (tree) {
+            unsigned int j;
+            if (!m) {
+              m = tree->map;
+            }
+            for (j = 0; j < param->numTris; j++) {
+              m[j] = (unsigned short)(((int)param->tris[j].idx - (int)param->triBase) >> 3);
+            }
+            if (root->type >= 0) {
+              top = 0;
+              stack[0].dst = (unsigned short *)&result;
+              nodeIndex = 0;
+              stack[0].node = root;
+              do {
+                out = &tree->nodes[nodeIndex];
+                node = stack[top].node;
+                *stack[top].dst = (unsigned short)nodeIndex;
+                out->right.type = (unsigned char)node->type;
+                out->left.type = (unsigned char)(node->type | 1);
+                out->left.value = node->leftValue;
+                out->right.value = node->rightValue;
+                child = node->right;
+                if (child->type < 0) {
+                  out->right.leafPolygons = *(unsigned char *)&((unsigned short *)child)[2];
+                  out->right.index = ((unsigned short *)child)[3];
+                } else {
+                  out->right.leafPolygons = 0xff;
+                  stack[top].node = node->right;
+                  stack[top].dst = &out->right.index;
+                  top++;
+                }
+                child = node->left;
+                if (child->type < 0) {
+                  out->left.leafPolygons = *(unsigned char *)&((unsigned short *)child)[2];
+                  out->left.index = ((unsigned short *)child)[3];
+                } else {
+                  out->left.leafPolygons = 0xff;
+                  stack[top].node = node->left;
+                  stack[top].dst = &out->left.index;
+                  top++;
+                }
+                nodeIndex++;
+                top--;
+              } while (top >= 0);
+            }
           }
-          child = node->left;
-          if (child->type < 0) {
-            out->left.leafPolygons = *(unsigned char *)&((unsigned short *)child)[2];
-            out->left.index = ((unsigned short *)child)[3];
-          } else {
-            out->left.leafPolygons = 0xff;
-            stack[top].node = node->left;
-            stack[top].dst = &out->left.index;
-            top++;
-          }
-          nodeIndex++;
-          top--;
-        } while (top >= 0);
+          result = tree;
+          FUN_0053de50(root);
+        }
+        FUN_0053e790(param);
+        return result;
       }
     }
-    result = tree;
-    FUN_0053de50(root);
+    FUN_0053e790(param);
   }
-  FUN_0053e790(param);
-  return result;
+  return 0;
 }
