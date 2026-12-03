@@ -1,568 +1,519 @@
-[mtrain 01:51:34] SELFTEST fake repo C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133
-[mtrain 01:51:36]   union-resolved: re/analysis/CHANGELOG.md
-[mtrain 01:51:36]   SELFTEST PASS: both branches merged, second one by union-resolve
-[mtrain 01:51:36]   SELFTEST PASS: committed CHANGELOG.md has 0 CR bytes (27 bytes, entries a+b: True)
-[mtrain 01:51:36]   SELFTEST PASS: Write-Lf output (INTEGRATION_LOG.md path) has 0 CR bytes
-[mtrain 01:51:36]   SELFTEST contrast: Set-Content writes 2 CR byte(s) for 2 lines on this host
-[mtrain 01:51:36] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-63db rc=1 Traceback (most recent call last):
-[mtrain 01:51:42]   SELFTEST PASS: tracker: two branches on different hooks.csv rows both merge (key-merged), 3 rows, no duplicate RVA
-[mtrain 01:51:42]   SELFTEST PASS: tracker: the same RVA edited two ways = set aside naming the RVA, merge aborted, tree clean (conflict needs a hand merge (same key edited on both sides): hooks.csv [00401000])
-[mtrain 01:51:45]   union-resolved: ; key-merged: hooks.csv
-[mtrain 01:51:47]   promotions applied: re/promotions/PA.tsv (wrote hooks.csv (1 rows -> C4) and 1 CHANGELOG lines)
-[mtrain 01:51:47]   SELFTEST PASS: tracker: promotions TSV applied at merge time on the current head: row C4 with the other branch's edit kept, CHANGELOG line written, TSV moved to applied/
-[mtrain 01:51:48]   SELFTEST PASS: tracker: a refused promotion row (write-set not covered) = whole branch set aside, hooks.csv left at C3 (promotions: c4_reclass refused re/promotions/PB.tsv ([1/1] 0x00401020 frida-replay REFUSED write-set not covered (stays C3, L-40) | batch: 0 pass, 1 refused, 0 skipped (already C4), 1 rows) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\promo_re_promotions_PB.tsv.log))
-[mtrain 01:51:52]   tags applied: re/promotions/TA-tag.tsv (wrote hooks.csv (1 rows tagged) and 1 CHANGELOG line)
-[mtrain 01:51:52]   binder selftest: PASS 0 (after promotions)
-[mtrain 01:51:52]   SELFTEST PASS: binder selftest step: an unchanged list (PASS 0 before and after) passes the pass
-[mtrain 01:51:52]   binder selftest: FAIL 1 after promotions, base head FAIL 1, 0 NEW
-[mtrain 01:51:52]   SELFTEST PASS: binder selftest step: failures already in the base head's list are not NEW, the pass stands
-[mtrain 01:51:52]   binder selftest: FAIL 3 after promotions, base head FAIL 1, 1 NEW
-[mtrain 01:51:52]     NEW: [selftest] C emit: 3 cpp-unclean rvas bound as .c units, 2 wrapper-shape failures
-[mtrain 01:51:52]   SELFTEST PASS: binder selftest step: a NEW failure against the base list fails the pass (binder selftest: 1 NEW failure(s) against the base head's list (first: [selftest] C emit: 3 cpp-unclean rvas bound as .c units, 2 wrapper-shape failures))
-[mtrain 01:51:52]   binder selftest: FAIL 1 after promotions, base head PASS, 1 NEW
-[mtrain 01:51:52]     NEW: [selftest] bulk listing vs verify/bindbulk_20261121/tools/last_plan.txt: 60 lines moved, FAIL 1 unnamed, 0 stale
-[mtrain 01:51:52]   SELFTEST PASS: binder selftest step: PASS 0 on the base head and FAIL 1 after the promotions (the run 55 shape) fails the pass
-[mtrain 01:51:52]   SELFTEST PASS: binder selftest step: a selftest that never prints PASS / FAIL N fails the pass (not a list comparison)
-[mtrain 01:51:52]   binder selftest: PASS 0 (after promotions)
-[mtrain 01:51:52]   SELFTEST PASS: binder selftest step: the passing '3 compile, 0 fail' line present only after the merge is not a NEW failure, the pass stands
-[mtrain 01:51:52]   binder selftest: FAIL 1 after promotions, base head PASS, 1 NEW
-[mtrain 01:51:52]     NEW: [selftest] C emit of the 3 held rvas (c_hold.txt, not bound): 2 compile, 1 fail
-[mtrain 01:51:52]   SELFTEST PASS: binder selftest step: a '1 fail' line is a NEW failure (binder selftest: 1 NEW failure(s) against the base head's list (first: [selftest] C emit of the 3 held rvas (c_hold.txt, not bound): 2 compile, 1 fail))
-[mtrain 01:51:52]   binder selftest: FAIL 1 after promotions, base head PASS, 1 NEW
-[mtrain 01:51:52]     NEW: [selftest] C emit fixture: as C FAILS, as C++ fails (expected)
-[mtrain 01:51:52]   SELFTEST PASS: binder selftest step: an upper-case FAIL / FAILS line is a failure (binder selftest: 1 NEW failure(s) against the base head's list (first: [selftest] C emit fixture: as C FAILS, as C++ fails (expected)))
-[mtrain 01:51:52]   SELFTEST PASS: binder selftest step: placed in Try-Batch right after Apply-Promotions (c4_reclass --apply --strict) and before archive lint, build and gates
-[mtrain 01:51:53]   SELFTEST PASS: binder selftest step: runs 'selftest --applied' on a binder that has the option (this tree's), plain 'selftest' on one that predates it
-[mtrain 01:51:53]   SELFTEST PASS: tracker: a <ID>-tag.tsv is applied at merge time (c4_reclass tag --strict): notes tagged, confidence untouched, CHANGELOG line written, TSV moved to applied/
-[mtrain 01:51:54]   SELFTEST PASS: tracker: a refused tag row (no hooks.csv row) = whole branch set aside (promotions: c4_reclass tag refused re/promotions/TB-tag.tsv ([1/1] 0x00409999 tag REFUSED no hooks.csv row | tag: 0 tagged, 1 refused, 0 skipped (already tagged), 1 rows) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\promo_re_promotions_TB-tag.tsv.log))
-[mtrain 01:51:56]   SELFTEST PASS: tracker: tracker_merge3_selftest.py 13/13 PASS
-[mtrain 01:51:57]   RED pass logged in integration (7c60dd7)
-[mtrain 01:51:57]   RED pass logged in integration (864f45a)
-[mtrain 01:51:57]   SELFTEST PASS: RED pass log: 2 commits touching only INTEGRATION_LOG.md, newest first, bounced rows named, 0 CR (commits 2, files re/orchestrator/INTEGRATION_LOG.md, CR 0)
-[mtrain 01:51:57]   SELFTEST PASS: RED pass log: the run body calls Add-RedLogLine when nothing merged, and a mixed pass names its bounced rows on the merged line
-[mtrain 01:51:58] wt-remove C:/Users/maria/AppData/Local/Temp/mtrain_selftest_repo_20261203_015133/.worktrees/step-clean rc=1 Traceback (most recent call last):
-[mtrain 01:51:58]   cleanup step-clean: worktree removal refused (C:/Users/maria/AppData/Local/Temp/mtrain_selftest_repo_20261203_015133/.worktrees/step-clean), worktree and branch kept
-[mtrain 01:51:58]   cleanup step-dirty: worktree C:/Users/maria/AppData/Local/Temp/mtrain_selftest_repo_20261203_015133/.worktrees/step-dirty kept, worktree has 1 uncommitted change(s) (worktree and branch kept)
-[mtrain 01:51:58]   cleanup step-ahead: git branch --delete refused, branch kept: error: the branch 'step-ahead' is not fully merged
-[mtrain 01:51:58]   SELFTEST FAIL: clean merged step: worktree and branch removed
-[mtrain 01:51:58]   SELFTEST PASS: dirty step: wt-remove refused, worktree and branch kept (no force)
-[mtrain 01:51:58]   SELFTEST PASS: unmerged step: git branch --delete refused, branch kept (no -D)
-[mtrain 01:51:58] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000
-[mtrain 01:51:58] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000 rc=1 Traceback (most recent call last):
-[mtrain 01:51:58]   SELFTEST FAIL: guard: body ends without removing its temp (foreign-tip skip shape), finally removed it
-[mtrain 01:51:59] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000
-[mtrain 01:51:59] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000 rc=1 Traceback (most recent call last):
-[mtrain 01:51:59] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757
-[mtrain 01:51:59] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757 rc=1 Traceback (most recent call last):
-[mtrain 01:51:59]   SELFTEST FAIL: guard: forced throw in the body, exception propagates AND finally removed the temp
-[mtrain 01:51:59] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1454 rc=1 Traceback (most recent call last):
-[mtrain 01:51:59] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000
-[mtrain 01:51:59] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000 rc=1 Traceback (most recent call last):
-[mtrain 01:51:59] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757
-[mtrain 01:51:59] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757 rc=1 Traceback (most recent call last):
-[mtrain 01:51:59] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1454
-[mtrain 01:51:59] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1454 rc=1 Traceback (most recent call last):
-[mtrain 01:51:59]   SELFTEST FAIL: guard: body that cleans up after itself, nothing left, registry empty
-[mtrain 01:51:59] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-16ca rc=1 Traceback (most recent call last):
-[mtrain 01:51:59] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000
-[mtrain 01:52:00] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000 rc=1 Traceback (most recent call last):
-[mtrain 01:52:00] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757
-[mtrain 01:52:00] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757 rc=1 Traceback (most recent call last):
-[mtrain 01:52:00] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1454
-[mtrain 01:52:00] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1454 rc=1 Traceback (most recent call last):
-[mtrain 01:52:00] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-16ca
-[mtrain 01:52:00] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-16ca rc=1 Traceback (most recent call last):
-[mtrain 01:52:00] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-9019
-[mtrain 01:52:00] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-9019 rc=1 Traceback (most recent call last):
-[mtrain 01:52:00]   SELFTEST FAIL: guard: two temps, one removed by the body, finally removed only the other
-[mtrain 01:52:00]   cleanup step-out: worktree C:/Users/maria/AppData/Local/Temp/mtrain_selftest_repo_20261203_015133-outside-wt is not under .worktrees\, worktree and branch kept
-[mtrain 01:52:00]   SELFTEST PASS: row worktree outside .worktrees\: skipped, worktree and branch kept
-[mtrain 01:52:00] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133-outside-wt rc=1 Traceback (most recent call last):
-[mtrain 01:52:00] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000
-[mtrain 01:52:00] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000 rc=1 Traceback (most recent call last):
-[mtrain 01:52:00] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757
-[mtrain 01:52:00] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757 rc=1 Traceback (most recent call last):
-[mtrain 01:52:00] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1454
-[mtrain 01:52:00] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1454 rc=1 Traceback (most recent call last):
-[mtrain 01:52:00] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-16ca
-[mtrain 01:52:01] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-16ca rc=1 Traceback (most recent call last):
-[mtrain 01:52:01] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-9019
-[mtrain 01:52:01] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-9019 rc=1 Traceback (most recent call last):
-[mtrain 01:52:01]   SELFTEST PASS: control: the old dot-sourcing wrapper reproduces the crash (No se puede convertir el valor "System.Object[]" de tipo "System.Object[]" al tipo "System.Management.Automation.ScriptBlock".)
-[mtrain 01:52:01] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000
-[mtrain 01:52:01] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000 rc=1 Traceback (most recent call last):
-[mtrain 01:52:01] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757
-[mtrain 01:52:01] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757 rc=1 Traceback (most recent call last):
-[mtrain 01:52:01] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1454
-[mtrain 01:52:01] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1454 rc=1 Traceback (most recent call last):
-[mtrain 01:52:01] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-16ca
-[mtrain 01:52:01] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-16ca rc=1 Traceback (most recent call last):
-[mtrain 01:52:01] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-9019
-[mtrain 01:52:01] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-9019 rc=1 Traceback (most recent call last):
-[mtrain 01:52:01]   SELFTEST PASS: control: the old wrapper loses the body's $merged (function-local)
-[mtrain 01:52:01] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000
-[mtrain 01:52:01] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000 rc=1 Traceback (most recent call last):
-[mtrain 01:52:01] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757
-[mtrain 01:52:02] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757 rc=1 Traceback (most recent call last):
-[mtrain 01:52:02] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1454
-[mtrain 01:52:02] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1454 rc=1 Traceback (most recent call last):
-[mtrain 01:52:02] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-16ca
-[mtrain 01:52:02] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-16ca rc=1 Traceback (most recent call last):
-[mtrain 01:52:02] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-9019
-[mtrain 01:52:02] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-9019 rc=1 Traceback (most recent call last):
-[mtrain 01:52:02]   SELFTEST PASS: new shape: $body assignment works and $merged/$bounced reach the code after the guard
-[mtrain 01:52:02]   SELFTEST PASS: AST: one script-scope try holds Try-Batch through Cleanup-Step, finally calls Clear-Temps (parse errors 0, top-level tries 1)
-[mtrain 01:52:02]   SELFTEST PASS: AST: no function wraps the run body, no dot-sourced variable outside the selftest control (scriptblock params: Body)
-[mtrain 01:52:02]   SELFTEST PASS: priority window: Try-Batch takes the hold once, after build.bat (4378) and lint_rva_bodies (5132), right before Run-Gates (5557 < 5581)
-[mtrain 01:52:03]   SELFTEST PASS: AST: the run-body try starts with the priority_scope=pass fallback only, Exit-PassPriority runs in a finally after Clear-Temps (first=True inner=1)
-[mtrain 01:52:03] priority: PRIORITY-HOLD 'mashed_machine' owner_pid=9060 rc=0
-[mtrain 01:52:03] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000
-[mtrain 01:52:03] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c000 rc=1 Traceback (most recent call last):
-[mtrain 01:52:03] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757
-[mtrain 01:52:03] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1757 rc=1 Traceback (most recent call last):
-[mtrain 01:52:03] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1454
-[mtrain 01:52:03] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1454 rc=1 Traceback (most recent call last):
-[mtrain 01:52:03] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-16ca
-[mtrain 01:52:03] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-16ca rc=1 Traceback (most recent call last):
-[mtrain 01:52:03] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-9019
-[mtrain 01:52:03] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-9019 rc=1 Traceback (most recent call last):
-[mtrain 01:52:03] priority: PRIORITY-RELEASED 'mashed_machine' owner_pid=9060 rc=0
-[mtrain 01:52:03]   SELFTEST PASS: priority hold: held=true for this PID inside the body, a throw propagates AND the finally releases it (held=False)
-[mtrain 01:52:04] priority: PRIORITY-HOLD 'mashed_machine' owner_pid=9060 rc=0
-[mtrain 01:52:04]   SELFTEST PASS: priority hold: status shows PRIORITY-HOLD pid=9060
-[mtrain 01:52:10]   SELFTEST PASS: priority hold: a new non-priority solo open waits while held (blocked=True), an ordinary acquire does not (ok=True), the solo opens after release (opened=True)
-[mtrain 01:52:10]   SELFTEST PASS: marker dir: default priority/linger marker dir is outside %TEMP% (C:\Users\maria\AppData\Local\mashed_lock\markers)
-[mtrain 01:52:12]   merged T-rc-ok (step-rc-ok)
-[mtrain 01:52:12]   changed 2 file(s); text-only=True full-set=False
-[mtrain 01:52:12]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:13]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base cd1d9e9054f2911af39d4356906b50aa3f0d770c)
-[mtrain 01:52:13]   SELFTEST PASS: tracker: rc-ok (hooks.csv + CHANGELOG only) is text-only, no build, lint OK with the base's 9-column row pre-existing (ok=True gates='not run: text-only change (no build input touched)')
-[mtrain 01:52:13] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-aa15 rc=1 Traceback (most recent call last):
-[mtrain 01:52:13]   merged T-bad-ncol (step-bad-ncol)
-[mtrain 01:52:13]   changed 1 file(s); text-only=True full-set=False
-[mtrain 01:52:13]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:13]   SELFTEST PASS: tracker: bad-ncol bounced by the tracker lint with NEW NCOL rva=00401030 (why='tracker_lint: [tracker-lint] FAIL -- hooks.csv 4 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=1 (base cd1d9e9054f2911af39d4356906b50aa3f0d770c) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\tracker_lint.txt)')
-[mtrain 01:52:13] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-3301 rc=1 Traceback (most recent call last):
-[mtrain 01:52:13]   merged T-bad-conf (step-bad-conf)
-[mtrain 01:52:14]   changed 1 file(s); text-only=True full-set=False
-[mtrain 01:52:14]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:14]   SELFTEST PASS: tracker: bad-conf bounced by the tracker lint with NEW CONF rva=00401010 (why='tracker_lint: [tracker-lint] FAIL -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=1 (base cd1d9e9054f2911af39d4356906b50aa3f0d770c) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\tracker_lint.txt)')
-[mtrain 01:52:14] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-fcb9 rc=1 Traceback (most recent call last):
-[mtrain 01:52:14]   merged T-bad-dup (step-bad-dup)
-[mtrain 01:52:15]   changed 1 file(s); text-only=True full-set=False
-[mtrain 01:52:15]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:15]   SELFTEST PASS: tracker: bad-dup bounced by the tracker lint with NEW DUP rva=00401010 (why='tracker_lint: [tracker-lint] FAIL -- hooks.csv 4 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=1 (base cd1d9e9054f2911af39d4356906b50aa3f0d770c) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\tracker_lint.txt)')
-[mtrain 01:52:15] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-1f25 rc=1 Traceback (most recent call last):
-[mtrain 01:52:15]   merged T-bad-quote (step-bad-quote)
-[mtrain 01:52:15]   changed 1 file(s); text-only=True full-set=False
-[mtrain 01:52:15]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:16]   SELFTEST PASS: tracker: bad-quote bounced by the tracker lint with NEW PARSE (why='tracker_lint: [tracker-lint] FAIL -- hooks.csv 0 rows, UNCERTAINTIES.md 2 ids, pre-existing=0 NEW=1 (base cd1d9e9054f2911af39d4356906b50aa3f0d770c) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\tracker_lint.txt)')
-[mtrain 01:52:16] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-dde5 rc=1 Traceback (most recent call last):
-[mtrain 01:52:16]   merged T-bad-udup (step-bad-udup)
-[mtrain 01:52:16]   changed 1 file(s); text-only=True full-set=False
-[mtrain 01:52:16]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:17]   SELFTEST PASS: tracker: bad-udup bounced by the tracker lint with NEW UDUP U-0002 (why='tracker_lint: [tracker-lint] FAIL -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=1 (base cd1d9e9054f2911af39d4356906b50aa3f0d770c) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\tracker_lint.txt)')
-[mtrain 01:52:17] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-6e71 rc=1 Traceback (most recent call last):
-[mtrain 01:52:17]   SELFTEST PASS: control: hooks.csv was not text-only under the old globs, is under merge_train.json
-[mtrain 01:52:17]   SELFTEST PASS: control: build inputs and tools stay non-text-only, the hooks.csv glob is root-only (leaks: )
-[mtrain 01:52:18]   merged T-cA (step-cA)
-[mtrain 01:52:18] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-a24d rc=1 Traceback (most recent call last):
-[mtrain 01:52:18]   conflict: T-cB set aside (conflict needs a hand merge (frida-sweep recipe): notes/conf.txt); gating the other 2 row(s) as one batch
-[mtrain 01:52:19]   merged T-cA (step-cA)
-[mtrain 01:52:19]   merged T-cC (step-cC)
-[mtrain 01:52:20]   changed 2 file(s); text-only=True full-set=False
-[mtrain 01:52:20]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:20]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base 7058b5654dd2f07f77697ca7ee0a66c3a1cf882c)
-[mtrain 01:52:20]   SELFTEST PASS: conflict-skip (real merge): B conflicts on notes/conf.txt = set aside with no gate run, A+C merged again and gated as one batch (A merged 2 times, one-at-a-time not used, merged T-cA,T-cC)
-[mtrain 01:52:20]   SELFTEST PASS: conflict-skip (real merge): the landed tree holds A's conf.txt and C's c.txt only (notes/c.txt,notes/conf.txt)
-[mtrain 01:52:20] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-91f5 rc=1 Traceback (most recent call last):
-[mtrain 01:52:21]   SELFTEST PASS: match-textonly: build refs = rsp entry + #include from a mashedmod TU + the include inside it (re/match/rsp1/a.c,re/match/t01g/004111c0.c,re/match/t01g/common.h)
-[mtrain 01:52:24]   merged T-m-free (step-m-free)
-[mtrain 01:52:24]   changed 2 file(s); text-only=True full-set=True
-[mtrain 01:52:24]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:25]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base f8ce486a669cf7c9d74ebcd7167d8a7ab26d85ac)
-[mtrain 01:52:25]   SELFTEST PASS: match-textonly: m-free (re/match files no build reads) = text-only, no build, no gates (gates 'not run: text-only change (no build input touched)')
-[mtrain 01:52:25] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-2b8c rc=1 Traceback (most recent call last):
-[mtrain 01:52:25]   merged T-m-incl (step-m-incl)
-[mtrain 01:52:26]   changed 1 file(s); text-only=False full-set=True
-[mtrain 01:52:26]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:26]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base f8ce486a669cf7c9d74ebcd7167d8a7ab26d85ac)
-[mtrain 01:52:26]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:26]   SELFTEST PASS: match-textonly: m-incl = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:26] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-97a5 rc=1 Traceback (most recent call last):
-[mtrain 01:52:27]   merged T-m-trans (step-m-trans)
-[mtrain 01:52:27]   changed 1 file(s); text-only=False full-set=True
-[mtrain 01:52:27]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:27]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base f8ce486a669cf7c9d74ebcd7167d8a7ab26d85ac)
-[mtrain 01:52:27]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:27]   SELFTEST PASS: match-textonly: m-trans = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:27] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-841d rc=1 Traceback (most recent call last):
-[mtrain 01:52:27]   merged T-m-rsp (step-m-rsp)
-[mtrain 01:52:28]   changed 1 file(s); text-only=False full-set=True
-[mtrain 01:52:28]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:28]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base f8ce486a669cf7c9d74ebcd7167d8a7ab26d85ac)
-[mtrain 01:52:28]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:28]   SELFTEST PASS: match-textonly: m-rsp = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:28] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-eeb5 rc=1 Traceback (most recent call last):
-[mtrain 01:52:28]   merged T-m-mix (step-m-mix)
-[mtrain 01:52:29]   changed 2 file(s); text-only=False full-set=True
-[mtrain 01:52:29]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:29]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base f8ce486a669cf7c9d74ebcd7167d8a7ab26d85ac)
-[mtrain 01:52:29]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:29]   SELFTEST PASS: match-textonly: m-mix = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:29] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-46af rc=1 Traceback (most recent call last):
-[mtrain 01:52:30]   merged T-m-tbl-adm (step-m-tbl-adm)
-[mtrain 01:52:30]   changed 1 file(s); text-only=False full-set=True
-[mtrain 01:52:30]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:30]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base f8ce486a669cf7c9d74ebcd7167d8a7ab26d85ac)
-[mtrain 01:52:30]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:30]   SELFTEST PASS: match-textonly: m-tbl-adm = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:30]   SELFTEST PASS: matchtables-build: m-tbl-adm (a match table decides which units ddkobj links) is not text-only, the pass goes on to the build with the object build (gates 'not run', 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:30] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-3013 rc=1 Traceback (most recent call last):
-[mtrain 01:52:30]   merged T-m-tbl-prov (step-m-tbl-prov)
-[mtrain 01:52:31]   changed 1 file(s); text-only=False full-set=True
-[mtrain 01:52:31]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:31]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base f8ce486a669cf7c9d74ebcd7167d8a7ab26d85ac)
-[mtrain 01:52:31]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:31]   SELFTEST PASS: match-textonly: m-tbl-prov = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:31]   SELFTEST PASS: matchtables-build: m-tbl-prov (a match table decides which units ddkobj links) is not text-only, the pass goes on to the build with the object build (gates 'not run', 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:31] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-7966 rc=1 Traceback (most recent call last):
-[mtrain 01:52:32]   merged T-m-tbl-ref (step-m-tbl-ref)
-[mtrain 01:52:32]   changed 1 file(s); text-only=False full-set=True
-[mtrain 01:52:32]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:32]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base f8ce486a669cf7c9d74ebcd7167d8a7ab26d85ac)
-[mtrain 01:52:32]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:32]   SELFTEST PASS: match-textonly: m-tbl-ref = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:32]   SELFTEST PASS: matchtables-build: m-tbl-ref (a match table decides which units ddkobj links) is not text-only, the pass goes on to the build with the object build (gates 'not run', 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:32] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-c81e rc=1 Traceback (most recent call last):
-[mtrain 01:52:32]   merged T-m-tbl-rwc (step-m-tbl-rwc)
-[mtrain 01:52:32]   changed 1 file(s); text-only=False full-set=False
-[mtrain 01:52:32]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:33]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base f8ce486a669cf7c9d74ebcd7167d8a7ab26d85ac)
-[mtrain 01:52:33]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:33]   SELFTEST PASS: match-textonly: m-tbl-rwc = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:33]   SELFTEST PASS: matchtables-build: m-tbl-rwc (a match table decides which units ddkobj links) is not text-only, the pass goes on to the build with the object build (gates 'not run', 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:33] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-d141 rc=1 Traceback (most recent call last):
-[mtrain 01:52:33]   merged T-m-free (step-m-free)
-[mtrain 01:52:33]   changed 2 file(s); text-only=False full-set=True
-[mtrain 01:52:33]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:33]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base f8ce486a669cf7c9d74ebcd7167d8a7ab26d85ac)
-[mtrain 01:52:33]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:33]   SELFTEST PASS: match-textonly: a flip pass (effective -Full) still builds and gates a match-only batch ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:34] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-7c90 rc=1 Traceback (most recent call last):
-[mtrain 01:52:34]   SELFTEST PASS: match-textonly: a build script naming re/match makes every re/match file a build input
-[mtrain 01:52:34]   SELFTEST PASS: match-textonly: Test-TextOnlyPath only frees re/match/ (not re/matchx/, not re/tools/match/)
-[mtrain 01:52:34]   SELFTEST PASS: matchtables-build: Test-TextOnlyPath is false for the four match tables (any folder, even under verify/*), other tsv files stay text-only
-[mtrain 01:52:34]   SELFTEST PASS: verifypy: gate-input closure follows import / from-import / a quoted .py token from the scorer roots (re/orchestrator/tracker_lint.py,re/tools/ai_speed_env.py,re/tools/scorer_lib.py,re/tools/win_lib.py,verify/d2band42_20261029/score_d2_v2.py,verify/rsky_20261016/run13.py,verify/savelink_20261023/gate_helper.py,verify/savelink_20261023/run_arms.py,verify/savelink_20261023/vsum.py)
-[mtrain 01:52:38]   merged T-v-evid (step-v-evid)
-[mtrain 01:52:38]   changed 2 file(s); text-only=True full-set=False
-[mtrain 01:52:38]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:38]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base a27785ea1c1cf5dc7844e9dc178bf767dce5580f)
-[mtrain 01:52:38]   SELFTEST PASS: verifypy: v-evid (verify/** or re/frida evidence no gate reads) = text-only, no build, no gates (gates 'not run: text-only change (no build input touched)')
-[mtrain 01:52:38] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-8e6b rc=1 Traceback (most recent call last):
-[mtrain 01:52:38]   merged T-v-frida (step-v-frida)
-[mtrain 01:52:39]   changed 2 file(s); text-only=True full-set=False
-[mtrain 01:52:39]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:39]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base a27785ea1c1cf5dc7844e9dc178bf767dce5580f)
-[mtrain 01:52:39]   SELFTEST PASS: verifypy: v-frida (verify/** or re/frida evidence no gate reads) = text-only, no build, no gates (gates 'not run: text-only change (no build input touched)')
-[mtrain 01:52:39] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-5302 rc=1 Traceback (most recent call last):
-[mtrain 01:52:39]   merged T-v-mix (step-v-mix)
-[mtrain 01:52:40]   changed 3 file(s); text-only=True full-set=False
-[mtrain 01:52:40]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:40]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base a27785ea1c1cf5dc7844e9dc178bf767dce5580f)
-[mtrain 01:52:40]   SELFTEST PASS: verifypy: v-mix (verify/** or re/frida evidence no gate reads) = text-only, no build, no gates (gates 'not run: text-only change (no build input touched)')
-[mtrain 01:52:40] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-8263 rc=1 Traceback (most recent call last):
-[mtrain 01:52:40]   merged T-v-runner (step-v-runner)
-[mtrain 01:52:41]   changed 1 file(s); text-only=False full-set=False
-[mtrain 01:52:41]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:41]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base a27785ea1c1cf5dc7844e9dc178bf767dce5580f)
-[mtrain 01:52:41]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:41]   SELFTEST PASS: verifypy: v-runner = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:41] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-2dc7 rc=1 Traceback (most recent call last):
-[mtrain 01:52:41]   merged T-v-import (step-v-import)
-[mtrain 01:52:42]   changed 1 file(s); text-only=False full-set=False
-[mtrain 01:52:42]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:42]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base a27785ea1c1cf5dc7844e9dc178bf767dce5580f)
-[mtrain 01:52:42]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:42]   SELFTEST PASS: verifypy: v-import = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:42] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-09fc rc=1 Traceback (most recent call last):
-[mtrain 01:52:42]   merged T-v-retool (step-v-retool)
-[mtrain 01:52:42]   changed 1 file(s); text-only=False full-set=False
-[mtrain 01:52:42]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:43]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base a27785ea1c1cf5dc7844e9dc178bf767dce5580f)
-[mtrain 01:52:43]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:43]   SELFTEST PASS: verifypy: v-retool = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:43] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-9637 rc=1 Traceback (most recent call last):
-[mtrain 01:52:43]   merged T-v-quoted (step-v-quoted)
-[mtrain 01:52:43]   changed 1 file(s); text-only=False full-set=False
-[mtrain 01:52:43]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:43]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base a27785ea1c1cf5dc7844e9dc178bf767dce5580f)
-[mtrain 01:52:43]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:43]   SELFTEST PASS: verifypy: v-quoted = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:43] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-f0b1 rc=1 Traceback (most recent call last):
-[mtrain 01:52:44]   merged T-v-stack (step-v-stack)
-[mtrain 01:52:44]   changed 1 file(s); text-only=False full-set=False
-[mtrain 01:52:44]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:44]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base a27785ea1c1cf5dc7844e9dc178bf767dce5580f)
-[mtrain 01:52:44]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:44]   SELFTEST PASS: verifypy: v-stack = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:44] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-36da rc=1 Traceback (most recent call last):
-[mtrain 01:52:45]   merged T-v-tool (step-v-tool)
-[mtrain 01:52:45]   changed 1 file(s); text-only=False full-set=False
-[mtrain 01:52:45]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:45]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base a27785ea1c1cf5dc7844e9dc178bf767dce5580f)
-[mtrain 01:52:45]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:45]   SELFTEST PASS: verifypy: v-tool = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:45] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-477b rc=1 Traceback (most recent call last):
-[mtrain 01:52:45]   merged T-v-mixsc (step-v-mixsc)
-[mtrain 01:52:46]   changed 2 file(s); text-only=False full-set=False
-[mtrain 01:52:46]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:46]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base a27785ea1c1cf5dc7844e9dc178bf767dce5580f)
-[mtrain 01:52:46]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:46]   SELFTEST PASS: verifypy: v-mixsc = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:46] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-ea96 rc=1 Traceback (most recent call last):
-[mtrain 01:52:46]   merged T-v-table (step-v-table)
-[mtrain 01:52:47]   changed 2 file(s); text-only=False full-set=True
-[mtrain 01:52:47]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
-[mtrain 01:52:47]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base a27785ea1c1cf5dc7844e9dc178bf767dce5580f)
-[mtrain 01:52:47]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
-[mtrain 01:52:47]   SELFTEST PASS: verifypy: v-table = still a build input (match table: object build path), the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\build.log)')
-[mtrain 01:52:47] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-fe57 rc=1 Traceback (most recent call last):
-[mtrain 01:52:47]   SELFTEST PASS: match-textonly: -Full counts only with a decided flip in the batch, -ForceFull always, no flag never
-[mtrain 01:55:22]   SELFTEST PASS: match-textonly (live tree): t01g/004111c0.c and s01/00401340.c are build inputs; 2900 of 4372 re/match files are
-[mtrain 01:55:23]   D2 rerun: D2_DEFH_2 motion_diag under 1600 lines, rerun 1/2
-[mtrain 01:55:23]   SELFTEST PASS: short-once: D2_DEFH_2 rerun once (2 runs), others not rerun, 0 arms short
-[mtrain 01:55:23]   D2 rerun: D2_DEFH_2 motion_diag under 1600 lines, rerun 1/2
-[mtrain 01:55:23]   D2 rerun: D2_DEFH_2 motion_diag under 1600 lines, rerun 2/2
-[mtrain 01:55:23]   D2 short after 2 rerun(s): D2_DEFH_2
-[mtrain 01:55:23]   SELFTEST PASS: short-always: reruns bounded at 2, arm still reported short (runs=3)
-[mtrain 01:55:23]   SELFTEST PASS: full-length logs: no rerun
-[mtrain 01:55:23]   SELFTEST PASS: unit: arm log with CreateDevice hr=0x8876086A and no device = INFRA reason
-[mtrain 01:55:23]   SELFTEST PASS: unit: hr=0x8876086C in one of two arm logs = INFRA, names that arm
-[mtrain 01:55:23]   SELFTEST PASS: unit: 0x8876086A followed by a working CreateDevice is not the signature (falls to ALL-MISSING)
-[mtrain 01:55:23]   SELFTEST PASS: unit: all MISSING, log present, no signature = ALL-MISSING (caller probes)
-[mtrain 01:55:23]   SELFTEST PASS: unit: all MISSING and no arm log = INFRA (runner never ran the exe)
-[mtrain 01:55:23]   SELFTEST PASS: unit: one hash present, clean log = not INFRA
-[mtrain 01:55:23]   SELFTEST PASS: unit: D2 form (no hashes), clean log = not INFRA
-[mtrain 01:55:23]   render precheck: RENDER: BLOCKED - fake probe
-[mtrain 01:55:23]   SELFTEST PASS: INFRA path: precheck BLOCKED = INFRA before any arm (arms run 0, why 'INFRA: render precheck RENDER: BLOCKED - fake probe')
-[mtrain 01:55:23]   render precheck: RENDER: OK - fake probe
-[mtrain 01:55:23]   gates: G-CTRL 8908d8f0/d93a9a5a/74dbcd8b  B 5d43806c/5d43806c/5d43806c
-[mtrain 01:55:23]   SELFTEST PASS: normal path: precheck OK, refs match = GREEN, one probe, no rerun (gates 'G-CTRL 8908d8f0/d93a9a5a/74dbcd8b  B 5d43806c/5d43806c/5d43806c')
-[mtrain 01:55:23]   render precheck: RENDER: OK - fake probe
-[mtrain 01:55:23]   gates: G-CTRL 8908d8f0/d93a9a5a/74dbcd8b  B 5d43806c/d0798aaf/5d43806c (ref 5d43806c/5d43806c/5d43806c)
-[mtrain 01:55:23]   SELFTEST PASS: normal path: a changed B hash is still RED 'default gates changed' (gates 'G-CTRL 8908d8f0/d93a9a5a/74dbcd8b  B 5d43806c/d0798aaf/5d43806c (ref 5d43806c/5d43806c/5d43806c)')
-[mtrain 01:55:23]   render precheck: RENDER: OK - fake probe
-[mtrain 01:55:23]   gates: G-CTRL MISSING/MISSING/MISSING  B not run (INFRA: D3D9-NOTAVAIL (CreateDevice hr=0x8876086A/C) in H_DEF)
-[mtrain 01:55:23]   SELFTEST PASS: INFRA path: 0x8876086A arm (display slept after the precheck) = INFRA, no G-CTRL rerun, B not run (runs H_DEF)
-[mtrain 01:55:23]   render precheck: RENDER: UNKNOWN - fake probe
-[mtrain 01:55:23]   gates: G-CTRL MISSING/MISSING/MISSING  B not run (INFRA: D3D9-NOTAVAIL (CreateDevice hr=0x8876086A/C) in H_DEF)
-[mtrain 01:55:23]   SELFTEST PASS: INFRA path: precheck UNKNOWN goes on to the arms, the 0x8876086A arm makes it INFRA
-[mtrain 01:55:23]   render precheck: RENDER: OK - fake probe
-[mtrain 01:55:23]   gates: G-CTRL MISSING/MISSING/MISSING  B not run (INFRA: all gate hashes MISSING and no arm wrote a log (the runner or the lock never ran the exe))
-[mtrain 01:55:23]   SELFTEST PASS: INFRA path: arms that wrote nothing = INFRA (why 'INFRA: all gate hashes MISSING and no arm wrote a log (the runner or the lock never ran the exe)')
-[mtrain 01:55:23]   render precheck: RENDER: OK - fake probe
-[mtrain 01:55:23]   all gate hashes MISSING, render probe: RENDER: BLOCKED - fake probe
-[mtrain 01:55:23]   gates: G-CTRL MISSING/MISSING/MISSING (ref 8908d8f0/d93a9a5a/74dbcd8b)  B MISSING/MISSING/MISSING (ref 5d43806c/5d43806c/5d43806c) (INFRA: all gate hashes MISSING and the render probe is BLOCKED (RENDER: BLOCKED - fake probe))
-[mtrain 01:55:23]   SELFTEST PASS: INFRA path: all-MISSING with clean logs, post-arm probe BLOCKED = INFRA (probes 2)
-[mtrain 01:55:23]   render precheck: RENDER: OK - fake probe
-[mtrain 01:55:23]   all gate hashes MISSING, render probe: RENDER: OK - fake probe
-[mtrain 01:55:23]   gates: G-CTRL MISSING/MISSING/MISSING (ref 8908d8f0/d93a9a5a/74dbcd8b)  B MISSING/MISSING/MISSING (ref 5d43806c/5d43806c/5d43806c) (all MISSING, render probe OK: a boot failure of the merged exe, not a display fault)
-[mtrain 01:55:23]   SELFTEST PASS: normal path: all-MISSING with a live display stays RED (a broken exe is bounced, not held) (gates 'G-CTRL MISSING/MISSING/MISSING (ref 8908d8f0/d93a9a5a/74dbcd8b)  B MISSING/MISSING/MISSING (ref 5d43806c/5d43806c/5d43806c) (all MISSING, render probe OK: a boot failure of the merged exe, not a display fault)')
-[mtrain 01:55:24]   render precheck: RENDER: OK - fake probe
-[mtrain 01:55:24]   gates: G-CTRL 8908d8f0/d93a9a5a/74dbcd8b  B 5d43806c/d0798aaf/5d43806c (ref 5d43806c/5d43806c/5d43806c)
-[mtrain 01:55:24]   SELFTEST PASS: normal path: a 0x8876086A attempt followed by a working device is not INFRA, the changed hash stays RED
-[mtrain 01:55:24]   SELFTEST PASS: INFRA path: single row INFRA = 0 bounced, 0 merged, row left queued (INFRA: D3D9-NOTAVAIL (CreateDevice hr=0x8876086A/C) in H_DEF)
-[mtrain 01:55:24]   SELFTEST PASS: INFRA path: 3-row batch INFRA = 0 bounced, no one-at-a-time re-merge (Try-Batch calls 1)
-[mtrain 01:55:24] batch RED (default gates changed); re-merging one at a time
-[mtrain 01:55:24]   T-B: INFRA: D3D9-NOTAVAIL (CreateDevice hr=0x8876086A/C) in H_DEF; stopping, the rows not merged stay queued
-[mtrain 01:55:24]   SELFTEST PASS: INFRA path: INFRA mid one-at-a-time stops there; the RED before it bounces, the row after it is not tried (calls T-A+T-B+T-C,T-A,T-B)
-[mtrain 01:55:24]   SELFTEST PASS: normal path: single row RED = bounced (unchanged)
-[mtrain 01:55:24] batch RED (default gates changed); re-merging one at a time
-[mtrain 01:55:24]   SELFTEST PASS: normal path (HB-TRAIN-STACK): batch RED -> one at a time, later rows stacked on the GREEN ones: A and C land, B bounced (calls T-A+T-B+T-C,T-A,T-A+T-B,T-A+T-C, temps removed 3)
-[mtrain 01:55:24] batch RED (default gates changed); re-merging one at a time
-[mtrain 01:55:24]   SELFTEST PASS: normal path (HB-TRAIN-STACK): RED first, then two GREEN stacked: B and C land, A bounced (calls T-A+T-B+T-C,T-A,T-B,T-B+T-C)
-[mtrain 01:55:24]   SELFTEST PASS: normal path: batch GREEN = both merged (unchanged)
-[mtrain 01:55:24]   conflict: T-B set aside (conflict needs a hand merge (frida-sweep recipe): hooks.csv); gating the other 2 row(s) as one batch
-[mtrain 01:55:24]   SELFTEST PASS: conflict-skip: B conflicts = B set aside, A+C gated once as one batch and land (calls T-A+T-B+T-C,T-A+T-C)
-[mtrain 01:55:24]   conflict: T-A set aside (conflict needs a hand merge (frida-sweep recipe): hooks.csv); gating the other 2 row(s) as one batch
-[mtrain 01:55:24]   conflict: T-C set aside (conflict needs a hand merge (frida-sweep recipe): hooks.csv); gating the other 1 row(s) as one batch
-[mtrain 01:55:24]   SELFTEST PASS: conflict-skip: two conflicts in a row = both set aside, B gated alone once (calls T-A+T-B+T-C,T-B+T-C,T-B)
-[mtrain 01:55:24]   conflict: T-B set aside (conflict needs a hand merge (frida-sweep recipe): hooks.csv); gating the other 2 row(s) as one batch
-[mtrain 01:55:24] batch RED (default gates changed); re-merging one at a time
-[mtrain 01:55:24]   SELFTEST PASS: conflict-skip: the rest gate-RED = the one-at-a-time path runs on the rest only (calls T-A+T-B+T-C,T-A+T-C,T-A,T-A+T-C)
-[mtrain 01:55:24]   conflict: T-A set aside (conflict needs a hand merge (frida-sweep recipe): hooks.csv); no row left in the batch
-[mtrain 01:55:24]   SELFTEST PASS: conflict-skip: a single conflicting row = bounced (conflict), no second Try-Batch
-[mtrain 01:55:24]   conflict: T-B set aside (conflict needs a hand merge (frida-sweep recipe): hooks.csv); gating the other 1 row(s) as one batch
-[mtrain 01:55:24]   SELFTEST PASS: conflict-skip: the rest INFRA = conflict row bounced, the rest stays queued (INFRA)
-[mtrain 01:55:24] worktree add attempt 1/3 failed rc=128 at integration -> C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-7f45: fatal: fake add failure 1 for integration
-[mtrain 01:55:24] worktree add attempt 2/3 failed rc=128 at integration -> C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-7be5: fatal: fake add failure 2 for integration
-[mtrain 01:55:24] worktree add OK on attempt 3/3: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-398f
-[mtrain 01:55:24]   SELFTEST PASS: wtadd: add fails twice then succeeds = temp created on attempt 3, registered once, both git messages in the train log (calls 3, err '')
-[mtrain 01:55:24] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-398f rc=1 Traceback (most recent call last):
-[mtrain 01:55:24] worktree add attempt 1/3 failed rc=128 at integration -> C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-8b75: fatal: fake add failure 1 for integration
-[mtrain 01:55:24] worktree add attempt 2/3 failed rc=128 at integration -> C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-729b: fatal: fake add failure 2 for integration
-[mtrain 01:55:24] worktree add attempt 3/3 failed rc=128 at integration -> C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_015133\.worktrees\mtrain-20261203_015133-27bc: fatal: fake add failure 3 for integration
-[mtrain 01:55:24]   SELFTEST PASS: wtadd: three failures = throw after the last try with git's message ('worktree add failed after 3 attempts at integration: fatal: fake add failure 3 for integration')
-[mtrain 01:55:24] batch RED (default gates changed); re-merging one at a time
-[mtrain 01:55:24]   T-B: threw (worktree add failed after 3 attempts at abc123: fatal: fake for T-A+T-B); stopping one-at-a-time, landing GREEN T-A, rows not merged stay queued
-[mtrain 01:55:24]   SELFTEST PASS: one-at-a-time: GREEN T-A then T-B throws = no exception escapes, T-A returned for landing, T-B/T-C stay queued (calls T-A+T-B+T-C,T-A,T-A+T-B, escaped '', error 'T-B: worktree add failed after 3 attempts at abc123: fatal: fake for T-A+T-B')
-[mtrain 01:55:24] batch RED (default gates changed); re-merging one at a time
-[mtrain 01:55:24]   T-B: threw (worktree add failed after 3 attempts at abc123: fatal: fake for T-B); stopping one-at-a-time, rows not merged stay queued
-[mtrain 01:55:24]   SELFTEST PASS: one-at-a-time: RED T-A then T-B throws = T-A still bounced, nothing merged, error reported (escaped '')
-[mtrain 01:55:24]   SELFTEST PASS: AST: Resolve-Batch catches the one-at-a-time Try-Batch, the run body carries the error to the report without rethrowing before landing (try/catch=True)
-[mtrain 01:55:24]   SELFTEST PASS: AST: run body = Try-Batch -> Resolve-Batch, red-merge only for $bounced, verdict INFRA when $infra
-[mtrain 01:55:24]   SELFTEST PASS: merge_train.json unchanged by the selftest (sha256 DB0D6CDA5DED)
-[mtrain 01:55:24]   SELFTEST PASS: drain: Select-Batch keeps the old pick (stops before a solo row, a solo head merges alone): A,B / S
-[mtrain 01:55:25]   SELFTEST PASS: drain: Test-FlipRow by id (-FLIP / FLIP-) or 'decided flip' in the title (wrong: )
-[mtrain 01:55:25]   SELFTEST PASS: drain: Get-BatchFlips reads each row's ledger title (Q-DEC,Q-2-FLIP)
-[mtrain 01:55:25]   SELFTEST PASS: flip-decision: decision L-n + 'default ON' title flags, near-match L-n citations / default-OFF / plain rows do not (wrong: )
-[mtrain 01:55:25]   SELFTEST PASS: flip-decision: Get-BatchFlips reads the ledger decision field (flags Q-COLL, not the near-match row)
-[mtrain 01:55:25]   SELFTEST PASS: drain: pass result file round-trips (verdict, merged, hashes), LF only
-[mtrain 01:55:25] drain: pass 1 starts, 3 row(s) queued
-[mtrain 01:55:25] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:25] drain: race/first-frame-parity fast-forwarded 2e69d1d28 -> 58dab6be2
-[mtrain 01:55:25] drain: main 2e69d1d28 -> 58dab6be2 (update-ref, old value checked)
-[mtrain 01:55:26] drain: release_due rc=1: NOT_DUE x
-[mtrain 01:55:26] drain: pass 2 starts, 2 row(s) queued
-[mtrain 01:55:26] drain: pass 2 verdict GREEN merged [Q2 Q3] bounced [] data fake
-[mtrain 01:55:26] drain: race/first-frame-parity fast-forwarded 58dab6be2 -> 1ab71586d
-[mtrain 01:55:26] drain: main 58dab6be2 -> 1ab71586d (update-ref, old value checked)
-[mtrain 01:55:26] drain: release_due rc=0: DUE x
-[mtrain 01:55:26] drain: DUE, publish.sh running (log C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\publish_pass2.log); the next pass waits for it
-[mtrain 01:55:26] drain: publish.sh rc=0 deployed fake
-[mtrain 01:55:26] drain: pass 3 starts, 1 row(s) queued
-[mtrain 01:55:26] drain: pass 3 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:27] drain: race/first-frame-parity fast-forwarded 1ab71586d -> 91b6018de
-[mtrain 01:55:27] drain: main 1ab71586d -> 91b6018de (update-ref, old value checked)
-[mtrain 01:55:27] drain: release_due rc=1: NOT_DUE x
-[mtrain 01:55:27] drain: queue empty after 3 pass(es)
-[mtrain 01:55:27]   drain case events: pass1,release1,pass2,release2,publish2,pass3,release3 -> GREEN 
-[mtrain 01:55:27]   SELFTEST PASS: drain 1: GREEN x3 (one text-only) = parity and main follow integration after every pass, publish (DUE after pass 2) finishes before pass 3, stops on the empty queue (events pass1,release1,pass2,release2,publish2,pass3,release3)
-[mtrain 01:55:27] drain: pass 1 starts, 5 row(s) queued
-[mtrain 01:55:27] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:28] drain: race/first-frame-parity fast-forwarded 91b6018de -> 0bc947ac6
-[mtrain 01:55:28] drain: main 91b6018de -> 0bc947ac6 (update-ref, old value checked)
-[mtrain 01:55:28] drain: release_due rc=1: NOT_DUE x
-[mtrain 01:55:28] drain: pass 2 starts, 4 row(s) queued
-[mtrain 01:55:28] drain: pass 2 verdict RED merged [Q2] bounced [Q3] data fake
-[mtrain 01:55:28]   drain case events: pass1,release1,pass2 -> RED RED: bounced [Q3: default gates changed]
-[mtrain 01:55:28]   SELFTEST PASS: drain 2: RED pass 2 = stop, no fast-forward and no release after it (verdict RED, stop 'RED: bounced [Q3: default gates changed]')
-[mtrain 01:55:28] drain: pass 1 starts, 4 row(s) queued
-[mtrain 01:55:28] drain: pass 1 verdict INFRA merged [] bounced [] data fake
-[mtrain 01:55:28]   drain case events: pass1 -> INFRA INFRA: D3D9-NOTAVAIL in H_DEF
-[mtrain 01:55:29]   SELFTEST PASS: drain 3: INFRA = stop after the pass, nothing fast-forwarded, no release (INFRA: D3D9-NOTAVAIL in H_DEF)
-[mtrain 01:55:29] drain: pass 1 starts, 4 row(s) queued
-[mtrain 01:55:29] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:29]   drain case events: pass1 -> HASH HASH: gate hashes differ from the refs (G-CTRL aaaaaaaa/eeeeeeee/cccccccc vs aaaaaaaa/bbbbbbbb/cccccccc, B dddddddd/dddddddd/dddddddd vs dddddddd/dddddddd/dddddddd)
-[mtrain 01:55:29]   SELFTEST PASS: drain 4a: GREEN with a hash unlike the refs = stop HASH, no fast-forward (HASH: gate hashes differ from the refs (G-CTRL aaaaaaaa/eeeeeeee/cccccccc vs aaaaaaaa/bbbbbbbb/cccccccc, B dddddddd/dddddddd/dddddddd vs dddddddd/dddddddd/dddddddd))
-[mtrain 01:55:29] drain: pass 1 starts, 4 row(s) queued
-[mtrain 01:55:29] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:29]   drain case events: pass1 -> HASH HASH: merge_train.json refs changed during the pass (G-CTRL 11111111/bbbbbbbb/cccccccc -> aaaaaaaa/bbbbbbbb/cccccccc, B dddddddd/dddddddd/dddddddd -> dddddddd/dddddddd/dddddddd)
-[mtrain 01:55:29]   SELFTEST PASS: drain 4b: refs in merge_train.json moved during the pass = stop HASH (HASH: merge_train.json refs changed during the pass (G-CTRL 11111111/bbbbbbbb/cccccccc -> aaaaaaaa/bbbbbbbb/cccccccc, B dddddddd/dddddddd/dddddddd -> dddddddd/dddddddd/dddddddd))
-[mtrain 01:55:30] drain: pass 1 starts, 2 row(s) queued
-[mtrain 01:55:30] drain: pass 1 verdict FLIP merged [] bounced [] data fake
-[mtrain 01:55:30]   drain case events: pass1 -> FLIP FLIP: decided-flip row(s) in the batch (D4-FLIP-X), left queued: run them alone with -Full after the refs are committed (MERGE_TRAIN.md)
-[mtrain 01:55:30]   SELFTEST PASS: drain 5: decided-flip batch = stop FLIP, nothing moved (FLIP: decided-flip row(s) in the batch (D4-FLIP-X), left queued: run them alone with -Full after the refs are committed (MERGE_TRAIN.md))
-[mtrain 01:55:30] drain: pass 1 starts, 1 row(s) queued
-[mtrain 01:55:30] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:31] drain: ff of race/first-frame-parity blocked by index.lock (attempt 1/3), retry in 0 s: error: Unable to create 'C:/Users/maria/AppData/Local/Temp/mtrain_selftest_drain_20261203_015133/.git/index.lock': File exists. | Another git process seems to be running in this repository, or the lock file may be stale
-[mtrain 01:55:31] drain: race/first-frame-parity fast-forwarded d8c6e21db -> bfccacc99 on attempt 2
-[mtrain 01:55:31] drain: main d8c6e21db -> bfccacc99 (update-ref, old value checked)
-[mtrain 01:55:31] drain: release_due rc=1: NOT_DUE x
-[mtrain 01:55:31] drain: queue empty after 1 pass(es)
-[mtrain 01:55:31]   drain case events: pass1,wait,release1 -> GREEN 
-[mtrain 01:55:31]   SELFTEST PASS: drain 6: index.lock = one wait and a retry, then both heads equal integration (events pass1,wait,release1)
-[mtrain 01:55:31] drain: pass 1 starts, 2 row(s) queued
-[mtrain 01:55:32] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:32]   drain case events: pass1 -> ERROR ERROR: fast-forward of race/first-frame-parity/main refused: main @ 1c1a64e14 is not an ancestor of integration @ 1551adcec: not a fast-forward, nothing moved
-[mtrain 01:55:32]   SELFTEST PASS: drain 7: main diverged = refused, race/first-frame-parity not moved either (ERROR: fast-forward of race/first-frame-parity/main refused: main @ 1c1a64e14 is not an ancestor of integration @ 1551adcec: not a fast-forward, nothing moved)
-[mtrain 01:55:32] drain: pass 1 starts, 2 row(s) queued
-[mtrain 01:55:32] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:32]   drain case events: pass1 -> ERROR ERROR: fast-forward of race/first-frame-parity/main refused: the main checkout has 'other' checked out, not race/first-frame-parity
-[mtrain 01:55:32]   SELFTEST PASS: drain 8: main checkout not on race/first-frame-parity = refused (ERROR: fast-forward of race/first-frame-parity/main refused: the main checkout has 'other' checked out, not race/first-frame-parity)
-[mtrain 01:55:33] drain: pass 1 starts, 2 row(s) queued
-[mtrain 01:55:33] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:33] drain: race/first-frame-parity fast-forwarded b26721610 -> b0b71fb79
-[mtrain 01:55:33] drain: main b26721610 -> b0b71fb79 (update-ref, old value checked)
-[mtrain 01:55:33] drain: release_due rc=2: ERROR x
-[mtrain 01:55:34]   drain case events: pass1,release1 -> ERROR ERROR: release_due.py rc=2: ERROR x
-[mtrain 01:55:34]   SELFTEST PASS: drain 9a: release_due ERROR = stop before the next pass (ERROR: release_due.py rc=2: ERROR x)
-[mtrain 01:55:34] drain: pass 1 starts, 2 row(s) queued
-[mtrain 01:55:34] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:34] drain: race/first-frame-parity fast-forwarded b0b71fb79 -> 09b720e8a
-[mtrain 01:55:34] drain: main b0b71fb79 -> 09b720e8a (update-ref, old value checked)
-[mtrain 01:55:34] drain: release_due rc=0: DUE x
-[mtrain 01:55:34] drain: DUE, publish.sh running (log C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\publish_pass1.log); the next pass waits for it
-[mtrain 01:55:34] drain: publish.sh rc=1 deployed fake
-[mtrain 01:55:34]   drain case events: pass1,release1,publish1 -> ERROR ERROR: publish.sh rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\publish_pass1.log)
-[mtrain 01:55:34]   SELFTEST PASS: drain 9b: publish.sh failed = stop, no retry, no next pass (ERROR: publish.sh rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\publish_pass1.log))
-[mtrain 01:55:34] drain: queue empty after 0 pass(es)
-[mtrain 01:55:34]   drain case events:  -> GREEN 
-[mtrain 01:55:34]   SELFTEST PASS: drain 10: empty queue = no pass, GREEN
-[mtrain 01:55:34] drain: pass 1 starts, 2 row(s) queued
-[mtrain 01:55:34] drain: pass 1 verdict RED merged [Q1] bounced [Q2] data fake
-[mtrain 01:55:35] drain: race/first-frame-parity fast-forwarded 09b720e8a -> f4bf13de6
-[mtrain 01:55:35] drain: main 09b720e8a -> f4bf13de6 (update-ref, old value checked)
-[mtrain 01:55:35] drain: release_due rc=1: NOT_DUE x
-[mtrain 01:55:35] drain: pass 2 starts, 1 row(s) queued
-[mtrain 01:55:35] drain: pass 2 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:35] drain: race/first-frame-parity fast-forwarded f4bf13de6 -> 4b1f5c8fc
-[mtrain 01:55:35] drain: main f4bf13de6 -> 4b1f5c8fc (update-ref, old value checked)
-[mtrain 01:55:36] drain: release_due rc=1: NOT_DUE x
-[mtrain 01:55:36] drain: queue empty after 2 pass(es)
-[mtrain 01:55:36]   drain case events: pass1,release1,pass2,release2 -> PARTIAL 
-[mtrain 01:55:36]   SELFTEST PASS: drain 12 (HB-DRAIN-VERDICT: verdict PARTIAL, not GREEN): conflict-only RED pass = the rest is fast-forwarded and released, drain goes on (events pass1,release1,pass2,release2)
-[mtrain 01:55:36] drain: pass 1 starts, 2 row(s) queued
-[mtrain 01:55:36] drain: pass 1 verdict RED merged [] bounced [Q2] data fake
-[mtrain 01:55:36] drain: pass 2 starts, 1 row(s) queued
-[mtrain 01:55:36] drain: pass 2 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:36] drain: race/first-frame-parity fast-forwarded 4b1f5c8fc -> 22f235069
-[mtrain 01:55:36] drain: main 4b1f5c8fc -> 22f235069 (update-ref, old value checked)
-[mtrain 01:55:36] drain: release_due rc=1: NOT_DUE x
-[mtrain 01:55:36] drain: queue empty after 2 pass(es)
-[mtrain 01:55:36]   drain case events: pass1,pass2,release2 -> PARTIAL 
-[mtrain 01:55:36]   SELFTEST PASS: drain 12 (PARTIAL): conflict-only pass with nothing merged = no fast-forward, no release, next pass (events pass1,pass2,release2)
-[mtrain 01:55:36] drain: pass 1 starts, 2 row(s) queued
-[mtrain 01:55:37] drain: pass 1 verdict RED merged [Q1] bounced [Q2] data fake
-[mtrain 01:55:37]   drain case events: pass1 -> RED RED: bounced [Q2: default gates changed]
-[mtrain 01:55:37]   SELFTEST PASS: drain 12: a gate-RED bounce still stops the drain
-[mtrain 01:55:37] drain: pass 1 starts, 3 row(s) queued
-[mtrain 01:55:37] drain: pass 1 verdict RED merged [Q1] bounced [Q2] data fake
-[mtrain 01:55:37] drain: race/first-frame-parity fast-forwarded 22f235069 -> 5458eae6f
-[mtrain 01:55:37] drain: main 22f235069 -> 5458eae6f (update-ref, old value checked)
-[mtrain 01:55:37] drain: release_due rc=1: NOT_DUE x
-[mtrain 01:55:37] drain: pass 2 starts, 2 row(s) queued
-[mtrain 01:55:37] drain: pass 2 verdict INFRA merged [] bounced [] data fake
-[mtrain 01:55:37]   drain case events: pass1,release1,pass2 -> INFRA INFRA: D3D9-NOTAVAIL in H_DEF
-[mtrain 01:55:37]   SELFTEST PASS: drain 12b: set-aside then INFRA = verdict INFRA, set-aside row still named (INFRA)
-[mtrain 01:55:37] drain: pass 1 starts, 2 row(s) queued
-[mtrain 01:55:37] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:38] drain: race/first-frame-parity fast-forwarded 5458eae6f -> 1931f87e8
-[mtrain 01:55:38] drain: main 5458eae6f -> 1931f87e8 (update-ref, old value checked)
-[mtrain 01:55:38] drain: release_due rc=1: NOT_DUE x
-[mtrain 01:55:38] drain: pass 2 starts, 1 row(s) queued
-[mtrain 01:55:38] drain: pass 2 verdict GREEN merged [Q1] bounced [] data fake
-[mtrain 01:55:38] drain: race/first-frame-parity fast-forwarded 1931f87e8 -> b779e0783
-[mtrain 01:55:38] drain: main 1931f87e8 -> b779e0783 (update-ref, old value checked)
-[mtrain 01:55:38] drain: release_due rc=1: NOT_DUE x
-[mtrain 01:55:39] drain: queue empty after 2 pass(es)
-[mtrain 01:55:39]   drain case events: pass1,release1,pass2,release2 -> GREEN 
-[mtrain 01:55:39]   SELFTEST PASS: drain 12c: no set-aside = GREEN, no set-aside clause (GREEN)
-[mtrain 01:55:39]   SELFTEST PASS: drain 12d: -Drain exits 2 on PARTIAL (0 GREEN, 1 any stop)
-[mtrain 01:55:39]   SELFTEST PASS: drain 11: dispatch before the pass body, flip refusal before the priority hold and any merge (offsets 165756 < 165908, 166877 < 168325)
-[mtrain 01:55:39]   SELFTEST PASS: drain 11: the drain driver takes no mashed_lock / priority hold of its own (only the passes do) (0 refs)
-[mtrain 01:55:39]   SELFTEST PASS: gate: 1 row waiting 10 min = WAIT (1 row(s) < 3 and oldest waited 10 min < 60)
-[mtrain 01:55:39]   SELFTEST PASS: gate: 3 rows = START (3 rows queued >= 3)
-[mtrain 01:55:39]   SELFTEST PASS: gate: 2 rows, oldest waited 61 min = START (oldest row waited 61 min >= 60)
-[mtrain 01:55:39]   SELFTEST PASS: gate: -Override starts a 1-row queue (override)
-[mtrain 01:55:39]   SELFTEST PASS: gate: empty queue never starts, even with -Override (queue empty)
-[mtrain 01:55:39]   SELFTEST PASS: gate: 59 min wait is still WAIT (1 row(s) < 3 and oldest waited 59 min < 60)
-[mtrain 01:55:39]   SELFTEST PASS: ddkobj 13: no build json = not run, not a failure (not run (no mashedmod\build\ddkobj\ddkobj_build.json))
-[mtrain 01:55:39]   SELFTEST PASS: ddkobj 13: fatal units fail the step and are named (FAILED: 2 unit(s) in a fail-loudly class: fail:seh-unmarked ddkst_seh.c [registers SEH handlers (__except_handler3)]; fail:unparsed-wrapper-define ddkst_def.c [FUN_00400030: #define FUN_00400030(a, ...) X(a)])
-[mtrain 01:55:39]   SELFTEST PASS: ddkobj 13: a build json with no summary (link or check died) fails the step (FAILED: no ddkobj_summary.json (variant link or byte check did not complete, see build.log))
-[mtrain 01:55:39]   SELFTEST PASS: ddkobj 13: summary = reported step, DIFFERENT reported not failed (IDENTICAL 541/546, DIFFERENT 2 [0x00414060 0x00493900], not-in-map 3, units linked 530/590, refusals 47 (static-register-convention=38, wrapper-redefines-globals=9))
-[mtrain 01:55:39]   SELFTEST PASS: ddkobj 13: AST: every pass that builds sets MASHED_DDKOBJ=1 for build.bat, reads the step before the build-failed check and the gates, and clears the env (offsets 3942<4309<4378<4674<4737<4976<5589)
-[mtrain 01:55:39]   SELFTEST PASS: ddkobj 13: build.bat fails on a failed object build and on a failed byte check (D:\MashedWT\HB-TRAIN-KEEP-LIVE-WORKTREE\mashedmod\build.bat)
-[mtrain 01:55:39] SELFTEST done: 5 failure(s)
-SELFTEST FAIL (5 failure(s)) log C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_015133\merge_train.log
+[mtrain 02:02:45] SELFTEST fake repo C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244
+[mtrain 02:02:46]   union-resolved: re/analysis/CHANGELOG.md
+[mtrain 02:02:46]   SELFTEST PASS: both branches merged, second one by union-resolve
+[mtrain 02:02:46]   SELFTEST PASS: committed CHANGELOG.md has 0 CR bytes (27 bytes, entries a+b: True)
+[mtrain 02:02:46]   SELFTEST PASS: Write-Lf output (INTEGRATION_LOG.md path) has 0 CR bytes
+[mtrain 02:02:46]   SELFTEST contrast: Set-Content writes 2 CR byte(s) for 2 lines on this host
+[mtrain 02:02:46] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-8f60 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-8f60: removed
+[mtrain 02:02:48]   SELFTEST PASS: tracker: two branches on different hooks.csv rows both merge (key-merged), 3 rows, no duplicate RVA
+[mtrain 02:02:48]   SELFTEST PASS: tracker: the same RVA edited two ways = set aside naming the RVA, merge aborted, tree clean (conflict needs a hand merge (same key edited on both sides): hooks.csv [00401000])
+[mtrain 02:02:49]   union-resolved: ; key-merged: hooks.csv
+[mtrain 02:02:49]   promotions applied: re/promotions/PA.tsv (wrote hooks.csv (1 rows -> C4) and 1 CHANGELOG lines)
+[mtrain 02:02:50]   SELFTEST PASS: tracker: promotions TSV applied at merge time on the current head: row C4 with the other branch's edit kept, CHANGELOG line written, TSV moved to applied/
+[mtrain 02:02:50]   SELFTEST PASS: tracker: a refused promotion row (write-set not covered) = whole branch set aside, hooks.csv left at C3 (promotions: c4_reclass refused re/promotions/PB.tsv ([1/1] 0x00401020 frida-replay REFUSED write-set not covered (stays C3, L-40) | batch: 0 pass, 1 refused, 0 skipped (already C4), 1 rows) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\promo_re_promotions_PB.tsv.log))
+[mtrain 02:02:51]   tags applied: re/promotions/TA-tag.tsv (wrote hooks.csv (1 rows tagged) and 1 CHANGELOG line)
+[mtrain 02:02:51]   binder selftest: PASS 0 (after promotions)
+[mtrain 02:02:51]   SELFTEST PASS: binder selftest step: an unchanged list (PASS 0 before and after) passes the pass
+[mtrain 02:02:51]   binder selftest: FAIL 1 after promotions, base head FAIL 1, 0 NEW
+[mtrain 02:02:51]   SELFTEST PASS: binder selftest step: failures already in the base head's list are not NEW, the pass stands
+[mtrain 02:02:51]   binder selftest: FAIL 3 after promotions, base head FAIL 1, 1 NEW
+[mtrain 02:02:51]     NEW: [selftest] C emit: 3 cpp-unclean rvas bound as .c units, 2 wrapper-shape failures
+[mtrain 02:02:51]   SELFTEST PASS: binder selftest step: a NEW failure against the base list fails the pass (binder selftest: 1 NEW failure(s) against the base head's list (first: [selftest] C emit: 3 cpp-unclean rvas bound as .c units, 2 wrapper-shape failures))
+[mtrain 02:02:51]   binder selftest: FAIL 1 after promotions, base head PASS, 1 NEW
+[mtrain 02:02:51]     NEW: [selftest] bulk listing vs verify/bindbulk_20261121/tools/last_plan.txt: 60 lines moved, FAIL 1 unnamed, 0 stale
+[mtrain 02:02:51]   SELFTEST PASS: binder selftest step: PASS 0 on the base head and FAIL 1 after the promotions (the run 55 shape) fails the pass
+[mtrain 02:02:51]   SELFTEST PASS: binder selftest step: a selftest that never prints PASS / FAIL N fails the pass (not a list comparison)
+[mtrain 02:02:51]   binder selftest: PASS 0 (after promotions)
+[mtrain 02:02:51]   SELFTEST PASS: binder selftest step: the passing '3 compile, 0 fail' line present only after the merge is not a NEW failure, the pass stands
+[mtrain 02:02:51]   binder selftest: FAIL 1 after promotions, base head PASS, 1 NEW
+[mtrain 02:02:51]     NEW: [selftest] C emit of the 3 held rvas (c_hold.txt, not bound): 2 compile, 1 fail
+[mtrain 02:02:51]   SELFTEST PASS: binder selftest step: a '1 fail' line is a NEW failure (binder selftest: 1 NEW failure(s) against the base head's list (first: [selftest] C emit of the 3 held rvas (c_hold.txt, not bound): 2 compile, 1 fail))
+[mtrain 02:02:51]   binder selftest: FAIL 1 after promotions, base head PASS, 1 NEW
+[mtrain 02:02:51]     NEW: [selftest] C emit fixture: as C FAILS, as C++ fails (expected)
+[mtrain 02:02:51]   SELFTEST PASS: binder selftest step: an upper-case FAIL / FAILS line is a failure (binder selftest: 1 NEW failure(s) against the base head's list (first: [selftest] C emit fixture: as C FAILS, as C++ fails (expected)))
+[mtrain 02:02:51]   SELFTEST PASS: binder selftest step: placed in Try-Batch right after Apply-Promotions (c4_reclass --apply --strict) and before archive lint, build and gates
+[mtrain 02:02:51]   SELFTEST PASS: binder selftest step: runs 'selftest --applied' on a binder that has the option (this tree's), plain 'selftest' on one that predates it
+[mtrain 02:02:51]   SELFTEST PASS: tracker: a <ID>-tag.tsv is applied at merge time (c4_reclass tag --strict): notes tagged, confidence untouched, CHANGELOG line written, TSV moved to applied/
+[mtrain 02:02:51]   SELFTEST PASS: tracker: a refused tag row (no hooks.csv row) = whole branch set aside (promotions: c4_reclass tag refused re/promotions/TB-tag.tsv ([1/1] 0x00409999 tag REFUSED no hooks.csv row | tag: 0 tagged, 1 refused, 0 skipped (already tagged), 1 rows) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\promo_re_promotions_TB-tag.tsv.log))
+[mtrain 02:02:53]   SELFTEST PASS: tracker: tracker_merge3_selftest.py 13/13 PASS
+[mtrain 02:02:53]   RED pass logged in integration (e34356c)
+[mtrain 02:02:53]   RED pass logged in integration (a753deb)
+[mtrain 02:02:53]   SELFTEST PASS: RED pass log: 2 commits touching only INTEGRATION_LOG.md, newest first, bounced rows named, 0 CR (commits 2, files re/orchestrator/INTEGRATION_LOG.md, CR 0)
+[mtrain 02:02:53]   SELFTEST PASS: RED pass log: the run body calls Add-RedLogLine when nothing merged, and a mixed pass names its bounced rows on the merged line
+[mtrain 02:02:54] wt-remove C:/Users/maria/AppData/Local/Temp/mtrain_selftest_repo_20261203_020244/.worktrees/step-clean rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\step-clean: removed
+[mtrain 02:02:54]   cleanup step-clean: worktree and branch removed
+[mtrain 02:02:54]   cleanup step-dirty: worktree C:/Users/maria/AppData/Local/Temp/mtrain_selftest_repo_20261203_020244/.worktrees/step-dirty kept, worktree has 1 uncommitted change(s) (worktree and branch kept)
+[mtrain 02:02:54]   cleanup step-ahead: git branch --delete refused, branch kept: error: the branch 'step-ahead' is not fully merged
+[mtrain 02:02:54]   SELFTEST PASS: clean merged step: worktree and branch removed
+[mtrain 02:02:54]   SELFTEST PASS: dirty step: wt-remove refused, worktree and branch kept (no force)
+[mtrain 02:02:54]   SELFTEST PASS: unmerged step: git branch --delete refused, branch kept (no -D)
+[mtrain 02:02:55] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-1b5a
+[mtrain 02:02:55] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-1b5a rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-1b5a: removed
+[mtrain 02:02:55]   SELFTEST PASS: guard: body ends without removing its temp (foreign-tip skip shape), finally removed it
+[mtrain 02:02:55] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-fc02
+[mtrain 02:02:55] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-fc02 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-fc02: removed
+[mtrain 02:02:55]   SELFTEST PASS: guard: forced throw in the body, exception propagates AND finally removed the temp
+[mtrain 02:02:56] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-fc25 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-fc25: removed
+[mtrain 02:02:56]   SELFTEST PASS: guard: body that cleans up after itself, nothing left, registry empty
+[mtrain 02:02:57] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-f744 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-f744: removed
+[mtrain 02:02:57] guard: removing leftover temp worktree C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-dc1e
+[mtrain 02:02:57] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-dc1e rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-dc1e: removed
+[mtrain 02:02:57]   SELFTEST PASS: guard: two temps, one removed by the body, finally removed only the other
+[mtrain 02:02:57]   cleanup step-out: worktree C:/Users/maria/AppData/Local/Temp/mtrain_selftest_repo_20261203_020244-outside-wt is not under .worktrees\, worktree and branch kept
+[mtrain 02:02:57]   SELFTEST PASS: row worktree outside .worktrees\: skipped, worktree and branch kept
+[mtrain 02:02:58] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244-outside-wt rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244-outside-wt: removed
+[mtrain 02:02:59]   cleanup step-live: worktree C:/Users/maria/AppData/Local/Temp/mtrain_selftest_repo_20261203_020244/.worktrees/step-live kept, branch tip 46ec4e038 is not the merged sha a753deb69 (1 commit(s) ahead) (worktree and branch kept)
+[mtrain 02:02:59]   SELFTEST PASS: keep-live: branch tip past the merged sha, worktree and branch kept
+[mtrain 02:02:59]   cleanup step-held: worktree C:/Users/maria/AppData/Local/Temp/mtrain_selftest_repo_20261203_020244/.worktrees/step-held kept, process 4242 has the worktree path in its command line (worktree and branch kept)
+[mtrain 02:02:59]   SELFTEST PASS: keep-live: a process command line holds the path, worktree and branch kept
+[mtrain 02:02:59] wt-remove C:/Users/maria/AppData/Local/Temp/mtrain_selftest_repo_20261203_020244/.worktrees/step-held rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\step-held: removed
+[mtrain 02:02:59]   cleanup step-held: worktree and branch removed
+[mtrain 02:02:59]   SELFTEST PASS: keep-live: same worktree with no holder and tip = merged sha is removed
+[mtrain 02:02:59]   SELFTEST PASS: control: the old dot-sourcing wrapper reproduces the crash (No se puede convertir el valor "System.Object[]" de tipo "System.Object[]" al tipo "System.Management.Automation.ScriptBlock".)
+[mtrain 02:03:00]   SELFTEST PASS: control: the old wrapper loses the body's $merged (function-local)
+[mtrain 02:03:00]   SELFTEST PASS: new shape: $body assignment works and $merged/$bounced reach the code after the guard
+[mtrain 02:03:00]   SELFTEST PASS: AST: one script-scope try holds Try-Batch through Cleanup-Step, finally calls Clear-Temps (parse errors 0, top-level tries 1)
+[mtrain 02:03:00]   SELFTEST PASS: AST: no function wraps the run body, no dot-sourced variable outside the selftest control (scriptblock params: Body)
+[mtrain 02:03:00]   SELFTEST PASS: priority window: Try-Batch takes the hold once, after build.bat (4378) and lint_rva_bodies (5132), right before Run-Gates (5557 < 5581)
+[mtrain 02:03:00]   SELFTEST PASS: AST: the run-body try starts with the priority_scope=pass fallback only, Exit-PassPriority runs in a finally after Clear-Temps (first=True inner=1)
+[mtrain 02:03:00] priority: PRIORITY-HOLD 'mashed_machine' owner_pid=11960 rc=0
+[mtrain 02:03:00] priority: PRIORITY-RELEASED 'mashed_machine' owner_pid=11960 rc=0
+[mtrain 02:03:00]   SELFTEST PASS: priority hold: held=true for this PID inside the body, a throw propagates AND the finally releases it (held=False)
+[mtrain 02:03:00] priority: PRIORITY-HOLD 'mashed_machine' owner_pid=11960 rc=0
+[mtrain 02:03:01]   SELFTEST PASS: priority hold: status shows PRIORITY-HOLD pid=11960
+[mtrain 02:03:07]   SELFTEST PASS: priority hold: a new non-priority solo open waits while held (blocked=True), an ordinary acquire does not (ok=True), the solo opens after release (opened=True)
+[mtrain 02:03:07]   SELFTEST PASS: marker dir: default priority/linger marker dir is outside %TEMP% (C:\Users\maria\AppData\Local\mashed_lock\markers)
+[mtrain 02:03:08]   merged T-rc-ok (step-rc-ok)
+[mtrain 02:03:08]   changed 2 file(s); text-only=True full-set=False
+[mtrain 02:03:08]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:08]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base f01a4f40f38f6dce4877c0e6d9f332a180a3abcb)
+[mtrain 02:03:08]   SELFTEST PASS: tracker: rc-ok (hooks.csv + CHANGELOG only) is text-only, no build, lint OK with the base's 9-column row pre-existing (ok=True gates='not run: text-only change (no build input touched)')
+[mtrain 02:03:09] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-075c rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-075c: removed
+[mtrain 02:03:09]   merged T-bad-ncol (step-bad-ncol)
+[mtrain 02:03:09]   changed 1 file(s); text-only=True full-set=False
+[mtrain 02:03:09]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:09]   SELFTEST PASS: tracker: bad-ncol bounced by the tracker lint with NEW NCOL rva=00401030 (why='tracker_lint: [tracker-lint] FAIL -- hooks.csv 4 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=1 (base f01a4f40f38f6dce4877c0e6d9f332a180a3abcb) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\tracker_lint.txt)')
+[mtrain 02:03:10] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-9427 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-9427: removed
+[mtrain 02:03:10]   merged T-bad-conf (step-bad-conf)
+[mtrain 02:03:10]   changed 1 file(s); text-only=True full-set=False
+[mtrain 02:03:10]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:10]   SELFTEST PASS: tracker: bad-conf bounced by the tracker lint with NEW CONF rva=00401010 (why='tracker_lint: [tracker-lint] FAIL -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=1 (base f01a4f40f38f6dce4877c0e6d9f332a180a3abcb) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\tracker_lint.txt)')
+[mtrain 02:03:11] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-85e6 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-85e6: removed
+[mtrain 02:03:11]   merged T-bad-dup (step-bad-dup)
+[mtrain 02:03:11]   changed 1 file(s); text-only=True full-set=False
+[mtrain 02:03:11]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:11]   SELFTEST PASS: tracker: bad-dup bounced by the tracker lint with NEW DUP rva=00401010 (why='tracker_lint: [tracker-lint] FAIL -- hooks.csv 4 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=1 (base f01a4f40f38f6dce4877c0e6d9f332a180a3abcb) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\tracker_lint.txt)')
+[mtrain 02:03:11] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-974e rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-974e: removed
+[mtrain 02:03:12]   merged T-bad-quote (step-bad-quote)
+[mtrain 02:03:12]   changed 1 file(s); text-only=True full-set=False
+[mtrain 02:03:12]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:12]   SELFTEST PASS: tracker: bad-quote bounced by the tracker lint with NEW PARSE (why='tracker_lint: [tracker-lint] FAIL -- hooks.csv 0 rows, UNCERTAINTIES.md 2 ids, pre-existing=0 NEW=1 (base f01a4f40f38f6dce4877c0e6d9f332a180a3abcb) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\tracker_lint.txt)')
+[mtrain 02:03:12] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-20ac rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-20ac: removed
+[mtrain 02:03:12]   merged T-bad-udup (step-bad-udup)
+[mtrain 02:03:13]   changed 1 file(s); text-only=True full-set=False
+[mtrain 02:03:13]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:13]   SELFTEST PASS: tracker: bad-udup bounced by the tracker lint with NEW UDUP U-0002 (why='tracker_lint: [tracker-lint] FAIL -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=1 (base f01a4f40f38f6dce4877c0e6d9f332a180a3abcb) (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\tracker_lint.txt)')
+[mtrain 02:03:13] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-41a1 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-41a1: removed
+[mtrain 02:03:13]   SELFTEST PASS: control: hooks.csv was not text-only under the old globs, is under merge_train.json
+[mtrain 02:03:13]   SELFTEST PASS: control: build inputs and tools stay non-text-only, the hooks.csv glob is root-only (leaks: )
+[mtrain 02:03:14]   merged T-cA (step-cA)
+[mtrain 02:03:15] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-368c rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-368c: removed
+[mtrain 02:03:15]   conflict: T-cB set aside (conflict needs a hand merge (frida-sweep recipe): notes/conf.txt); gating the other 2 row(s) as one batch
+[mtrain 02:03:15]   merged T-cA (step-cA)
+[mtrain 02:03:15]   merged T-cC (step-cC)
+[mtrain 02:03:16]   changed 2 file(s); text-only=True full-set=False
+[mtrain 02:03:16]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:16]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base d50423e16b008a66b7bd7adf90695108f370f586)
+[mtrain 02:03:16]   SELFTEST PASS: conflict-skip (real merge): B conflicts on notes/conf.txt = set aside with no gate run, A+C merged again and gated as one batch (A merged 2 times, one-at-a-time not used, merged T-cA,T-cC)
+[mtrain 02:03:16]   SELFTEST PASS: conflict-skip (real merge): the landed tree holds A's conf.txt and C's c.txt only (notes/c.txt,notes/conf.txt)
+[mtrain 02:03:16] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-9ed3 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-9ed3: removed
+[mtrain 02:03:17]   SELFTEST PASS: match-textonly: build refs = rsp entry + #include from a mashedmod TU + the include inside it (re/match/rsp1/a.c,re/match/t01g/004111c0.c,re/match/t01g/common.h)
+[mtrain 02:03:19]   merged T-m-free (step-m-free)
+[mtrain 02:03:19]   changed 2 file(s); text-only=True full-set=True
+[mtrain 02:03:19]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:19]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base c66c1bf14fa1234d9e21a35ea74d5e6646f72dbd)
+[mtrain 02:03:19]   SELFTEST PASS: match-textonly: m-free (re/match files no build reads) = text-only, no build, no gates (gates 'not run: text-only change (no build input touched)')
+[mtrain 02:03:20] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-07a7 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-07a7: removed
+[mtrain 02:03:20]   merged T-m-incl (step-m-incl)
+[mtrain 02:03:20]   changed 1 file(s); text-only=False full-set=True
+[mtrain 02:03:20]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:21]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base c66c1bf14fa1234d9e21a35ea74d5e6646f72dbd)
+[mtrain 02:03:21]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:21]   SELFTEST PASS: match-textonly: m-incl = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:21] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-8a41 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-8a41: removed
+[mtrain 02:03:21]   merged T-m-trans (step-m-trans)
+[mtrain 02:03:21]   changed 1 file(s); text-only=False full-set=True
+[mtrain 02:03:21]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:22]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base c66c1bf14fa1234d9e21a35ea74d5e6646f72dbd)
+[mtrain 02:03:22]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:22]   SELFTEST PASS: match-textonly: m-trans = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:22] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-0572 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-0572: removed
+[mtrain 02:03:22]   merged T-m-rsp (step-m-rsp)
+[mtrain 02:03:22]   changed 1 file(s); text-only=False full-set=True
+[mtrain 02:03:22]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:23]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base c66c1bf14fa1234d9e21a35ea74d5e6646f72dbd)
+[mtrain 02:03:23]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:23]   SELFTEST PASS: match-textonly: m-rsp = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:23] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-45ad rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-45ad: removed
+[mtrain 02:03:23]   merged T-m-mix (step-m-mix)
+[mtrain 02:03:23]   changed 2 file(s); text-only=False full-set=True
+[mtrain 02:03:23]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:23]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base c66c1bf14fa1234d9e21a35ea74d5e6646f72dbd)
+[mtrain 02:03:23]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:24]   SELFTEST PASS: match-textonly: m-mix = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:24] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-a88c rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-a88c: removed
+[mtrain 02:03:24]   merged T-m-tbl-adm (step-m-tbl-adm)
+[mtrain 02:03:24]   changed 1 file(s); text-only=False full-set=True
+[mtrain 02:03:24]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:25]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base c66c1bf14fa1234d9e21a35ea74d5e6646f72dbd)
+[mtrain 02:03:25]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:25]   SELFTEST PASS: match-textonly: m-tbl-adm = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:25]   SELFTEST PASS: matchtables-build: m-tbl-adm (a match table decides which units ddkobj links) is not text-only, the pass goes on to the build with the object build (gates 'not run', 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:25] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-9db3 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-9db3: removed
+[mtrain 02:03:25]   merged T-m-tbl-prov (step-m-tbl-prov)
+[mtrain 02:03:25]   changed 1 file(s); text-only=False full-set=True
+[mtrain 02:03:25]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:26]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base c66c1bf14fa1234d9e21a35ea74d5e6646f72dbd)
+[mtrain 02:03:26]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:26]   SELFTEST PASS: match-textonly: m-tbl-prov = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:26]   SELFTEST PASS: matchtables-build: m-tbl-prov (a match table decides which units ddkobj links) is not text-only, the pass goes on to the build with the object build (gates 'not run', 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:26] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-ee9d rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-ee9d: removed
+[mtrain 02:03:26]   merged T-m-tbl-ref (step-m-tbl-ref)
+[mtrain 02:03:27]   changed 1 file(s); text-only=False full-set=True
+[mtrain 02:03:27]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:27]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base c66c1bf14fa1234d9e21a35ea74d5e6646f72dbd)
+[mtrain 02:03:27]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:27]   SELFTEST PASS: match-textonly: m-tbl-ref = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:27]   SELFTEST PASS: matchtables-build: m-tbl-ref (a match table decides which units ddkobj links) is not text-only, the pass goes on to the build with the object build (gates 'not run', 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:27] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-43af rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-43af: removed
+[mtrain 02:03:27]   merged T-m-tbl-rwc (step-m-tbl-rwc)
+[mtrain 02:03:28]   changed 1 file(s); text-only=False full-set=False
+[mtrain 02:03:28]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:28]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base c66c1bf14fa1234d9e21a35ea74d5e6646f72dbd)
+[mtrain 02:03:28]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:28]   SELFTEST PASS: match-textonly: m-tbl-rwc = not text-only, the train goes on to the build (fake repo has no build.bat: 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:28]   SELFTEST PASS: matchtables-build: m-tbl-rwc (a match table decides which units ddkobj links) is not text-only, the pass goes on to the build with the object build (gates 'not run', 'build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:28] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-70c1 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-70c1: removed
+[mtrain 02:03:29]   merged T-m-free (step-m-free)
+[mtrain 02:03:29]   changed 2 file(s); text-only=False full-set=True
+[mtrain 02:03:29]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:29]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base c66c1bf14fa1234d9e21a35ea74d5e6646f72dbd)
+[mtrain 02:03:29]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:29]   SELFTEST PASS: match-textonly: a flip pass (effective -Full) still builds and gates a match-only batch ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:29] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-3506 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-3506: removed
+[mtrain 02:03:29]   SELFTEST PASS: match-textonly: a build script naming re/match makes every re/match file a build input
+[mtrain 02:03:29]   SELFTEST PASS: match-textonly: Test-TextOnlyPath only frees re/match/ (not re/matchx/, not re/tools/match/)
+[mtrain 02:03:29]   SELFTEST PASS: matchtables-build: Test-TextOnlyPath is false for the four match tables (any folder, even under verify/*), other tsv files stay text-only
+[mtrain 02:03:30]   SELFTEST PASS: verifypy: gate-input closure follows import / from-import / a quoted .py token from the scorer roots (re/orchestrator/tracker_lint.py,re/tools/ai_speed_env.py,re/tools/scorer_lib.py,re/tools/win_lib.py,verify/d2band42_20261029/score_d2_v2.py,verify/rsky_20261016/run13.py,verify/savelink_20261023/gate_helper.py,verify/savelink_20261023/run_arms.py,verify/savelink_20261023/vsum.py)
+[mtrain 02:03:33]   merged T-v-evid (step-v-evid)
+[mtrain 02:03:33]   changed 2 file(s); text-only=True full-set=False
+[mtrain 02:03:33]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:33]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base 726cc3a4597c4a6d835144469226b2ba14a418b5)
+[mtrain 02:03:33]   SELFTEST PASS: verifypy: v-evid (verify/** or re/frida evidence no gate reads) = text-only, no build, no gates (gates 'not run: text-only change (no build input touched)')
+[mtrain 02:03:33] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-9cba rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-9cba: removed
+[mtrain 02:03:34]   merged T-v-frida (step-v-frida)
+[mtrain 02:03:34]   changed 2 file(s); text-only=True full-set=False
+[mtrain 02:03:34]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:34]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base 726cc3a4597c4a6d835144469226b2ba14a418b5)
+[mtrain 02:03:34]   SELFTEST PASS: verifypy: v-frida (verify/** or re/frida evidence no gate reads) = text-only, no build, no gates (gates 'not run: text-only change (no build input touched)')
+[mtrain 02:03:35] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-3179 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-3179: removed
+[mtrain 02:03:35]   merged T-v-mix (step-v-mix)
+[mtrain 02:03:35]   changed 3 file(s); text-only=True full-set=False
+[mtrain 02:03:35]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:35]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base 726cc3a4597c4a6d835144469226b2ba14a418b5)
+[mtrain 02:03:35]   SELFTEST PASS: verifypy: v-mix (verify/** or re/frida evidence no gate reads) = text-only, no build, no gates (gates 'not run: text-only change (no build input touched)')
+[mtrain 02:03:36] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-1439 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-1439: removed
+[mtrain 02:03:36]   merged T-v-runner (step-v-runner)
+[mtrain 02:03:36]   changed 1 file(s); text-only=False full-set=False
+[mtrain 02:03:36]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:36]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base 726cc3a4597c4a6d835144469226b2ba14a418b5)
+[mtrain 02:03:37]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:37]   SELFTEST PASS: verifypy: v-runner = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:37] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-e3ec rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-e3ec: removed
+[mtrain 02:03:37]   merged T-v-import (step-v-import)
+[mtrain 02:03:38]   changed 1 file(s); text-only=False full-set=False
+[mtrain 02:03:38]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:38]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base 726cc3a4597c4a6d835144469226b2ba14a418b5)
+[mtrain 02:03:38]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:38]   SELFTEST PASS: verifypy: v-import = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:38] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-ba04 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-ba04: removed
+[mtrain 02:03:39]   merged T-v-retool (step-v-retool)
+[mtrain 02:03:39]   changed 1 file(s); text-only=False full-set=False
+[mtrain 02:03:39]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:39]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base 726cc3a4597c4a6d835144469226b2ba14a418b5)
+[mtrain 02:03:39]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:39]   SELFTEST PASS: verifypy: v-retool = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:39] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-2f92 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-2f92: removed
+[mtrain 02:03:40]   merged T-v-quoted (step-v-quoted)
+[mtrain 02:03:40]   changed 1 file(s); text-only=False full-set=False
+[mtrain 02:03:40]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:40]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base 726cc3a4597c4a6d835144469226b2ba14a418b5)
+[mtrain 02:03:40]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:40]   SELFTEST PASS: verifypy: v-quoted = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:40] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-f405 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-f405: removed
+[mtrain 02:03:40]   merged T-v-stack (step-v-stack)
+[mtrain 02:03:41]   changed 1 file(s); text-only=False full-set=False
+[mtrain 02:03:41]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:41]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base 726cc3a4597c4a6d835144469226b2ba14a418b5)
+[mtrain 02:03:41]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:41]   SELFTEST PASS: verifypy: v-stack = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:41] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-bd78 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-bd78: removed
+[mtrain 02:03:42]   merged T-v-tool (step-v-tool)
+[mtrain 02:03:42]   changed 1 file(s); text-only=False full-set=False
+[mtrain 02:03:42]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:42]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base 726cc3a4597c4a6d835144469226b2ba14a418b5)
+[mtrain 02:03:42]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:42]   SELFTEST PASS: verifypy: v-tool = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:42] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-b2f3 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-b2f3: removed
+[mtrain 02:03:43]   merged T-v-mixsc (step-v-mixsc)
+[mtrain 02:03:43]   changed 2 file(s); text-only=False full-set=False
+[mtrain 02:03:43]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:43]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base 726cc3a4597c4a6d835144469226b2ba14a418b5)
+[mtrain 02:03:43]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:43]   SELFTEST PASS: verifypy: v-mixsc = still a build input, the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:43] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-0ee9 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-0ee9: removed
+[mtrain 02:03:44]   merged T-v-table (step-v-table)
+[mtrain 02:03:44]   changed 2 file(s); text-only=False full-set=True
+[mtrain 02:03:44]   WARN archive lint SKIPPED: no scripts/lan_release/archive_lint.py in this tree
+[mtrain 02:03:44]   tracker lint OK: [tracker-lint] OK -- hooks.csv 3 rows, UNCERTAINTIES.md 2 ids, pre-existing=1 NEW=0 (base 726cc3a4597c4a6d835144469226b2ba14a418b5)
+[mtrain 02:03:44]   object build: not run (no mashedmod\build\ddkobj\ddkobj_build.json)
+[mtrain 02:03:44]   SELFTEST PASS: verifypy: v-table = still a build input (match table: object build path), the train goes on to the build ('build failed rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\build.log)')
+[mtrain 02:03:44] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-3f8c rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-3f8c: removed
+[mtrain 02:03:44]   SELFTEST PASS: match-textonly: -Full counts only with a decided flip in the batch, -ForceFull always, no flag never
+[mtrain 02:03:48]   SELFTEST PASS: match-textonly (live tree): t01g/004111c0.c and s01/00401340.c are build inputs; 2900 of 4372 re/match files are
+[mtrain 02:03:48]   D2 rerun: D2_DEFH_2 motion_diag under 1600 lines, rerun 1/2
+[mtrain 02:03:49]   SELFTEST PASS: short-once: D2_DEFH_2 rerun once (2 runs), others not rerun, 0 arms short
+[mtrain 02:03:49]   D2 rerun: D2_DEFH_2 motion_diag under 1600 lines, rerun 1/2
+[mtrain 02:03:49]   D2 rerun: D2_DEFH_2 motion_diag under 1600 lines, rerun 2/2
+[mtrain 02:03:49]   D2 short after 2 rerun(s): D2_DEFH_2
+[mtrain 02:03:49]   SELFTEST PASS: short-always: reruns bounded at 2, arm still reported short (runs=3)
+[mtrain 02:03:49]   SELFTEST PASS: full-length logs: no rerun
+[mtrain 02:03:49]   SELFTEST PASS: unit: arm log with CreateDevice hr=0x8876086A and no device = INFRA reason
+[mtrain 02:03:49]   SELFTEST PASS: unit: hr=0x8876086C in one of two arm logs = INFRA, names that arm
+[mtrain 02:03:49]   SELFTEST PASS: unit: 0x8876086A followed by a working CreateDevice is not the signature (falls to ALL-MISSING)
+[mtrain 02:03:49]   SELFTEST PASS: unit: all MISSING, log present, no signature = ALL-MISSING (caller probes)
+[mtrain 02:03:49]   SELFTEST PASS: unit: all MISSING and no arm log = INFRA (runner never ran the exe)
+[mtrain 02:03:49]   SELFTEST PASS: unit: one hash present, clean log = not INFRA
+[mtrain 02:03:49]   SELFTEST PASS: unit: D2 form (no hashes), clean log = not INFRA
+[mtrain 02:03:49]   render precheck: RENDER: BLOCKED - fake probe
+[mtrain 02:03:49]   SELFTEST PASS: INFRA path: precheck BLOCKED = INFRA before any arm (arms run 0, why 'INFRA: render precheck RENDER: BLOCKED - fake probe')
+[mtrain 02:03:49]   render precheck: RENDER: OK - fake probe
+[mtrain 02:03:49]   gates: G-CTRL 8908d8f0/d93a9a5a/74dbcd8b  B 5d43806c/5d43806c/5d43806c
+[mtrain 02:03:49]   SELFTEST PASS: normal path: precheck OK, refs match = GREEN, one probe, no rerun (gates 'G-CTRL 8908d8f0/d93a9a5a/74dbcd8b  B 5d43806c/5d43806c/5d43806c')
+[mtrain 02:03:49]   render precheck: RENDER: OK - fake probe
+[mtrain 02:03:49]   gates: G-CTRL 8908d8f0/d93a9a5a/74dbcd8b  B 5d43806c/d0798aaf/5d43806c (ref 5d43806c/5d43806c/5d43806c)
+[mtrain 02:03:49]   SELFTEST PASS: normal path: a changed B hash is still RED 'default gates changed' (gates 'G-CTRL 8908d8f0/d93a9a5a/74dbcd8b  B 5d43806c/d0798aaf/5d43806c (ref 5d43806c/5d43806c/5d43806c)')
+[mtrain 02:03:49]   render precheck: RENDER: OK - fake probe
+[mtrain 02:03:49]   gates: G-CTRL MISSING/MISSING/MISSING  B not run (INFRA: D3D9-NOTAVAIL (CreateDevice hr=0x8876086A/C) in H_DEF)
+[mtrain 02:03:49]   SELFTEST PASS: INFRA path: 0x8876086A arm (display slept after the precheck) = INFRA, no G-CTRL rerun, B not run (runs H_DEF)
+[mtrain 02:03:49]   render precheck: RENDER: UNKNOWN - fake probe
+[mtrain 02:03:49]   gates: G-CTRL MISSING/MISSING/MISSING  B not run (INFRA: D3D9-NOTAVAIL (CreateDevice hr=0x8876086A/C) in H_DEF)
+[mtrain 02:03:49]   SELFTEST PASS: INFRA path: precheck UNKNOWN goes on to the arms, the 0x8876086A arm makes it INFRA
+[mtrain 02:03:49]   render precheck: RENDER: OK - fake probe
+[mtrain 02:03:49]   gates: G-CTRL MISSING/MISSING/MISSING  B not run (INFRA: all gate hashes MISSING and no arm wrote a log (the runner or the lock never ran the exe))
+[mtrain 02:03:49]   SELFTEST PASS: INFRA path: arms that wrote nothing = INFRA (why 'INFRA: all gate hashes MISSING and no arm wrote a log (the runner or the lock never ran the exe)')
+[mtrain 02:03:49]   render precheck: RENDER: OK - fake probe
+[mtrain 02:03:49]   all gate hashes MISSING, render probe: RENDER: BLOCKED - fake probe
+[mtrain 02:03:49]   gates: G-CTRL MISSING/MISSING/MISSING (ref 8908d8f0/d93a9a5a/74dbcd8b)  B MISSING/MISSING/MISSING (ref 5d43806c/5d43806c/5d43806c) (INFRA: all gate hashes MISSING and the render probe is BLOCKED (RENDER: BLOCKED - fake probe))
+[mtrain 02:03:49]   SELFTEST PASS: INFRA path: all-MISSING with clean logs, post-arm probe BLOCKED = INFRA (probes 2)
+[mtrain 02:03:49]   render precheck: RENDER: OK - fake probe
+[mtrain 02:03:49]   all gate hashes MISSING, render probe: RENDER: OK - fake probe
+[mtrain 02:03:49]   gates: G-CTRL MISSING/MISSING/MISSING (ref 8908d8f0/d93a9a5a/74dbcd8b)  B MISSING/MISSING/MISSING (ref 5d43806c/5d43806c/5d43806c) (all MISSING, render probe OK: a boot failure of the merged exe, not a display fault)
+[mtrain 02:03:49]   SELFTEST PASS: normal path: all-MISSING with a live display stays RED (a broken exe is bounced, not held) (gates 'G-CTRL MISSING/MISSING/MISSING (ref 8908d8f0/d93a9a5a/74dbcd8b)  B MISSING/MISSING/MISSING (ref 5d43806c/5d43806c/5d43806c) (all MISSING, render probe OK: a boot failure of the merged exe, not a display fault)')
+[mtrain 02:03:49]   render precheck: RENDER: OK - fake probe
+[mtrain 02:03:49]   gates: G-CTRL 8908d8f0/d93a9a5a/74dbcd8b  B 5d43806c/d0798aaf/5d43806c (ref 5d43806c/5d43806c/5d43806c)
+[mtrain 02:03:49]   SELFTEST PASS: normal path: a 0x8876086A attempt followed by a working device is not INFRA, the changed hash stays RED
+[mtrain 02:03:49]   SELFTEST PASS: INFRA path: single row INFRA = 0 bounced, 0 merged, row left queued (INFRA: D3D9-NOTAVAIL (CreateDevice hr=0x8876086A/C) in H_DEF)
+[mtrain 02:03:49]   SELFTEST PASS: INFRA path: 3-row batch INFRA = 0 bounced, no one-at-a-time re-merge (Try-Batch calls 1)
+[mtrain 02:03:49] batch RED (default gates changed); re-merging one at a time
+[mtrain 02:03:49]   T-B: INFRA: D3D9-NOTAVAIL (CreateDevice hr=0x8876086A/C) in H_DEF; stopping, the rows not merged stay queued
+[mtrain 02:03:49]   SELFTEST PASS: INFRA path: INFRA mid one-at-a-time stops there; the RED before it bounces, the row after it is not tried (calls T-A+T-B+T-C,T-A,T-B)
+[mtrain 02:03:50]   SELFTEST PASS: normal path: single row RED = bounced (unchanged)
+[mtrain 02:03:50] batch RED (default gates changed); re-merging one at a time
+[mtrain 02:03:50]   SELFTEST PASS: normal path (HB-TRAIN-STACK): batch RED -> one at a time, later rows stacked on the GREEN ones: A and C land, B bounced (calls T-A+T-B+T-C,T-A,T-A+T-B,T-A+T-C, temps removed 3)
+[mtrain 02:03:50] batch RED (default gates changed); re-merging one at a time
+[mtrain 02:03:50]   SELFTEST PASS: normal path (HB-TRAIN-STACK): RED first, then two GREEN stacked: B and C land, A bounced (calls T-A+T-B+T-C,T-A,T-B,T-B+T-C)
+[mtrain 02:03:50]   SELFTEST PASS: normal path: batch GREEN = both merged (unchanged)
+[mtrain 02:03:50]   conflict: T-B set aside (conflict needs a hand merge (frida-sweep recipe): hooks.csv); gating the other 2 row(s) as one batch
+[mtrain 02:03:50]   SELFTEST PASS: conflict-skip: B conflicts = B set aside, A+C gated once as one batch and land (calls T-A+T-B+T-C,T-A+T-C)
+[mtrain 02:03:50]   conflict: T-A set aside (conflict needs a hand merge (frida-sweep recipe): hooks.csv); gating the other 2 row(s) as one batch
+[mtrain 02:03:50]   conflict: T-C set aside (conflict needs a hand merge (frida-sweep recipe): hooks.csv); gating the other 1 row(s) as one batch
+[mtrain 02:03:50]   SELFTEST PASS: conflict-skip: two conflicts in a row = both set aside, B gated alone once (calls T-A+T-B+T-C,T-B+T-C,T-B)
+[mtrain 02:03:50]   conflict: T-B set aside (conflict needs a hand merge (frida-sweep recipe): hooks.csv); gating the other 2 row(s) as one batch
+[mtrain 02:03:50] batch RED (default gates changed); re-merging one at a time
+[mtrain 02:03:50]   SELFTEST PASS: conflict-skip: the rest gate-RED = the one-at-a-time path runs on the rest only (calls T-A+T-B+T-C,T-A+T-C,T-A,T-A+T-C)
+[mtrain 02:03:50]   conflict: T-A set aside (conflict needs a hand merge (frida-sweep recipe): hooks.csv); no row left in the batch
+[mtrain 02:03:50]   SELFTEST PASS: conflict-skip: a single conflicting row = bounced (conflict), no second Try-Batch
+[mtrain 02:03:50]   conflict: T-B set aside (conflict needs a hand merge (frida-sweep recipe): hooks.csv); gating the other 1 row(s) as one batch
+[mtrain 02:03:50]   SELFTEST PASS: conflict-skip: the rest INFRA = conflict row bounced, the rest stays queued (INFRA)
+[mtrain 02:03:50] worktree add attempt 1/3 failed rc=128 at integration -> C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-60b0: fatal: fake add failure 1 for integration
+[mtrain 02:03:50] worktree add attempt 2/3 failed rc=128 at integration -> C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-db29: fatal: fake add failure 2 for integration
+[mtrain 02:03:50] worktree add OK on attempt 3/3: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-b6d6
+[mtrain 02:03:50]   SELFTEST PASS: wtadd: add fails twice then succeeds = temp created on attempt 3, registered once, both git messages in the train log (calls 3, err '')
+[mtrain 02:03:50] wt-remove C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-b6d6 rc=0 wt-remove: C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-b6d6: removed
+[mtrain 02:03:50] worktree add attempt 1/3 failed rc=128 at integration -> C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-7513: fatal: fake add failure 1 for integration
+[mtrain 02:03:50] worktree add attempt 2/3 failed rc=128 at integration -> C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-3582: fatal: fake add failure 2 for integration
+[mtrain 02:03:50] worktree add attempt 3/3 failed rc=128 at integration -> C:\Users\maria\AppData\Local\Temp\mtrain_selftest_repo_20261203_020244\.worktrees\mtrain-20261203_020244-b4c8: fatal: fake add failure 3 for integration
+[mtrain 02:03:50]   SELFTEST PASS: wtadd: three failures = throw after the last try with git's message ('worktree add failed after 3 attempts at integration: fatal: fake add failure 3 for integration')
+[mtrain 02:03:50] batch RED (default gates changed); re-merging one at a time
+[mtrain 02:03:50]   T-B: threw (worktree add failed after 3 attempts at abc123: fatal: fake for T-A+T-B); stopping one-at-a-time, landing GREEN T-A, rows not merged stay queued
+[mtrain 02:03:50]   SELFTEST PASS: one-at-a-time: GREEN T-A then T-B throws = no exception escapes, T-A returned for landing, T-B/T-C stay queued (calls T-A+T-B+T-C,T-A,T-A+T-B, escaped '', error 'T-B: worktree add failed after 3 attempts at abc123: fatal: fake for T-A+T-B')
+[mtrain 02:03:50] batch RED (default gates changed); re-merging one at a time
+[mtrain 02:03:50]   T-B: threw (worktree add failed after 3 attempts at abc123: fatal: fake for T-B); stopping one-at-a-time, rows not merged stay queued
+[mtrain 02:03:50]   SELFTEST PASS: one-at-a-time: RED T-A then T-B throws = T-A still bounced, nothing merged, error reported (escaped '')
+[mtrain 02:03:50]   SELFTEST PASS: AST: Resolve-Batch catches the one-at-a-time Try-Batch, the run body carries the error to the report without rethrowing before landing (try/catch=True)
+[mtrain 02:03:50]   SELFTEST PASS: AST: run body = Try-Batch -> Resolve-Batch, red-merge only for $bounced, verdict INFRA when $infra
+[mtrain 02:03:50]   SELFTEST PASS: merge_train.json unchanged by the selftest (sha256 DB0D6CDA5DED)
+[mtrain 02:03:50]   SELFTEST PASS: drain: Select-Batch keeps the old pick (stops before a solo row, a solo head merges alone): A,B / S
+[mtrain 02:03:50]   SELFTEST PASS: drain: Test-FlipRow by id (-FLIP / FLIP-) or 'decided flip' in the title (wrong: )
+[mtrain 02:03:50]   SELFTEST PASS: drain: Get-BatchFlips reads each row's ledger title (Q-DEC,Q-2-FLIP)
+[mtrain 02:03:50]   SELFTEST PASS: flip-decision: decision L-n + 'default ON' title flags, near-match L-n citations / default-OFF / plain rows do not (wrong: )
+[mtrain 02:03:50]   SELFTEST PASS: flip-decision: Get-BatchFlips reads the ledger decision field (flags Q-COLL, not the near-match row)
+[mtrain 02:03:50]   SELFTEST PASS: drain: pass result file round-trips (verdict, merged, hashes), LF only
+[mtrain 02:03:51] drain: pass 1 starts, 3 row(s) queued
+[mtrain 02:03:51] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:51] drain: race/first-frame-parity fast-forwarded 205c5b6ed -> 2847ea5b5
+[mtrain 02:03:51] drain: main 205c5b6ed -> 2847ea5b5 (update-ref, old value checked)
+[mtrain 02:03:51] drain: release_due rc=1: NOT_DUE x
+[mtrain 02:03:51] drain: pass 2 starts, 2 row(s) queued
+[mtrain 02:03:51] drain: pass 2 verdict GREEN merged [Q2 Q3] bounced [] data fake
+[mtrain 02:03:52] drain: race/first-frame-parity fast-forwarded 2847ea5b5 -> 0919f067d
+[mtrain 02:03:52] drain: main 2847ea5b5 -> 0919f067d (update-ref, old value checked)
+[mtrain 02:03:52] drain: release_due rc=0: DUE x
+[mtrain 02:03:52] drain: DUE, publish.sh running (log C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\publish_pass2.log); the next pass waits for it
+[mtrain 02:03:52] drain: publish.sh rc=0 deployed fake
+[mtrain 02:03:52] drain: pass 3 starts, 1 row(s) queued
+[mtrain 02:03:52] drain: pass 3 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:52] drain: race/first-frame-parity fast-forwarded 0919f067d -> 6681bdd19
+[mtrain 02:03:52] drain: main 0919f067d -> 6681bdd19 (update-ref, old value checked)
+[mtrain 02:03:52] drain: release_due rc=1: NOT_DUE x
+[mtrain 02:03:52] drain: queue empty after 3 pass(es)
+[mtrain 02:03:52]   drain case events: pass1,release1,pass2,release2,publish2,pass3,release3 -> GREEN 
+[mtrain 02:03:52]   SELFTEST PASS: drain 1: GREEN x3 (one text-only) = parity and main follow integration after every pass, publish (DUE after pass 2) finishes before pass 3, stops on the empty queue (events pass1,release1,pass2,release2,publish2,pass3,release3)
+[mtrain 02:03:53] drain: pass 1 starts, 5 row(s) queued
+[mtrain 02:03:53] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:53] drain: race/first-frame-parity fast-forwarded 6681bdd19 -> 2279b0c2b
+[mtrain 02:03:53] drain: main 6681bdd19 -> 2279b0c2b (update-ref, old value checked)
+[mtrain 02:03:53] drain: release_due rc=1: NOT_DUE x
+[mtrain 02:03:53] drain: pass 2 starts, 4 row(s) queued
+[mtrain 02:03:53] drain: pass 2 verdict RED merged [Q2] bounced [Q3] data fake
+[mtrain 02:03:53]   drain case events: pass1,release1,pass2 -> RED RED: bounced [Q3: default gates changed]
+[mtrain 02:03:53]   SELFTEST PASS: drain 2: RED pass 2 = stop, no fast-forward and no release after it (verdict RED, stop 'RED: bounced [Q3: default gates changed]')
+[mtrain 02:03:53] drain: pass 1 starts, 4 row(s) queued
+[mtrain 02:03:53] drain: pass 1 verdict INFRA merged [] bounced [] data fake
+[mtrain 02:03:54]   drain case events: pass1 -> INFRA INFRA: D3D9-NOTAVAIL in H_DEF
+[mtrain 02:03:54]   SELFTEST PASS: drain 3: INFRA = stop after the pass, nothing fast-forwarded, no release (INFRA: D3D9-NOTAVAIL in H_DEF)
+[mtrain 02:03:54] drain: pass 1 starts, 4 row(s) queued
+[mtrain 02:03:54] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:54]   drain case events: pass1 -> HASH HASH: gate hashes differ from the refs (G-CTRL aaaaaaaa/eeeeeeee/cccccccc vs aaaaaaaa/bbbbbbbb/cccccccc, B dddddddd/dddddddd/dddddddd vs dddddddd/dddddddd/dddddddd)
+[mtrain 02:03:54]   SELFTEST PASS: drain 4a: GREEN with a hash unlike the refs = stop HASH, no fast-forward (HASH: gate hashes differ from the refs (G-CTRL aaaaaaaa/eeeeeeee/cccccccc vs aaaaaaaa/bbbbbbbb/cccccccc, B dddddddd/dddddddd/dddddddd vs dddddddd/dddddddd/dddddddd))
+[mtrain 02:03:54] drain: pass 1 starts, 4 row(s) queued
+[mtrain 02:03:54] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:54]   drain case events: pass1 -> HASH HASH: merge_train.json refs changed during the pass (G-CTRL 11111111/bbbbbbbb/cccccccc -> aaaaaaaa/bbbbbbbb/cccccccc, B dddddddd/dddddddd/dddddddd -> dddddddd/dddddddd/dddddddd)
+[mtrain 02:03:54]   SELFTEST PASS: drain 4b: refs in merge_train.json moved during the pass = stop HASH (HASH: merge_train.json refs changed during the pass (G-CTRL 11111111/bbbbbbbb/cccccccc -> aaaaaaaa/bbbbbbbb/cccccccc, B dddddddd/dddddddd/dddddddd -> dddddddd/dddddddd/dddddddd))
+[mtrain 02:03:54] drain: pass 1 starts, 2 row(s) queued
+[mtrain 02:03:54] drain: pass 1 verdict FLIP merged [] bounced [] data fake
+[mtrain 02:03:54]   drain case events: pass1 -> FLIP FLIP: decided-flip row(s) in the batch (D4-FLIP-X), left queued: run them alone with -Full after the refs are committed (MERGE_TRAIN.md)
+[mtrain 02:03:54]   SELFTEST PASS: drain 5: decided-flip batch = stop FLIP, nothing moved (FLIP: decided-flip row(s) in the batch (D4-FLIP-X), left queued: run them alone with -Full after the refs are committed (MERGE_TRAIN.md))
+[mtrain 02:03:54] drain: pass 1 starts, 1 row(s) queued
+[mtrain 02:03:54] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:55] drain: ff of race/first-frame-parity blocked by index.lock (attempt 1/3), retry in 0 s: error: Unable to create 'C:/Users/maria/AppData/Local/Temp/mtrain_selftest_drain_20261203_020244/.git/index.lock': File exists. | Another git process seems to be running in this repository, or the lock file may be stale
+[mtrain 02:03:55] drain: race/first-frame-parity fast-forwarded 85fb071c9 -> 17228e49e on attempt 2
+[mtrain 02:03:55] drain: main 85fb071c9 -> 17228e49e (update-ref, old value checked)
+[mtrain 02:03:55] drain: release_due rc=1: NOT_DUE x
+[mtrain 02:03:55] drain: queue empty after 1 pass(es)
+[mtrain 02:03:55]   drain case events: pass1,wait,release1 -> GREEN 
+[mtrain 02:03:55]   SELFTEST PASS: drain 6: index.lock = one wait and a retry, then both heads equal integration (events pass1,wait,release1)
+[mtrain 02:03:55] drain: pass 1 starts, 2 row(s) queued
+[mtrain 02:03:55] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:55]   drain case events: pass1 -> ERROR ERROR: fast-forward of race/first-frame-parity/main refused: main @ bef1d0aa0 is not an ancestor of integration @ 88e384fed: not a fast-forward, nothing moved
+[mtrain 02:03:55]   SELFTEST PASS: drain 7: main diverged = refused, race/first-frame-parity not moved either (ERROR: fast-forward of race/first-frame-parity/main refused: main @ bef1d0aa0 is not an ancestor of integration @ 88e384fed: not a fast-forward, nothing moved)
+[mtrain 02:03:55] drain: pass 1 starts, 2 row(s) queued
+[mtrain 02:03:55] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:56]   drain case events: pass1 -> ERROR ERROR: fast-forward of race/first-frame-parity/main refused: the main checkout has 'other' checked out, not race/first-frame-parity
+[mtrain 02:03:56]   SELFTEST PASS: drain 8: main checkout not on race/first-frame-parity = refused (ERROR: fast-forward of race/first-frame-parity/main refused: the main checkout has 'other' checked out, not race/first-frame-parity)
+[mtrain 02:03:56] drain: pass 1 starts, 2 row(s) queued
+[mtrain 02:03:56] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:56] drain: race/first-frame-parity fast-forwarded 6a5a00289 -> 54a805e57
+[mtrain 02:03:56] drain: main 6a5a00289 -> 54a805e57 (update-ref, old value checked)
+[mtrain 02:03:56] drain: release_due rc=2: ERROR x
+[mtrain 02:03:56]   drain case events: pass1,release1 -> ERROR ERROR: release_due.py rc=2: ERROR x
+[mtrain 02:03:56]   SELFTEST PASS: drain 9a: release_due ERROR = stop before the next pass (ERROR: release_due.py rc=2: ERROR x)
+[mtrain 02:03:56] drain: pass 1 starts, 2 row(s) queued
+[mtrain 02:03:56] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:56] drain: race/first-frame-parity fast-forwarded 54a805e57 -> aa0520fb1
+[mtrain 02:03:56] drain: main 54a805e57 -> aa0520fb1 (update-ref, old value checked)
+[mtrain 02:03:56] drain: release_due rc=0: DUE x
+[mtrain 02:03:56] drain: DUE, publish.sh running (log C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\publish_pass1.log); the next pass waits for it
+[mtrain 02:03:57] drain: publish.sh rc=1 deployed fake
+[mtrain 02:03:57]   drain case events: pass1,release1,publish1 -> ERROR ERROR: publish.sh rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\publish_pass1.log)
+[mtrain 02:03:57]   SELFTEST PASS: drain 9b: publish.sh failed = stop, no retry, no next pass (ERROR: publish.sh rc=1 (C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\publish_pass1.log))
+[mtrain 02:03:57] drain: queue empty after 0 pass(es)
+[mtrain 02:03:57]   drain case events:  -> GREEN 
+[mtrain 02:03:57]   SELFTEST PASS: drain 10: empty queue = no pass, GREEN
+[mtrain 02:03:57] drain: pass 1 starts, 2 row(s) queued
+[mtrain 02:03:57] drain: pass 1 verdict RED merged [Q1] bounced [Q2] data fake
+[mtrain 02:03:57] drain: race/first-frame-parity fast-forwarded aa0520fb1 -> 2f154ee0a
+[mtrain 02:03:57] drain: main aa0520fb1 -> 2f154ee0a (update-ref, old value checked)
+[mtrain 02:03:57] drain: release_due rc=1: NOT_DUE x
+[mtrain 02:03:57] drain: pass 2 starts, 1 row(s) queued
+[mtrain 02:03:57] drain: pass 2 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:57] drain: race/first-frame-parity fast-forwarded 2f154ee0a -> 302a470c4
+[mtrain 02:03:57] drain: main 2f154ee0a -> 302a470c4 (update-ref, old value checked)
+[mtrain 02:03:57] drain: release_due rc=1: NOT_DUE x
+[mtrain 02:03:57] drain: queue empty after 2 pass(es)
+[mtrain 02:03:57]   drain case events: pass1,release1,pass2,release2 -> PARTIAL 
+[mtrain 02:03:57]   SELFTEST PASS: drain 12 (HB-DRAIN-VERDICT: verdict PARTIAL, not GREEN): conflict-only RED pass = the rest is fast-forwarded and released, drain goes on (events pass1,release1,pass2,release2)
+[mtrain 02:03:57] drain: pass 1 starts, 2 row(s) queued
+[mtrain 02:03:57] drain: pass 1 verdict RED merged [] bounced [Q2] data fake
+[mtrain 02:03:58] drain: pass 2 starts, 1 row(s) queued
+[mtrain 02:03:58] drain: pass 2 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:58] drain: race/first-frame-parity fast-forwarded 302a470c4 -> 7992ff472
+[mtrain 02:03:58] drain: main 302a470c4 -> 7992ff472 (update-ref, old value checked)
+[mtrain 02:03:58] drain: release_due rc=1: NOT_DUE x
+[mtrain 02:03:58] drain: queue empty after 2 pass(es)
+[mtrain 02:03:58]   drain case events: pass1,pass2,release2 -> PARTIAL 
+[mtrain 02:03:58]   SELFTEST PASS: drain 12 (PARTIAL): conflict-only pass with nothing merged = no fast-forward, no release, next pass (events pass1,pass2,release2)
+[mtrain 02:03:58] drain: pass 1 starts, 2 row(s) queued
+[mtrain 02:03:58] drain: pass 1 verdict RED merged [Q1] bounced [Q2] data fake
+[mtrain 02:03:58]   drain case events: pass1 -> RED RED: bounced [Q2: default gates changed]
+[mtrain 02:03:58]   SELFTEST PASS: drain 12: a gate-RED bounce still stops the drain
+[mtrain 02:03:58] drain: pass 1 starts, 3 row(s) queued
+[mtrain 02:03:58] drain: pass 1 verdict RED merged [Q1] bounced [Q2] data fake
+[mtrain 02:03:58] drain: race/first-frame-parity fast-forwarded 7992ff472 -> 117e9c658
+[mtrain 02:03:58] drain: main 7992ff472 -> 117e9c658 (update-ref, old value checked)
+[mtrain 02:03:59] drain: release_due rc=1: NOT_DUE x
+[mtrain 02:03:59] drain: pass 2 starts, 2 row(s) queued
+[mtrain 02:03:59] drain: pass 2 verdict INFRA merged [] bounced [] data fake
+[mtrain 02:03:59]   drain case events: pass1,release1,pass2 -> INFRA INFRA: D3D9-NOTAVAIL in H_DEF
+[mtrain 02:03:59]   SELFTEST PASS: drain 12b: set-aside then INFRA = verdict INFRA, set-aside row still named (INFRA)
+[mtrain 02:03:59] drain: pass 1 starts, 2 row(s) queued
+[mtrain 02:03:59] drain: pass 1 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:59] drain: race/first-frame-parity fast-forwarded 117e9c658 -> a0fba5b1d
+[mtrain 02:03:59] drain: main 117e9c658 -> a0fba5b1d (update-ref, old value checked)
+[mtrain 02:03:59] drain: release_due rc=1: NOT_DUE x
+[mtrain 02:03:59] drain: pass 2 starts, 1 row(s) queued
+[mtrain 02:03:59] drain: pass 2 verdict GREEN merged [Q1] bounced [] data fake
+[mtrain 02:03:59] drain: race/first-frame-parity fast-forwarded a0fba5b1d -> a77df764f
+[mtrain 02:04:00] drain: main a0fba5b1d -> a77df764f (update-ref, old value checked)
+[mtrain 02:04:00] drain: release_due rc=1: NOT_DUE x
+[mtrain 02:04:00] drain: queue empty after 2 pass(es)
+[mtrain 02:04:00]   drain case events: pass1,release1,pass2,release2 -> GREEN 
+[mtrain 02:04:00]   SELFTEST PASS: drain 12c: no set-aside = GREEN, no set-aside clause (GREEN)
+[mtrain 02:04:00]   SELFTEST PASS: drain 12d: -Drain exits 2 on PARTIAL (0 GREEN, 1 any stop)
+[mtrain 02:04:00]   SELFTEST PASS: drain 11: dispatch before the pass body, flip refusal before the priority hold and any merge (offsets 167654 < 167806, 168775 < 170223)
+[mtrain 02:04:00]   SELFTEST PASS: drain 11: the drain driver takes no mashed_lock / priority hold of its own (only the passes do) (0 refs)
+[mtrain 02:04:00]   SELFTEST PASS: gate: 1 row waiting 10 min = WAIT (1 row(s) < 3 and oldest waited 10 min < 60)
+[mtrain 02:04:00]   SELFTEST PASS: gate: 3 rows = START (3 rows queued >= 3)
+[mtrain 02:04:00]   SELFTEST PASS: gate: 2 rows, oldest waited 61 min = START (oldest row waited 61 min >= 60)
+[mtrain 02:04:00]   SELFTEST PASS: gate: -Override starts a 1-row queue (override)
+[mtrain 02:04:00]   SELFTEST PASS: gate: empty queue never starts, even with -Override (queue empty)
+[mtrain 02:04:00]   SELFTEST PASS: gate: 59 min wait is still WAIT (1 row(s) < 3 and oldest waited 59 min < 60)
+[mtrain 02:04:00]   SELFTEST PASS: ddkobj 13: no build json = not run, not a failure (not run (no mashedmod\build\ddkobj\ddkobj_build.json))
+[mtrain 02:04:00]   SELFTEST PASS: ddkobj 13: fatal units fail the step and are named (FAILED: 2 unit(s) in a fail-loudly class: fail:seh-unmarked ddkst_seh.c [registers SEH handlers (__except_handler3)]; fail:unparsed-wrapper-define ddkst_def.c [FUN_00400030: #define FUN_00400030(a, ...) X(a)])
+[mtrain 02:04:00]   SELFTEST PASS: ddkobj 13: a build json with no summary (link or check died) fails the step (FAILED: no ddkobj_summary.json (variant link or byte check did not complete, see build.log))
+[mtrain 02:04:00]   SELFTEST PASS: ddkobj 13: summary = reported step, DIFFERENT reported not failed (IDENTICAL 541/546, DIFFERENT 2 [0x00414060 0x00493900], not-in-map 3, units linked 530/590, refusals 47 (static-register-convention=38, wrapper-redefines-globals=9))
+[mtrain 02:04:00]   SELFTEST PASS: ddkobj 13: AST: every pass that builds sets MASHED_DDKOBJ=1 for build.bat, reads the step before the build-failed check and the gates, and clears the env (offsets 3942<4309<4378<4674<4737<4976<5589)
+[mtrain 02:04:00]   SELFTEST PASS: ddkobj 13: build.bat fails on a failed object build and on a failed byte check (D:\MashedWT\HB-TRAIN-KEEP-LIVE-WORKTREE\mashedmod\build.bat)
+[mtrain 02:04:00] SELFTEST done: 0 failure(s)
+SELFTEST PASS (0 failure(s)) log C:\Users\maria\AppData\Local\Temp\mtrain_selftest\20261203_020244\merge_train.log

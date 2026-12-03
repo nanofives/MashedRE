@@ -1,5 +1,5 @@
-PASS ahead    SKIP: branch tip b4d8e6431 is not the merged sha d525708d1 (1 commit(s) ahead)
-PASS process  SKIP: process 17152 has the worktree path in its command line
+PASS ahead    SKIP: branch tip 15956e8d4 is not the merged sha a092dc91b (1 commit(s) ahead)
+PASS process  SKIP: process 3540 has the worktree path in its command line
 PASS dirty    SKIP: worktree has 1 uncommitted change(s)
 PASS clean    REMOVE
 PASS clean     git worktree remove (no --force) removed it: True
