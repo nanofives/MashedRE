@@ -7,6 +7,10 @@ against the tree, section 1: all 35 have an exe body or sit under a stand-in, so
 merges of BIND-ALIAS-EXISTING-118 and LIB-ROUTE-166 (R48), and the 0x005b1260 source from RACE-TICK-SRC-005B1260 (run 62 left it
 at 86.1% rw9044, no replay, orch/RACE-TICK-SRC-005B1260 @ e4ca896e2). No build, no arm, no frida run yet (frida-<hash> folders
 not touched). Resume: read this file, then `git log origin/orch/RACE-BIND-63`.
+L0 (12:35): add the printf and acos stand-ins to the placeholder census (done statically, section 2), then AFTER the reboot: clean
+object build of the branch head (code = 1bd70d44b = 3c41d1181), census RO_RFWA / RO_RFWAD with targets_crt_*.tsv, build_table for
+both (PLACEHOLDERS_RFWA.tsv regenerated + PLACEHOLDERS_RFWAD.tsv), then the RFWAD baseline arm (trap 1, ROAUDINIT) = start-of-run
+score; then wait for ALIAS-118 / LIB-166 merges and the 005B1260 sha (L0 forwards).
 
 # RESULT RACE-TICK-STACK-63 (run 63, stack worker, orch/RACE-BIND-63)
 
@@ -55,6 +59,23 @@ No row is closed by this section.
   (re/orchestrator/UNCERTAIN_REGISTER.md:122) and the RACE-LOAD-004E99B0 acos line.
 Both are `hand` bodies by the inventory's own classes; neither rva appears in PLACEHOLDERS_RFWAD-x4.tsv, so "placeholders on path"
 is at least 2 higher on tick 1 than the census counts.
+
+## 2. Placeholder census: the CRT hand stand-ins added (L0 2026-12-03)
+
+- `verify/raceload_20261203/placeholders/build_table.py`: two ROWS entries, `PortTop_Crt_004a2cbd` (printf, hand,
+  Match/PortTop_00493710.cpp:95) and `MashedCrt_acos_004a3384` (acos, hand, Match/PortTop_CrtMath.cpp:21, cites
+  UNCERTAIN_REGISTER.md:122 for the __87except path). Check: the edited and the HEAD build_table.py on the run 62 x4 inputs
+  (RO_RFWAD-x4.json, RO_ROLOAD-c2.json, ref1_r1..r4, the 0376fbbbd map) write the same 113 rows (those census runs had no
+  counter on either symbol, so neither row can appear).
+- `verify/racetick_20261203/stack63/targets_crt.py`: appends every map symbol `MashedCrt_<name>_<rva>` / `PortTop_Crt_<rva>`
+  as kind `crt` to the census target list, so census_exe.py counts them. On the clean object map of 3c41d1181 (code identical to
+  1bd70d44b, `git diff --stat 3c41d1181 1bd70d44b -- mashedmod re/match re/tools/bind/state` empty): targets.py 752 rows,
+  targets_ext.py 1018, targets_crt.py 1032 (14 CRT routes: acos, aulldiv, ctime64, fclose, fopen, fputs, fread, free, malloc,
+  sprintf, strchr, strncmp, printf 0x004a2cbd, 0x004a42c5). Files targets_3c41d1181.tsv, targets_ext_3c41d1181.tsv,
+  targets_crt_3c41d1181.tsv. Only printf and acos are rows of the inventory (hand stand-ins); the other 12 are routes to the exe
+  CRT, counted in the census json only.
+- Count before: RFWAD 41, RFWA 42 (run 62 x4, endrun/ENDRUN.md "Second pass"). Count after: needs the census arms (after the
+  reboot).
 
 ## Checks run
 
