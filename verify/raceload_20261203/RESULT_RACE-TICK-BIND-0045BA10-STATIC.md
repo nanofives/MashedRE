@@ -30,7 +30,7 @@ IDENTICAL 2776/2956, DIFFERENT 127, refusals 19; rva-lint NEW 0; selftest --appl
 | honest stop | OT_TIMER STOP: the audio timer path calls original 0x005A75B0 from 0x005a7560 (return 0x0002E83A = _PortTop_Bound_005a7560+0x1a), after the first race frame and the render frame; **the 0x0041efc0 AV is gone** (0x00420420 ran and wrote PSlot[i].ent), log 686 | AV in 0x0041efc0, same as l1 / m1 / n1 / o1 |
 | own-image data pages executable | no | no |
 
-0x005a75b0: 578 B, PROVISIONAL 43.5% (re/match/s25/005a75b0.c, NOT-PROVEN x87-region), PROV-INSITU crash history (PROV-CRASH-12,
+0x005a75b0: 593 B, PROVISIONAL 43.5% (re/match/s25/005a75b0.c, NOT-PROVEN x87-region), PROV-INSITU crash history (PROV-CRASH-12,
 PROV-FIX-9), no clean ref1 replay row; RACE-TICK-MAP-62 classA_tickmap.tsv: 12 window calls, 55932 over 600 ticks. Not bound (rule 33).
 
 ## 0f. cf2be3c04 (merged on 40746b0f7, drain 5; hand-off #9), the queueable state: RO_RFWA-m1 / RFWAD-m1 / RFWALUA-m1 + menu walk
