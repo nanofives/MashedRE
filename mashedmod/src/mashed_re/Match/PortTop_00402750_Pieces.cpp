@@ -310,15 +310,6 @@ SI(004113b0, "0x24a3c block alloc")
 SI(00558240, "RW raster create, no source")
 SI(004841d0, "0x006ce840 table init; 0 skips Rec18Create, DAT_007f0a30 stays 0")
 SI(00484170, "Rec18Create, unreached")
-SI(00418980, "powerups family")
-SI(0041bec0, "Panel family")
-SI(0041cb10, "Panel family; exe body exists, not run here yet")
-SI(0041d6e0, "Panel family; exe body exists, not run here yet")
-SI(0041def0, "Panel family")
-SI(0041c100, "Panel family")
-SI(0041db90, "Panel family")
-SI(0041a1e0, "Panel family")
-SI(0041eaa0, "particle emitters")
 #undef SI
 }  // extern "C"
 #endif  // MASHED_STANDALONE

@@ -104,3 +104,5 @@
 004914b0	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
 00476880	C2660 'PortTop_RLStop_00476710': la funci¢n no acepta 5 argumentos
 004075a0	C2632 'char' seguido de 'bool' no es v lido
+00418980	C3861 'PortTop_Local_004194f0_0041a060': no se encontr¢ el identificador
+0041a1e0	C3861 'PortTop_Bound_0042a5d0': no se encontr¢ el identificador

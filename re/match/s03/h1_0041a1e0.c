@@ -17,13 +17,15 @@ typedef struct Panel63c610 {
     int  clump4;       /* 0x0063c624 */
     int  active;       /* 0x0063c628 */
 } Panel63c610;
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063c610 (*(Panel63c610 *)0x0063c610u)
+#else
 extern Panel63c610 DAT_0063c610;
+#endif
 int  FUN_0042a5d0(const char *name, int a, int b);
 void FUN_004b6520(void *p, int n);
 int  FUN_004b51d0(int clump, Obj48 **out, int n, int a, int b);
 void FUN_004b52f0(Obj48 *obj, unsigned int a, int b);
-#endif
 
 void FUN_0041a1e0(void)
 {

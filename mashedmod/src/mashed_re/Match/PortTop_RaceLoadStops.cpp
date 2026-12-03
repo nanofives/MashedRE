@@ -26,10 +26,6 @@ void RlStopLog(unsigned rva, const char* callers, unsigned n, void* ret, int exi
 extern "C" {
 void PortTop_AudioCalleeStop(unsigned rva, unsigned caller, void* ret);   // Match/PortTop_00492370.cpp
 unsigned PortTop_RL_StopHits(void) { return g_rlStopHits; }
-// stop rva 00404320: declared (none found) by ; no matched or admitted source
-int PortTop_RLStop_00404320(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x00404320u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00404320u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00405730: declared void by 0x0047b7d0; no matched or admitted source
 int PortTop_RLStop_00405730(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00405730u, "0x0047b7d0", n, _ReturnAddress(), ex);

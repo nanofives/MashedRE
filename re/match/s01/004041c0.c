@@ -7,8 +7,16 @@
    - y is the second float of an 8-byte local: a lone float gives frame 0xc instead of 0x10.
    - `x > c` forms for the test ah,0x41/jne branches, the `= 0.0f` else-branch last. */
 typedef struct { unsigned char red, green, blue, alpha; } RwRGBA;
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_00636b80 (*(float *)0x00636b80u)
+#else
 extern float DAT_00636b80;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_007f100c (*(float *)0x007f100cu)
+#else
 extern float DAT_007f100c;
+#endif
 float FUN_00417730(int p0);
 void FUN_00427e00(int p0, float p1, float p2, RwRGBA p3, float p4, int p5);
 // MATCH: 0x004041c0 FUN_004041c0
