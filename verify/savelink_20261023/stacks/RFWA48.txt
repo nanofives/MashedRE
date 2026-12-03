@@ -1,4 +1,0 @@
-# RACE-BIND-62 (run 62, L0 decision): RFWA with the boot init 0x0048ae00 on its matched body (sub-knob MASHED_OT_BOOT_48AE00, default OFF;
-# Match/PortTop_0040bbb0.cpp PortTop_Sel04G_0048ae00). Its callee 0x00544bf0 has no exe body yet: this stack stops there until it lands.
-@RFWA
-MASHED_OT_BOOT_48AE00=1

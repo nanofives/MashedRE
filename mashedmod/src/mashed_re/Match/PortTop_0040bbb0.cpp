@@ -85,12 +85,10 @@ int PortTop_StandIn04G_004b3d20(char* p0) {
 // passes to 0x004770a0 (RO_RFWA-g1 AV with the stand-in). The librw knob path keeps the stand-in.
 bool RwCore_FrameRoute(void);
 void PortTop_Bound_0048ae00(void);
-// Sub-knob MASHED_OT_BOOT_48AE00 (default OFF, L0 decision run 62): the body's callee 0x00544bf0 has no exe body yet (a named
-// stop that ends the boot before the race anchor), so RFWA keeps the stand-in and the stack RFWA48 sets the knob to exercise it.
+// The sub-knob MASHED_OT_BOOT_48AE00 of c73bd6ede is dropped: 0x00544bf0 is a byte match since RACE-TICK-SRC-00544BF0 and
+// RO_RFWA48-j1 ran the body through the boot with no stop (L0 hand-off #8: default on or dropped, by the arm).
 void PortTop_Sel04G_0048ae00(void) {
-    static int knob = -1;
-    if (knob < 0) { const char* const v = std::getenv("MASHED_OT_BOOT_48AE00"); knob = (v && v[0] == '1') ? 1 : 0; }
-    if (knob && RwCore_FrameRoute()) { PortTop_Bound_0048ae00(); return; }
+    if (RwCore_FrameRoute()) { PortTop_Bound_0048ae00(); return; }
     PortTop_StandIn04G_0048ae00();
 }
 }  // extern "C"

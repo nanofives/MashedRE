@@ -68,7 +68,11 @@ extern "C" unsigned PortTop_Bound_0047b9b0(unsigned name, unsigned out, void* re
 static void PortTop_PWI_Call0047b9b0(const char* name, int* out, void (*registrar)(void)) {
     // RACE-BIND-62 (run 62, PLACEHOLDERS_RFWA.tsv @ 51a165d0e): the C4 match body (vendored Lua 4.0, L-97) with the real registrar on the RW core
     // frame route; the L-114 hand runner below stays the path everywhere else.
-    if (RwCore_FrameRoute()) {
+    // Sub-knob MASHED_OT_BOOT_LUA (default OFF, RACE-BIND-62): the script's Set_Track_Powerups 0x0047b280 calls 0x00430250,
+    // which has no exe body yet (RO_RFWA-j1: race-load stop before the anchor); the stack RFWALUA sets it.
+    static int luaKnob = -1;
+    if (luaKnob < 0) { const char* const v = std::getenv("MASHED_OT_BOOT_LUA"); luaKnob = (v && v[0] == '1') ? 1 : 0; }
+    if (luaKnob && RwCore_FrameRoute()) {
         const unsigned r = PortTop_Bound_0047b9b0(static_cast<unsigned>(reinterpret_cast<unsigned long>(name)),
                                                   static_cast<unsigned>(reinterpret_cast<unsigned long>(out)),
                                                   reinterpret_cast<void*>(registrar));
