@@ -1,4 +1,4 @@
-not met, stop moved from 0x0045ba10 to the race-load stop 0x00544bf0 (caller 0x0048ae00, boot); race ticks completed 0 (RO_RFWA-h1 / RO_RFWAD-h1, clean build of 1ec339637); placeholders on path 38 (RFWA) / 37 (RFWAD)
+not met, stop moved from 0x0045ba10 to the audio tick after the first race frame and render frame: AV in 0x0041efc0 (record 0x0063dc48 = 0) under 0x00463640; race ticks completed 0 (RO_RFWA-l1, clean build of 681cf20ef); placeholders on path 39
 
 # RESULT RACE-TICK-BIND-0045BA10-STATIC (run 62, stack worker, orch/RACE-BIND-62)
 
@@ -7,6 +7,36 @@ Worker claude-opus-5-5 high on claude3. Worktree `.worktrees\RACE-BIND-62` (from
 (builds\, exes\, arms\), clean-build trees `D:\MashedWT\RACE-BIND-62_clean\<sha>`.
 UNCERTAIN_REGISTER / VERDICTS hits (L-189): 0x004a842d 1 register line (CRT, no action); 0x0045ba10, 0x00418990, 0x0041b450,
 0x0041eaa0, 0x004721e0, 0x004075a0, 0x00404320, 0x0041ebb0, 0x00476df0: none.
+
+## 0e. 681cf20ef (merged on 94b2963a3, drain 4), the queueable state: RO_RFWA-l1 / RFWAD-l1 / RFWALUA-l1 + menu walk
+
+Since 0d: 0x00544bf0 bound (hand-off #8, rw9044 byte match); 0x0048ae00 runs on the RW core route with no sub-knob (RO_RFWA48-j1
+ran it through the boot with no stop; the knob and stack RFWA48 are dropped); the boot Lua route of 0x0047b9b0 is behind the
+sub-knob MASHED_OT_BOOT_LUA (default OFF, stack RFWALUA) because the script's 0x0047b280 calls 0x00430250, which has no body
+(RO_RFWA-j1 / RFWA48-j1 / RFWAD-j1 all stopped there); Compat/PortTopCodePtr.inc regenerated (codeptr_inventory.py --write), so the
+slot 0x005f99b8 binds PortTop_Bound_00456c30 (RO_RFWA-k1 stopped at that code pointer).
+
+Clean build of 681cf20ef: object exe sha256 64c77fbb4434075e658901d65ecbfebe1c2ef19c81ecd0386b9f3dba8b9d6da2, VS2022 d9318fa7...;
+IDENTICAL 2771/2951, DIFFERENT 127, refusals 19 (vs drain-4 head 2764/2944 / 126: new DIFFERENT 0x00420290, ADMITTED); rva-lint NEW 0;
+selftest --applied PASS (binder_selftest_applied_10.txt). Menu walk s6_vs / s6_ddk: 8 of 8 runs rc 0 with the head's 12 hashes.
+
+| item | RO_RFWA-l1 | RO_RFWAD-l1 | RO_RFWALUA-l1 |
+|---|---|---|---|
+| race ticks completed | 0 (no tick record after the anchor) | 0 | 0 |
+| anchor | reached (tick 300) | not reached | not reached |
+| anchor-aligned compare | 0 of 0 | n/a | n/a |
+| full-run compare | IDENTICAL-FOR-N 16 of 300, first NEW 0x67e800 at record 16 | 0 of 0 | 0 of 0 |
+| _rand by the anchor | 202 (holdrand before 0xCEB0657A) | n/a | n/a |
+| end-of-load path | 0x0040d110 not executed | executed | not executed |
+| placeholders on path | 39 (inventory 50 minus 11 switched; 0x0047b9b0 back on its hand runner) | 38 (and 0x0040d110) | 38 (and 0x0047b9b0) |
+| honest stop | AV in 0x0041efc0 (`*(*(0x0063dc48 + i*0x2ac) + 0x80)`, the record pointer is 0) under 0x00463640 (ADMITTED) <- 0x00462dd0 <- 0x00466b50 <- 0x005a6e10 <- 0x005a6f30 <- 0x004926c0 (the main loop's audio tick, after the first race frame and the render frame returned), log 651 | 0x0053dba0 race-load stop (caller 0x0053d460) inside 0x0040d110, log 632-633 | 0x00430250 race-load stop (caller 0x0047b280), log 344-345 |
+| own-image data pages executable | no | no | no |
+
+[UNCERTAIN] the writer of 0x0063dc48: no re/match source names it (only the reader 0x0041efc0); it lies inside 0x0063c800..0x00644000,
+which REPLAY-SIMRETURN-COMPARE-62 found left at 0 because the end-of-load subtree under 0x0040d110 does not run on RFWA. Test: an RFWAD
+arm that passes 0x0053dba0 and a write watch on 0x0063dc48.
+Open source walls: 0x0053dba0 (679 B, C2, re/match/rwl03/0053dba0.c 75.6% rw9044; 16 ref1 calls to the anchor, class L),
+0x00430250 (53 B, C3, re/match/s07/00430250.c 71.4%; 39 ref1 calls before the warp).
 
 ## 0d. d7260aad7 (merged on 0e97bd3dd), the queueable state: RO_RFWA-i1 / RO_RFWAD-i1 + menu walk on its clean build
 
