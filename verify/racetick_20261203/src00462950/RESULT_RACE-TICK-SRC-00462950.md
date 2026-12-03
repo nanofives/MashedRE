@@ -37,3 +37,25 @@ DAT_0068f62c static 88.8% (no change).
 - Checks after: section 3.
 
 ## 3. Checks after the bookkeeping
+
+| check | result |
+|---|---|
+| c4_reclass.py batch --tsv re/promotions/RACE-TICK-SRC-00462950.tsv (dry run) | 1 pass, 0 refused (C2 -> C4 route match) |
+| PROVISIONAL.tsv duplicate keys (`git show HEAD:re/match/PROVISIONAL.tsv \| cut -f1 \| sort \| uniq -d`) | none |
+| scripts/lint_rva_bodies.py | NEW 0 (834 known, all allowlisted) |
+| porttop_bind.py selftest --applied | before regen: FAIL 2 (raceload plan DIFFERENT, wrappers DIFFERENT 1); after `write --profile raceload`: PASS |
+| VS2022 build (MASHED_NO_DEPLOY=1) | Build OK, 0 `error C` / `error LNK` (fresh worktree, not a scored-arm build) |
+| object build (MASHED_DDKOBJ=1, MASHED_VC7DDK = the main checkout's tools\vc7ddk) | link rc 0; ddkobj IDENTICAL 2792/2971, DIFFERENT 127, not-in-map 52, refusals 20 (14 / 2 / 4); `_PortTop_Bound_00462950` 1152 B IDENTICAL with 46 exact absolute data refs (the C-side statics DAT_0068fc80 / fc84 / 00690478 go to their addresses, ddkobj.py:686 DDKOBJ-STATIC-GLOBALS); link_ddk.rsp:4739 links `ddk_s10_00462950_PortTop_00462950.obj` |
+
+Binder regen: `porttop_bind.py write --profile raceload` changed 1 file, Match/PortTop_00462950.cpp (header comment: provisional ->
+"match.py BYTE-IDENTICAL, hooks.csv C4 c4=match"), plus state/raceload/plan.json. `bindings --profile raceload` rewrote 120 rows and
+added 27 owned by other profiles (BIND-BINDINGS-OTHER-DRIFT, rule 14): reverted. Its 0x00462950 row came out byte-identical to the
+current one (still worded "L-126 provisional"), so BINDINGS.tsv is unchanged here; the STACK fold regenerates it.
+
+The ddkobj numbers are for this branch (ad5dff2b7 + this row), not the stack b3c397cc6, and no ddkobj baseline of ad5dff2b7 was
+built here. The one unit this row changes is IDENTICAL.
+
+## 4. Not done
+
+- No arm: the 0x0060cce8 check is the STACK worker's RFWAD arm; the original-side write watch is L0's (L0, 2026-12-03).
+- No Frida, no frida folders.
