@@ -1,16 +1,15 @@
 not met (draft): no stop moved yet; race ticks completed 0 (unchanged from run 62, RO_RFWAD-u1 on the clean build of 3c41d1181,
 verify/raceload_20261203/RESULT_RACE-TICK-BIND-0045BA10-STATIC.md section 0j)
 
-state: (2026-12-03 12:25 local, reboot pending by ~13:50, rule 55) static work only. Worktree .worktrees\RACE-BIND-63 on
-orch/RACE-BIND-63, cut at 1bd70d44b, locked ("RACE-TICK-STACK-63 run 63 live"). Done: the tick-1 "no exe body" set (35) checked
-against the tree, section 1: all 35 have an exe body or sit under a stand-in, so nothing in it is left to bind. Waiting on: the
-merges of BIND-ALIAS-EXISTING-118 and LIB-ROUTE-166 (R48), and the 0x005b1260 source from RACE-TICK-SRC-005B1260 (run 62 left it
-at 86.1% rw9044, no replay, orch/RACE-TICK-SRC-005B1260 @ e4ca896e2). No build, no arm, no frida run yet (frida-<hash> folders
-not touched). Resume: read this file, then `git log origin/orch/RACE-BIND-63`.
-L0 (12:35): add the printf and acos stand-ins to the placeholder census (done statically, section 2), then AFTER the reboot: clean
-object build of the branch head (code = 1bd70d44b = 3c41d1181), census RO_RFWA / RO_RFWAD with targets_crt_*.tsv, build_table for
-both (PLACEHOLDERS_RFWA.tsv regenerated + PLACEHOLDERS_RFWAD.tsv), then the RFWAD baseline arm (trap 1, ROAUDINIT) = start-of-run
-score; then wait for ALIAS-118 / LIB-166 merges and the 005B1260 sha (L0 forwards).
+state: (2026-12-03 12:35 local, reboot pending by ~13:50, rule 55) static work only so far. Worktree .worktrees\RACE-BIND-63 on
+orch/RACE-BIND-63 (cut at 1bd70d44b), locked. Commits: 5e52316a1 (section 1), ad4d8c56c (section 2, census tools; the RFWAD
+baseline arm runs on this code), 217e04eca (0x005b1260 merged @ c397b3db4 and bound, section 3; UNBUILT, not for the train).
+AFTER the reboot, in order: (1) clean object build of ad4d8c56c (git archive), census RO_RFWA / RO_RFWAD with
+stack63/targets_crt_3c41d1181.tsv (regenerate the target list on the new map), build_table -> placeholders/PLACEHOLDERS_RFWA.tsv
++ PLACEHOLDERS_RFWAD.tsv, RFWAD baseline arm (trap 1, ROAUDINIT) = start-of-run score; (2) clean VS2022 + object builds of the
+stack tip (217e04eca or later), ddkobj check, RFWAD arm: expect the stop to move past the timer call of 0x005b1260 (next named
+stops under it: 0x005ab090, 0x005b15e0); (3) then report the sha for the train. Still waiting on: BIND-ALIAS-EXISTING-118 and
+LIB-ROUTE-166 merges (R48, L0 forwards). No frida run yet.
 
 # RESULT RACE-TICK-STACK-63 (run 63, stack worker, orch/RACE-BIND-63)
 
