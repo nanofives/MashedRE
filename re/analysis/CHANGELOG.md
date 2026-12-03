@@ -26,6 +26,9 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-03  0x005b7a90  FUN_005b7a90  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s27/005b7a90.c; evidence: verify/raceload_20261203/RESULT_RACE-TICK-SRC-AUDIO-62.md
+2026-12-03  0x005b7750  FUN_005b7750  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s27/005b7750.c; evidence: verify/raceload_20261203/RESULT_RACE-TICK-SRC-AUDIO-62.md
+2026-12-03  0x005c7330  FUN_005c7330  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/s28/005c7330.c; evidence: verify/raceload_20261203/RESULT_RACE-TICK-SRC-AUDIO-62.md
 2026-12-03  0x00404320  PerModeRenderMachine  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/s01/00403fa0.c; evidence: verify/raceload_20261203/RESULT_RACE-TICK-SRC-00404320.md
 2026-12-03  0x00401da0  FUN_00401da0  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/s01/00401da0.c; evidence: verify/raceload_20261203/src_00401da0/RESULT_RACE-TICK-SRC-00401DA0.md
 2026-12-03  0x004075a0  Global63a5d0Get  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/s01/raw/004075a0.c; evidence: verify/raceload_20261203/RESULT_RACE-TICK-BIND-0045BA10-STATIC.md
