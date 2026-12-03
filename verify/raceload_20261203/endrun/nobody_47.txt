@@ -1,0 +1,47 @@
+0x004a3440 61 c4_unbound C4 rw= crt=not linked: __chkstk owner=RO-PIZFS-COUNTER-READERS-RUN (open)
+0x004a8828 113 PROVISIONAL C4 rw= crt=_ddkcrt__getptd (5808ab292 map) owner=none
+0x004dc410 139 PROVISIONAL C2 rw=tu crt= owner=none
+0x004a70d5 67 c4_unbound C4 rw= crt=_ddkcrt__fload_withFB (5808ab292 map) owner=none
+0x004a338d 174 no_source C2 rw= crt= owner=none
+0x004a70a5 23 c4_unbound C4 rw= crt=_ddkcrt__load_CW (5808ab292 map) owner=none
+0x004a713b 42 c4_unbound C4 rw= crt=_ddkcrt__math_exit (5808ab292 map) owner=none
+0x004a7047 60 c4_unbound C4 rw= crt=_ddkcrt__startOneArgErrorHandling (5808ab292 map) owner=none
+0x004ae17b 254 no_source C2 rw= crt= owner=none
+0x004a820b 546 c4_unbound C4 rw= crt=_ddkcrt__handle_exc (5808ab292 map) owner=none
+0x004a879e 89 c4_unbound C4 rw= crt=_ddkcrt__set_statfp (5808ab292 map) owner=none
+0x004a877a 36 c4_unbound C4 rw= crt=_ddkcrt__ctrlfp (5808ab292 map) owner=none
+0x004a842d 40 c4_unbound C4 rw= crt=_ddkcrt__set_errno (5808ab292 map) owner=none
+0x004a5984 59 no_source C2 rw= crt= owner=MATCH-NOSRC-CRTRANGE (open)
+0x004a5f4a 35 c4_unbound C4 rw= crt=not linked: __lock_file2 owner=none
+0x004a5fbf 136 c4_unbound C4 rw= crt=not linked: __stbuf owner=none
+0x004ac3ab 42 c4_unbound C4 rw= crt=not linked: __isatty owner=none
+0x004a4fc1 51 c4_unbound C4 rw= crt=not linked: _write_char owner=none
+0x004a6047 42 c4_unbound C4 rw= crt=not linked: __ftbuf owner=none
+0x004a2d18 11 no_source C2 rw= crt= owner=MATCH-NOSRC-CRTRANGE (open)
+0x004a5f9c 35 c4_unbound C4 rw= crt=not linked: __unlock_file2 owner=none
+0x004a59bf 17 c4_unbound C4 rw= crt=not linked: __SEH_epilog owner=none
+0x00474d30 36 no_row  rw= crt= owner=none
+0x004b5300 29 source_not_c4  rw=tu crt= owner=none
+0x004b64e0 58 c4_unbound C4 rw= crt= owner=none
+0x004773f0 84 c4_unbound C4 rw= crt= owner=MATCH-TU-HELDPAIR-MERGE (open)
+0x00413fa0 49 c4_unbound C4 rw= crt= owner=none
+0x0042fe80 6 c4_unbound C4 rw= crt= owner=none
+0x004547c0 84 c4_unbound C4 rw= crt= owner=none
+0x00454170 97 c4_unbound C4 rw= crt= owner=none
+0x004e4440 14 c4_unbound C4 rw=tu crt= owner=none
+0x00454fa0 75 c4_unbound C4 rw= crt= owner=none
+0x00454ff0 64 c4_unbound C4 rw= crt= owner=none
+0x00458360 51 c4_unbound C4 rw= crt= owner=none
+0x00458020 90 c4_unbound C4 rw= crt= owner=none
+0x00457ba0 110 c4_unbound C4 rw= crt= owner=none
+0x0045b810 24 c4_unbound C4 rw= crt= owner=none
+0x00454e40 48 c4_unbound C4 rw= crt= owner=none
+0x00454bd0 44 c4_unbound C4 rw= crt= owner=none
+0x00454c00 12 c4_unbound C4 rw= crt= owner=none
+0x00418a30 50 c4_unbound C4 rw= crt= owner=none
+0x00418e30 26 c4_unbound C4 rw= crt= owner=none
+0x00418de0 73 c4_unbound C4 rw= crt= owner=none
+0x004190f0 9 c4_unbound C4 rw= crt= owner=none
+0x00421c50 37 c4_unbound C4 rw= crt= owner=none
+0x0041adb0 102 c4_unbound C4 rw= crt= owner=none
+0x0041c380 130 c4_unbound C4 rw= crt= owner=none
