@@ -38,3 +38,5 @@ alias	0045c4e0	PortTop_Local_0045cb20_0045c4e0	Match/PortTop_0045cb20.cpp
 alias	0045c510	PortTop_Local_0045cb20_0045c510	Match/PortTop_0045cb20.cpp
 # RACE-TICK-BULK-BIND-62-C: re/match/rwl04/00550670.c calls the Ghidra CRT name _strncpy (lines 41, 59); the exe links the CRT strncpy (HB-BIND-BULK-THUNKNAMES trial)
 extra_pre	00550670	#define _strncpy strncpy   // Ghidra CRT name: the exe links the CRT strncpy
+# RACE-BIND-62 (D110 path, RO_RFWAD-o1): 0x00421930 reuses the raceload body bound from its matched source, not BodyGeometryFirstDword (MatchS05 forwarder calls original 0x0057c210)
+alias	00421930	PortTop_Bound_00421930	Match/PortTop_00421930.cpp
