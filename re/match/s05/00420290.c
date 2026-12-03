@@ -7,7 +7,12 @@
    Residuals: (1) the original places the f=100 block out of line after the ret (jnp forward + jmp back); ours keeps
    it inline after the 0-clamp (tried 13 clamp spellings: if/else, nested ternaries, !(100<=f), f<100, goto,
    MIN-then-MAX macro, extern consts); (2) fmul [param_2] is scheduled one push later in ours (tried 4 lerp
-   spellings). Permuter (6 rounds) no gain. Class (b). */
+   spellings). Permuter (6 rounds) no gain. Class (b).
+   RACE-TICK-SRC-544A70-544AD0-420290 (run 62): 88.9% (regs 88.9%, ops 93.3%). Residual (2) closed by the comma
+   rvalue `(0, FUN_00426df0())`. Residual (1) remains after ~90 more clamp spellings (else-if, two ifs, ternary chains
+   into a join variable, __inline / __forceinline helpers, goto, per-branch tails): a join variable g
+   (`g = cond ? f : 100`) moves the 100 arm after the ret, as the original, but then cl compares f from memory
+   (fcomp [f]) where the original keeps f on the x87 stack. equiv.py: EQUIV [LAYOUT,VALUE-FLOW] (RESULT of that row). */
 /* ---- MATCH-S05 preamble (same text in every re/match/s05 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
 #ifndef MATCH_PREAMBLE
@@ -54,7 +59,7 @@ void FUN_00420290(int param_1, float param_2)
   PSlot *s = &DAT_0063d9e0[param_1];
   float f;
   f = FUN_00426de0();
-  s->f274 = (FUN_00426df0() - f) * param_2 + f;
+  s->f274 = ((0, FUN_00426df0()) - f) * param_2 + f;   /* comma: fmul [esp+0x14] before push 0 */
   f = 0.0f;
   FUN_0041f120(param_1, 0, &f);
   if (!(100.0f <= f)) { if (!(f >= 0.0f)) f = 0.0f; } else f = 100.0f;
