@@ -1,0 +1,11 @@
+# STANDIN-CLASS-25 (run 63): c4=match bodies of the pre-anchor hand stand-ins (PLACEHOLDERS_followup.md section C @ b785429ad)
+# left out: 0x00496e40 (callback pointers 0x00496e00 / 0x00496e20 have no source) and 0x00495350 (0x00493fd0 / 0x004944c0 C2, no matched body): plan_listing_1.txt
+# boot pieces
+00403640
+004924f0
+004960e0
+# piz FS
+004b6540
+00495280
+004952f0
+004b68f0

@@ -120,3 +120,15 @@ Frida temp folders: this row ran no Frida harness; 75 before, 76 after, 3 new na
 - DirectShow BaseClasses (22) needs a dependency decision and a C++ member route; RWP 3.7 (44) needs re/match sources.
 - raceload rules.tsv stop_reason lines for 0x004a842d / 0x004b04f8 are dead text now (raceload's owner may drop them).
 - UNCERTAIN_REGISTER: two lines added (qhull lib state; ddkcrt hypot error path, beside CRT-MATH-FINAL-FORM).
+
+## Merge of 758210f95 (BIND-ALIAS-EXISTING-118 + STANDIN-CLASS-25), 2026-12-03
+
+Train set the branch aside on generated bulk files (log D:\MashedWT\mtrain_data\20261203_132938\merge_train.log).
+- PortTop_BulkStops.cpp, state/bulk/plan.json: took the integration side, then regenerated on the merged tree:
+  `write --profile bulk` (254 bind + 232 stops, BulkStops changed), `refs --profile raceload` (0 changed),
+  `bindings --profile bulk`, no --step (updated 0 added 0). Bulk plan totals: reuse 557, bind 254, stop 232.
+- moved.tsv: union of both sides, no duplicate lines, plus one totals line for the merged plan.
+- VS2022 build: OK, 0 errors (merge_build_vs2022.log). Object build: OK (merge_build_ddkobj.log).
+- ddkobj check (merge_ddkobj_check.txt): IDENTICAL 2787/2966, DIFFERENT 127, refusals 20 = the head numbers.
+- selftest --applied (merge_selftest_applied.txt): PASS.
+- No game launched (display rule 56a; regeneration-only merge).

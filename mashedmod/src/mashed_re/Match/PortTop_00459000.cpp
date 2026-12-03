@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_00459000 PortTop_Bound_00459000
 #define FUN_004576b0 AnyActive4576b0   // exe body (Match/MatchS09_004576b0.cpp)
-#define FUN_00458920 PortTop_BulkStop_00458920   // named stop
+#define FUN_00458920 PK_458920   // exe body (Match/MatchS09_00458920.cpp)
 #define FUN_00458d00 PortTop_Bound_00458d00   // exe body (Match/PortTop_00458d00.cpp)
 #define FUN_00458dd0 PortTop_Bound_00458dd0   // exe body (Match/PortTop_00458dd0.c)
 #define FUN_004769a0 ParticleEmitter_SetPosition   // exe body (Match/MatchS12_004769a0.cpp)

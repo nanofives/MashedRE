@@ -1,0 +1,3 @@
+# matched sources that fail to compile as C++ (MATCH_PORT, VS2022) in the exe build; first error.
+00403640	C2632 'char' seguido de 'bool' no es v lido
+004952f0	C2664 'void PortTop_Bound_004b65c0(undefined4 *)': el argumento 1 no puede convertirse de 'undefined1 [8364]' a 'und

@@ -95,6 +95,24 @@ void PortTop_Bound_004b67a0(void);      // Match/PortTop_004b67a0.cpp, re/match/
 // wrapper returns 0, as HandTop_InitRest returns false.
 int g_PortTop04E_InitFailed = 0;
 
+// STANDIN-CLASS-25 (run 63): the c4=match bodies of the stand-ins below (profile standin25, re/tools/bind/state/standin25).
+// Sub-knobs, default OFF, ORIG_TOP only: MASHED_OT_SC25_BOOT=1 runs the matched 0x00403640 in place of piece 4 (and the
+// matched 0x004960e0 in Match/PortTop_00499820.cpp); MASHED_OT_SC25_PIZ=1 runs the matched 0x004b6540 / 0x00495280 /
+// 0x004952f0 / 0x004b68f0 in place of the exe piz reader. [UNCERTAIN] with the PIZ knob the exe reader mounts nothing, so
+// PortTop_PizFs_Find (the matched loaders that read through the exe reader) finds no entry until the RW file opens move to
+// the RtFS + piz: device route (REPLAY-RWFS-DEVICE-ROUTE); test: a knob-on race-load arm (UNCERTAIN_REGISTER.md).
+unsigned int PortTop_Bound_00403640(unsigned int cam);   // Match/PortTop_00403640.cpp, re/match/s01/raw/00403640.c (C4)
+void PortTop_Bound_004b6540(int flag);                     // Match/PortTop_004b6540.cpp, re/match/s18/004b6540.c (C4)
+void PortTop_Bound_00495280(char* name);                   // Match/PortTop_00495280.cpp, re/match/s16/00495280.c (C4)
+void PortTop_Bound_004952f0(void);                         // Match/PortTop_004952f0.cpp, re/match/s16/004952f0.c (C4)
+int  PortTop_Bound_004b68f0(char* name);                   // Match/PortTop_004b68f0.cpp, re/match/s18/004b68f0.c (C4)
+int PortTop_SC25Knob(const char* name) {
+    const char* const v = std::getenv(name);
+    return (v && v[0] == '1') ? 1 : 0;
+}
+static int SC25Boot(void) { static int k = -1; if (k < 0) k = PortTop_SC25Knob("MASHED_OT_SC25_BOOT"); return k; }
+static int SC25Piz(void) { static int k = -1; if (k < 0) k = PortTop_SC25Knob("MASHED_OT_SC25_PIZ"); return k; }
+
 // ---- hand pieces ----
 // rva 0x00496e40 PCVS_Init -> piece 1 (data wedge, boot chain, DirectInput keyboard)
 void PortTop_Piece_00496e40(void) {
@@ -119,6 +137,11 @@ void PortTop_Piece_004669b0(void) {
 // rva 0x00403640 BackBuffRasterOpen wrapper -> piece 4 (wedge probe, texture upload, B15 bridge, B16 thunks).
 // The original returns 1 (re/match/s01/raw/00403640.c), and so does the piece.
 int PortTop_Piece_00403640(int cam) {
+    if (SC25Boot()) {   // STANDIN-CLASS-25: the matched body, no hand piece 4
+        const unsigned int r = PortTop_Bound_00403640(static_cast<unsigned int>(cam));
+        Log04E("0x00403640(%08X): matched body (MASHED_OT_SC25_BOOT=1) returned %u", static_cast<unsigned>(cam), r);
+        return static_cast<int>(r);
+    }
     if (g_PortTop04E_InitFailed) return 1;
     PortTop_HandInit_Rasters();
     Log04E("0x00403640(%08X) BackBuffRasterOpen: piece 4 HandTop_InitRasters", static_cast<unsigned>(cam));
@@ -140,6 +163,12 @@ void PortTop_Piece_00428390(int state) {
 // ---- piz file system ----
 // rva 0x004b6540 (thunk to 0x004b6640, file system setup with the mode flag 0x00402750 derives from DAT_00773920)
 void PortTop_PizFs_Init_004b6540(int flag) {
+    if (SC25Piz()) {   // STANDIN-CLASS-25: the matched thunk (jmp 0x004b6640)
+        PortTop_Bound_004b6540(flag);
+        Log04E("[PIZ_FS] 0x004b6540(%d): matched body (MASHED_OT_SC25_PIZ=1): [0x007d3e54] %08X", flag,
+               *reinterpret_cast<volatile unsigned*>(0x007d3e54u));
+        return;
+    }
     s_pizMode = flag;
     Log04E("[PIZ_FS] 0x004b6540 file system setup, mode flag %d (exe piz reader, Piz/PizReader.h)", flag);
     // RACE-PIZ-DEVICE: on the RW core frame route the original's piz: file system install runs too (0x004b6540 is a
@@ -173,6 +202,12 @@ void PortTop_PizFs_SetIdle_004b6560(void* fn, int arg) {
 }
 // rva 0x00495280 piz mount wrapper
 void PortTop_PizFs_Mount_00495280(const char* name) {
+    if (SC25Piz()) {   // STANDIN-CLASS-25: the matched mount (0x00402b70 path, 0x004b6570 mount chain)
+        PortTop_Bound_00495280(const_cast<char*>(name));
+        Log04E("[PIZ_FS] 0x00495280(%s): matched body (MASHED_OT_SC25_PIZ=1): [0x008ad9a8] %u entries", name ? name : "(null)",
+               *reinterpret_cast<volatile unsigned*>(0x008ad9a8u));
+        return;
+    }
     if (!name) return;
     if (s_mountTop >= kMaxMounts) {
         Log04E("[PIZ_FS] 0x00495280 mount %s: mount stack full (%d)", name, kMaxMounts);
@@ -198,6 +233,11 @@ void PortTop_PizFs_Mount_00495280(const char* name) {
 }
 // rva 0x004952f0 piz unmount wrapper: closes the newest mount
 void PortTop_PizFs_Unmount_004952f0(void) {
+    if (SC25Piz()) {   // STANDIN-CLASS-25: the matched unmount (0x004b65c0, 0x004b67a0)
+        PortTop_Bound_004952f0();
+        Log04E("[PIZ_FS] 0x004952f0: matched body (MASHED_OT_SC25_PIZ=1)");
+        return;
+    }
     // RACE-PIZ-DEVICE: on the RW core frame route the original unmount chain runs first, as 0x004952f0 always calls it
     // (thunk 0x004b6590 -> 0x004b67a0: close 0x004b6770, default device back to [0x007d3e58], clear 0x004b65e0)
     if (RwCore_FrameRoute()) {
@@ -242,6 +282,11 @@ const void* PortTop_PizFs_Find(const char* entry, unsigned* len) {
 // the length of <name> in the newest mount holding it, else 0. The original searches only the directory it loaded last.
 // Caller on the MASHED_ORIG_TOP path: the matched 0x004b65b0 (Match/PortTop_004b65b0.cpp), from 0x004587a0 / 0x00411f30.
 int PortTop_PizFs_EntryLength_004b68f0(const char* name) {
+    if (SC25Piz()) {   // STANDIN-CLASS-25: the matched body (entry table 0x0090dac0, count 0x008ad9a8)
+        const int r = PortTop_Bound_004b68f0(const_cast<char*>(name));
+        Log04E("[PIZ_FS] 0x004b68f0(\"%s\"): matched body (MASHED_OT_SC25_PIZ=1), length %d", name ? name : "(null)", r);
+        return r;
+    }
     unsigned n = 0;
     const void* const b = name ? PortTop_PizFs_Find(name, &n) : nullptr;
     Log04E("[PIZ_FS] 0x004b68f0(\"%s\") binding: %s, length %u", name ? name : "(null)", b ? "found" : "not mounted", b ? n : 0u);

@@ -1,0 +1,63 @@
+Counter({'reuse': 38, 'bind': 19, 'stop': 5}) Counter({'match': 19})
+00402b70 bind re/match/s01/00402b70.c C4 FUN_00402b70
+004034a0 bind re/match/s01/004034a0.c C4 FUN_004034a0
+00403640 bind re/match/s01/raw/00403640.c C4 FUN_00403640
+00431ae0 reuse DefaultParam_SetField04 C4 FUN_00431ae0
+00431af0 reuse DefaultParam_SetField08 C4 FUN_00431af0
+00431b00 reuse DefaultParam_SetField00 C4 FUN_00431b00
+00431b10 reuse BootParamSet2 C4 BootParamSet2
+00431d00 reuse CarSelectReset C4 FUN_00431d00
+0045b350 reuse RwInitNullStub C4 RwInitNullStub
+004671a0 reuse RwCore_004671a0 C4 BackBuffRasterOpen
+004924f0 bind re/match/topm01/004924f0.c C4 sub_004924f0
+00492d20 bind re/match/s15/00492d20.c C4 IntroSplashFrameTickShim
+00493f70 reuse RwCore_00493f70 C4 VideoStateFlagGet
+00493f80 reuse RwCore_00493f80 C4 IntroVideoDimGetter
+00493fc0 reuse PortTop_Movie_00493fc0 C4 AspectRatioGlobalGet
+00493fd0 stop  C2 sub_00493fd0
+00494320 reuse Orig_00494320 C4 FUN_00494320
+00494460 bind re/match/s15/00494460.c C4 sub_00494460
+00494480 reuse PortTop_Movie_00494480 C4 FUN_00494480
+004944c0 stop  C2 FUN_004944c0
+00494a80 bind re/match/s16/00494a80.c C4 sub_00494a80
+00495280 bind re/match/s16/00495280.c C4 FUN_00495280
+004952f0 bind re/match/s16/004952f0.c C4 FUN_004952f0
+00495350 bind re/match/s16/00495350.c C4 HardwareShowIntroVideo
+004960e0 bind re/match/s16/004960e0.c C4 sub_004960e0
+004963e0 reuse Orig_004963e0 C4 ConfigLogError
+00496400 reuse Orig_00496400 C4 ConfigLogDebug
+004967e0 reuse PortTop_Local_00496530_004967e0 C2 FUN_004967e0
+00496d60 bind re/match/s16/00496d60.c C4 PipelineFragment4eb3c0Create
+00496db0 bind re/match/s16/00496db0.c C4 PipelineFragment4eb9d0Create
+00496e00 stop  - 
+00496e20 stop  - 
+00496e40 bind re/match/s16/00496e40.c C4 PCVS_Init
+004987b0 reuse DbgPrintf_004987b0 C4 FUN_004987b0
+00498bc0 reuse VideoGetRenderWidth C4 VideoGetRenderWidth
+00498bd0 reuse VideoGetRenderHeight C4 VideoGetRenderHeight
+00498be0 bind re/match/s16/00498be0.c C4 RenderBitDepthGet
+00498bf0 reuse RwCore_00498bf0 C4 DisplayActiveFlagGet
+00499710 reuse Global7e9584Get C4 Global7e9584Get
+004b302f stop  C4 __stricmp
+004b6540 bind re/match/s18/004b6540.c C4 thunk_FUN_004b6640
+004b6570 reuse PortTop_Bound_004b6570 C4 FUN_004b6570
+004b65c0 bind re/match/s18/004b65c0.c C4 FUN_004b65c0
+004b6640 reuse PortTop_Bound_004b6640 C2 FUN_004b6640
+004b67a0 reuse PortTop_Bound_004b67a0 C4 FUN_004b67a0
+004b68f0 bind re/match/s18/004b68f0.c C4 FUN_004b68f0
+004c19f0 reuse RwCore_004c19f0 C4 RwVtableSlot07Call
+004c1a00 reuse RwCore_004c1a00 C4 IntroSplashVtableSlot6
+004c1bb0 reuse RwCore_004c1bb0 C4 IntroSplashRenderState
+004c1be0 reuse Orig_004c1be0 C4 sub_004c1be0
+004c7650 reuse RwCore_004c7650 C4 FUN_004c7650
+004c77c0 reuse RwCore_004c77c0 C4 FUN_004c77c0
+004d4170 reuse RwCore_004d4170 C4 FUN_004d4170
+004d41e0 reuse RwCore_004d41e0 C4 FUN_004d41e0
+004d4380 reuse RwCore_004d4380 C2 FUN_004d4380
+004d4dd0 reuse RwCore_004d4dd0 C4 FUN_004d4dd0
+004d4f00 reuse RwCore_004d4f00 C4 FUN_004d4f00
+004d4f90 reuse RwCore_004d4f90 C2 FUN_004d4f90
+004eb3c0 reuse RwCore_004eb3c0 C4 FUN_004eb3c0
+004eb9d0 reuse RwCore_004eb9d0 C4 FUN_004eb9d0
+004ec740 reuse RwCore_004ec740 C4 Store_Deref14_Off0c
+004ec750 bind re/match/s21/004ec750.c C4 FUN_004ec750
