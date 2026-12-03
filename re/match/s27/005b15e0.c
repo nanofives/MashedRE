@@ -205,8 +205,8 @@ LAB_005b1ee3:
         if (bVar2) {
           param_5[0x62] = param_5[0x62] | 0x80;
           FUN_005ab1c0(param_5 + 10,(iVar9 - param_5[0x4b]) - param_5[0x49],FUN_005b15e0,param_5);
-          FUN_005ae0b0(param_5 + 0x4c);
           iVar9 = FUN_005ab370(param_5 + 10,FUN_005b15e0,param_5);
+          FUN_005ae0b0(param_5 + 0x4c);
           return;
         }
         param_5[0x62] = param_5[0x62] | 0x10;
@@ -268,11 +268,11 @@ LAB_005b1ceb:
             uVar6 = (uint)param_5[0x58] / (iVar9 + 0x38U);
             uVar7 = (uint)param_5[0x5c] / (iVar9 + 0x14U);
             param_5[0x59] = uVar6;
+            iVar3 = iVar3 + param_5[0x59] * 0x14;
             param_5[0x58] = iVar3;
             iVar3 = param_5[0x51] + iVar3;
             param_5[0x52] = iVar3;
             iVar3 = uVar6 * iVar9;
-            iVar3 = iVar3 + param_5[0x59] * 0x14;
             param_5[0x65] = iVar3;
             param_5[0x66] = param_5[0x59] * 0x10 + iVar3;
             param_5[0x5f] = uVar7;
