@@ -1,14 +1,29 @@
 # RESULT REF-REFRESH-ON-NEW-BOARD (run 63, claude3, Opus 5.5 high)
 
-**Not met: 1 of the 3 required fresh controls is valid.** ref1 / ref2 are re-captured and committed as a CANDIDATE reference
-(display: usbmmidd). c1 matches them on all three scorers. c2 / c3 launched while the TV display came up at about 13:20 and fail the rule 56a
-post-check, so they are not controls for the new refs. L0 put further launches on hold until the display is back (rule 56a). What is left:
-2 more controls (c4, c5) with DISPLAY5 as the only active screen, and L0's call on "candidate" vs the run's reference.
+**Met.** ref1 / ref2 are re-captured on this board (D:/MashedWT/RO-REF-NEWBOARD_data, boot 12:41:25, layout: DISPLAY5 the only screen).
+Three fresh controls pass the rule 56a launch check and match them on all three scorers: c1 (13:15), c4 (18:04), c5 (18:05). Every pair
+among ref1 / ref2 / c1 / c4 / c5 is IDENTICAL-FOR-N 600 of 600 (ticks, 10 of 10), IDENTICAL-FOR-600 (strict, 10 of 10), and prov_compare
+600 of 600 for each control against the ref pair (3 of 3). A whole-image word diff of ref1 vs c1 / c4 / c5 at every checkpoint has no
+differing word outside MASK rows and heap-pointer pairs (final_words_raw.tsv). The candidate refs are promoted to the run's reference in
+REFERENCE_REF-REFRESH-ON-NEW-BOARD.json, with the launch-check word set read from the new refs. c2 / c3 (TV display came up about 13:20) fail
+the launch check and are kept only as cross-display evidence. Not covered: a pure cross-boot pair on the reference layout. That needs a
+control after the next reboot with DISPLAY5 the only screen (section 4).
 
-state (2026-12-03 13:40): holding launches (L0). Next: when L0 says the display is back, check DISPLAY5 is the only active screen,
-`test-slot bash -c 'cd D:/MashedWT/REF-REFRESH-ON-NEW-BOARD && py -3.12 verify/refrefresh_20261203/ref_arms.py c4 c5'`, run the
-post-check (0x00911f80 0x12, 0x00911f8c 0x3c, 0x00616028 0x400, 0x007d40b0 0x780 at tick 1), record.py, re-run the cross tables with
-c4 / c5.
+state (2026-12-03 18:12): done. c4 / c5 captured after L0's display release (DISPLAY1 detached about 17:50), launch check passed, final
+tables committed, pointer promoted.
+
+## 0. Final control table (reference layout, same boot 12:41:25)
+
+| control | launched | screens at launch | tick-1 0x00911f80 / 0x00911f8c / 0x00616028 / 0x007d40b0 | ticks vs ref1 / ref2 | strict vs ref1 / ref2 | prov vs (ref1, ref2) |
+|---|---|---|---|---|---|---|
+| c1 | 13:15:49 | DISPLAY5 only | 0x12 / 0x3c / 0x400 / 0x780 | 600 / 600 | IDENTICAL-FOR-600 / IDENTICAL-FOR-600 | 600 of 600 |
+| c4 | 18:04:26 | DISPLAY5 only | 0x12 / 0x3c / 0x400 / 0x780 | 600 / 600 | IDENTICAL-FOR-600 / IDENTICAL-FOR-600 | 600 of 600 |
+| c5 | 18:05:43 | DISPLAY5 only | 0x12 / 0x3c / 0x400 / 0x780 | 600 / 600 | IDENTICAL-FOR-600 / IDENTICAL-FOR-600 | 600 of 600 |
+
+Files: final_prov.tsv, final_ticks.tsv, final_strict_pairs.tsv, final_words_raw.tsv, runs/c1.md, runs/c4.md, runs/c5.md.
+Launch-check words (ref1 = ref2 = c5, tick 1): 0x00911f80 0x12, 0x00911f8c 0x3c, 0x00616028 0x400, 0x0061602c 0x300, 0x00616114 0xf00,
+0x007d40b0 0x780, 0x007d40b4 0x438, 0x007d40b8 0x3c, 0x007d4128 0x13. c1 at 13:15 and c4 / c5 at 18:04 are 5 hours apart in one boot and
+still identical.
 
 ## 1. What was captured (all from D:\MashedWT\RO-REF-FIXED-LOAD_root, the ref recipe; records in runs/)
 
@@ -87,9 +102,13 @@ reboot with usbmmidd as the only screen.
 
 - sha256 of old refs and of their dated copies: 54 of 54 each.
 - Root re-fill (mashedwt_cleanup.py prep rc 0) and root file hashes before / after every run: unchanged.
-- 14 runs launched (p1..p6, ref1, ref2, c1..c3 + one hung test-slot queue at 12:48 that never launched a game, PIDs stopped by
-  PID), all rc 0, dn_warp 108.
-- Rule 56a post-check: ref1, ref2, c1 pass. c2, c3 fail.
+- 13 runs launched (p1..p6, ref1, ref2, c1..c5), all rc 0, dn_warp 108. One test-slot queue at 12:48 hung and never launched a game.
+  I stopped its PIDs by PID.
+- Rule 56a post-check: ref1, ref2, c1, c4, c5 pass. c2, c3 fail.
+- c4 / c5: screens probed right before the batch (DISPLAY5 only) and recorded in each ctx at launch. c4's tick-1 words went to L0 before
+  c5 launched.
+- Frida c4 / c5: 4 new folders after c4 / c5. 2 carry a timestamp 3 s after a launch of mine (18:04:29, 18:05:45) and were deleted. 2
+  (18:06:54, 18:07:06) came after c5 ended and were left alone.
 - Frida folders: p1..p3 left 3 new folders (deleted), p4..p6 left 3 (deleted). **Slip:** after ref1 / ref2 I deleted 14 new folders,
   of which about 2 were this row's. The rest belonged to other post-reboot sessions (all deletes succeeded, so none held a locked agent
   DLL). For c1..c3 I deleted none: 18 folders carry timestamps inside 13:15-13:31 and other sessions were running, so they cannot be
