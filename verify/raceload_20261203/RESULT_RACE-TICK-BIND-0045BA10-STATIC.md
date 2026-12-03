@@ -25,7 +25,7 @@ selftest --applied PASS (binder_selftest_applied_10.txt). Menu walk s6_vs / s6_d
 | race ticks completed | 0 (no tick record after the anchor) | 0 | 0 |
 | anchor | reached (tick 300) | not reached | not reached |
 | anchor-aligned compare | 0 of 0 | n/a | n/a |
-| full-run compare | IDENTICAL-FOR-N 16 of 300, first NEW 0x67e800 at record 16 | 0 of 0 | 0 of 0 |
+| full-run compare | IDENTICAL-FOR-N 16 of 300, first NEW 0x67e800 at record 16 | IDENTICAL-FOR-N 16 of 300 (fd_ref1_RO_RFWAD-l1.md) | 0 of 0 (no record after the anchor) |
 | _rand by the anchor | 202 (holdrand before 0xCEB0657A) | n/a | n/a |
 | end-of-load path | 0x0040d110 not executed | executed | not executed |
 | placeholders on path | 39 (inventory 50 minus 11 switched; 0x0047b9b0 back on its hand runner) | 38 (and 0x0040d110) | 38 (and 0x0047b9b0) |
