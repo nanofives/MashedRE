@@ -14,10 +14,12 @@
 #ifdef MASHED_STANDALONE
 #include <cstdio>
 #include <cstdlib>
+#include <intrin.h>
 
 extern "C" {
 void PortTop_StandIn05_004111c0(unsigned int);   // Match/PortTop_StandIns05.cpp
 void PortTop_Bound_004111c0(unsigned int);       // Match/PortTop_004111c0.cpp
+void ReplayTrace_SimRet(unsigned ret, unsigned arg0);   // Match/PortTop_ReplayTrace.cpp (MASHED_REPLAY_TRACE_SIMRET, default off)
 unsigned g_PortTop06_RaceFrameBoundCalls = 0;
 
 int PortTop_RaceFrameKnobOn(void) {
@@ -46,6 +48,8 @@ void PortTop_RaceFrame_004111c0(unsigned int p0) {
         }
     }
     PortTop_Bound_004111c0(p0);
+    // REPLAY-SIMRETURN-COMPARE-62: one trace record at the return (a no-op unless MASHED_REPLAY_TRACE_SIMRET=1 and the anchor ran)
+    ReplayTrace_SimRet(static_cast<unsigned>(reinterpret_cast<unsigned long>(_ReturnAddress())), p0);
 }
 }
 #endif // MASHED_STANDALONE

@@ -16,6 +16,12 @@
 // MASHED_REPLAY_TRACE_NEGCTL=<tick>:<va>: +1 on the dword at va at that tick, before the hash (negative control).
 // MASHED_REPLAY_TRACE_RAW = comma list of LO-HI hex ranges (default: verify/romenu_20261112/run_arm.sh's RAW);
 // MASHED_REPLAY_TRACE_CAP = max records (default 6000).
+// MASHED_REPLAY_TRACE_SIMRET=1 (REPLAY-SIMRETURN-COMPARE-62, default OFF): ONE extra record, same format, blocks, heap rule and
+// raw ranges as ticks.bin, at the return of the first race-frame call 0x004111c0 after the race anchor (the call site is
+// Match/PortTop_RaceFrameKnob.cpp, after PortTop_Bound_004111c0), written to <dir>/simret/ as a one-record run directory
+// (meta.json with "simret" marker, ticks.bin, ckpt00.data.bin = the image at that record). [tick, N] = the last tick
+// record's tick and N (the original side, detorig.py --simret, stores its tick counter and N at the return the same way).
+// The main meta.json gets a "simret" key. Counterpart: re/frida/detorig.py --simret 0x004111c0.
 // RVA-LINT: ORIGTOP-ONLY
 
 #ifdef MASHED_STANDALONE
@@ -80,6 +86,11 @@ unsigned g_raceFrames = 0, g_raceC0 = 0, g_raceC4 = 0;
 const unsigned* const* g_ringSt = nullptr;   // {base, rp, wp, end} of the knob's own RW ring
 unsigned long long g_lastQ = 0;
 unsigned g_lastT = 0, g_lastTick = 0, g_lastN = 0;
+// MASHED_REPLAY_TRACE_SIMRET (REPLAY-SIMRETURN-COMPARE-62)
+int g_srOn = 0;
+bool g_srDone = false;
+unsigned g_srTick = 0, g_srN = 0, g_srRet = 0, g_srArg = 0, g_srCalls = 0, g_srPhase = 0;
+std::string g_srSha;
 
 void Check(bool ok, const char* what, unsigned a, unsigned b, unsigned tick) {
     ++g_checks;
@@ -408,6 +419,11 @@ void WriteMeta(int rc) {
     for (unsigned i = 0; i < g_wN; ++i) std::fprintf(f, "%s\"0x%x\"", i ? ", " : "", g_wVa[i]);
     std::fprintf(f, "], \"armed\": %s, \"thread\": %lu, \"threads\": \"main only\", \"from_tick\": %u, \"hits\": %ld}",
                  g_wArmed ? "true" : "false", g_wMainId, g_wFrom, static_cast<long>(g_wCount));
+    if (g_srOn)
+        std::fprintf(f, ",\n \"simret\": {\"marker\": \"simret\", \"va\": \"0x4111c0\", \"site\": \"exe:PortTop_RaceFrame_004111c0 after "
+                        "PortTop_Bound_004111c0\", \"done\": %s, \"tick\": %u, \"n\": %u, \"ret_raw\": \"0x%x\", \"arg0\": %u, "
+                        "\"calls\": %u, \"phase\": %u, \"dir\": \"simret\"}",
+                     g_srDone ? "true" : "false", g_srTick, g_srN, g_srRet, g_srArg, g_srCalls, g_srPhase);
     std::fprintf(f, ",\n \"page_map_changes\": %u,\n \"selftest\": {\"checks\": %u, \"fails\": %u},\n \"rc\": %d\n}\n",
                  g_mapChanges, g_checks, g_fails, rc < 0 ? 1 : rc);
     std::fclose(f);
@@ -476,6 +492,9 @@ int ReplayTrace_Init(const unsigned* const* ring) {
     if (!g_ticks) { TLog("cannot open %s/ticks.bin, trace stays off", g_dir.c_str()); return 0; }
     std::setvbuf(g_ticks, nullptr, _IOFBF, 1u << 20);
     g_on = 1;
+    if (const char* sr = std::getenv("MASHED_REPLAY_TRACE_SIMRET")) g_srOn = (sr[0] == '1' && !sr[1]) ? 1 : 0;
+    if (g_srOn) TLog("MASHED_REPLAY_TRACE_SIMRET=1: one record at the return of the first post-anchor 0x004111c0 call -> %s/simret",
+                     g_dir.c_str());
     MapPages();
     WatchArm();
     // RO-FIRST-DIVERGENCE: tick 0 in MASHED_REPLAY_TRACE_CKPT = a checkpoint here, at the trace init (before the first tick)
@@ -534,6 +553,44 @@ void ReplayTrace_Anchor(unsigned tick, unsigned n) {
     MapPages();
     g_anchored = true; g_raceTick = tick; g_raceN = n;
     g_raceFrames = Rd(0x007f101cu); g_raceC0 = Rd(0x007f0ff0u); g_raceC4 = Rd(0x007f0ff4u);
+    WriteMeta(-1);
+}
+
+// REPLAY-SIMRETURN-COMPARE-62: called by Match/PortTop_RaceFrameKnob.cpp right after PortTop_Bound_004111c0 returns.
+// ret = that wrapper's own return address (into the matched 0x00492d30), arg0 = the call's argument.
+void ReplayTrace_SimRet(unsigned ret, unsigned arg0) {
+    if (!g_on || !g_srOn || g_srDone || !g_anchored) return;
+    ++g_srCalls;
+    MapPages();
+    g_srTick = g_lastTick; g_srN = g_lastN; g_srRet = ret; g_srArg = arg0; g_srPhase = RdB(0x00771968u);
+    BuildRecord(g_srTick, g_srN);   // into g_rec: the next tick record rebuilds it from scratch
+    const std::string sd = g_dir + "/simret";
+    MkDirs(sd);
+    if (std::FILE* f = std::fopen((sd + "/ticks.bin").c_str(), "wb")) { std::fwrite(g_rec.data(), 4, g_recw, f); std::fclose(f); }
+    else TLog("cannot write %s/ticks.bin", sd.c_str());
+    for (unsigned w = 0; w < kNw; ++w) g_dump[w] = WordAt(w);
+    if (std::FILE* f = std::fopen((sd + "/ckpt00.data.bin").c_str(), "wb")) { std::fwrite(g_dump.data(), 4, kNw, f); std::fclose(f); }
+    else TLog("cannot write %s/ckpt00.data.bin", sd.c_str());
+    SelfCheck(g_srTick);   // the dump re-hashed against this record (counts in the main meta's selftest)
+    g_srDone = true;
+    if (std::FILE* f = std::fopen((sd + "/meta.json").c_str(), "w")) {
+        std::fprintf(f, "{\n \"side\": \"exe\",\n \"label\": \"simret\",\n");
+        std::fprintf(f, " \"code_trap\": {\"mode\": %d, \"armed\": %s, \"off\": %s},\n", mashed_re::Compat::CodeTrap_Mode(),
+                     mashed_re::Compat::CodeTrap_Armed() ? "true" : "false", mashed_re::Compat::CodeTrap_OffExplicit() ? "true" : "false");
+        std::fprintf(f, " \"simret\": {\"marker\": \"simret\", \"va\": \"0x4111c0\", \"site\": \"exe:PortTop_RaceFrame_004111c0 after "
+                        "PortTop_Bound_004111c0\", \"done\": true, \"tick\": %u, \"n\": %u, \"ret_raw\": \"0x%x\", \"arg0\": %u, "
+                        "\"phase\": %u},\n", g_srTick, g_srN, g_srRet, g_srArg, g_srPhase);
+        std::fprintf(f, " \"race\": {\"kind\": \"race\", \"n\": %u, \"dn_warp\": %u, \"tick\": %u},\n", g_raceN, g_raceN - g_warpN, g_raceTick);
+        std::fprintf(f, " \"ckpt\": [{\"kind\": \"ckpt\", \"k\": 0, \"tick\": %u, \"n\": %u, \"file\": \"ckpt00.data.bin\", \"at\": \"simret\"}],\n",
+                     g_srTick, g_srN);
+        std::fprintf(f, " \"ticks\": {\"total\": 1, \"nblk\": %u, \"recw\": %u, \"block\": %u, \"raw\": [", g_nblk, g_recw, g_block);
+        for (size_t i = 0; i < g_raw.size(); ++i) std::fprintf(f, "%s[%u, %u]", i ? ", " : "", g_raw[i].first, g_raw[i].second);
+        std::fputs("], \"file\": \"ticks.bin\"}\n}\n", f);
+        std::fclose(f);
+    }
+    TLog("simret record at the return of 0x004111c0 (arg %u, ret 0x%08X): tick %u N %u phase %u -> %s", arg0, ret, g_srTick, g_srN,
+         g_srPhase, sd.c_str());
+    if (g_ticks) std::fflush(g_ticks);
     WriteMeta(-1);
 }
 

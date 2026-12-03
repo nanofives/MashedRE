@@ -294,6 +294,12 @@ def run(args):
             cfg["prov"] = {"rlog": [x.strip() for x in args.prov_rlog.split(",") if x.strip()],
                            "snap": snap, "bodies": bodies, "count": cnt, "wlog": args.prov_wlog, "wstride": (json.loads(Path(args.prov_wstride).read_text()) if args.prov_wstride else None), "warm": args.prov_warm, "probe": args.prov_probe, "wcap": args.prov_wcap, "wlive": (str(out / "wlive.jsonl").replace("\\", "/") if args.prov_wlog else "")}
             print(f"  prov: {len(bodies)} bodies, {len(cnt)} counters", flush=True)
+        if args.simret:
+            # REPLAY-SIMRETURN-COMPARE-62: one extra record at the return of the first post-anchor call of --simret
+            # (detorig.js cfg.simret), written to <out>/simret/ as its own one-record run directory
+            if "tick" not in cfg:
+                raise SystemExit("--simret needs the tick record (--clock tick or --tick-hash)")
+            cfg["simret"] = {"va": int(args.simret, 16)}
         if args.warp_clock:
             cfg["warpClock"] = args.warp_clock
         if args.boot:
@@ -352,6 +358,34 @@ def run(args):
                                  **({"phases": meta["tick_phases"]} if "tick_phases" in meta else {})}
                 if p["first"] + p["count"] >= p["total"]:
                     print(f"  ticks {p['total']} x {p['nblk']} blocks", flush=True)
+            elif p["kind"] == "simret":
+                # REPLAY-SIMRETURN-COMPARE-62: <out>/simret/ = a one-record run directory in the ticks.bin format
+                # (meta.json + ticks.bin + the image at the record), readable by detorig_firstdiv.py / detorig_report.py
+                sd = out / "simret"; sd.mkdir(exist_ok=True)
+                info = {k: v for k, v in p.items() if k != "kind"}
+                info["marker"] = "simret"
+                meta["simret"] = {**info, "dir": "simret"}
+                if p["done"]:
+                    (sd / "ticks.bin").write_bytes(data)
+                    sm = {"side": "original", "label": f"{args.label}/simret", "simret": info,
+                          "ticks": {"total": 1, "nblk": p["nblk"], "recw": p["recw"], "block": p["block"], "raw": p["raw"],
+                                    "file": "ticks.bin"},
+                          "race": meta.get("race"), "warp": meta.get("warp"), "ckpt": []}
+                    (sd / "meta.json").write_text(json.dumps(sm, indent=1))
+                print(f"  simret {p['va']}: done={p['done']} tick={p['tick']} n={p['n']} ret={p['ret']} arg0={p['arg0']} "
+                      f"calls={p['calls']} phase={p['phase']}", flush=True)
+            elif p["kind"] == "simret_img":
+                sd = out / "simret"; sd.mkdir(exist_ok=True)
+                f = sd / "ckpt200.data.bin"
+                f.write_bytes(data)
+                sha = hashlib.sha256(data).hexdigest()
+                smp = sd / "meta.json"
+                if smp.exists():
+                    sm = json.loads(smp.read_text())
+                    sm["ckpt"] = [{"kind": "ckpt", "k": 200, "tick": p["tick"], "n": p["n"], "file": f.name, "sha256": sha,
+                                   "at": "simret"}]
+                    smp.write_text(json.dumps(sm, indent=1))
+                meta["simret"]["img_sha256"] = sha
             elif p["kind"] == "wlog":
                 with open(out / "wlog.bin", "ab" if p["first"] else "wb") as f:
                     f.write(data or b"")
@@ -569,6 +603,7 @@ if __name__ == "__main__":
     ap.add_argument("--qstep", type=int, default=15000, help="QPC counts per main-thread QPC call")
     ap.add_argument("--clock", choices=["n", "tick"], default="n",
                     help="n: the clock advances per main-thread call (pilot); tick: only at --tick-va's entry (REPLAY-ORACLE-DESIGN)")
+    ap.add_argument("--simret", default="", help="REPLAY-SIMRETURN-COMPARE-62: hex VA (e.g. 0x004111c0); one extra tick-format record at the return of its first call after the race anchor, in <out>/simret/ (needs the tick record)")
     ap.add_argument("--tick-va", default="0x00493390", help="tick boundary: FUN_00493390 frame timer, once per main-loop iteration")
     ap.add_argument("--qtick", type=int, default=166667, help="QPC counts per tick (QPF 10^7 / 60)")
     ap.add_argument("--ttick", type=int, default=17, help="timeGetTime / GetTickCount ms per tick")
