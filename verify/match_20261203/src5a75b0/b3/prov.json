@@ -1,0 +1,38 @@
+{
+"kind": "prov",
+"stage": "end",
+"rows": [
+{
+"rva": "0x005a75b0",
+"calls_boot": 88,
+"calls_before_warp": 93,
+"calls_to_anchor": 197,
+"calls_total": 55932
+},
+{
+"rva": "0x005a75b0",
+"calls_boot": 88,
+"calls_before_warp": 93,
+"calls_to_anchor": 197,
+"calls_total": 55932
+}
+],
+"installed": [
+{
+"rva": "0x005a75b0",
+"site_before": "8b 4c 24 4 83",
+"site_after": "e9 4b 8a c5 3",
+"jmp_ok": true,
+"stub": "0x4200000",
+"base": "0x4200010",
+"entry": "0x4200010",
+"size": 608
+},
+{
+"rva": "0x005a75b0",
+"count_only": true
+}
+],
+"snaps": null,
+"fpmask": null
+}
