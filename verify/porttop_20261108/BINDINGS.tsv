@@ -3045,3 +3045,4 @@ rva	name	kind	exe_symbol	note	level	caller
 0x004034a0	FUN_004034a0	matched	PortTop_Bound_004034a0	STANDIN-CLASS-25: re/match/s01/004034a0.c (c4=match), Match/PortTop_004034a0.cpp	2	0x00403640
 0x00498be0	FUN_00498be0	matched	PortTop_Bound_00498be0	STANDIN-CLASS-25: re/match/s16/00498be0.c (c4=match), Match/PortTop_00498be0.cpp	3	0x004034a0
 0x004b65c0	FUN_004b65c0	matched	PortTop_Bound_004b65c0	STANDIN-CLASS-25: re/match/s18/004b65c0.c (c4=match), Match/PortTop_004b65c0.cpp	2	0x004952f0
+0x005b0f70	FUN_005b0f70	matched	PortTop_Bound_005b0f70	RACE-TICK-STACK-63: re/match/racepath/005b0f70.c (c4=match), Match/PortTop_005b0f70.cpp	3	

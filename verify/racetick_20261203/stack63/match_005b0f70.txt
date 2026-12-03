@@ -1,0 +1,4 @@
+0x005b0f70 _FUN_005b0f70: 100.0% (regs 100.0%, ops 100.0%)  6/6 ins  flags=/O2 /Ob1 /G5 tc=ddk
+   bytes: 17 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x005b0f70	OK	checked=0	unchecked=0	005b0f70.c	
+[1/1] 0x005b0f70 match PASS byte-identical 17 B, relocheck OK (0/0)
