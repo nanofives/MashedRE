@@ -131,6 +131,16 @@ prov_ticks_all.py (execs verdict's source) still runs: d2 vs c1 0 diverging tick
   from another root, 4 in x1 from that root. The entry stays (no absolute reader of the six words, scan_9119_912b.tsv), marked
   root-dependent [UNCERTAIN]. Phase B runs all from one root.
 
+## 5b. Watch run wa (12:59-13:04, this boot, row root, RAW_NEW; watch/wa_watch.jsonl, watch/wa.ctx.json)
+
+--watch 0x00911f80,0x00912b34 --watch-from install --watch-stack 16, 2000 hits (pc = the instruction after the store):
+- 0x00911f80: 16 stores, all at the install / boot (tick 0, record 0), one thread (tid 3916): 0x004c7eb4 = 0 then 0x004c7ee5 three
+  times (9, 0x12, 0x12) once; 0x004c8070 = 0 then 0x004c80a1 three times (9, 0x12, 0x12), three times. Both paths of FUN_004c7a70
+  run. Value 0x12 on this boot (0x302 in the pre-reboot controls, 0x2b4 on the old board): the value follows the display attached at
+  boot, not only the board. Per-machine / per-display writer, measured. No store after boot.
+- 0x00912b34: 1984 stores to tick 300, every one by the rep movsd at 0x00552f60 (FUN_00552e40), value 4 in 1983 and 0 in the first.
+  Writer measured; the source stack slot's writer is still [UNCERTAIN] (register line).
+
 ## 6. Phase B (not started)
 
 Waits for: new ref1 / ref2 paths from L0 (REF-REFRESH-ON-NEW-BOARD), recorded after the reboot, with the RAW list of section 5.
