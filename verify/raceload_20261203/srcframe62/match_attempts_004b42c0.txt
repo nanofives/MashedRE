@@ -1,0 +1,31 @@
+RACE-TICK-SRC-FRAME-62, 0x004b42c0 byte-match attempt (2026-12-03, claude3 Opus 5.5 high). Source re/match/s18/004b42c0.c unchanged.
+Tool: re/tools/match/match.py (DDK cl 13.00.9176 / c2 13.00.9178 unless named). Every line = whole-function score of the variant.
+
+base (s18 source, /O2 /GS /Ob1)                                   89.0% (regs 89.0, ops 92.7) 109/109 ins
+flags, ddk: /O2 /G6, /O2 /G7, /O2 /GB, /Ox, /O2 /Op, /O2 /Ob2, /O2 /QIfist, /O2 /arch:SSE,
+  /Og /Oi /Ot /Oy, /O2 /GS /Ob1 + /Oa | /Ow | /Op | /Oi- | /Gy- | /Za | /GX           89.0% each
+flags, ddk: /O2 /G5 (and /G5 /Oa)                                  77.1%
+flags, ddk: /O2 /Oy-                                               50.0%
+flags, ddk: /O1                                                    30.9%
+toolchain rw9044: /O2, /Ox, /O2 /Op                                77.1%;  /O2 /G6  89.0%
+LANG c++ (extern "C")                                              89.0%
+static __inline cross helper for right, for right and up           89.0%
+cross products: double casts on products (right block)             78.9%; (float)((double)..) wrap 80.7% / 72.5% (both blocks)
+cross products: comma rvalue (0, a) on either operand, either block 89.0%
+up-param pointer local (top of function), matrix through a pointer local, local declaration order,
+  block-scoped param_2 / param_3 copies                            89.0%
+normalize through static __inline wrappers (float return, void, named result, one-arg)  89.0%
+normalize prototype: K&R (), const params, void* params, varargs   89.0%
+match_permute.py --rounds 6 --walk 400 --time 1200: 2694 compiles, best 89.0% (no gain)
+
+Residual (orig addresses, MASHED.exe.unpatched): instruction order only; same 109 instructions, same mnemonics multiset.
+ 0x004b4325 fstp st(0) / 0x004b4327 mov eax,[esp+0xe4]     ours: mov first (after call 0x004c39b0 at 0x004b4320)
+ 0x004b4332 fmul [eax+4] / 0x004b4335 lea ecx,[esp+0x18]   ours: lea first
+ 0x004b436b fsubp st(1) / 0x004b436d push ecx              ours: push first
+ 0x004b4379..0x004b43a0 up.x/up.y block: orig computes up.x before lea edx/push edx and stores it after the push;
+   ours issues lea edx/push edx/lea eax/push eax between the up.x loads (esp-relative operands shifted by the pushes)
+ 0x004b43ca fstp st(0) / 0x004b43cc lea ecx,[esp+0x28]     ours: lea first (after call 0x004c39b0 at 0x004b43c5)
+match.py --bytes: 356 B, 59 differing unmasked bytes, first at +0x65. relocheck.py: OK checked=8 unchecked=0.
+equiv.py: NOT-PROVEN x87-region: ours +0x0 / orig 0x004b42c0 x87 instruction 33 differs: fmul m4[esp+0x48] | fmul m4[esp+0x44]
+  (same slot, at.y; the operand text differs because ours pushed edx before the fmul; equiv_rules.md:198 compares x87 operand text).
+Sibling 0x004b4430 (re/match/s18/004b4430.c, 81.9%) carries the same post-normalize fstp st(0) residual.
