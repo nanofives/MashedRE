@@ -1,4 +1,4 @@
-not met (row scope): 0x00544a70 and 0x00544ad0 are byte-identical with relocheck OK (C4 by match, promotion TSV shipped); 0x00420290 is still open.
+not met (byte match): 0x00544a70 and 0x00544ad0 are byte-identical with relocheck OK (C4 by match, promotion TSV shipped); 0x00420290 is not byte-identical (88.9%) and is admitted on a static equiv.py EQUIV proof (L-126), not C4.
 
 # RESULT RACE-TICK-SRC-544A70-544AD0-420290 (run 62, 2026-12-03)
 
@@ -61,6 +61,63 @@ Rule 20 note for L0: this TSV makes 0x00544a70 / 0x00544ad0 bindable, so it shou
 (it replaces `PortTop_BulkStop_00544a70` / `_00544ad0`, `mashedmod/src/mashed_re/Match/PortTop_BulkStops.cpp:705-712`,
 named in `PortTop_00420420.cpp:37-38`), not alone.
 
-## Part 2: 0x00420290
+## Part 2: 0x00420290 (stop of the D110 arm RO_RFWAD-g1, callers 0x00420870 and 0x00420420)
 
-Open (next).
+Verdict: **no byte match in the time box; admitted by static equiv.py proof** (rule 40: a static equiv.py proof ranks
+above a ref1 replay, so admission, not PROVISIONAL). Not C4.
+
+Toolchain: game code, DDK (`/O2 /GS /Ob1`). rw9044 scores the source 50.0%, so it is not the object's compiler.
+
+| check | result |
+|---|---|
+| source | re/match/s05/00420290.c @ 57b151626 |
+| match.py --bytes | 88.9% (regs 88.9%, ops 93.3%), 45/45 ins, 168 B whole symbol (0x00420290..0x00420337, `pc_funcs.csv:530`), 39 differing unmasked bytes (first at +0x5e) |
+| relocheck.py | BAD checked=10: the three `__real@` constants at +0x7a / +0x80 / +0x90 are compared at the original's shifted offsets (the block layout moves them). This is the layout residual, not a wrong constant |
+| equiv.py (default, tool commit d1a827e7d) | `0x00420290 EQUIV [LAYOUT,VALUE-FLOW]`, mode strict, rules jmp-threading, steps=130 terms=184 |
+| equiv_dyn.py --runs 32 | SAME same=32 inc=0 diff=0 (cross-check only, rule 35) |
+| equiv_dyn.py --runs 32 --seeded | SAME same=32 inc=0 diff=0 (cross-check only) |
+| C++ compile (VS2022 `cl /TP /O2 /W3`) | clean |
+
+What moved: 86.7% -> 88.9%. The fmul [param_2] now comes before `push 0`, as in the original, through the comma rvalue
+`((0, FUN_00426df0()) - f)` (lever from memory `ddk-match-levers`). The old source was NOT-PROVEN in equiv.py (x87
+instruction 4 differs, `fmul m4[esp+0x18] | fmul m4[esp+0x14]`). The new source is EQUIV.
+
+What is left (the only residual): block layout. The original puts the `f = 100` arm after the `ret` (`jnp 0x0042032e`,
+then `fstp st(0)`, `fld [0x005cc568]`, `jmp 0x00420304`), with the `f = 0` arm falling into the shared tail at
+0x00420304. Ours puts the `f = 100` arm in front of the tail and has the `f = 0` arm jump. About 90 clamp spellings
+tried in this row (the RW-2 / RW-3 rows tried 13 more): nested if/else, else-if in both orders, two separate ifs, all
+compare spellings (`100 <= f`, `f >= 100`, `!(f < 100)`, `f > 100`, ...), ternary chains, `__inline` /
+`__forceinline` helpers, goto, per-branch tails. One shape reproduces the original layout: a join variable,
+`g = !(100 <= f) ? f : 100; if (!(g >= 0)) g = 0;`. cl then threads the 100 arm past the 0 test and moves it after
+the `ret`, the way 0x004233e0 and 0x004260e0 got their layout. But cl then compares f from memory (`fcomp [f]`) where
+the original keeps f on the x87 stack (`fld f; fld 100; fcomp st(1)`), 82.2%. The same residual is open in
+0x0041f770 and 0x0041dca0 (same clamp idiom).
+
+Admission: one line in `re/match/ADMITTED.tsv` (plain EQUIV, caller scan n/a, `port_binding` = binds through
+orch/RACE-BIND-62). No PROVISIONAL.tsv row: none existed for 0x00420290, and admission replaces the need for one.
+`git show HEAD:re/match/ADMITTED.tsv | cut -f1 | sort | uniq -d` prints nothing. PROVISIONAL.tsv is not touched.
+
+Replay evidence already on file, for the earlier 86.7% source, which computes the same values (the change only
+reorders an fmul against a push): `verify/provinsitu_ref1_20261121/VERDICTS.tsv:51`, 0x00420290 calls_run 10880 =
+census 10880, `IDENTICAL-FOR-2724` (insitu_1111) and verdict `IDENTICAL-FOR-600`. No new replay was run in this row.
+
+Grep for the three RVAs: `re/orchestrator/UNCERTAIN_REGISTER.md` has no hit for 0x00420290, 0x00544a70 or 0x00544ad0.
+The VERDICTS tables have one hit, the line above. `verify/provinsitu_20261111/PROV_VERDICTS.tsv` has no hit.
+
+Not run in Part 2: build, ddkobj check, game arm, Frida. This is match / admission work. The stack worker binds and
+builds. Frida folders: none made by this row (no harness run).
+
+## Counts (whole row)
+
+Byte-matched (`c4=match`): 2 (0x00544a70, 0x00544ad0). libid: 0. Replay-C4: 0. Admitted (not C4): 1 (0x00420290).
+
+## Hand-over to the stack worker (orch/RACE-BIND-62)
+
+- 0x00544a70 / 0x00544ad0: sources `re/match/rwl04/00544a70.c` / `00544ad0.c`, `// TOOLCHAIN rw9044`, flags
+  `/O2 /Ob1 /G5`. They replace `PortTop_BulkStop_00544a70` / `_00544ad0`
+  (`mashedmod/src/mashed_re/Match/PortTop_BulkStops.cpp:705-712`; named in `PortTop_00420420.cpp:37-38`) under boot
+  init 0x0048ae00. Promotion TSV `re/promotions/RACE-TICK-SRC-544A70-544AD0-420290.tsv`: under rule 20, merge it under
+  the stack's binder row.
+- 0x00420290: admitted body `re/match/s05/00420290.c`, DDK `/O2 /GS /Ob1`. It replaces `PortTop_RFStop_00420290`
+  (`PortTop_00420420.cpp:9`, `PortTop_00420870.cpp:10`). The object build keeps the ddk unit not byte-identical:
+  the stack worker classifies it in its ddkobj check as admitted.
