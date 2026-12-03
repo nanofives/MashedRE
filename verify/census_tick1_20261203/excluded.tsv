@@ -1,0 +1,36 @@
+va	origin	reason
+0040e430	p	pc_funcs-only entry whose dword is a .text address (jump-table data)
+004a2fc0	h	in no pc_funcs body
+004a35e0	h	in no pc_funcs body
+004a5e5e	h	in no pc_funcs body
+004a6f53	h	in no pc_funcs body
+004a7165	h	in no pc_funcs body
+004a767c	h	in no pc_funcs body
+004a8ac2	h	in no pc_funcs body
+004ad3f0	h	in no pc_funcs body
+004ad507	h	in no pc_funcs body
+004ad9a6	h	in no pc_funcs body
+004ad9b9	h	in no pc_funcs body
+004ad9cc	h	in no pc_funcs body
+004ada18	h	in no pc_funcs body
+004ada64	h	in no pc_funcs body
+004ada98	h	in no pc_funcs body
+004adacc	h	in no pc_funcs body
+004adb18	h	in no pc_funcs body
+004adb64	h	in no pc_funcs body
+004adb98	h	in no pc_funcs body
+004adbcc	h	in no pc_funcs body
+004adbe1	h	in no pc_funcs body
+004adeae	h	in no pc_funcs body
+004ae0b4	h	in no pc_funcs body
+004b1375	h	in no pc_funcs body
+004b7450	h	in no pc_funcs body
+004c0000	h	in no pc_funcs body
+004c00b0	h	in no pc_funcs body
+004c04f0	h	in no pc_funcs body
+004fa6f0	h	in no pc_funcs body
+00536780	h	in no pc_funcs body
+00536fe0	h	in no pc_funcs body
+005c2940	h	in no pc_funcs body
+005c297c	h	in no pc_funcs body
+005c4080	h	in no pc_funcs body

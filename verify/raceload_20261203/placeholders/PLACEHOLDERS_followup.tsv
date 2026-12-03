@@ -1,0 +1,32 @@
+section	class	rva	exe_symbol	real_body	size_B	switch_in	open_row	evidence
+A	after-anchor	0x005cb2a0	RwCoreHand_005cb2a0	source_not_c4 15.6% (re/match/s28/005cb2a0.c, relocheck OK, 384 of 405 bytes differ)	355	source work (byte match) or a verbatim lift, then the define at RwCore/RwCore_004c7a70.cpp:38	none	RwCore_Hand.cpp:197; match.py --bytes 2026-12-03
+A	after-anchor	0x004cca80	RwCoreHand_004cca80	no_source (hooks.csv C1)	286	new source (or lift), then the defines at RwCore_004c32b0.cpp:27, RwCore_004d7ca0.cpp:9, RwCore_004d7de0.cpp:9	none	RwCore_Hand.cpp:122
+A	after-anchor	0x004ccef0	RwCoreHand_004ccef0	source_not_c4 0.0% (re/match/s20/004ccef0.c: DDK emits a tail jmp, original call/add/ret; relocheck BAD on the call target)	14	match lever for the non-tail call, then the defines at RwCore/RwCore_004cce20.cpp:10 and Match/PortTop_005aea60.cpp:11 (the hand body calls std::malloc, the VS2022 heap, not CRT malloc 0x004a45fb)	none	RwCore_Hand.cpp:36-38; match.py --bytes 2026-12-03
+A	after-anchor	0x00496530	PortTop_HandFrameInputGlobals	bound (C4 match 100%, PortTop_Bound_00496530 linked); its caller 0x004967e0 PROVISIONAL 98.8% (PortTop_Local_00496530_004967e0 linked, 284 B)	687	selector MatchS15_00492d20.cpp:12 (0x004967e0 -> PortTop_StandIn_004967e0, returns under the replay) to the linked body; replay input seam at the device read 0x00495fe0; rebind the named stop 0x004957a0 (C4 100%, exe body Match/MatchS16_004957a0.cpp) in Match/PortTop_00496530.cpp; then drop PortTop_00492370.cpp:294	none	original writer 0x00496530 (pcs 0x00496552 / 0x00496568, every tick, ref1-recipe watch pi1); exe_main.cpp:11139-11148
+A	after-anchor	-	PortTop_HandFrameGameFlow	none needed: no original counterpart	-	remove the call at Match/PortTop_00492370.cpp:295 on the ORIG_TOP path	none	runtime no-op: GameFlow_RequestRace 0 calls, MenuLaunchRace 0, GameFlow_Update 301 (census RO_RFWA-g1); Race/GameFlow.cpp:396-399, :365, :404; re/match/s15/00492290.c:37-45
+A	after-anchor	0x00487de0	PortTop_RRStop_00487de0	bound (C4 match 100%, relocheck OK, PortTop_Bound_00487de0 linked)	12	renderframe unclean_reuse: cpp_unclean.txt:25 C2660 (re/match/s14/00487de0.c:28 declares FUN_00487d70(void), :33 calls it with &DAT_00703050); fix the prototype keeping the byte match	RACE-BIND-62-B	Match/PortTop_0040bde0.cpp:18; re/tools/bind/state/renderframe/cpp_unclean.txt:25
+C	boot piece	0x00496e40	PortTop_Piece_00496e40	c4_unbound (c4=match)	121	bind the matched body and its DirectInput closure in 0x00402750's TU	none	Pieces.cpp:100
+C	boot piece	0x00495350	PortTop_Piece_00495350	c4_unbound (c4=match)	402	bind the matched body (boot movies, DirectShow)	none	Pieces.cpp:106
+C	boot piece	0x00403640	PortTop_Piece_00403640	c4_unbound (c4=match)	24	bind the matched body (rasters)	none	Pieces.cpp:121
+C	boot piece	0x00428390	PortTop_Piece_00428390	bound (Orig_00428390 runs first)	10	drop the hand addition HandTop_InitFrontendAssets after the matched body	none	Pieces.cpp:132
+C	boot piece	0x004924f0	PortTop_StandIn_004924f0	c4_unbound (c4=match)	414	bind the matched body (DataZeroFill is the hand copy)	none	PortTop_00492370.cpp:135
+C	boot piece	0x004960e0	PortTop_StandIn_004960e0	c4_unbound (c4=match)	30	bind the matched body	none	PortTop_00499820.cpp:17
+C	boot piece	0x0047b9b0	RunTrackPowerupsScript	bound (PortTop_Bound_0047b9b0 linked)	39	replace the L-114 hand Lua runner by the bound body (Lua 4.0 vendored, L-97)	none	PortTop_0045bae0.cpp:78
+C	piz FS	0x004b6540	PortTop_PizFs_Init_004b6540	c4_unbound (c4=match)	5	piz device route instead of the exe piz reader	related: REPLAY-RWFS-DEVICE-ROUTE (RW file opens to the RtFS + piz device route; these pieces are not named in its title)	Pieces.cpp:142
+C	piz FS	0x00495280	PortTop_PizFs_Mount_00495280	c4_unbound (c4=match)	99	as above	related: REPLAY-RWFS-DEVICE-ROUTE	Pieces.cpp:175
+C	piz FS	0x004952f0	PortTop_PizFs_Unmount_004952f0	c4_unbound (c4=match)	84	as above	related: REPLAY-RWFS-DEVICE-ROUTE	Pieces.cpp:200
+C	piz FS	0x004b68f0	PortTop_PizFs_EntryLength_004b68f0	c4_unbound (c4=match)	66	as above	related: REPLAY-RWFS-DEVICE-ROUTE	Pieces.cpp:244
+C	RW core hand	0x005cb2a0	RwCoreHand_005cb2a0	source_not_c4 15.6%	355	see section A	none	RwCore_Hand.cpp:197
+C	RW core hand	0x004cca80	RwCoreHand_004cca80	no_source (C1)	286	see section A	none	RwCore_Hand.cpp:122
+C	RW core hand	0x004ccef0	RwCoreHand_004ccef0	source_not_c4 0.0%	14	see section A	none	RwCore_Hand.cpp:36
+C	RW core hand	0x004ccf00	RwCoreHand_004ccf00	no_source (C1)	19	new source (calloc thunk to CRT 0x004a467e), then the define	none	RwCore_Hand.cpp:40
+C	RW core hand	0x004cfdd0	RwCoreHand_004cfdd0	no_source (C1)	19	new source, then the define	none	RwCore_Hand.cpp:59
+C	RW core hand	0x004dcf90	RwCoreHand_004dcf90	source_not_c4 2.4% (re/match/s21/004dcf90.c)	87	raise the source (CPUID probe)	none	RwCore_Hand.cpp:94
+C	RW core hand	0x004dcff0	RwCoreHand_004dcff0	source_not_c4 7.0% (re/match/s21/004dcff0.c)	92	raise the source	none	RwCore_Hand.cpp:98
+C	RW core hand	0x004dd050	RwCoreHand_004dd050	source_not_c4 4.8% (re/match/s21/004dd050.c)	87	raise the source	none	RwCore_Hand.cpp:102
+C	RW core hand	0x004dd0b0	RwCoreHand_004dd0b0	source_not_c4 1.7% (re/match/rwl01/004dd0b0.c)	130	raise the source	none	RwCore_Hand.cpp:107
+C	RW core hand	0x005cb404	RwCoreHand_005cb404	no_source (C2)	39	new source or lift (FPU control word, naked)	none	RwCore_Hand.cpp:167
+C	RW core hand	0x004dd140	RwCoreHand_Direct3DCreate9	c4_unbound (c4=match)	6	bind the matched import thunk (define at RwCore/RwCore_004c7a70.cpp:33)	none	RwCore_Hand.cpp:25
+C	hand menu	0x0043dfd0	PortTop_StandIn05_0043dfd0	PROVISIONAL 17.7% (re/match/s08/0043dfd0.c)	10938	raise the match first (L-168)	none	PortTop_StandIns05.cpp:154
+C	hand menu	0x00496530	PortTop_HandFrameInputGlobals	bound (see section A)	687	see section A	none	PortTop_00492370.cpp:294
+C	hand menu	-	PortTop_HandFrameGameFlow	no original counterpart; runtime no-op	-	remove the call (see section A)	none	PortTop_00492370.cpp:295

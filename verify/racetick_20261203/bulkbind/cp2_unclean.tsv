@@ -1,0 +1,10 @@
+rva	kind	source	first_error
+00417180	cpp-unclean	re/match/s03/h4_00417180.c	C2065 'DAT_008032d4': identificador no declarado
+004c2b80	cpp-unclean	re/match/rwta/004c2b80.c	C2632 'char' seguido de 'bool' no es v lido
+004c2bb0	cpp-unclean	re/match/rwta/004c2bb0.c	C2632 'char' seguido de 'bool' no es v lido
+004e44e0	cpp-unclean	re/match/g2sh/004e44e0.c	C2632 'char' seguido de 'bool' no es v lido
+00535690	cpp-unclean	re/match/g2sh/00535690.c	C2632 'char' seguido de 'bool' no es v lido
+00543500	cpp-unclean	re/match/rwtb/00543500.c	C2632 'char' seguido de 'bool' no es v lido
+005440e0	cpp-unclean	re/match/g2sh/005440e0.c	C2632 'char' seguido de 'bool' no es v lido
+00550670	link-unclean	re/match/rwl04/00550670.c	link-unclean: LNK2019 __strncpy unresolved
+005b1030	link-unclean	re/match/s26/005b1030.c	link-unclean: LNK2019 _thunk_FUN_005b10a0 unresolved

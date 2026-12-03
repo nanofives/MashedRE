@@ -1,0 +1,12 @@
+PortTop_0041b540.obj : error LNK2019: s¡mbolo externo _FUN_0041af50_body sin resolver al que se hace referencia en la funci¢n _PortTop_Bound_0041b540
+PortTop_00432080.obj : error LNK2019: s¡mbolo externo _DAT_0067ecac sin resolver al que se hace referencia en la funci¢n _PortTop_Bound_00432080
+PortTop_00432080.obj : error LNK2019: s¡mbolo externo _DAT_0067e844 sin resolver al que se hace referencia en la funci¢n _PortTop_Bound_00432080
+PortTop_00432080.obj : error LNK2019: s¡mbolo externo _DAT_0067e9f8 sin resolver al que se hace referencia en la funci¢n _PortTop_Bound_00432080
+PortTop_00432080.obj : error LNK2019: s¡mbolo externo _DAT_0067e914 sin resolver al que se hace referencia en la funci¢n _PortTop_Bound_00432080
+PortTop_00456c70.obj : error LNK2019: s¡mbolo externo _PortTop_Bound_00455fe0 sin resolver al que se hace referencia en la funci¢n _PortTop_Bound_00456c70
+PortTop_00470670.obj : error LNK2019: s¡mbolo externo _PortTop_Local_00470670_0046ddb0 sin resolver al que se hace referencia en la funci¢n _PortTop_Bound_00470670
+PortTop_00470670.obj : error LNK2019: s¡mbolo externo _PortTop_Local_00470670_00467650 sin resolver al que se hace referencia en la funci¢n _PortTop_Bound_00470670
+PortTop_00470670.obj : error LNK2019: s¡mbolo externo _PortTop_Local_00470670_00468980 sin resolver al que se hace referencia en la funci¢n _PortTop_Bound_00470670
+PortTop_00550670.obj : error LNK2019: s¡mbolo externo __strncpy sin resolver al que se hace referencia en la funci¢n _PortTop_Bound_00550670
+PortTop_005b1030.obj : error LNK2019: s¡mbolo externo _thunk_FUN_005b10a0 sin resolver al que se hace referencia en la funci¢n _PortTop_Bound_005b1030
+C:\Users\maria\Desktop\Proyectos\Mashed\.worktrees\HB-BIND-BULK-CEMIT\mashedmod\build\mashed_re.exe : fatal error LNK1120: 11 externos sin resolver

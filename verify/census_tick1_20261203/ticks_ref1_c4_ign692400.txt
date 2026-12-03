@@ -1,0 +1,20 @@
+D:/MashedWT/RO-REF-NAME_data/ref1 vs D:/MashedWT/RACE-TICK-CENSUS-TICK1-ORIG_data/c4: 600 ticks, block 1024 B, load calls [108, 108]
+  constant blocks: 10  NEW blocks: 11  N misaligned at: None
+  IDENTICAL-FOR-N = 301 of 600  ignoring 0x00614400-0x00614800,0x00771800-0x00771c00,0x00692400-0x00692800: [['0x692400', 300], ['0x771800', 9], ['0x7dcc00', 301]]
+    NEW 0x771800 from tick 9  (other page 0x00771000)
+    NEW 0x692400 from tick 300  (other page 0x00692000)
+    NEW 0x7dcc00 from tick 301  (other page 0x007dc000) [masked]
+    NEW 0x881c00 from tick 301  (car records 0x008815a0 (4 x 0xd04))
+    NEW 0x882c00 from tick 301  (car records 0x008815a0 (4 x 0xd04))
+    NEW 0x883800 from tick 301  (car records 0x008815a0 (4 x 0xd04))
+    NEW 0x884400 from tick 301  (car records 0x008815a0 (4 x 0xd04))
+    NEW 0x63d800 from tick 302  (other page 0x0063d000)
+    NEW 0x896400 from tick 302  (other page 0x00896000)
+    NEW 0x896800 from tick 302  (other page 0x00896000)
+    NEW 0x882800 from tick 451  (car records 0x008815a0 (4 x 0xd04))
+  mask raw: 0x614400 dropped at the ticks where only ['0x6147d8'] differ
+  mask raw: 0x7dd000 dropped at the ticks where only ['0x7dd018', '0x7dd01c', '0x7dd038', '0x7dd03c', '0x7dd058', '0x7dd05c', '0x7dd078', '0x7dd07c', '0x7dd098', '0x7dd09c', '0x7dd0b8', '0x7dd0bc', '0x7dd0d8', '0x7dd0dc', '0x7dd0f8', '0x7dd0fc', '0x7dd118', '0x7dd11c', '0x7dd138', '0x7dd13c', '0x7dd158', '0x7dd15c', '0x7dd178', '0x7dd17c', '0x7dd198', '0x7dd19c', '0x7dd1b8', '0x7dd1bc', '0x7dd1d8', '0x7dd1dc', '0x7dd1f8', '0x7dd1fc', '0x7dd218', '0x7dd21c', '0x7dd238', '0x7dd23c', '0x7dd258', '0x7dd25c', '0x7dd278', '0x7dd27c', '0x7dd298', '0x7dd29c', '0x7dd2b8', '0x7dd2bc', '0x7dd2d8', '0x7dd2dc', '0x7dd2f8', '0x7dd2fc', '0x7dd318', '0x7dd31c', '0x7dd338', '0x7dd33c', '0x7dd358', '0x7dd35c', '0x7dd378', '0x7dd37c', '0x7dd398', '0x7dd39c', '0x7dd3b8', '0x7dd3bc', '0x7dd3d8', '0x7dd3dc', '0x7dd3f8', '0x7dd3fc'] differ
+  mask full: 0x7dcc00 (NEW at tick 301)
+  raw/hash disagreement in 0x614400 at ticks [21, 41, 77, 81, 83, 85, 89, 93, 97, 99, 101, 103, 107, 109, 111, 113, 115, 117, 119, 121] dropped: the block's only differing dwords are MASK ['0x6147d8']
+  dump route checkpoint ticks (both runs, re-hash OK): [1, 17, 299, 301, 600]
+  raw words: 2304, differing (non-PTR) at some tick: 161

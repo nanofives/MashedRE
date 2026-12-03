@@ -3,9 +3,21 @@
    by all cases (case 0xc reads it as int via *(int*)&f): two separate locals made a bigger frame.
    0x0063a5f0 = array of V3 (stride 0xc) indexed by DAT_0063b830. Case 0x10 body first in source. */
 typedef struct { float x, y, z; } V3;
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063b830 (*(int *)0x0063b830u)
+#else
 extern int DAT_0063b830;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a5f0 (*(V3 (*)[1])0x0063a5f0u)
+#else
 extern V3 DAT_0063a5f0[];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0066d728 (*(char (*)[1])0x0066d728u)
+#else
 extern char DAT_0066d728[];
+#endif
 int FUN_004096a0(void);
 void FUN_004292c0(void *L, int n);
 void FUN_004292d0(void *L, void *out);

@@ -22,3 +22,15 @@ not_local	00411d90	00411350
 # RACE-BIND-62 (run 62, L0 directive, PLACEHOLDERS_followup.md (A), the input globals): 0x00496530 calls the device read 0x00495fe0 through the replay seam, and reuses the raceload body of 0x004957a0 (bound_wins; raceload root, re/match/s16/004957a0.c c4=match)
 callee_override	00496530	00495fe0	PortTop_Replay_00495fe0	Match/PortTop_Replay.cpp: replay input seam (no device under MASHED_REPLAY raw_poll no device), else PortTop_Bound_00495fe0
 alias	004957a0	PortTop_Bound_004957a0	Match/PortTop_004957a0.cpp
+# RACE-TICK-BULK-BIND-62 cp1: roots whose wrapper compiles but does not link in the VS2022 exe (LNK2019, first unresolved symbol)
+stop_reason	0041b540	link-unclean: LNK2019 _FUN_0041af50_body unresolved
+stop_reason	00432080	link-unclean: LNK2019 _DAT_0067ecac unresolved (plain extern data)
+stop_reason	00456c70	link-unclean: LNK2019 _PortTop_Bound_00455fe0 unresolved
+stop_reason	00470670	link-unclean: LNK2019 _PortTop_Local_00470670_0046ddb0 unresolved
+# RACE-TICK-BULK-BIND-62 cp2: roots whose wrapper compiles but does not link (LNK2019, first unresolved symbol)
+stop_reason	00550670	link-unclean: LNK2019 __strncpy unresolved
+stop_reason	005b1030	link-unclean: LNK2019 _thunk_FUN_005b10a0 unresolved
+# RACE-TICK-BULK-BIND-62 (L0, run 62): 0x0041a8d0 reuses raceload's byte-identical C unit Match/PortTop_0041a8d0.c (the D110 closure needs bulk to reuse it, not stop there)
+unclean_reuse	0041a8d0
+# the index carries no 0x0041a8d0 key for that C unit (only its file-local 0x0041a4a0), so unclean_reuse takes this alias
+alias	0041a8d0	PortTop_Bound_0041a8d0	Match/PortTop_0041a8d0.c

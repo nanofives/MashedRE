@@ -13,11 +13,11 @@
 #define FUN_0040e370 IsCarSlotActive   // exe body (Match/MatchS02_0040e370.cpp)
 #define FUN_0040e4a0 PortTop_Bound_0040e4a0   // exe body (Match/PortTop_0040e4a0.cpp)
 #define FUN_0040e4b0 PortTop_Bound_0040e4b0   // exe body (Match/PortTop_0040e4b0.cpp)
-#define FUN_0041ef60 PortTop_GTStop_0041ef60   // named stop
+#define FUN_0041ef60 PortTop_Bound_0041ef60   // exe body (Match/PortTop_0041ef60.cpp)
 #define FUN_00434360 PortTop_GTStop_00434360   // named stop
 #define FUN_00441990 PortTop_GTStop_00441990   // named stop
 #define FUN_00442e00 PortTop_GTStop_00442e00   // named stop
-#define FUN_00446520 PortTop_GTStop_00446520   // named stop
+#define FUN_00446520 PortTop_Bound_00446520   // exe body (Match/PortTop_00446520.cpp)
 #define FUN_0046b4f0 UtilTableRead46b4f0   // exe body (Match/MatchS11_0046b4f0.cpp)
 #define FUN_0046c7b0 PortTop_Bound_0046c7b0   // exe body (Match/PortTop_0046c7b0.cpp)
 #define FUN_0046cbb0 PortTop_Bound_0046cbb0   // exe body (Match/PortTop_0046cbb0.cpp)

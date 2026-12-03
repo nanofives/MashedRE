@@ -1,0 +1,8 @@
+# PLACEHOLDERS-RFWA-62: MAPPING ARM (rule 29 / 44, never evidence): RFWAMAP with every named-stop family in count mode, so a
+# stop logs and returns 0 and the run shows the stand-ins and stops past the first one (placeholder inventory coverage only).
+@RFWAMAP
+MASHED_OT_RL_STOPS=count
+MASHED_OT_RF_STOPS=count
+MASHED_OT_RR_STOPS=count
+MASHED_OT_GT_STOPS=count
+MASHED_RWC_STOPS=count

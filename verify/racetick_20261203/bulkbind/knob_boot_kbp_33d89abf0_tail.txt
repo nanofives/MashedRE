@@ -1,0 +1,2 @@
+[ORIG_TOP] 0x00493560 -> 0x004954f0 HardwareExitApplication (matched) returned 0; DirectInput 0x00771e78 = released, keyboard 0x00772fb8 = released
+[ORIG_TOP] WinMain 0x00492370 returned 0 after 600 frames

@@ -1,0 +1,46 @@
+RACE-TICK-CENSUS-TICK1-ORIG census, run c4 stage final (clock N 6998)
+stats: armed=1, seq=6708161, tick_enters=300, in_tick=0, tick_va=4264384, retbp=4795786, retbp_active=0, main_tid=3792, done=1, limit=300, seq_leave1=3306, foreign_int3=0, stray_ss=0, pend_overflow=0, sites=6590, hits=6708099, t1_done=1, nested=0, retbp_other=0, last_stray_eip=0, seq_done=6708161, hits_after_done=806, seq_enter1=5, skipped=3
+sites 6590, armed 6587, skipped (agent Interceptor hooks, live byte != disk byte, not counted): 0x493390 0x497310 0x4a4bb7
+tick 1 window (anchor -> leave of 0x004111c0 enter#1), main thread or first seen there
+  bound          n   131 bytes    26212
+  c4_unbound     n    68 bytes     7356
+  source_not_c4  n     2 bytes      168
+  no_source      n     4 bytes      498
+  no_row         n     1 bytes       36
+  ALL            n   206 bytes    34270
+  of which called inside tick 1 (main thread)
+  bound          n   130 bytes    26209
+  c4_unbound     n    44 bytes     2977
+  source_not_c4  n     2 bytes      168
+  no_source      n     4 bytes      498
+  no_row         n     1 bytes       36
+  ALL            n   181 bytes    29888
+ticks 1-300 (inside 0x004111c0 enter#k..leave#k, main thread)
+  bound          n   425 bytes    81716
+  c4_unbound     n   332 bytes   100742
+  source_not_c4  n    80 bytes    77005
+  no_source      n   112 bytes    75171
+  no_row         n    10 bytes     2065
+  ALL            n   959 bytes   336699
+span enter#1 -> leave#300 (main thread, in or between ticks)
+  bound          n   799 bytes   135996
+  c4_unbound     n   435 bytes   117784
+  source_not_c4  n   114 bytes   107622
+  no_source      n   118 bytes    77853
+  no_row         n    24 bytes     8172
+  ALL            n  1490 bytes   447427
+anywhere after the anchor, any thread
+  bound          n   799 bytes   135996
+  c4_unbound     n   466 bytes   122678
+  source_not_c4  n   114 bytes   107622
+  no_source      n   120 bytes    77874
+  no_row         n    24 bytes     8172
+  ALL            n  1523 bytes   452342
+run 61 stops in the tick-1 list (first_order / calls_pre_tick1 / calls_tick1 / first_where / state):
+  0x00538d60 order 40 pre 0 tick1 36 tick1 bound caller 0x00538c80
+  0x0046b1c0 order 114 pre 0 tick1 4 tick1 bound caller ~0x0040fc00
+  0x00412190 order 127 pre 0 tick1 1 tick1 bound caller 0x0040bd80
+  0x00559ee0 order 130 pre 0 tick1 12 tick1 bound caller 0x0047d080
+  0x00454a20 order 161 pre 0 tick1 1 tick1 bound caller 0x0045be90
+  0x0045ba10 order 179 pre 0 tick1 4 tick1 c4_unbound caller 0x0045be90
+  0x004b5750 not in the tick-1 window, not executed after the anchor

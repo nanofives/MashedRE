@@ -1,4 +1,4 @@
-not met, stop moved from 0x0045ba10 to the render frame: AV in 0x004770a0 under 0x0048baf0 (DAT_00720040 from the boot stand-in 0x0048ae00); race ticks completed 0 (RO_RFWA-g1, clean build of e2b333fd0); the D110 arm RO_RFWAD-g1 stops at 0x00420290 before the anchor
+not met, stop moved from 0x0045ba10 to the race-load stop 0x00544bf0 (caller 0x0048ae00, boot); race ticks completed 0 (RO_RFWA-h1 / RO_RFWAD-h1, clean build of 1ec339637); placeholders on path 38 (RFWA) / 37 (RFWAD)
 
 # RESULT RACE-TICK-BIND-0045BA10-STATIC (run 62, stack worker, orch/RACE-BIND-62)
 
@@ -7,6 +7,39 @@ Worker claude-opus-5-5 high on claude3. Worktree `.worktrees\RACE-BIND-62` (from
 (builds\, exes\, arms\), clean-build trees `D:\MashedWT\RACE-BIND-62_clean\<sha>`.
 UNCERTAIN_REGISTER / VERDICTS hits (L-189): 0x004a842d 1 register line (CRT, no action); 0x0045ba10, 0x00418990, 0x0041b450,
 0x0041eaa0, 0x004721e0, 0x004075a0, 0x00404320, 0x0041ebb0, 0x00476df0: none.
+
+## 0c. 1ec339637 + merge of 0e97bd3dd: placeholder switches, follow-up, hand-offs #5-#7; RO_RFWA-h1 / RO_RFWAD-h1, STOP REPORTS
+
+Switched (PLACEHOLDERS_RFWA.tsv @ 51a165d0e / b785429ad, 12 of the 50 RFWA rows; RW core frame route = every RFWA arm):
+0x004074a0, 0x00411d90 (direct in Match/PortTop_0040d270.cpp, race load only), 0x00487de0 (renderframe unclean_reuse, e2b333fd0),
+0x00429290, 0x005c4ad0, 0x0047b9b0 (Lua route, registrar 0x00440bc0), 0x0048ae00 (selector PortTop_Sel04G_0048ae00), the input
+globals 0x00496530 / 0x004967e0 (linked bodies; replay seam PortTop_Replay_00495fe0 at the device read; 0x004957a0 bound), the
+hand session (GameFlow_Update not called), 0x004ccef0 (byte match, RwCore TU) and 0x004cca80 (PROVISIONAL, RwCore TU). Not switched:
+0x00428390 (the hand piece 5 after the matched body is not one original function), 0x0040d110 (RFWAD only, knob). Also bound:
+0x00544a70 / 0x00544ad0 (rw9044 byte matches), 0x00420290 (ADMITTED, raceframe; bulk reuses it). The 0x00487de0 C2660 needs no
+source edit: renderframe reuses raceload's C unit.
+
+| item | RO_RFWA-h1 | RO_RFWAD-h1 |
+|---|---|---|
+| exe | ddk_clean_1ec339637.exe, clean build, sha256 21b30c46506c1c47c19c336946b10e4850d7fd7dd964d86f2ca0cd4fc11c2640 (VS2022 8547331e...) | same |
+| race ticks completed | 0 (race anchor not reached) | 0 (race anchor not reached) |
+| anchor-aligned compare | n/a | n/a |
+| full-run compare | IDENTICAL-FOR-N 0 of 0 (no record after the anchor), fd_ref1_RO_RFWA-h1.md | 0 of 0, fd_ref1_RO_RFWAD-h1.md |
+| end-of-load path | 0x0040d110 not executed | 0x0040d110 executed |
+| placeholders on path | 38 (inventory 50 minus the 12 above) | 37 (and 0x0040d110) |
+| honest stop | 0x00544bf0 race-load stop, caller 0x0048ae00 (the boot init now runs its body on the RW core route), log 283-284 | same, log 286-287 |
+| own-image data pages executable | no | no |
+
+0x00544bf0: 291 B, C2, re/match/rwl04/00544bf0.c 78.3% (rw9044); RACE-TICK-MAP-62 classes_w2_w1.tsv: 81 ref1 calls before the warp
+(boot), 1501 total, 0 in the window (class B). No owner, no byte-identical source.
+
+Menu walk (12 captures, OFF/ON/OFF/ON) on the clean VS2022 and object exes of 1ec339637 (s3_vs, s3_ddk): 8 of 8 runs rc 0 with the
+head's 12 hashes (bind62/menuwalk_runs.tsv).
+
+Merge of orch/integration 0e97bd3dd (drain 3): generated conflicts (bulk plan.json, PortTop_BulkStops.cpp, PortTop_BulkRefs.cpp)
+taken from the head and regenerated with the tool; moved.tsv as a union plus a new totals row. Worktree object build of the merged
+tree: IDENTICAL 2737/2915, DIFFERENT 125, refusals 19, rva-lint NEW 0, selftest --applied PASS (binder_selftest_applied_8.txt);
+against the drain-3 head (IDENTICAL 2732/2909, DIFFERENT 124, log/orch/run62_drain3.log): newly DIFFERENT 0x00420290 only (ADMITTED).
 
 ## 0b. e2b333fd0 (on f1d3db330): renderframe reuse + D110 stack; RO_RFWA-g1 and RO_RFWAD-g1, STOP REPORTS
 
