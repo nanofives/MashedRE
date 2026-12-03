@@ -18,6 +18,8 @@ reused TU in the 0x0040d110 closure calls an original address (scan of the bulk 
 
 Clean build of 910fbbaf6: object exe sha256 53b4cc57aa956b6421358decddd50300d7dfe97c11eb8a5284d7fc43b7f1ed96, VS2022 c72be007...;
 IDENTICAL 2776/2956, DIFFERENT 127, refusals 19; rva-lint NEW 0; selftest --applied PASS (binder_selftest_applied_15.txt).
+Menu walk not re-run for 910fbbaf6 (accepted by L0): every change since the last clean walk (cf2be3c04, 8 of 8 = head) is on the RW
+core frame route or the 0x0040d110 (RFWAD) path; the librw knob path the walk exercises is untouched.
 
 | item | RO_RFWAD-p1 | RO_RFWA-p1 |
 |---|---|---|
