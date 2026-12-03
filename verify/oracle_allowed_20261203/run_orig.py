@@ -53,7 +53,9 @@ ctx["display"] = displays()
 # Rule 56 (L0, 2026-12-03 13:27): the game reads the PRIMARY display's mode at game start (0x00911f80, 0x00911f8c, 0x00616028,
 # 0x007d40b0 follow it). Launch only when the primary is \\.\DISPLAY5 1920x1080 (the refs' display); otherwise refuse (rc 3).
 _prim = [a for a in ctx["display"]["attached"] if a["primary"]]
-if not (_prim and _prim[0]["device"] == r"\\.\DISPLAY5" and ctx["display"]["screen"] == [1920, 1080]):
+# rule 56a (L0, 2026-12-03 ~18:05): DISPLAY5 must also be the ONLY attached screen
+if not (_prim and _prim[0]["device"] == r"\\.\DISPLAY5" and ctx["display"]["screen"] == [1920, 1080]
+        and len(ctx["display"]["attached"]) == 1):
     print(f"[{L}] REFUSED: primary display is {_prim[0]['device'] if _prim else '?'} {ctx['display']['screen']}, "
           f"not \\\\.\\DISPLAY5 [1920, 1080] (rule 56)", flush=True)
     sys.exit(3)
