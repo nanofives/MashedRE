@@ -103,7 +103,7 @@ mashed_re_ddk.map --ref-main <s1> --run-main <e1>`
   into DAT_0068ecc8. Its one caller in re/match, 0x00462950 (re/match/s10/00462950.c:85, :95-96, :171), passes a stack
   `char name[16]` filled by FUN_004a2b60(name, "") and strcat(name, FUN_0041e980(param_1)): bytes after the NUL of
   "training" are not written by that code. The original's stack bytes there are 0, the exe's are not.
-  [UNCERTAIN] that the bytes are stack residue rests on reading 00462950.c; test: watch the stack slot of `name` on both
+  (Settled in section 9 on the disassembly and the watch values.) Originally [UNCERTAIN]: that the bytes are stack residue rested on reading 00462950.c; test: watch the stack slot of `name` on both
   sides, or dump param_1[0..15] at the entry of 0x0045de80 (one line in UNCERTAIN_REGISTER.md).
 - Bodies: 0x0045de80 is PROVISIONAL (re/match/PROVISIONAL.tsv:1004, 43.0%, NOT-PROVEN, c4=frida-replay in
   RACE-LOAD-WALLS-RW-3) and 0x00462950 is PROVISIONAL (PROVISIONAL.tsv:939, 88.8%, NOT-PROVEN). VERDICTS.tsv:283 (0x0045de80
@@ -163,6 +163,50 @@ simret62/watch_exe_RO_RFWASR-{wa1,wa2,wb1}.jsonl, simret62/watch_orig_{oa1,oa2,o
   not in the stack (RUNLOG env), so the byte-matched PortTop_Bound_0040d110 does not run and none of 0x00420420, 0x0041a8d0,
   0x004220d0 / 0x00421a90, 0x0041fe10 / 0x004223b0 / 0x004c1840 runs. The exe makes no store to any of the six dwords in the
   window (wa1, wa2: 0 hits on them).
+
+### Group B: car records 0x008815a0 (11 new VALUE blocks, 4 cars x 0xd04)
+
+Watched: car 0 +0x90 (0x00881630), +0x4a4 (0x00881a44), +0x5bc (0x00881b5c), +0x67c (0x00881c1c), car 1 +0x90 (0x00882334).
+The other cars' new blocks hold the same offsets and the same original values (e.g. 0x3e600d1b at +0x90 of every car).
+
+| dword | original writer (in 0x004111c0: N = simret N, ob2 stack 0x0046b540 <- 0x004111c0) | orig value | exe writer (tick 300, rec 300) | exe value |
+|---|---|---|---|---|
+| car0 +0x90 | 0x0046b1e9 in 0x0046b1c0 VehicleSlotAabbExpand | 0x3e600d1b | `_PortTop_Bound_0046b1c0+0x34` | 0x00000000 |
+| car1 +0x90 | same | 0x3e600d1b | same | 0x00000000 |
+| car0 +0x4a4 | 0x0046ba06 in 0x0046b540 VehicleSpawnInit | 0x3f2d93d1 | `_PortTop_Bound_0046b540+0x4c6` | 0x3ee8a2d2 |
+| car0 +0x5bc | 0x0046b968 in 0x0046b540 | 0x3fe8ce63 | `_PortTop_Bound_0046b540+0x42b` | 0x00000000 |
+| car0 +0x67c | 0x0046b968 in 0x0046b540 | 0x4002f7c0 | `_PortTop_Bound_0046b540+0x42b` | 0x00000000 |
+
+- Same writer RVAs on both sides, inside the race frame (re/match/t01g/004111c0.c:472-474: `FUN_0041f000(i, buf);
+  FUN_0046b1c0(i, buf); FUN_0046b540(i);`).
+- **Exe classes:** 0x0046b1c0 = PROVISIONAL body, VS2022 compile (re/match/PROVISIONAL.tsv, 97.7%, NOT-PROVEN; not in the
+  object build's BYTECHECK.tsv). 0x0046b540 = DDK object linked, ddkobj DIFFERENT (BYTECHECK.tsv: 961 differing bytes from
+  +0xae, re/match/s11/0046b540.c; hooks.csv c4=frida-replay). Neither is a stand-in or a stop.
+- **Input of +0x90:** 0x0046b1c0 writes `r->p[4].x = param_2[0]` (re/match/s11/0046b1c0.c:48), and `param_2` = `buf`, filled by
+  0x0041f000 TimerSlotDataCopy (exe: byte-matched, BYTECHECK IDENTICAL), which copies the 24-byte field +0x230 of record
+  DAT_0063d9e0[car] (re/match/s04/0041f000.c:44-49; car 0: 0x0063d9e0 + 0x230 = 0x0063dc10). 0x0063dc10 is group A: original 0x3e600d1b (written in the load tail by 0x004c1840), exe 0. The original's
+  car +0x90 value 0x3e600d1b equals its 0x0063dc10 value. So group B +0x90 is group A's 0x0063dc10 table read through the
+  byte-matched 0x0041f000: the divergence enters at the 0x0040d110 stand-in, not in 0x0046b1c0.
+- [UNCERTAIN] 0x0046b540's +0x4a4 / +0x5bc / +0x67c read the points 0x0046b1c0 wrote (re/match/s11/0046b540.c:198-217 reads
+  c->pts / c->center); rests on reading the source. Test: the same compare with 0x0063dc10.. filled on the exe
+  (MASHED_OT_RL_D110 path bound), or a watch on the point reads.
+
+### name[16] (0x0045de80 / 0x00462950), settled on the disassembly and the watch values
+
+- The copy: original 0x0045ded8..0x0045defc loads `param_1` from [esp+0x1c] and copies 16 bytes one at a time into t->name and
+  0x0068ecc8 (`mov bl,[eax]; mov [ecx+eax],bl; mov bl,[eax]; mov [esi+eax],bl`, edi = 0x10). The watch values are therefore
+  param_1's bytes: original param_1[8..11] = 0 (sw2 hits 5..8 at 0x0060cce8 leave 0), param_1[12..15] = 0 (simret dump
+  0x0060ccec = 0, no other writer); exe param_1[8..15] = 00 00 6d 00 58 47 c1 0e (e1) / 00 00 2a 00 f0 74 0b 10 (w2).
+- The fill: original 0x00462950 (sub esp,0x98) zero-fills only `path` (byte [esp+0x24] = 0 at 0x0046296d, then rep stosd
+  0x1f dwords + stosw + stosb from esp+0x25: 128 bytes, 0x00462972..0x00462986). `name` is at esp+0x14 (0x004629c7, after
+  `add esp,0x18` at 0x004629b7) and gets only sprintf(name, "") (0x004629a5, 0x004a2b60 with 0x005cc4de "") and the inline
+  strcat of FUN_0041e980's string (0x004629c0..0x004629e7). Bytes after the copied NUL are never written by 0x00462950 on the
+  original. Its zeros there are what earlier frames left at that stack position.
+- **Which body fills it on the exe:** 0x00462950 = PROVISIONAL body, VS2022 compile (re/match/PROVISIONAL.tsv:939, 88.8%,
+  NOT-PROVEN, relocheck BAD at +0x252 per UNCERTAIN_REGISTER.md:51), NOT a byte-identical source, so its frame (and where
+  `name` sits) and the residue under it differ. 0x004a2b60 is CRT sprintf (hooks.csv C4 libid). The divergence is stack
+  residue through a frame-layout difference, as L0 stated. Not settled: which earlier frame left the original's zeros
+  (both sides' residue writers); that needs a stack watch at the address of `name`, not run.
 
 ## 10. Not done / next (after section 9)
 

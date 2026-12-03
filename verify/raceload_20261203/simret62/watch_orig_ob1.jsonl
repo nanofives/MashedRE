@@ -1,0 +1,10 @@
+{"kind": "watch", "n": 3632, "tick": 300, "rec": 300, "cnt": 1, "mode": "w", "tid": 18684, "pc": "0x46b1e9", "bt": "0x40|0x46b1e9|0x74b35d49|0x76ebc88b|0x76ebc811", "values": ["0x3e600d1b", "0x0"]}
+{"kind": "watch", "n": 3632, "tick": 300, "rec": 300, "cnt": 1, "mode": "w", "tid": 18684, "pc": "0x46ba06", "bt": "0x0|0x46ba06|0x74b35d49|0x76ebc88b|0x76ebc811", "values": ["0x3e600d1b", "0x3f2d93d1"]}
+{"kind": "watch", "n": 3643, "tick": 301, "rec": 301, "cnt": 2, "mode": "w", "tid": 18684, "pc": "0x46b1e9", "bt": "0x3|0x46b1e9|0x40ed67", "values": ["0x3e600d1b", "0x3f2d93d1"]}
+{"kind": "watch", "n": 3643, "tick": 301, "rec": 301, "cnt": 2, "mode": "w", "tid": 18684, "pc": "0x46ba06", "bt": "0x3|0x46ba06|0x40ed6d", "values": ["0x3e600d1b", "0x3f2d93d1"]}
+{"kind": "watch", "n": 3665, "tick": 302, "rec": 302, "cnt": 3, "mode": "w", "tid": 18684, "pc": "0x46b1e9", "bt": "0x3|0x46b1e9|0x40ed67", "values": ["0x3e600d1b", "0x3f2d93d1"]}
+{"kind": "watch", "n": 3665, "tick": 302, "rec": 302, "cnt": 3, "mode": "w", "tid": 18684, "pc": "0x46ba06", "bt": "0x3|0x46ba06|0x40ed6d", "values": ["0x3e600d1b", "0x3f2d93d1"]}
+{"kind": "watch", "n": 16353, "tick": 1454, "rec": 600, "cnt": 4, "mode": "w", "tid": 18684, "pc": "0x46b1e9", "bt": "0x3|0x46b1e9|0x40ed67", "values": ["0x3e600d1b", "0x3f2d93d1"]}
+{"kind": "watch", "n": 16353, "tick": 1454, "rec": 600, "cnt": 4, "mode": "w", "tid": 18684, "pc": "0x46ba06", "bt": "0x3|0x46ba06|0x40ed6d", "values": ["0x3e600d1b", "0x3f2d93d1"]}
+{"kind": "watch", "n": 24693, "tick": 2212, "rec": 600, "cnt": 5, "mode": "w", "tid": 18684, "pc": "0x46b1e9", "bt": "0x3|0x46b1e9|0x40ed67", "values": ["0x3e600d1b", "0x3f2d93d1"]}
+{"kind": "watch", "n": 24693, "tick": 2212, "rec": 600, "cnt": 5, "mode": "w", "tid": 18684, "pc": "0x46ba06", "bt": "0x3|0x46ba06|0x40ed6d", "values": ["0x3e600d1b", "0x3f2d93d1"]}
