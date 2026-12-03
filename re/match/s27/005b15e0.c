@@ -321,11 +321,11 @@ LAB_005b1ceb:
             if (iVar9 != 0) {
               iVar3 = 0;
               do {
-                iVar9 = iVar9 + -1;
                 *(int *)(iVar3 + param_5[0x66]) = 0;
                 *(int *)(iVar3 + 0xc + param_5[0x52]) = 0;
                 *(int *)(iVar3 + 0x10 + param_5[0x52]) = 1;
                 iVar3 = iVar3 + 0x14;
+                iVar9 = iVar9 + -1;
               } while (iVar9 != 0);
             }
             uVar4 = *(int *)(param_5[0x46] + 0x10);
@@ -361,8 +361,8 @@ LAB_005b1ceb:
         FUN_005ab340(param_5 + 10,param_5 + 0x20,FUN_005b15e0,param_5);
         return;
       }
-      uVar4 = param_5[0x43];
       uVar10 = param_5[0x46];
+      uVar4 = param_5[0x43];
     }
     (*(S27_free)param_5[0x42])(uVar10,uVar4);
     param_5[0x46] = 0;
