@@ -1569,8 +1569,8 @@ def padfirst_objs(out: pathlib.Path) -> dict:
     CE.build_bss_obj(padobj, PAD_SECTION, PAD_SYM, PAD_SIZE)
     info["exe_main_obj"] = str(edited)
     info["pad_obj"] = str(padobj)
-    print(f"[ddkobj] pad-first: {PAD_SYM} moved from exe_main.obj {sec.name}+{s.value:#x} to section {PAD_SECTION}"
-          f" ({'.bss shrunk' if shrunk else '.bss kept, pad was not its tail'})")
+    print(f"[ddkobj] pad-first: {PAD_SYM} moved from exe_main.obj {sec.name}+{info['pad_offset']:#x} (size "
+          f"{sec.size:#x}) to section {PAD_SECTION} ({'.bss shrunk' if shrunk else '.bss kept: other statics follow the pad, so its 10 MB stays as unused .bss'})")
     return info
 
 
