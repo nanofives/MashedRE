@@ -7,6 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_0040cd90 PortTop_Bound_0040cd90
 #define FUN_00425ef0 ActiveSlotCount   // exe body (Match/MatchS05_00425ef0.cpp)
+#define thunk_FUN_00425ef0 ActiveSlotCount   // Ghidra thunk name of the jump to 0x00425ef0: the port calls its exe body
 extern "C" {
 #include "../../../../re/match/s02/0040cd90.c"
 }

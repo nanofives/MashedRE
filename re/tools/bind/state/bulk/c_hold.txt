@@ -1,4 +1,2 @@
 # RACE-TICK-BULK-BIND-62-B (run 62): cpp-unclean rvas the bulk C emit does NOT bind yet (they stay named stops).
-# HB-BIND-BULK-CEMIT trial (verify/hbbulkcemit_20261203/trial_build2_errors.txt): as C units they do not link.
-00550670	LNK2019 __strncpy as a C unit (CRT name), hold until a lib/CRT route binds it
-005b1030	LNK2019 _thunk_FUN_005b10a0 as a C unit: callee thunk name, needs thunk_names in the bulk style (later tool row)
+# RACE-TICK-BULK-BIND-62-C: 0x00550670 / 0x005b1030 released (strncpy extra_pre rule, thunk_names; HB-BIND-BULK-THUNKNAMES trial)
