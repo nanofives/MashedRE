@@ -8,7 +8,7 @@
 #define MATCH_PORT 1
 #define FUN_005af8f0 PortTop_Bound_005af8f0
 #define FUN_005af260 PortTop_Bound_005af260
-#define FUN_005afa00 PortTop_AStop_005afa00   // named stop
+#define FUN_005afa00 PortTop_Bound_005afa00
 #define FUN_005afcf0 PortTop_AStop_005afcf0   // named stop
 #define FUN_005b09c0 PortTop_Bound_005b09c0
 #define FUN_005b0bb0 PortTop_AStop_005b0bb0   // named stop

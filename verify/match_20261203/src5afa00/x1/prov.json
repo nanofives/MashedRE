@@ -1,0 +1,21 @@
+{
+"kind": "prov",
+"stage": "end",
+"rows": [
+{
+"rva": "0x005afa00",
+"calls_boot": 0,
+"calls_before_warp": 0,
+"calls_to_anchor": 0,
+"calls_total": 4
+}
+],
+"installed": [
+{
+"rva": "0x005afa00",
+"count_only": true
+}
+],
+"snaps": null,
+"fpmask": null
+}

@@ -1,4 +1,4 @@
-not met, stop moved from 0x0045ba10 to the audio timer call of original 0x005afa00 after the first race frame and render frame (RO_RFWAD-r1, 0x0040d110 executed, 0x005a75b0 bound PROVISIONAL and passed); race ticks completed 0 (clean build of 7320290be); placeholders on path 38 (RFWAD) / 39 (RFWA)
+not met, stop moved from 0x0045ba10 to the audio timer call of original 0x005aa180 (no hooks.csv row, no re/match source) after the first race frame and render frame (RO_RFWAD-t1, 0x0040d110 executed, 0x005a75b0 and 0x005afa00 bound PROVISIONAL and passed); race ticks completed 0 (clean build of 0376fbbbd); placeholders on path 41 (RFWAD) / 42 (RFWA), census on 7320290be (endrun/ENDRUN.md)
 
 # RESULT RACE-TICK-BIND-0045BA10-STATIC (run 62, stack worker, orch/RACE-BIND-62)
 
@@ -7,6 +7,48 @@ Worker claude-opus-5-5 high on claude3. Worktree `.worktrees\RACE-BIND-62` (from
 (builds\, exes\, arms\), clean-build trees `D:\MashedWT\RACE-BIND-62_clean\<sha>`.
 UNCERTAIN_REGISTER / VERDICTS hits (L-189): 0x004a842d 1 register line (CRT, no action); 0x0045ba10, 0x00418990, 0x0041b450,
 0x0041eaa0, 0x004721e0, 0x004075a0, 0x00404320, 0x0041ebb0, 0x00476df0: none.
+
+## 0i. 0376fbbbd (on 3d7f08ea6; hand-off #12, run end): 0x005afa00 bound, RO_RFWAD-t1 stops at the timer call of 0x005aa180
+
+Worktree note: `.worktrees\RACE-BIND-62` was removed while I was idle after the c3af30c6f queue (the reaper or the train; the
+branch had no local commit that was not on origin). I re-created it at 09:37 from origin/orch/RACE-BIND-62 @ 08f271842 and locked it
+while working. Nothing was lost: every commit was pushed, and the data under D:/MashedWT/RACE-BIND-62_* was untouched.
+
+Since 0h: merge of orch/RACE-TICK-SRC-005AFA00 @ ef866cd95, then b835e1f46 (source unchanged, evidence 3 body runs), and of the new
+head 3d7f08ea6 (drain 8, which merged 2cbf2d7e8). 0x005afa00 bound PROVISIONAL (audio prov_bind, class P4, log/orch/DECISIONS.md):
+re/match/s26/005afa00.c 83.3% rw9044, NOT-PROVEN, in-situ ref1 replay with the body executed (4 calls per run, all after the anchor)
+3 of 3 body runs IDENTICAL-FOR-N 600 of 600 against every pair of 3 controls (9 of 9), rule 33 with the 3-control bar. The binder
+adds Match/PortTop_005afa00.cpp (caller 0x005af8f0), 3 more reuses, one stop fewer; `porttop_bind.py refs --profile raceload` drops the keep
+includes of 0x005a9ff0 / 0x005ae170 (they have a bound caller now), BINDINGS.tsv gains the 0x005b73b0 row (selftest --applied).
+
+Clean build of 0376fbbbd: object exe sha256 515adabb246e7d7f74e9c750e45f684698dc8c39d8730f8d4d9ae153d8c12e40, VS2022 d10742ef...;
+IDENTICAL 2776/2956, DIFFERENT 127, refusals 19, units linked 2788/3117; rva-lint NEW 0; selftest --applied PASS
+(bind62/binder_selftest_applied_17.txt). PROVISIONAL.tsv duplicate rvas: none. (6d89772f9, the same tree before the refs / BINDINGS
+fix: arms RO_RFWAD-s1 / RO_RFWA-s1 with the same stops, menu walk s10 8 of 8 = head.)
+Menu walk s11_vs / s11_ddk (0376fbbbd, clean exes, OFF/ON/OFF/ON): 8 of 8 runs rc 0, the head's 12 hashes (the same 203-char list as s7 to s10).
+
+| item | RO_RFWAD-t1 (scored arm) | RO_RFWA-t1 |
+|---|---|---|
+| race ticks completed | 0 (no tick record after the anchor) | 0 |
+| anchor | reached (tick 300) | reached (tick 300) |
+| anchor-aligned compare | 0 of 0 (exe records after the anchor 0) | 0 of 0 |
+| full-run compare | IDENTICAL-FOR-N 16 of 300, first NEW block 0x67e800 at record 16 | 16 of 300 |
+| _rand by the anchor | 202 | 202 |
+| end-of-load path | 0x0040d110 executed | not executed |
+| placeholders on path | 41 (census of 7320290be, endrun/ENDRUN.md (a); 0x005afa00 is a named stop, not in the inventory) | 42 |
+| honest stop | log 686-687: 0x005a9ff0 (C4, bound) calls 0x005aa180, a race-load stop of the bulk profile (RACE-BIND-C4-BULK), from the OT_TIMER path; 0x005aa180 has no hooks.csv row and no re/match source | AV exe+0x6B560 read 0x80 under the RW core, log 651 (unchanged since p1) |
+| own-image data pages executable | no (trap self-test exe-data: page protect 0x4, DEP 1, faulted) | no |
+| code trap | mode 1, self-test PASS 7 of 7, selftest 16647 checks 0 fails | same |
+
+Correction to 0h: the 0h records were first written with arm_report.py's own-image argument set to yes by mistake; the reports
+for q1, r1, s1 and t1 are regenerated with no (the measured value above). The 0h and earlier placeholder figures (38 / 39) were
+50 minus the switched rows; the census (endrun/ENDRUN.md) measures 41 (RFWAD) / 42 (RFWA) on 7320290be.
+
+End-of-run checks (L0): endrun/ENDRUN.md. (a) placeholder census on 7320290be, RFWA 50 -> 42, RFWAD 41, 8 rows gone, none new;
+(b) tick-1 re-join on 7320290be, unchanged from 681cf20ef: bound 134 / 181 (26414 of 29888 B), 47 without an exe body, 4 of them
+with an open ledger row.
+Second pass on the final code 0376fbbbd (ENDRUN.md, last section): the same 42 / 41 placeholders (no row differs) and the same 
+tick-1 states.
 
 ## 0h. 7320290be (on c3af30c6f; hand-off #11, run end): 0x005a75b0 bound, RO_RFWAD-r1 stops at the next timer callee 0x005afa00
 

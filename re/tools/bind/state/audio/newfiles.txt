@@ -357,6 +357,7 @@ mashedmod/src/mashed_re/Match/PortTop_005af700.cpp
 mashedmod/src/mashed_re/Match/PortTop_005af740.cpp
 mashedmod/src/mashed_re/Match/PortTop_005af7a0.cpp
 mashedmod/src/mashed_re/Match/PortTop_005af8f0.cpp
+mashedmod/src/mashed_re/Match/PortTop_005afa00.cpp
 mashedmod/src/mashed_re/Match/PortTop_005b09c0.cpp
 mashedmod/src/mashed_re/Match/PortTop_005b0b90.cpp
 mashedmod/src/mashed_re/Match/PortTop_005b0c70.cpp
