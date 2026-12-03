@@ -116,13 +116,17 @@
 "RwCore/RwCore_004df910.cpp"
 ],
 "005c2470": [
-"stop"
+"reuse",
+"ddkcrt_shortsort",
+"ddkcrt:qsort.obj:_shortsort"
 ],
 "004a4fc1": [
 "stop"
 ],
 "004b04ca": [
-"stop"
+"reuse",
+"ddkcrt___shl_12",
+"ddkcrt:mantold.obj:___shl_12"
 ],
 "004a3907": [
 "reuse",
@@ -130,7 +134,9 @@
 "Match/PortTop_CrtMath.cpp"
 ],
 "004b044b": [
-"stop"
+"reuse",
+"ddkcrt___addl",
+"ddkcrt:mantold.obj:___addl"
 ],
 "004d7ac0": [
 "reuse",
@@ -347,7 +353,9 @@
 "RwCore/RwCore_004cb4c0.cpp"
 ],
 "004b046c": [
-"stop"
+"reuse",
+"ddkcrt___add_12",
+"ddkcrt:mantold.obj:___add_12"
 ],
 "00534af0": [
 "reuse",
@@ -628,7 +636,9 @@
 []
 ],
 "004a4da0": [
-"stop"
+"reuse",
+"ddkcrt__aulldvrm",
+"ddkcrt:ulldvrm.obj:__aulldvrm"
 ],
 "004ccc50": [
 "reuse",
@@ -1026,7 +1036,9 @@
 []
 ],
 "004ac3ab": [
-"stop"
+"reuse",
+"ddkcrt__isatty",
+"ddkcrt:isatty.obj:__isatty"
 ],
 "004d3450": [
 "reuse",
@@ -1034,7 +1046,9 @@
 "Match/PortTop_004d3450.c"
 ],
 "004a842d": [
-"stop"
+"reuse",
+"ddkcrt__set_errno",
+"ddkcrt:fpexcept.obj:__set_errno"
 ],
 "005142d0": [
 "reuse",
@@ -1260,10 +1274,14 @@
 "stop"
 ],
 "004b04f8": [
-"stop"
+"reuse",
+"ddkcrt___shr_12",
+"ddkcrt:mantold.obj:___shr_12"
 ],
 "005c1f1c": [
-"stop"
+"reuse",
+"ddkcrt__setjmp3",
+"ddkcrt:setjmp3.obj:__setjmp3"
 ],
 "00421a90": [
 "bind",
@@ -3799,6 +3817,351 @@
 ],
 []
 ],
+"004a3090": [
+"reuse",
+"ddkcrt_floor",
+"ddkcrt:floor_pentium4.obj:_floor"
+],
+"004a30d0": [
+"reuse",
+"ddkcrt__floor_pentium4",
+"ddkcrt:floor_pentium4.obj:__floor_pentium4"
+],
+"004a3440": [
+"reuse",
+"ddkcrt__chkstk",
+"ddkcrt:chkstk.obj:__chkstk"
+],
+"004a4170": [
+"reuse",
+"ddkcrt__alldiv",
+"ddkcrt:lldiv.obj:__alldiv"
+],
+"004a4220": [
+"reuse",
+"ddkcrt__allmul",
+"ddkcrt:llmul.obj:__allmul"
+],
+"004a7047": [
+"reuse",
+"ddkcrt__startOneArgErrorHandling",
+"ddkcrt:genexcep.obj:__startOneArgErrorHandling"
+],
+"004a70a5": [
+"reuse",
+"ddkcrt__load_CW",
+"ddkcrt:common.obj:__load_CW"
+],
+"004a70d5": [
+"reuse",
+"ddkcrt__fload_withFB",
+"ddkcrt:common.obj:__fload_withFB"
+],
+"004a7118": [
+"reuse",
+"ddkcrt__checkTOS_withFB",
+"ddkcrt:common.obj:__checkTOS_withFB"
+],
+"004a713b": [
+"reuse",
+"ddkcrt__math_exit",
+"ddkcrt:common.obj:__math_exit"
+],
+"004a7940": [
+"reuse",
+"ddkcrt__CIatan_pentium4",
+"ddkcrt:atan_pentium4.obj:__CIatan_pentium4"
+],
+"004a7e12": [
+"reuse",
+"ddkcrt__set_exp",
+"ddkcrt:util.obj:__set_exp"
+],
+"004a7e3c": [
+"reuse",
+"ddkcrt__get_exp",
+"ddkcrt:util.obj:__get_exp"
+],
+"004a7eac": [
+"reuse",
+"ddkcrt__decomp",
+"ddkcrt:util.obj:__decomp"
+],
+"004a820b": [
+"reuse",
+"ddkcrt__handle_exc",
+"ddkcrt:fpexcept.obj:__handle_exc"
+],
+"004a877a": [
+"reuse",
+"ddkcrt__ctrlfp",
+"ddkcrt:fpctrl.obj:__ctrlfp"
+],
+"004a879e": [
+"reuse",
+"ddkcrt__set_statfp",
+"ddkcrt:fpctrl.obj:__set_statfp"
+],
+"00580090": [
+"reuse",
+"qh_initialhull",
+"lib:qhull-2002.1:src/poly2.c:1681"
+],
+"00580ea0": [
+"reuse",
+"qh_nearcoplanar",
+"lib:qhull-2002.1:src/poly2.c:2075"
+],
+"00581120": [
+"reuse",
+"qh_newhashtable",
+"lib:qhull-2002.1:src/poly2.c:2175"
+],
+"005815f0": [
+"reuse",
+"qh_prependfacet",
+"lib:qhull-2002.1:src/poly2.c:2437"
+],
+"00581930": [
+"reuse",
+"qh_resetlists",
+"lib:qhull-2002.1:src/poly2.c:2548"
+],
+"00582680": [
+"reuse",
+"qh_setappend",
+"lib:qhull-2002.1:src/qset.c:128"
+],
+"005827f0": [
+"reuse",
+"qh_setappend2ndlast",
+"lib:qhull-2002.1:src/qset.c:199"
+],
+"00582ac0": [
+"reuse",
+"qh_setdellast",
+"lib:qhull-2002.1:src/qset.c:374"
+],
+"00582e10": [
+"reuse",
+"qh_setequal_skip",
+"lib:qhull-2002.1:src/qset.c:647"
+],
+"00582e70": [
+"reuse",
+"qh_setfree",
+"lib:qhull-2002.1:src/qset.c:686"
+],
+"00582ed0": [
+"reuse",
+"qh_setfreelong",
+"lib:qhull-2002.1:src/qset.c:740"
+],
+"00582f00": [
+"reuse",
+"qh_setin",
+"lib:qhull-2002.1:src/qset.c:765"
+],
+"005830a0": [
+"reuse",
+"qh_setnew",
+"lib:qhull-2002.1:src/qset.c:890"
+],
+"00584430": [
+"reuse",
+"qh_all_merges",
+"lib:qhull-2002.1:src/merge.c:220"
+],
+"00586340": [
+"reuse",
+"qh_merge_degenredundant",
+"lib:qhull-2002.1:src/merge.c:1582"
+],
+"00586b90": [
+"reuse",
+"qh_mergecycle_all",
+"lib:qhull-2002.1:src/merge.c:1839"
+],
+"005888f0": [
+"reuse",
+"qh_remove_extravertices",
+"lib:qhull-2002.1:src/merge.c:3027"
+],
+"00589500": [
+"reuse",
+"qh_tracemerge",
+"lib:qhull-2002.1:src/merge.c:3410"
+],
+"00589650": [
+"reuse",
+"qh_updatetested",
+"lib:qhull-2002.1:src/merge.c:3501"
+],
+"00589dc0": [
+"reuse",
+"qh_freeqhull",
+"lib:qhull-2002.1:src/global.c:344"
+],
+"0058d6d0": [
+"reuse",
+"qh_initqhull_buffers",
+"lib:qhull-2002.1:src/global.c:1348"
+],
+"0058fae0": [
+"reuse",
+"qh_qhull",
+"lib:qhull-2002.1:src/qhull.c:57"
+],
+"005905d0": [
+"reuse",
+"qh_buildtracing",
+"lib:qhull-2002.1:src/qhull.c:432"
+],
+"00591020": [
+"reuse",
+"qh_partitionall",
+"lib:qhull-2002.1:src/qhull.c:770"
+],
+"00592690": [
+"reuse",
+"qh_determinant",
+"lib:qhull-2002.1:src/geom2.c:78"
+],
+"00594c70": [
+"reuse",
+"qh_rand",
+"lib:qhull-2002.1:src/geom2.c:1566"
+],
+"00594cd0": [
+"reuse",
+"qh_srand",
+"lib:qhull-2002.1:src/geom2.c:1587"
+],
+"005964e0": [
+"reuse",
+"qh_findbesthorizon",
+"lib:qhull-2002.1:src/geom.c:279"
+],
+"005981c0": [
+"reuse",
+"qh_allstatA",
+"lib:qhull-2002.1:src/stat.c:34"
+],
+"005984d0": [
+"reuse",
+"qh_allstatB",
+"lib:qhull-2002.1:src/stat.c:58"
+],
+"00598980": [
+"reuse",
+"qh_allstatC",
+"lib:qhull-2002.1:src/stat.c:88"
+],
+"00598ea0": [
+"reuse",
+"qh_allstatD",
+"lib:qhull-2002.1:src/stat.c:120"
+],
+"00599290": [
+"reuse",
+"qh_allstatE",
+"lib:qhull-2002.1:src/stat.c:145"
+],
+"005994a0": [
+"reuse",
+"qh_allstatE2",
+"lib:qhull-2002.1:src/stat.c:159"
+],
+"00599760": [
+"reuse",
+"qh_allstatF",
+"lib:qhull-2002.1:src/stat.c:178"
+],
+"00599bf0": [
+"reuse",
+"qh_allstatG",
+"lib:qhull-2002.1:src/stat.c:207"
+],
+"00599f60": [
+"reuse",
+"qh_allstatH",
+"lib:qhull-2002.1:src/stat.c:230"
+],
+"0059a3a0": [
+"reuse",
+"qh_allstatI",
+"lib:qhull-2002.1:src/stat.c:259"
+],
+"0059b360": [
+"reuse",
+"qh_appendfacet",
+"lib:qhull-2002.1:src/poly.c:36"
+],
+"0059b3e0": [
+"reuse",
+"qh_appendvertex",
+"lib:qhull-2002.1:src/poly.c:70"
+],
+"0059b9a0": [
+"reuse",
+"qh_deletevisible",
+"lib:qhull-2002.1:src/poly.c:290"
+],
+"0059bab0": [
+"reuse",
+"qh_facetintersect",
+"lib:qhull-2002.1:src/poly.c:341"
+],
+"0059bc20": [
+"reuse",
+"qh_gethash",
+"lib:qhull-2002.1:src/poly.c:402"
+],
+"0059bd30": [
+"reuse",
+"qh_makenewplanes",
+"lib:qhull-2002.1:src/poly.c:497"
+],
+"0059c7f0": [
+"reuse",
+"qh_matchnewfacets",
+"lib:qhull-2002.1:src/poly.c:820"
+],
+"0059cb00": [
+"reuse",
+"qh_matchvertices",
+"lib:qhull-2002.1:src/poly.c:929"
+],
+"0059cbc0": [
+"reuse",
+"qh_newfacet",
+"lib:qhull-2002.1:src/poly.c:962"
+],
+"0059cde0": [
+"reuse",
+"qh_removefacet",
+"lib:qhull-2002.1:src/poly.c:1059"
+],
+"0059ce60": [
+"reuse",
+"qh_removevertex",
+"lib:qhull-2002.1:src/poly.c:1090"
+],
+"005c1a40": [
+"reuse",
+"ddkcrt__hypothlp",
+"ddkcrt:hypot.obj:__hypothlp"
+],
+"005c1cb7": [
+"reuse",
+"ddkcrt__hypot",
+"ddkcrt:hypot.obj:__hypot"
+],
+"005c29cb": [
+"reuse",
+"ddkcrt_clock",
+"ddkcrt:clock.obj:_clock"
+],
 "00550950": [
 "reuse",
 "RwCore_00550950",
@@ -4996,9 +5359,6 @@
 "stop"
 ],
 "0057ca30": [
-"stop"
-],
-"005c1cb7": [
 "stop"
 ],
 "00535910": [
