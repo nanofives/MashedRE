@@ -8,6 +8,14 @@ Worker claude-opus-5-5 high on claude3. Worktree `.worktrees\RACE-BIND-62` (from
 UNCERTAIN_REGISTER / VERDICTS hits (L-189): 0x004a842d 1 register line (CRT, no action); 0x0045ba10, 0x00418990, 0x0041b450,
 0x0041eaa0, 0x004721e0, 0x004075a0, 0x00404320, 0x0041ebb0, 0x00476df0: none.
 
+## 0d. d7260aad7 (merged on 0e97bd3dd), the queueable state: RO_RFWA-i1 / RO_RFWAD-i1 + menu walk on its clean build
+
+Clean build of d7260aad7: object exe sha256 e26ae3fe0d77ff0fe5b8cfb466f9400773b4381f0e6f40cb9654793d2722bb87, VS2022 545eb787...;
+IDENTICAL 2737/2915, DIFFERENT 125, refusals 19, rva-lint NEW 0 (bind62/clean_build_d7260aad7.txt). RO_RFWA-i1 and RO_RFWAD-i1: race
+ticks completed 0, race anchor not reached, full-run IDENTICAL-FOR-N 0 of 0 (fd_ref1_RO_RFWA-i1.md, fd_ref1_RO_RFWAD-i1.md), honest
+stop 0x00544bf0 race-load stop (caller 0x0048ae00), log 285-286, own-image data pages executable no, placeholders on path 38 / 37
+(section 0c); RFWA: 0x0040d110 not executed, RFWAD: executed. Menu walk s4_vs / s4_ddk: 8 of 8 runs rc 0 with the head's 12 hashes.
+
 ## 0c. 1ec339637 + merge of 0e97bd3dd: placeholder switches, follow-up, hand-offs #5-#7; RO_RFWA-h1 / RO_RFWAD-h1, STOP REPORTS
 
 Switched (PLACEHOLDERS_RFWA.tsv @ 51a165d0e / b785429ad, 12 of the 50 RFWA rows; RW core frame route = every RFWA arm):
