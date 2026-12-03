@@ -365,3 +365,7 @@ prov_bind	00455f50
 callee_override	0042a6b0	004b3d80	MatchS06_0042a6b0_Call004b3d80	Match/MatchS06_0042a6b0.cpp: the source passes 1 argument, Orig_004b3d80 takes 3; declared deviation there, 2nd / 3rd passed as 0
 # RACE-BIND-62 (run 62, L0 hand-off #3, orch/RACE-TICK-SRC-FRAME-62 @ 410ad5e9e, verify/raceload_20261203/RESULT_RACE-TICK-SRC-FRAME-62.md): class-A tick-window stop 0x004b42c0, PROVISIONAL 89.0% (order-only residual), relocheck OK, in-situ ref1 replay IDENTICAL-FOR-N 600 of 600 2 of 2, body executed 10635 times; class P4
 prov_bind	004b42c0
+# RACE-BIND-62: 0x0041a060 (callee of the boot thunk 0x00418980) has one exe body, the file-local copy of re/match/s03/h1_00418a30.c in the C unit Match/PortTop_004194f0.c; reuse it (else 11 UNTAGGABLE DUP-IN-TARGET lines)
+alias	0041a060	PortTop_Local_004194f0_0041a060	Match/PortTop_004194f0.c
+# RACE-BIND-62: re/match/s06/00427ad0.c holds 0x004277a0 as a static only under C (line 43, DDK register convention); under MATCH_PORT it declares it extern (line 61) for one port body: bind it as a callee, not a file-local
+not_local	00427ad0	004277a0

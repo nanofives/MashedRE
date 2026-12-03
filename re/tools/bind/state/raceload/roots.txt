@@ -342,3 +342,13 @@
 004721e0
 # RACE-BIND-62 (run 62): 0x004075a0 (audio, caller 0x00464a50; class-A tick-window wall) re/match/s01/raw/004075a0.c BYTE-IDENTICAL, relocheck OK, c4=match re-earned (re/promotions/RACE-BIND-62-MATCH.tsv); a C unit (C2632 as C++). Bound here so its C-unit wrapper takes the hdr template (the audio header style keeps and re-adds the C-unit lines); audio aliases it
 004075a0
+# RACE-BIND-62 (run 62, L0 decision (2)): the boot 0x00402750 stand-ins with C4 match sources (PortTop_00402750.cpp), roots so each has one exe body the boot call site binds; 0x0041eaa0 writes DAT_0063e49c / DAT_0063e4a0 that the render frame 0x0041ebb0 reads (RO_RFWA-d1 AV)
+0041eaa0
+0041bec0
+0041cb10
+0041d6e0
+0041def0
+0041c100
+0041db90
+0041a1e0
+00418980

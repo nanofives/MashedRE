@@ -1,0 +1,4 @@
+[1/1] 0x00404320 match PASS byte-identical 808 B, relocheck OK (58/0)
+batch: 1 pass, 0 refused, 0 skipped (already C4), 1 rows  [by route: match=1]
+dry run: nothing written. CHANGELOG lines that --apply would prepend:
+  2026-12-03  0x00404320  PerModeRenderMachine  C4->C4  re-earned route match (L-93): byte-identical + relocheck OK, re/match/s01/00403fa0.c; evidence: <RESULT>
