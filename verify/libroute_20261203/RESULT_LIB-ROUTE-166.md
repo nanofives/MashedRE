@@ -1,8 +1,12 @@
 # LIB-ROUTE-166: library route for the 166 libid race_run rows (run 63, 2026-12-03)
 
-state: DRAFT. Rules and roots written, plans regenerated (write raceload/bulk, refs raceload, sync raceload/bulk). Evidence
-commit b9f7877e8 pushed. Next: VS2022 build (running 12:18), commit the binding, object build + ddkobj check, selftest
---applied, knob boot. Reboot pending: no build ending after 13:40.
+state: DONE (12:32). Every check in section 7 ran and is green. Branch orch/LIB-ROUTE-166, pushed. Nothing left in flight;
+the worktree holds no uncommitted work. After the merge: py -3.12 scripts/diag.py wt-remove for the worktree and
+D:\MashedWT\LIB-ROUTE-166_root (R51).
+
+Verdict: 78 of 166 bound by a library rule (29 ddkcrt, 49 lib qhull-2002.1), 1 already bound (0x005c24e0, RACE-BIND-62),
+87 refused with a reason each. One bound caller reaches a library body today (0x004820e0 -> ddkcrt__hypot for 0x005c1cb7);
+the other 77 plan as `reuse` with no bound caller yet.
 
 Row kind: top-down binding (library route), data rows only (rule 1). Worktree .worktrees\LIB-ROUTE-166, branch
 orch/LIB-ROUTE-166 from 1bd70d44b, locked (rule 52). Account: claude3 (CLAUDE_CONFIG_DIR = C:\Users\maria\.claude-account3).
@@ -74,6 +78,45 @@ symbol, flags, evidence).
   profile this row does not own). audio / raceframe / renderframe / gates: no plan change.
 - No qhull rva is reached by a bound caller in any profile today.
 
-## 7. Checks
+## 7. Checks (skill checkpoint steps 1-9, selftest, knob boots)
 
-(pending)
+| step | command | result |
+|---|---|---|
+| 1 plan | `plan --profile <p> --listing plan_<p>.txt`, all 6 profiles | rc 0; bulk 78 reuse lib, 0 changes outside the 166 |
+| 2 samesrc | `samesrc --profile bulk` / `raceload` | bulk total 0; raceload total 17 (the same pre-existing pairs; no new source in this row) |
+| 3 write | `write --profile raceload`, `write --profile bulk`; `refs --profile raceload` | 1 wrapper changed (PortTop_004820e0.cpp), stops: bulk -10, raceload -2; PortTop_BulkRefs.cpp unchanged |
+| 4 externs | `externs --profile bulk` / `raceload` | 0 unguarded extern data |
+| 5 sync | `sync --profile raceload` / `bulk` | rsp + 0, allowlist + 0 |
+| 6 VS2022 build | `set MASHED_NO_DEPLOY=1&& mashedmod\build.bat` | Build OK; map: `_ddkcrt__hypot ddkcrt_exe:hypot.obj` (pulls fpexcept/util/fpctrl renamed members) |
+| 7 prune | `prune --profile bulk` / `raceload` (dry) | allowlist - 0 |
+| 8 bindings | `bindings --profile bulk` (no --step, the selftest's form) | updated 10, added 65. A `--step LIB-ROUTE-166` run retagged 263 rows of other rows (the BINDINGS drift): reverted, not committed |
+| moved | `moved --profile bulk --cause "LIB-ROUTE-166 ..."` | 78 lines + totals in state/bulk/moved.tsv |
+| 9 object build + check | `set MASHED_DDKOBJ=1` build, `ddkobj.py check` (`ddkobj_check.txt`) | IDENTICAL 2777/2957, DIFFERENT 127, not-in-map 53, refusals 19 (14 externalized-static-register-convention, 1 static-global-unmapped, 4 wrapper-redefines-globals): equal to the head numbers (preamble). The only rebuilt bound unit 0x004820e0 is IDENTICAL (BYTECHECK.tsv). No newly DIFFERENT unit, no listed unit -> 100% neighbour fallback |
+| selftest | `porttop_bind.py selftest --applied` (`selftest_applied.txt`) | PASS (0). First run FAIL 80 (moved lines not named + BINDINGS.tsv), fixed by `moved` and `bindings` above |
+| knob boot (object) | knob_boot.py kb_ddk, ORIG_TOP + DETERMINISTIC + DET_FRAMES=600 + CODE_TRAP=1, root D:\MashedWT\LIB-ROUTE-166_root | PASS: rc 0 after 11.4 s, code-trap self-test PASS (0 of 7), `WinMain 0x00492370 returned 0 after 600 frames`, 0 stop lines |
+| knob boot (VS2022) | kb_vs, same env | PASS: rc 0 after 11.8 s, same lines |
+| PROVISIONAL dups | `git show HEAD:re/match/PROVISIONAL.tsv \| cut -f1 \| sort \| uniq -d` | empty (file not touched) |
+
+Exes (worktree builds of the committed binding 686699c49, built in this worktree, not a git-archive clean build: labelled
+"worktree build, not scored evidence"; no arm here is scored):
+- mashedmod/build/mashed_re.exe sha256 c6710700a1084934801469f9e432cd23a2598e67b6d21bde603620cf422771ac
+- mashedmod/build/ddkobj/mashed_re_ddk.exe sha256 745c017ea828eca4ec8f97356eedf731e2e8735a5a497b44ab99f70dbb146b4a
+- logs: D:/MashedWT/LIB-ROUTE-166_data/kb_ddk.log sha256 d4fbc401adc82c804c89b08133049b215d9814a643b5f02e0a1e2cf2a80177ce,
+  kb_vs.log sha256 347a9f8b46161518830db895ca27a56c80d7419fb141bfad905357ac3db2422e; extracts knob_boot_kb_{ddk,vs}.txt.
+
+Binding numbers: executing or reachable from a bound caller 1 (0x005c1cb7, caller 0x004820e0); pre-bound in the plan with
+no bound caller 77 (no keep-alive anchor: a library body has nothing to compile); bindable rows left unbound 0 (every
+unbound row is refused with its reason above). Execution count of the 0x005c1cb7 call on a race arm: not measured (no race
+arm in this row; rule 55 window). Dual-body count: 39 (ddkobj summary, unchanged).
+
+No G-CTRL / B (top-down row). No tracker change (no promotion: the 78 rows are already C4 by libid in hooks.csv).
+Frida temp folders: this row ran no Frida harness; 75 before, 76 after, 3 new names not from this row, none deleted.
+
+## 8. Follow-ups for L0
+
+- qhull on the object build: a DDK qhull lib built with the recorded flags (Lua shape, build_qhull.bat + ddkobj link) is a
+  tool row; until then the object build runs the VS2022 qhull for any bound qhull caller.
+- Binder lib resolver counts both `#if` branches (4 qhull refusals): tool row.
+- DirectShow BaseClasses (22) needs a dependency decision and a C++ member route; RWP 3.7 (44) needs re/match sources.
+- raceload rules.tsv stop_reason lines for 0x004a842d / 0x004b04f8 are dead text now (raceload's owner may drop them).
+- UNCERTAIN_REGISTER: two lines added (qhull lib state; ddkcrt hypot error path, beside CRT-MATH-FINAL-FORM).
