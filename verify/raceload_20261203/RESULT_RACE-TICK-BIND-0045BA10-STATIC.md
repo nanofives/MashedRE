@@ -1,4 +1,4 @@
-not met, stop moved from 0x0045ba10 to the render frame: AV in 0x00476df0 (p = NULL) under 0x0041ebb0 <- 0x00410b30 <- 0x00492e90; the first bound race-frame call 0x004111c0 now returns; race ticks completed 0
+not met, stop moved from 0x0045ba10 to the frame-render stop 0x00487de0 (caller 0x0040bde0, render frame); the first bound race-frame call 0x004111c0 returns; race ticks completed 0
 
 # RESULT RACE-TICK-BIND-0045BA10-STATIC (run 62, stack worker, orch/RACE-BIND-62)
 
@@ -8,7 +8,43 @@ Worker claude-opus-5-5 high on claude3. Worktree `.worktrees\RACE-BIND-62` (from
 UNCERTAIN_REGISTER / VERDICTS hits (L-189): 0x004a842d 1 register line (CRT, no action); 0x0045ba10, 0x00418990, 0x0041b450,
 0x0041eaa0, 0x004721e0, 0x004075a0, 0x00404320, 0x0041ebb0, 0x00476df0: none.
 
-## 1. Scored record (rule 29 / 45): RO_RFWA-d1, STOP REPORT
+## 0. Latest scored record (rule 29 / 45): RO_RFWA-e1 on 2dd5f57af (based on orch/integration fcd731f1a), STOP REPORT
+
+| item | value |
+|---|---|
+| exe | D:/MashedWT/RACE-BIND-62_data/exes/ddk_clean_2dd5f57af.exe, object build of 2dd5f57af, **clean build** (git archive into D:\MashedWT\RACE-BIND-62_clean\2dd5f57af), sha256 d733981ff591e01b6b97482c2c5fe448fa3646660e6e93185f4aa94fdf887675; VS2022 exe of the same clean build sha256 3d8db74dc2c7e03a9f1d8514bc07a98e422c8e2cf2d8301482541507fe60e747 |
+| section sizes | .text vsize 0x0035080f, .rdata 0x0008b0e0, .data 0x00d918e8, .fptable 0x80, .rsrc 0x8510, .reloc 0x00029ad4 |
+| trap | MASHED_CODE_TRAP=1 armed, code-trap self-test PASS; selftest checks 16647 fails 0; RFWA stack (ROAUDINIT knobs) |
+| race ticks completed | **0** (no tick record after the anchor; the first bound race-frame call 0x004111c0 returns, the frame stops in the render frame) |
+| anchor-aligned compare | 0 of 0, bind62/fd_ref1_RO_RFWA-e1_aligned.md |
+| full-run compare | IDENTICAL-FOR-N 16 of 300, first NEW block 0x67e800 at record 16, bind62/fd_ref1_RO_RFWA-e1.md |
+| _rand by the anchor | 202 (ref1 202): holdrand before 0xCEB0657A at the anchor pin |
+| honest stop | 0x00487de0, frame-render named stop (PORT-TOP-RENDERFRAME-492E90), caller 0x0040bde0 (return 0x0004F3E3 = _PortTop_Bound_0040bde0+0x13), log lines 642-643. The class-A map lists 0x00487de0 as c4-bound in raceload (re/match/s14/00487de0.c) and a renderframe stop, like 0x00413f50, 0x004189c0, 0x00413a40, 0x00406130: next, renderframe reuses raceload's bodies (alias / unclean_reuse) |
+| own-image data pages executable | no |
+| record | bind62/arm_RO_RFWA-e1.md, raw sha256 bind62/RAW_SHA256_RO_RFWA-e1.txt |
+
+The d1 cause is confirmed: with 0x0041eaa0 bound at the boot call site the render frame passes 0x0041ebb0 / 0x00476df0.
+
+### Checks of 2dd5f57af (worktree build bind10 and the clean build, same numbers)
+
+| check | result |
+|---|---|
+| base | merges orch/integration fcd731f1a (drain 1), orch/RACE-TICK-SRC-00401DA0 @ 53a633142, orch/RACE-TICK-SRC-00404320 @ acdfc03a7, all clean |
+| binder selftest --applied | PASS, 4 pending promotion files applied on the copy (RACE-BIND-62-MATCH, RACE-TICK-SRC-00401DA0, RACE-TICK-SRC-AUDIO-62, RACE-TICK-SRC-00404320), bind62/binder_selftest_applied_4.txt |
+| plans | raceload bind 467 reuse 246 stop 51; raceframe 270/182/100; renderframe 110/141/19; audio 479/98/64; bulk 97/228/174 (regenerated with the tool; moved.tsv names 0x00401da0) |
+| object build | IDENTICAL 2634/2781, DIFFERENT 96 (the same 96 rvas as f0e790892's build), not-in-map 51, refusals 19 |
+| 0x00401da0 (/Oa) | its unit links with its own FLAGS, IDENTICAL; 0x00401570, 0x00401ee0, 0x00401000 stay IDENTICAL |
+| new IDENTICAL | 0x00401da0, 0x0041eaa0, 0x0041bec0, 0x0041cb10, 0x0041d6e0, 0x0041def0, 0x0041c100, 0x0041db90, 0x0041a1e0, 0x00418980, 0x004b48e0, 0x00404320, 0x00403fa0 (static, ddkreg), 0x00403c60, 0x00403d30, 0x00403db0, 0x00403ed0, 0x004041c0, 0x00427ad0 |
+| separate bound copies (samesrc, accepted) | 0x0041cb10 / 0x0041d6e0 (MatchS04_0041c320.cpp / MatchS04_0041cd20.cpp call raw addresses through their own forwarders), 0x00427ad0 (MatchS06_00427ad0.cpp calls 0x005555b0 / 0x00556e90 at the original address); allowlist ORIGTOP-ONLY lines from sync |
+| rules | raceload: 9 boot roots, alias 0x0041a060 -> PortTop_Local_004194f0_0041a060, not_local 0x00427ad0 0x004277a0 (the source's port view declares it extern), cpp_unclean 0x00418980 / 0x0041a1e0 (C units); renderframe: 7 aliases for 0x00404320 and its callees |
+| extern guards | re/match/s01/00401da0.c, s03/h1_0041a1e0.c, s01/00403fa0.c, s01/004041c0.c guarded, each still match.py --bytes BYTE-IDENTICAL; 00401da0 relocheck OK 17/0 |
+| rva-lint | OK, NEW 0 (751 allowlisted) |
+| knob boots kb_vs / kb_ddk | ORIG_TOP + DETERMINISTIC + AUDIOINIT + RWC_CORE + RWC_FRAME on the clean VS2022 and object exes: rc 0x5257F001 = the MASHED_RWC_FRAME designed end after present 1, 0 stop / trap / AV lines. That env runs the 0x00402750 stand-in, so the boot change is exercised by the arm instead |
+| boot through the new bodies | RO_RFWA-e1 runs the matched 0x00402750 with the nine bodies (their stand-in lines are gone from the log), boot, menus and race load with 0 stop / trap / AV lines before the race |
+| menu walk (12 captures) | not run; P1 not claimed, the boot change is filed class P4 (DECISIONS.md) |
+| PROVISIONAL.tsv duplicate keys | none |
+
+## 1. Earlier scored record: RO_RFWA-d1, STOP REPORT
 
 | item | value |
 |---|---|
@@ -26,8 +62,7 @@ UNCERTAIN_REGISTER / VERDICTS hits (L-189): 0x004a842d 1 register line (CRT, no 
 Cause of the stop, from the sources: 0x0041ebb0 (re/match/s04/0041ebb0.c) calls 0x00476df0(DAT_0063e49c) and (DAT_0063e4a0). The
 only writer in the sources is 0x0041eaa0 (re/match/s04/0041eaa0.c: DAT_0063e49c = &DAT_0063d8a0, DAT_0063e4a0 = &DAT_0063d860),
 which the original calls from the boot 0x00402750. The matched boot on the exe (Match/PortTop_00402750.cpp:66) still binds it to
-the stand-in PortTop_StandIn04E_0041eaa0 ("particle emitters"), so both stay 0. [UNCERTAIN] until the bind runs: test = bind
-0x0041eaa0 at the boot call site (same form as 0x0041b450 below) and re-arm.
+the stand-in PortTop_StandIn04E_0041eaa0 ("particle emitters"), so both stay 0. Confirmed by RO_RFWA-e1 (section 0).
 
 ## 2. Stop chain on this branch (every arm trap-1, RFWA stack)
 

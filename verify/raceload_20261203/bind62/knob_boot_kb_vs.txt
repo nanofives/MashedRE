@@ -1,0 +1,56 @@
+[mashed-lock] HELD 'mashed_machine' pid=8580 (RACE-BIND-62)
+spawned pid 14824
+kb_vs: exited rc=1381494785 (0x5257F001) after 1.5 s, log -> D:/MashedWT/RACE-BIND-62_data/kb\kb_vs.log
+  [ORIG_TOP] MASHED_ORIG_TOP=1: WinMain 0x00492370 (matched) takes over
+  [ORIG_TOP] rdata seed: skipped, MASHED_PORTSTATE_IMAGE loaded the image
+  [ORIG_TOP] [BIND-CRT-STDIO] fopen("mashed.log", "wt") write -> overlay
+  [ORIG_TOP] cfglog: Thu Dec 03 04:03:28
+  [ORIG_TOP] cfglog: Operating System:
+  [ORIG_TOP] cfglog: Professional
+  [ORIG_TOP] cfglog:  (Build 9200)
+  [ORIG_TOP] cfglog:
+  [ORIG_TOP] dinput seed: 3/3 written; c_dfDIKeyboard header equals the original's (0x18 0x10 2 0x100 0x100)
+  [ORIG_TOP] cfglog: Attempting to load controller config contcfg0.bin
+  [ORIG_TOP] cfglog: 	Unable to load controller config contcfg0.bin
+  [ORIG_TOP] cfglog: Attempting to load controller config contcfg1.bin
+  [ORIG_TOP] cfglog: 	Unable to load controller config contcfg1.bin
+  [ORIG_TOP] cfglog: Attempting to load controller config contcfg2.bin
+  [ORIG_TOP] cfglog: 	Unable to load controller config contcfg2.bin
+  [ORIG_TOP] cfglog: Attempting to load controller config contcfg3.bin
+  [ORIG_TOP] cfglog: 	Unable to load controller config contcfg3.bin
+  [ORIG_TOP] 0x00493540 -> 0x00495150 boot gate (matched) returned 1; QPF at 0x00771e70 = 10000000; DirectInput 0x00771e78 = created, keyboard 0x00772fb8 = created, joypads 0x00772fac = 0
+  [ORIG_TOP] 0x004924f0 data init: stand-in (hand boot chain steps 1-3, run inside the 0x00402750 stand-in)
+  [ORIG_TOP] cfglog: Calling RwEngineInit
+  [ORIG_TOP] cfglog: Calling RtFSManagerOpen
+  [ORIG_TOP] cfglog: Calling HardwareInstallFileSystem
+  [ORIG_TOP] 0x00495780 HardwareInstallFileSystem (matched, RW core FS) returned 1: [0x007dc75c] 4 file systems, default [0x007dc76c] 017C3EA8
+  [ORIG_TOP] cfglog: Calling RenderwareAttachPlugins
+  [ORIG_TOP] cfglog: Calling RwEngineOpen
+  [ORIG_TOP] cfglog: Calling HardwareSetVideoMode
+  [ORIG_TOP] 0x004951f0 HardwareSetVideoMode: stand-in (exe InitD3D9 picks the windowed mode at RwEngineStart)
+  [ORIG_TOP] cfglog: Calling RwEngineStart
+  [ORIG_TOP] printf: 	Using video mode 0 : 3840x2160
+  [ORIG_TOP] printf: At 10 bytes per pixel (16bit Z + 2*32bit FB) there is 4194304 - 99532800 = -78749696 bytes of video memory free
+  [ORIG_TOP] 0x00493600 (matched) on the RW core (MASHED_RWC_FRAME): bmp / png registered, returned 1
+  [ORIG_TOP] [RWC-FRAME-TITLE-LOGO] after 0x00493600: RwGlobals 017D3D80, image module offset [0x007d4628] 0x170, format list head [+0x21c] 09335A54
+  [ORIG_TOP] [RWC-FRAME-TITLE-LOGO]   node 09335A54: lcExt ".png" ucExt ".PNG" readFn 0018B150 writeFn 002BBF10 next 09335A20
+  [ORIG_TOP] [RWC-FRAME-TITLE-LOGO]   node 09335A20: lcExt ".bmp" ucExt ".BMP" readFn 0018B130 writeFn 002BBE10 next 00000000
+  [ORIG_TOP] 0x00493710 RW engine bring-up (matched, RW calls on librw) returned 1
+  [ORIG_TOP] [IM2D] 0x00428450(32, -32) on the RW core: [0x0067d974] 3FC90FDB (1.57079637), [0x00771960] 0933A070 -> tex 09337658, screen [0x0067ea54] 640 x [0x0067ea56] 480, RwGlobals 017D3D80
+  [ORIG_TOP] [IM2D] RenderStateSet(1, 0x09337658) = 1
+  [ORIG_TOP] [IM2D] RenderStateSet(9, 0x00000002) = 1
+  [ORIG_TOP] [IM2D] RenderStateSet(8, 0x00000000) = 1
+  [ORIG_TOP] [IM2D] RenderStateSet(6, 0x00000000) = 1
+  [ORIG_TOP] [IM2D] RenderStateSet(12, 0x00000001) = 1
+  [ORIG_TOP] [IM2D] Im2DRenderPrimitive(type 4, verts 00898A20, n 4)
+  [ORIG_TOP] [IM2D] v0 hex 43FC0000 42200000 00000000 3F800000 FFFFFFFF 00000000 00000000 = x 504 y 40 z 0 rhw 1 col FFFFFFFF u 0 v 0
+  [ORIG_TOP] [IM2D] v1 hex 44120000 42200000 00000000 3F800000 FFFFFFFF 3F000000 00000000 = x 584 y 40 z 0 rhw 1 col FFFFFFFF u 0.5 v 0
+  [ORIG_TOP] [IM2D] v2 hex 43FC0000 42F00000 00000000 3F800000 FFFFFFFF 00000000 3F800000 = x 504 y 120 z 0 rhw 1 col FFFFFFFF u 0 v 1
+  [ORIG_TOP] [IM2D] v3 hex 44120000 42F00000 00000000 3F800000 FFFFFFFF 3F000000 3F800000 = x 584 y 120 z 0 rhw 1 col FFFFFFFF u 0.5 v 1
+  [ORIG_TOP] [IM2D] Im2DRenderPrimitive = 1
+  [ORIG_TOP] [IM2D] RenderStateSet(8, 0x00000001) = 1
+  [ORIG_TOP] [IM2D] RenderStateSet(6, 0x00000001) = 1
+  [ORIG_TOP] [IM2D] 0x00428450 returned; [0x0067d974] 3FD5DCA8 (1.67079639)
+  [ORIG_TOP] 0x00493700 called: missing body
+  [ORIG_TOP] 0x004936f0 called: missing body
+[mashed-lock] released 'mashed_machine' pid=8580
