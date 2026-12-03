@@ -1,0 +1,80 @@
+{
+ "run": "D:/MashedWT/RACE-TICK-SRC-005A75B0_data/orig/b3",
+ "ref": "D:/MashedWT/RACE-TICK-SRC-005A75B0_data/orig/c1",
+ "ref2": "D:/MashedWT/RACE-TICK-SRC-005A75B0_data/orig/c2",
+ "ticks": 600,
+ "ref_ticks": 600,
+ "allowed_blocks": [
+  "0x614400",
+  "0x616000",
+  "0x771800",
+  "0x772c00",
+  "0x7d4000",
+  "0x7dc800",
+  "0x7dcc00",
+  "0x7dd000",
+  "0x7dd400",
+  "0x7de000",
+  "0x7e9400",
+  "0x912000"
+ ],
+ "complete": false,
+ "verdict": "IDENTICAL-FOR-N",
+ "identical_for": 600,
+ "first": null,
+ "rc": 0,
+ "exit": null,
+ "notes": [],
+ "dn_warp": [
+  108,
+  108
+ ],
+ "segments": [
+  [
+   "menu",
+   0,
+   299
+  ],
+  [
+   "race",
+   300,
+   599
+  ]
+ ],
+ "run_segments": [
+  [
+   "menu",
+   0,
+   299
+  ],
+  [
+   "race",
+   300,
+   599
+  ]
+ ],
+ "segments_match": true,
+ "identical_by_segment": {
+  "menu": 300,
+  "race": 300
+ },
+ "ticks_by_segment": {
+  "menu": 300,
+  "race": 300
+ },
+ "boot_class": {
+  "run": {
+   "0x7f1030": "13419e9b",
+   "0x773d60": "74b3e8c0"
+  },
+  "ref": {
+   "0x7f1030": "13419e9b",
+   "0x773d60": "74b3e8c0"
+  },
+  "ref2": {
+   "0x7f1030": "13419e9b",
+   "0x773d60": "74b3e8c0"
+  }
+ },
+ "boot_class_match": true
+}
