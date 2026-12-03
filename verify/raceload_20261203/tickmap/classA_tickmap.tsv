@@ -1,0 +1,34 @@
+# RACE-TICK-MAP-62 class-A walls (rule 26), MAPPING row: ref1 census w2/w1/w3 (frame_census.py, ROOT D:\MashedWT\RACE-TICK-MAP-62_root, MASHED.exe b9977dab), window = race anchor (tick 300, N 3633) -> 0x004111c0 enter#2 (N 3644, tick 301) = end of the first race tick and the first render frame. States on head 50a1fec43. Markers (0x004111c0, 0x00492e90, 0x00480100) omitted.
+order	rva	size_bytes	state	match_pct	ref1_window_calls	ref1_calls_600	caller	stop_in	bound_in	source_kind	owner
+2	0x00563090	169	PROVISIONAL	-	18	99	slot 0x005e5348	-	raceload:bind	re/match/rwl06/00563090.c	-
+3	0x004a842d	40	c4_unbound	-	24	83310	-	raceload,bulk	-		-
+4	0x0055cbf0	335	PROVISIONAL	-	54	11149	slot 0x005e4ff0	-	raceload:bind	re/match/rwl05/0055cbf0.c	-
+5	0x0045ba10	140	c4_unbound	100.0	4	14	0x0045bae0 0x0045be90 0x0045bed0	raceload	-		orch/RACE-BIND-62 (stack worker)
+6	0x00418990	5	c4-bound	100.0	1	6	0x004111c0	raceframe	raceload:bind		-
+8	0x00426030	47	c4-bound	100.0	1	2725	0x00492e90	-	renderframe:bind	re/match/s05/00426030.c	-
+9	0x00426670	59	c4-bound	100.0	2	5450	0x0040de30 0x00492e90	-	renderframe:bind	re/match/s06/00426670.c	-
+10	0x00410b30	468	c4-bound	100.0	1	2725	0x00492e90	-	renderframe:bind	re/match/s02/00410b30.c	-
+11	0x004721e0	256	c4_unbound	-	335	248644	0x004722e0	-	-	re/match/racepath/004721e0.c	-
+12	0x004b42c0	356	source_not_c4 (89.0%)	89.0	4	10635	0x004011f0 0x004019d0 0x00412190 0x00412620 0x0041f8f0 0x00420050 0x004538b0 0x00459620	raceload,renderframe	-	re/match/s18/004b42c0.c	-
+13	0x004c3d90	43	PROVISIONAL	100.0	5	187310	0x0040c690 0x00421630 0x004222f0 0x00422570 0x0044bd50 0x0044be70 0x004556f0 0x004568d0 0x00457100 0x00469aa0 0x0046bfc0 0x0046da80 0x0046f6c0 0x00478660 0x0047bf70 0x00485460 0x00488320 0x00488e70 0x004c2620 0x0053c5d0 0x0053ccc0 0x00552920	raceframe,renderframe	raceload:reuse	re/match/s19/004c3d90.c	-
+14	0x004228f0	399	source_not_c4 (79.2%)	79.2	4	10135	0x00420050	renderframe	-	re/match/s05/004228f0.c	-
+15	0x00487de0	12	c4-bound	100.0	1	2725	0x0040bde0	renderframe	raceload:bind	re/match/s14/00487de0.c	-
+16	0x00413f50	64	c4-bound	100.0	1	2725	0x0040bde0	renderframe	raceload:bind		-
+17	0x004189c0	25	c4-bound	100.0	1	2725	0x00410b30	renderframe	raceload:bind		-
+18	0x00413a40	310	c4-bound	100.0	1	2725	0x00410b30	renderframe	raceload:bind		-
+19	0x00406130	46	c4-bound	100.0	1	2725	0x004072e0	renderframe	raceload:bind	re/match/s01/raw/00406130.c	-
+20	0x0040df60	56	c4-bound	100.0	1	2725	0x00492e90	-	renderframe:bind	re/match/s02/0040df60.c	-
+21	0x00404320	802	c4_unbound	98.3	1	2725	0x00403fa0 0x00492e90	raceload,renderframe	-		-
+22	0x004671c0	6	c4-bound	100.0	4	10900	0x00492e90	-	renderframe:reuse	re/match/s11/004671c0.c	-
+23	0x0040de30	229	c4-bound	100.0	1	2725	0x00492e90	-	renderframe:bind	re/match/s02/0040de30.c	-
+24	0x0040dfc0	307	c4-bound	100.0	1	2725	0x00492e90	-	renderframe:bind	re/match/s02/0040dfc0.c	-
+25	0x0040df20	57	c4-bound	100.0	1	2725	0x00492e90	-	raceload:bind,renderframe:reuse	re/match/s02/0040df20.c	-
+26	0x004266b0	59	c4-bound	100.0	2	5450	0x0040df20 0x00492e90	-	raceload:reuse,renderframe:bind	re/match/s06/004266b0.c	-
+27	0x005a75b0	593	PROVISIONAL	51.6	12	55932	0x005a7520 0x005a7560	audio	-	re/match/s25/005a75b0.c	-
+28	0x005c7330	449	source_not_c4 (29.3%)	29.3	2	68946	0x005c70d0	audio	-	re/match/s28/005c7330.c	-
+29	0x00463640	1521	source_not_c4 (94.3%)	94.3	4	10896	0x00466b50	audio	-	re/match/s10/00463640.c	-
+30	0x004075a0	6	c4_unbound	100.0	1	3224	0x00459620 0x00464a50	audio	-	re/match/s01/raw/004075a0.c	-
+31	0x0045efe0	1540	source_not_c4 (89.8%)	89.8	1	2724	0x00466b50	audio	-	re/match/s10/0045efe0.c	-
+32	0x005af8f0	268	source_not_c4 (90.8%)	90.8	4	46	0x005af510	audio	-	re/match/s26/005af8f0.c	-
+33	0x005b7a90	145	no_row	-	4	4	0x005b74c0	audio	-		-
+34	0x005b7750	290	no_row	-	4	4	0x005b74c0	audio	-		-

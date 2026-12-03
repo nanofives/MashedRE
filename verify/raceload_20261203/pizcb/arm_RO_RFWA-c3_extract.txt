@@ -1,0 +1,3 @@
+609:[ORIG_TOP] [REPLAY] race anchor at tick 300 (warp + 0), 1 input rows at anchor + 0
+613:[ORIG_TOP] rva 0x0045BA10: race-load stop (PORT-OT-RACE), call 1, callers 0x0045be90, return 000781FC, exits
+614:[ORIG_TOP] [OT_TIMER] STOP: the matched 0x00000000 called original 0x0045BA10 (DAT_006904e8 = 1, DAT_006904ec = 0); the exe has no body for it. Return address 000781FC

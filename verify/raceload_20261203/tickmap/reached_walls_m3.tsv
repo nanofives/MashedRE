@@ -1,0 +1,4 @@
+# RACE-TICK-MAP-62 MAPPING ARM: unsourced calls returned 0. RO_RFWCCCMAP-m3, object build ddk_head_5696ba4e7.exe 2b9e9320 (code = 50a1fec43), RFWCCC + MASHED_CODE_TRAP=2, call order; ends in AV exe+0x2BEF4 read 0x18 (log line 614). Values past the first count return are [UNCERTAIN].
+order	rva	kind	caller_or_slot	log_action	ref1_class	ref1_window_calls	head_state
+1	0x0045ba10	race-load stop	0x0045be90	returns 0	A	4	c4_unbound
+2	0x00418990	race-frame stop	0x004111c0	returns 0	A	1	bound
