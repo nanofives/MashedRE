@@ -1,0 +1,119 @@
+rva	size	subsystem	rwcore_body	dryrun_symbol
+0x00407cd0	157	gameplay		PP_407cd0
+0x00407d70	60	gameplay		RangeTableCountGroup
+0x00407db0	111	gameplay		RangeTableGroupOffset
+0x00413bc0	173	hud		HudUvRect413bc0
+0x00415020	183	ai		AiLastPlaceFrustration
+0x00418a30	50	vehicle		PortTop_Local_004194f0_00418a30
+0x0041ae20	52	render		Copy41ae20
+0x0041c410	1294	hud		PortTop_Local_0041cc50_0041c410
+0x0041c9a0	316	hud		FUN_0041c9a0
+0x0041f090	54	util		GetPlayerStateBits
+0x0041f710	88	gameplay		CR_41f710Body
+0x00420de0	31	vehicle		PortTop_Local_004215c0_00420de0
+0x00420e00	594	gameplay		PortTop_Local_004215a0_00420e00
+0x00421100	83	render		PortTop_Local_00421160_00421100
+0x004216b0	97	render		PortTop_Local_004219c0_004216b0
+0x00426cb0	13	frontend		SlotIndexToPtr
+0x00427680	248	hud	tu	RwCore_00427680
+0x0042c1c0	6	util		RaceInterruptFlagGet
+0x0042c1d0	17	util		RaceStateArrayZero
+0x0042c220	87	util		FUN_0042c220
+0x00442c80	63	util		RubberBandGateMatched
+0x00442ce0	249	vehicle		RubberBandGripMatched
+0x00443300	307	ai		AiSplineEval_x87_match
+0x00458920	276	gameplay		PK_458920
+0x0045a3a0	115	gameplay		Orig_0045a3a0
+0x0045bfa0	35	powerups		PortTop_Bound_0045bfa0
+0x0045c330	19	gameplay		PredNot45c330
+0x0046c570	75	vehicle		VehicleDampVec3
+0x0046c5f0	210	vehicle		FUN_0046c5f0
+0x0046d700	54	vehicle		VehicleVec3At9C8Get
+0x0047ea40	23	vehicle		RwpSceneStepWrapper
+0x004826d0	83	vehicle		PhysicsCollisionBodyCreate
+0x004844a0	205	debug-overlay		PortTop_Local_00484580_004844a0
+0x00484c70	18	ai		WorldObjectsBaseGet
+0x00485c20	353	smplfzx		PortTop_Local_00485e50_00485c20
+0x0048aff0	541	particle		PortTop_Local_0048b440_0048aff0
+0x004926c0	173	boot		AudioTickAndAvg
+0x004927c0	500	vehicle		Step771980Advance
+0x004929d0	790	util		Orig_004929d0
+0x00492d20	11	frontend		IntroSplashFrameTickShim
+0x00492d30	266	util		Orig_00492d30
+0x00493390	239	util		PortTop_Body_00493390
+0x00493480	178	util		FpsDiscretise
+0x00496900	5	vehicle		SlotActiveThunk
+0x00496920	12	util		TimerTable772ffcGet
+0x00499690	89	boot		WindowMsgPump
+0x004b64e0	58	util		MemsetInline
+0x004c0b70	167	unknown	tu	RwCore_004c0b70
+0x004c1740	190	unknown	tu	RwCore_004c1740
+0x004c1a70	150	render	tu	RwCore_004c1a70
+0x004c4270	91	render	tu	RwCore_004c4270
+0x004c42d0	137	render	tu	RwCore_004c42d0
+0x004c4360	200	render	tu	RwCore_004c4360
+0x004c4530	179	render	tu	RwCore_004c4530
+0x004c4eb0	338	render	tu	RwCore_004c4eb0
+0x004c7730	47	render	tu	RwCore_004c7730
+0x004cb2c0	36	render	tu	RwCore_004cb2c0
+0x004cb600	236	third-party-library[renderware]	tu	RwCore_004cb600
+0x004cb740	244	render	tu	RwCore_004cb740
+0x004cb8a0	480	third-party-library[renderware]	tu	RwCore_004cb8a0
+0x004cbbd0	130	render	tu	RwCore_004cbbd0
+0x004cc7f0	33	third-party-library[renderware]	tu	RwCore_004cc7f0
+0x004cc820	433	third-party-library[renderware]	tu	RwCore_004cc820
+0x004ccba0	169	third-party-library[renderware]	tu	RwCore_004ccba0
+0x004cfee0	28	render	tu	RwCore_004cfee0
+0x004cff00	18	render	tu	RwCore_004cff00
+0x004d6910	517	render	tu	RwCore_004d6910
+0x004d8280	122	render	tu	RwCore_004d8280
+0x004d8350	127	render	tu	RwCore_004d8350
+0x004d83d0	88	render	tu	RwCore_004d83d0
+0x004d8680	72	render		RwStricmp
+0x004dc4a0	137	third-party-library[renderware]	tu	RwCore_004dc4a0
+0x004dcaa0	220	third-party-library[renderware]	tu	RwCore_004dcaa0
+0x004e5190	72	third-party-library[renderware]	tu	RwCore_004e5190
+0x004e6710	67	third-party-library[renderware]	tu	RwCore_004e6710
+0x004e67b0	201	third-party-library[renderware]	tu	RwCore_004e67b0
+0x004e6880	32	third-party-library[renderware]	tu	RwCore_004e6880
+0x004e8030	94	third-party-library[renderware]	tu	RwCore_004e8030
+0x004e8750	443	third-party-library[renderware]	tu	RwCore_004e8750
+0x004e8e90	9	third-party-library[renderware]	tu	RwCore_004e8e90
+0x004ebb00	296	third-party-library[renderware]	tu	RwCore_004ebb00
+0x004f0970	26	third-party-library[renderware]	tu	RwCore_004f0970
+0x004f0ae0	234	third-party-library[renderware]	tu	RwCore_004f0ae0
+0x004f0bd0	64	third-party-library[renderware]	tu	RwCore_004f0bd0
+0x004f0c50	291	third-party-library[renderware]	tu	RwCore_004f0c50
+0x004f0d80	58	render	tu	RwCore_004f0d80
+0x004f3b00	93	third-party-library[renderware]	tu	RwCore_004f3b00
+0x004f3bc0	15	render	tu	RwCore_004f3bc0
+0x004f3bd0	14	render	tu	RwCore_004f3bd0
+0x004f3be0	193	third-party-library[renderware]	tu	RwCore_004f3be0
+0x004f4200	99	third-party-library[renderware]	tu	RwCore_004f4200
+0x004f8690	14	render	tu	RwCore_004f8690
+0x00536e90	330	third-party-library[renderware]	tu	RwCore_00536e90
+0x00537b20	84	third-party-library[renderware]	tu	RwCore_00537b20
+0x00537d70	106	third-party-library[renderware]	tu	RwCore_00537d70
+0x00537e60	105	third-party-library[renderware]	tu	RwCore_00537e60
+0x00541b50	490	third-party-library[renderware]	tu	RwCore_00541b50
+0x00543950	116	third-party-library[renderware]	tu	RwCore_00543950
+0x005439d0	101	third-party-library[renderware]	tu	RwCore_005439d0
+0x00550580	237	third-party-library[renderware]	tu	RwCore_00550580
+0x00552750	238	hud		Orig_00552750
+0x00552b50	6	third-party-library[renderware]	tu	Orig_00552b50
+0x00552da0	73	hud	tu	RwCore_00552da0
+0x00552df0	73	hud	tu	RwCore_00552df0
+0x00552e40	350	hud	tu	RwCore_00552e40
+0x00556ca0	22	hud	tu	RwCore_00556ca0
+0x0055b750	173	third-party-library[RenderWare-Physics-3.7]		FUN_0055b750
+0x0055bd70	14	third-party-library[RenderWare-Physics-3.7]		FUN_0055bd70
+0x0056c8e0	434	third-party-library[RenderWare-Physics-3.7]		FUN_0056c8e0
+0x0056cf90	216	third-party-library[RenderWare-Physics-3.7]		FUN_0056cf90
+0x005751f0	181	third-party-library[RenderWare-Physics-3.7]		FUN_005751f0
+0x00577be0	196	third-party-library[RenderWare-Physics-3.7]		FUN_00577be0
+0x0057c2b0	37	third-party-library[RenderWare-Physics-3.7]	tu	RwCore_0057c2b0
+0x0057c440	103	third-party-library[RenderWare-Physics-3.7]	tu	RwCore_0057c440
+0x005ab370	8	audio		ChannelField10Get
+0x005aed20	119	audio		AudioVectorLengthFast
+0x005b73b0	38	audio		AudioFindExtension
+0x005c4d30	17	boot		Orig_005c4d30

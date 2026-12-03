@@ -1,0 +1,11 @@
+re/match/s01/00402b70.c |    bytes: 963 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked) | 0x00402b70	OK	checked=22	unchecked=15	00402b70.c	  unchecked: @__security_check_cookie@4,___security_cookie,__strupr,_sprintf,_strchr
+re/match/s01/004034a0.c |    bytes: 412 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked) | 0x004034a0	OK	checked=28	unchecked=0	004034a0.c	
+re/match/s01/raw/00403640.c |    bytes: 24 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked) | 0x00403640	OK	checked=2	unchecked=0	00403640.c	
+re/match/s16/00495280.c |    bytes: 99 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked) | 0x00495280	OK	checked=7	unchecked=2	00495280.c	  unchecked: @__security_check_cookie@4,___security_cookie
+re/match/s16/004952f0.c |    bytes: 84 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked) | 0x004952f0	OK	checked=4	unchecked=3	004952f0.c	  unchecked: @__security_check_cookie@4,___security_cookie,__chkstk
+re/match/s16/004960e0.c |    bytes: 30 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked) | 0x004960e0	OK	checked=1	unchecked=0	004960e0.c	
+re/match/s16/00498be0.c |    bytes: 6 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked) | 0x00498be0	OK	checked=1	unchecked=0	00498be0.c	
+re/match/s18/004b6540.c |    bytes: 5 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked) | 0x004b6540	OK	checked=1	unchecked=0	004b6540.c	
+re/match/s18/004b65c0.c |    bytes: 25 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked) | 0x004b65c0	OK	checked=1	unchecked=0	004b65c0.c	
+re/match/s18/004b68f0.c |    bytes: 66 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked) | 0x004b68f0	OK	checked=4	unchecked=0	004b68f0.c	
+re/match/topm01/004924f0.c |    bytes: 464 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked) | 0x004924f0	OK	checked=37	unchecked=0	004924f0.c	

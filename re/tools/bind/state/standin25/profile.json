@@ -1,0 +1,65 @@
+{
+  "_doc": "Profile standin25 (STANDIN-CLASS-25, run 63, 2026-12-03): the c4=match bodies of the pre-anchor hand stand-ins (boot pieces and piz FS, verify/raceload_20261203/placeholders/PLACEHOLDERS_followup.md section C @ b785429ad). Roots in roots.txt, full closure. The bound bodies run only where Match/PortTop_00402750_Pieces.cpp (and the other callers) select them; the hand stand-ins stay the default.",
+  "selftest_order": 7,
+  "own_mark": "// STANDIN-CLASS-25 (2026-12-03): exe-only port body",
+  "own_tag": "STANDIN-CLASS-25",
+  "prune_stale": true,
+  "rwcore_fallback": true,
+  "reuse_any": true,
+  "force_old_binds": false,
+  "c_emit": true,
+  "listing": "full",
+  "static_stop": true,
+  "held_external": true,
+  "thunk_names": true,
+  "bindings_keep_missing": true,
+  "stop_prefix": "PortTop_SCStop_",
+  "stop_file": "Match/PortTop_StandinStops.cpp",
+  "stops": {
+    "style": "count"
+  },
+  "stops_subst": [
+    [
+      "// PORT-OT-RACE (2026-11-16): named stops of the race-load closure of 0x0040d270 (verify/ro_20261116/rltools/rl_bind_gen.py).",
+      "// STANDIN-CLASS-25 (2026-11-21): named stops of the stand-in roots (re/tools/bind/porttop_bind.py --profile standin25)."
+    ],
+    [
+      "MASHED_OT_RL_STOPS",
+      "MASHED_OT_SC_STOPS"
+    ],
+    [
+      "PortTop_RL_StopHits",
+      "PortTop_SC_StopHits"
+    ],
+    [
+      "PortTop_RLStop_",
+      "PortTop_SCStop_"
+    ],
+    [
+      "race-load stop (PORT-OT-RACE)",
+      "stand-in root stop (STANDIN-CLASS-25)"
+    ],
+    [
+      "so the load",
+      "so the caller"
+    ]
+  ],
+  "hdr": [
+    "%(mark)s of rva 0x%(rva)s = %(src)s",
+    "// (%(ev)s). Reached on the exe only under MASHED_ORIG_TOP, where the caller selects the matched body over its hand",
+    "// stand-in (re/tools/bind/porttop_bind.py --profile standin25). Callees bind to exe bodies by name; a callee with no",
+    "// matched or admitted body is a named stop (Match/PortTop_StandinStops.cpp)."
+  ],
+  "local_shared_note": "   // the one exe copy",
+  "local_bound_note": "   // this source carries its only exe copy",
+  "bindings_roots": null,
+  "bindings_root_caller": null,
+  "bindings_tag": "STANDIN-CLASS-25",
+  "allow_text": "%(step)s (L-111 (a), L-126), %(date)s: the matched body runs only on MASHED_ORIG_TOP where its caller selects it over the hand stand-in (%(tool)s); deleted at the ORIG_TOP flip. Evidence: %(evidence)s.",
+  "allow_default": {
+    "step": "STANDIN-CLASS-25",
+    "date": "2026-12-03",
+    "evidence": "verify/raceload_20261203/standin25/RESULT_STANDIN-CLASS-25.md",
+    "tool": "re/tools/bind/porttop_bind.py --profile standin25"
+  }
+}

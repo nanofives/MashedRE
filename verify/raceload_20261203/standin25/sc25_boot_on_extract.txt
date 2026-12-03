@@ -1,0 +1,16 @@
+[OT_CODEPTR] applied: 188 slots (48 bound to an exe body, 140 to a stop thunk), 72 data seeds (288 B), 0 outside the pad (table: 188 slots, 72 seeds); self-test PASS (0 of 415 checks failed)
+[OT_CODEPTR] image slots (IMG-4, CODEPTR_IMAGE.tsv): image loaded; 155 written (155 bound to an exe body, 0 to a stop thunk), 0 refused (image dword != list), table 155
+[OT_CODEPTR] unlisted entry pointers (CODEPTR-FAIL-CLOSED, CODEPTR_UNLISTED.tsv): on; 150 rewritten to a named stop, 0 not holding the target, 0 outside the pad, table 150 slots in 134 targets; planted-pointer self-test PASS
+[code-trap] partial: 0x00401000..0x00443FFF (67 pages) is exe image below the B17 pad 0x00443B00, not trapped
+[code-trap] armed: 0x00444000..0x005CBFFF (392 pages) PAGE_NOACCESS, was 0x8; mode 1 (report the first trap, exit)
+[code-trap] self-test pages PAGE_NOACCESS 392/392
+[code-trap] self-test read         0x00500000: faulted 1 kind read va 0x00500000 slot none 0x00000000 (want 0x00000000) ret 00000000 ok
+[code-trap] self-test write        0x00500004: faulted 1 kind write va 0x00500004 slot none 0x00000000 (want 0x00000000) ret 00000000 ok
+[code-trap] self-test execute      0x00444000: faulted 1 kind execute va 0x00444000 slot 0x0107A578 (want 0x0107A578) ret 001FF1A4 ok
+[code-trap] self-test execute-null 0x00000000: faulted 1 kind execute-null va 0x00000000 slot 0x0107A578 (want 0x0107A578) ret 001FF1A4 ok
+[code-trap] carved page 0x005CB000 (RWX, 0xCC-filled) for a B16 thunk
+[code-trap] self-test breakpoint   0x005CB010: faulted 1 kind execute va 0x005CB010 slot 0x0107A578; page restored 1 ok
+[code-trap] self-test exe-data     0x0107A57C: page protect 0x4 DEP 1 faulted 1 kind execute-exe-data va 0x0107A57C ok
+[code-trap] self-test PASS (0 of 7 checks failed)
+[ORIG_TOP] cfglog: Calling BackBuffRasterOpen
+[code-trap] execute-null original 0x00000000 slot ? via "call eax" ret 002B2ADE (mashed_re_ddk.exe+0x2A2ADE) esp 0156FCC0; exit

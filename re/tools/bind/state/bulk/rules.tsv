@@ -40,3 +40,14 @@ alias	0045c510	PortTop_Local_0045cb20_0045c510	Match/PortTop_0045cb20.cpp
 extra_pre	00550670	#define _strncpy strncpy   // Ghidra CRT name: the exe links the CRT strncpy
 # RACE-BIND-62 (D110 path, RO_RFWAD-o1): 0x00421930 reuses the raceload body bound from its matched source, not BodyGeometryFirstDword (MatchS05 forwarder calls original 0x0057c210)
 alias	00421930	PortTop_Bound_00421930	Match/PortTop_00421930.cpp
+# BIND-ALIAS-EXISTING-118 (run 63): tick-1 CRT floating-point helpers with no plan body (verify/tick1_distance_20261203/tick1_states.tsv), libid identical (hooks.csv), bound to the XP DDK libcmt member by the ddkcrt route like 0x005c229b
+ddkcrt	004a7047	genexcep.obj	__startOneArgErrorHandling
+ddkcrt	004a70a5	common.obj	__load_CW
+ddkcrt	004a70d5	common.obj	__fload_withFB
+ddkcrt	004a713b	common.obj	__math_exit
+ddkcrt	004a820b	fpexcept.obj	__handle_exc
+ddkcrt	004a842d	fpexcept.obj	__set_errno
+ddkcrt	004a877a	fpctrl.obj	__ctrlfp
+ddkcrt	004a879e	fpctrl.obj	__set_statfp
+# BIND-ALIAS-EXISTING-118 (run 63): 0x004a8828 (libcmt tidtable.obj __getptd, PROVISIONAL row) reuses the exe shim the ddkcrt route already links for rand.obj (L-126 provisional, never C4)
+alias	004a8828	ddkcrt__getptd	Match/PortTop_DdkCrt.cpp
