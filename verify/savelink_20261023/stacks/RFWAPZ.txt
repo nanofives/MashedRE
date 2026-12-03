@@ -1,0 +1,8 @@
+# REPLAY-PIZ-PROGRESS-CB-429290 (run 62): RFWA plus the piz progress callback the original's reader calls per poll.
+# MASHED_OT_PIZCB=1: 0x004b6560 runs the matched 0x004b6610 (DAT_007d3e5c / 007d3e60 = callback, arg), so the matched
+# 0x004b67e0 calls it at 0x004b688f. MASHED_OT_TITLETICK=1: the stored pointer selects the byte-matched 0x00429290.
+# MASHED_REPLAY_READWAIT=1: the 0x004b67e0 poll waits (ref1 --read-wait), one callback per read.
+@RFWA
+MASHED_OT_TITLETICK=1
+MASHED_OT_PIZCB=1
+MASHED_REPLAY_READWAIT=1
