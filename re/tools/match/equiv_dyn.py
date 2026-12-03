@@ -7,6 +7,12 @@ machine states and compare what a caller can observe.
                                 heap-page pointer or a hash word), the per-RVA builders of equiv_seeds.py, and stubs
                                 that return EAX = 0 one call in four. For rows whose uniform-random runs never end
                                 (circular lists, loops on a callee result). The comparison is unchanged.
+    ... [--float-runs N] [--fpcw 37f]  float-mix leg (HB-EQUIVDYN-SUMORDER), on by default, 64 runs, after the
+                                first leg: dense mixed-magnitude float pages and .data BSS salted per run, x87 CW 0x007F
+                                (the game's PC_24), callee records with the outgoing words the body wrote and the bytes
+                                behind stack-pointer arguments, callee writes through pointer args, live x87 registers
+                                only. Status DIFFERS when either leg differs; a float leg with 0 conclusive runs is
+                                INCONCLUSIVE-FLOAT, never SAME. Selftest: equiv_dyn_selftest.py.
 A `call [IAT slot]` is stubbed with the import's own pop count (from its __imp_ decoration), so __stdcall imports
 leave the stack balanced (EQUIV-ADMIT-1; before, 0x005a8890 ended every run 20 bytes low and inconclusive).
 
@@ -65,9 +71,61 @@ FPREGS = [getattr(R, f"UC_X86_REG_FP{i}") for i in range(8)]
 
 
 SEEDED = False   # --seeded: sparse pages (EQUIV-ADMIT-1), so list walks and loop bounds read from memory terminate
+# HB-EQUIVDYN-SUMORDER (run 62): the float-mix leg. The seeded leg reads zero pages and a zero .data BSS, and Unicorn's x87
+# starts at CW 0x037F (64-bit mantissa), so a reassociated sum of floats from globals came out bit-equal: the 93.2%
+# 0x00487280 source (dot product (y+z)+x where the original sums (y+x)+z, 0x00487bf2..0x00487c11, reading
+# DAT_0070305c in BSS) was SAME 32 of 32 seeded and DIVERGED on the ref1 replay at tick 300. In this leg:
+#   * pages are dense float words of mixed magnitude (2^-6..2^9, random mantissa, some at the rounding edge) beside
+#     heap pointers and small counts, salted per run so every run sees new values;
+#   * the image's .data BSS (0x00637000..0x00915000, file size 0x4d000 of .data at 0x005ea000) is unmapped and filled on
+#     first touch the same way, so globals that hold game state at run time are not all zero;
+#   * the x87 control word is the original game thread's 0x007F (PC_24, from D3D9 device creation on: memory
+#     asm-bit-identity-in-asi-not-standalone-pc24 / PORT-X87-PC24-AUDIT), so every add rounds to 24 bits as in the game.
+FLOATMIX = False
+FLOAT_SALT = 0
+FPCW = None            # x87 control word written before each run (None = Unicorn's default 0x037F)
+FLOAT_CW = 0x007F
+BSS_LO, BSS_HI = 0x00637000, 0x00915000
+STK_WINDOW = 12        # bytes of a local compared at each call that passes its address (one float vector)
+FLOAT_RUNS = 64        # default runs of the float-mix leg: 11 of 32 runs reach 0x00487280's tail, 2 of those 11 differ
+STK_OUT = 4            # outgoing stack words past the summary's N compared at a call (a double or two)
+
+
+def float_word(w, sel):
+    """A float32 bit pattern from hash word w: random mantissa and sign; three in four in 0.5..8 (sums of products
+    round against each other, and opposite signs cancel), one in four 2^-6..2^9; one in 8 at a rounding edge."""
+    sign = (w >> 31) & 1
+    e = w >> 23 & 0xFF
+    exp = 126 + e % 4 if (sel >> 3) & 3 else 127 - 6 + e % 16
+    mant = w & 0x7FFFFF
+    if sel & 7 == 0:
+        mant = (0x7FFFFF - (w & 7)) if w & 8 else (w & 7)     # next to a power of two: carries on rounding
+    return (sign << 31) | (exp << 23) | mant
 
 
 def page_bytes(base):
+    if FLOATMIX:
+        out = bytearray(PAGE)
+        h = b""
+        k = 64
+        ctr = 0
+        for off in range(0, PAGE, 4):
+            if k + 5 > len(h):
+                h = hashlib.blake2b(struct.pack("<III", base, FLOAT_SALT, ctr), digest_size=64).digest()
+                ctr += 1
+                k = 0
+            sel, w = h[k], struct.unpack_from("<I", h, k + 1)[0]
+            k += 5
+            if sel < 176:
+                v = float_word(w, sel)
+            elif sel < 200:
+                v = HEAP + (w % 0x100) * PAGE
+            elif sel < 224:
+                v = w & 7
+            else:
+                v = 0
+            struct.pack_into("<I", out, off, v)
+        return bytes(out)
     if not SEEDED:
         return hashlib.blake2b(struct.pack("<I", base), digest_size=64).digest() * (PAGE // 64)
     # Seeded-input mode: a page is zero except one dword in 8, which is a small count (0..7), a pointer to the start of
@@ -166,6 +224,9 @@ class Layout:
         size = (len(img.data) + PAGE - 1) & ~(PAGE - 1)
         uc.mem_map(img.base, size, UC_PROT_ALL)
         uc.mem_write(img.base, bytes(img.data))
+        if FLOATMIX:
+            # game-state globals: filled on first touch by page_bytes (float-mix leg)
+            uc.mem_unmap(BSS_LO, BSS_HI - BSS_LO)
         for idx, data in self.patched.items():
             b = self.base_of(idx)
             uc.mem_map(b, (len(data) + PAGE) & ~(PAGE - 1), UC_PROT_ALL)
@@ -195,7 +256,11 @@ def run_one(layout, body, state, max_ins=MAXI):
     for (name, rid), v in zip(REGS, regs):
         uc.reg_write(rid, v)
     uc.reg_write(R.UC_X86_REG_ESP, ESP0)
+    cw = FLOAT_CW if FLOATMIX and FPCW is None else FPCW
+    if cw is not None:
+        uc.reg_write(R.UC_X86_REG_FPCW, cw)
     writes = {}
+    swrites = {}           # float-mix leg: stack bytes the body wrote in this run (STK_WINDOW)
     events = []
     pending = []
     count = [0]
@@ -220,6 +285,9 @@ def run_one(layout, body, state, max_ins=MAXI):
 
     def on_write(uc_, access, addr, size, value, _):
         if STACK_LO <= addr < STACK_HI:
+            if FLOATMIX:
+                for i in range(size):
+                    swrites[addr + i] = ((value >> (8 * i)) & 0xFF, len(events))
             return
         for i in range(size):
             writes[addr + i] = (value >> (8 * i)) & 0xFF
@@ -294,14 +362,56 @@ def run_one(layout, body, state, max_ins=MAXI):
         else:
             P, N = 0, 0
         args = tuple(struct.unpack("<I", uc.mem_read(esp + 4 + 4 * i, 4))[0] for i in range(N))
+        raw = args
+        if FLOATMIX:
+            # float-mix leg, two changes to the record:
+            # (1) Outgoing words. A callee whose summary gives fewer arguments than the body passes (the CRT math
+            #     entry 0x004a3384 reads its double through lea edx,[esp+4] and summarises to N=0) recorded nothing,
+            #     and 0x00487280's dot product w reaches the game only as that double (sub esp,8 at 0x00487bf8,
+            #     fstp qword [esp] at 0x00487c27): the reassociated sum was never observed. So the record also takes
+            #     the words from the callee's esp+4 up that the body wrote since the previous call, contiguous, at
+            #     most STK_OUT words past N.
+            gen = len(events)
+            extra = []
+            for i in range(N, N + STK_OUT):
+                bs = [swrites.get(esp + 4 + 4 * i + j) for j in range(4)]
+                if not all(b is not None and b[1] == gen for b in bs):
+                    break
+                extra.append(sum(b[0] << (8 * j) for j, b in enumerate(bs)))
+            # (2) The address of a local passed to a callee is a frame-layout fact (equiv.py's FRAME class proves it
+            #     statically; slot residue such as 0x00487280's `d` at esp+0x94 vs 0x118 ended every run at that call
+            #     before any float result was compared). The arg is compared as the first STK_WINDOW bytes the body
+            #     wrote there (None for a byte not written in this run: an out-parameter, or a slot whose old content
+            #     depends on the layout), which is what a callee reads through it.
+            args = tuple(('stk',) + tuple((swrites[v + i][0] if v + i in swrites else None) for i in range(STK_WINDOW))
+                         if STACK_LO <= v < STACK_HI else v for v in args) + tuple(('out', w) for w in extra)
         rid = dict(REGS)
         rec = (name or tgt, args, tuple((r, uc.reg_read(rid[r])) for r in livein))
         events.append(rec)
         h = hashlib.blake2b(repr(rec).encode(), digest_size=12).digest()
         uc.reg_write(R.UC_X86_REG_EAX, 0 if SEEDED and h[0] % 4 == 0 else struct.unpack_from("<I", h, 0)[0])
         if seed and seed.get("effect"):
-            for addr, data in seed["effect"](tgt, args, h):
+            for addr, data in seed["effect"](tgt, raw, h):
                 seeded_write(uc, addr, data)
+        if FLOATMIX:
+            # (3) Callee writes. A stub had no side effects, so an out-vector kept what the body stored before the
+            #     call: 0x00487280 sets m->right = (1,0,0) (source lines 145-150), FUN_004c39b0(&m->right, &n)
+            #     (0x004c39b0) rewrites it in the game, and with the stub the dot product only ever added exact zeros.
+            #     Here each pointer argument (a stack address, or an address at or above .data 0x005ea000) gets
+            #     STK_WINDOW bytes of float-mix words derived from the record hash, so equal records write equal bytes.
+            for k, v in enumerate(raw):
+                if not (STACK_LO <= v < STACK_HI or (v >= 0x005EA000 and not OURS_BASE <= v < EXT_BASE + 0x100000)):
+                    continue
+                hw = hashlib.blake2b(h + bytes([k]), digest_size=64).digest()
+                data = b"".join(struct.pack("<I", float_word(struct.unpack_from("<I", hw, 5 * j + 1)[0], hw[5 * j]))
+                                for j in range(STK_WINDOW // 4))
+                try:
+                    seeded_write(uc, v, data)
+                except UcError:
+                    continue
+                if STACK_LO <= v < STACK_HI:
+                    for j, b in enumerate(data):
+                        swrites[v + j] = (b, len(events))
         uc.reg_write(R.UC_X86_REG_ECX, struct.unpack_from("<I", h, 4)[0])
         uc.reg_write(R.UC_X86_REG_EDX, struct.unpack_from("<I", h, 8)[0])
         uc.reg_write(R.UC_X86_REG_ESP, esp + 4 + P)
@@ -321,6 +431,13 @@ def run_one(layout, body, state, max_ins=MAXI):
         "fpsw": uc.reg_read(R.UC_X86_REG_FPSW),
         "count": count[0],
     }
+    if FLOATMIX:
+        # float-mix leg: only the live x87 registers. Every run starts with an empty stack (TOP 0), so the live ones are
+        # physical TOP..7 (FP0..7 read physical registers: probe fld1/fldz/fldpi/fstp left pi in FP5 at TOP 6; the
+        # FPTAG read is not the hardware tag word, 0x1d55 where 0x1fff is due). Dead registers keep whatever the last
+        # pop left, which differs with spill choices that change no value (0x00487280's double temp)
+        top = (out["fpsw"] >> 11) & 7
+        out["fp"] = out["fp"][top:] if top else ()
     return out
 
 
@@ -338,7 +455,7 @@ def seeded_write(uc, addr, data):
 def seeded_state(rng, rva):
     """random_state, then the RVA's seed (equiv_seeds.SEEDS) overrides the stack arguments and registers it names."""
     stack, regs = random_state(rng)
-    fn = equiv_seeds.SEEDS.get(rva) if SEEDED else None
+    fn = equiv_seeds.SEEDS.get(rva) if (SEEDED or FLOATMIX) else None
     if fn is None:
         return stack, regs
     sd = fn(rng)
@@ -404,6 +521,31 @@ def check(layout, bodyA, bodyB, runs=32, seed=1, ignore=(), rva=None):
     return tally, first
 
 
+def check_float(layout, bodyA, bodyB, runs=32, seed=1, ignore=(), rva=None):
+    """The float-mix leg (HB-EQUIVDYN-SUMORDER): check() with dense mixed-magnitude float pages, a filled .data BSS,
+    CW 0x007F, and a fresh page salt per run."""
+    global FLOATMIX, FLOAT_SALT
+    rng = random.Random(seed ^ 0x5F10A7)
+    tally = {"same": 0, "inconclusive": 0, "differs": 0}
+    first = None
+    old = FLOATMIX, FLOAT_SALT
+    FLOATMIX = True
+    try:
+        for _ in range(runs):
+            FLOAT_SALT = rng.getrandbits(32)
+            st = seeded_state(rng, rva)
+            ra = run_one(layout, bodyA, st)
+            rb = run_one(layout, bodyB, st)
+            c = compare(ra, rb, ignore)
+            k = c.split(":")[0]
+            tally[k] += 1
+            if k == "differs" and first is None:
+                first = c
+    finally:
+        FLOATMIX, FLOAT_SALT = old
+    return tally, first
+
+
 def bodies_for(src, rva):
     # callee summaries are order-independent (equiv.summary), so the stubs see the facts the proof compared
     text = pathlib.Path(src).read_text()
@@ -452,9 +594,14 @@ def main():
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--seeded", action="store_true", help="sparse seeded memory pages (see page_bytes)")
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--float-runs", type=int, default=None,
+                    help="runs of the float-mix leg (HB-EQUIVDYN-SUMORDER), default 64; 0 turns the leg off")
+    ap.add_argument("--fpcw", default="", help="x87 control word for the other legs (hex; default Unicorn's 0x037F)")
     a = ap.parse_args()
-    global SEEDED
+    global SEEDED, FPCW
     SEEDED = a.seeded
+    FPCW = int(a.fpcw, 16) if a.fpcw else None
+    fruns = FLOAT_RUNS if a.float_runs is None else a.float_runs
     rows = []
     want = set(a.verdicts.split(","))
     si, sn = (int(x) for x in a.shard.split("/"))
@@ -465,17 +612,35 @@ def main():
                 rows.append((f[1], int(f[0], 16), tuple(x for x in f[9].split(",") if x)))
     else:
         rows.append((a.src, int(a.only, 16), ()))
-    out = ["rva\tsource\tverdict_regs_ignored\tsame\tinconclusive\tdiffers\tfirst_difference"]
+    # columns 1-7 as before (gen_admitted.py and the audits read them by index); the float-mix leg is appended
+    out = ["rva\tsource\tverdict_regs_ignored\tsame\tinconclusive\tdiffers\tfirst_difference"
+           "\tfloat_same\tfloat_inconclusive\tfloat_differs\tfloat_first_difference\tstatus"]
+    z = {"same": 0, "inconclusive": 0, "differs": 0}
     for i, (src, rva, ign) in enumerate(rows, 1):
         try:
             layout, bA, bB = bodies_for(src, rva)
             tally, first = check(layout, bA, bB, a.runs, seed=a.seed, ignore=ign, rva=rva)
-            status = "DIFFERS" if tally["differs"] else ("SAME" if tally["same"] else "INCONCLUSIVE")
+            ftally, ffirst = (check_float(layout, bA, bB, fruns, seed=a.seed, ignore=ign, rva=rva) if fruns
+                              else (dict(z), None))
+            # DIFFERS when either leg differs. SAME needs a conclusive run in the first leg and, when the float-mix leg
+            # runs, one there too: a float leg with 0 conclusive runs is INCONCLUSIVE-FLOAT, never SAME
+            if tally["differs"] or ftally["differs"]:
+                status = "DIFFERS"
+            elif not tally["same"]:
+                status = "INCONCLUSIVE"
+            elif fruns and not ftally["same"]:
+                status = "INCONCLUSIVE-FLOAT"
+            else:
+                status = "SAME"
         except BaseException as e:  # noqa: BLE001  (a failed compile raises SystemExit)
-            tally, first, status = {"same": 0, "inconclusive": 0, "differs": 0}, f"error: {str(e).splitlines()[0] if str(e) else type(e).__name__}"[:200], "ERROR"
+            tally, first, status = dict(z), f"error: {str(e).splitlines()[0] if str(e) else type(e).__name__}"[:200], "ERROR"
+            ftally, ffirst = dict(z), None
         print(f"[{i}/{len(rows)}] 0x{rva:08x} {status} same={tally['same']} inc={tally['inconclusive']} "
-              f"diff={tally['differs']} {first or ''}", flush=True)
-        out.append(f"0x{rva:08x}\t{src}\t{','.join(ign)}\t{tally['same']}\t{tally['inconclusive']}\t{tally['differs']}\t{first or ''}")
+              f"diff={tally['differs']} {first or ''} | float same={ftally['same']} inc={ftally['inconclusive']} "
+              f"diff={ftally['differs']} {ffirst or ''}", flush=True)
+        out.append(f"0x{rva:08x}\t{src}\t{','.join(ign)}\t{tally['same']}\t{tally['inconclusive']}\t{tally['differs']}"
+                   f"\t{first or ''}\t{ftally['same']}\t{ftally['inconclusive']}\t{ftally['differs']}\t{ffirst or ''}"
+                   f"\t{status}")
     if a.out:
         pathlib.Path(a.out).write_text("\n".join(out) + "\n")
 
