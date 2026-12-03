@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_00441820 PortTop_Bound_00441820
 #define FUN_00409790 PortTop_Bound_00409790
-#define FUN_004098a0 PortTop_BulkStop_004098a0   // named stop
+#define FUN_004098a0 PortTop_Bound_004098a0
 #define FUN_00426cc0 VehicleTable4cPtrGet   // exe body (Match/MatchS06_00426cc0.cpp)
 #define FUN_00426d00 FrontendArraySlotGet   // exe body (Match/MatchS06_00426d00.cpp)
 #define FUN_004c3df0 RwV3dTransformPoints   // exe body (Match/MatchS19_004c3df0.cpp)

@@ -5,13 +5,19 @@
    (float return discarded). The dot product only matches as `h.z*d.z + (d.y*h.y + h.x*d.x)`; all five
    unparenthesised orders gave 94.2% (h.x*d.x and h.z*d.z products swapped). Class: none (exact). */
 typedef struct { float x, y, z; } V3;
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0088fc88 (*(int (*)[1])0x0088fc88u)
+#else
 extern int DAT_0088fc88[];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005cd090 (*(float *)0x005cd090u)
+#else
 extern float DAT_005cd090;
+#endif
 int FUN_0040e350(void);
 int FUN_0046d510(V3 *out, int car);
 float FUN_004c39b0(V3 *out, V3 *in);
-#endif
 int FUN_00414490(int car, float *pos, int p3, float *target, int p5, float *out)
 {
   V3 d;

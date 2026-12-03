@@ -32,61 +32,281 @@ typedef long double unkbyte10; typedef unsigned int uintptr_t; typedef unsigned 
 #define SEXT24(a) ((int)(short)(a))
 #define SEXT48(a) ((longlong)(int)(a))
 
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a49c (*(undefined4 *)0x0063a49cu)
+#else
 extern undefined4 DAT_0063a49c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a498 (*(undefined4 *)0x0063a498u)
+#else
 extern undefined4 DAT_0063a498;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a494 (*(undefined4 *)0x0063a494u)
+#else
 extern undefined4 DAT_0063a494;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a4bc (*(undefined4 *)0x0063a4bcu)
+#else
 extern undefined4 DAT_0063a4bc;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a4b8 (*(undefined4 *)0x0063a4b8u)
+#else
 extern undefined4 DAT_0063a4b8;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a4b4 (*(undefined1 *)0x0063a4b4u)
+#else
 extern undefined1 DAT_0063a4b4;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a4dc (*(undefined1 *)0x0063a4dcu)
+#else
 extern undefined1 DAT_0063a4dc;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a4d8 (*(undefined1 *)0x0063a4d8u)
+#else
 extern undefined1 DAT_0063a4d8;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a4d4 (*(undefined1 *)0x0063a4d4u)
+#else
 extern undefined1 DAT_0063a4d4;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a4fc (*(undefined1 *)0x0063a4fcu)
+#else
 extern undefined1 DAT_0063a4fc;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a4f8 (*(undefined1 *)0x0063a4f8u)
+#else
 extern undefined1 DAT_0063a4f8;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a4f4 (*(undefined1 *)0x0063a4f4u)
+#else
 extern undefined1 DAT_0063a4f4;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a51c (*(undefined1 *)0x0063a51cu)
+#else
 extern undefined1 DAT_0063a51c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a518 (*(undefined1 *)0x0063a518u)
+#else
 extern undefined1 DAT_0063a518;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a514 (*(undefined1 *)0x0063a514u)
+#else
 extern undefined1 DAT_0063a514;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a53c (*(undefined1 *)0x0063a53cu)
+#else
 extern undefined1 DAT_0063a53c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a538 (*(undefined1 *)0x0063a538u)
+#else
 extern undefined1 DAT_0063a538;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a534 (*(undefined1 *)0x0063a534u)
+#else
 extern undefined1 DAT_0063a534;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a55c (*(undefined1 *)0x0063a55cu)
+#else
 extern undefined1 DAT_0063a55c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a558 (*(undefined1 *)0x0063a558u)
+#else
 extern undefined1 DAT_0063a558;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a554 (*(undefined1 *)0x0063a554u)
+#else
 extern undefined1 DAT_0063a554;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a57c (*(undefined1 *)0x0063a57cu)
+#else
 extern undefined1 DAT_0063a57c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a578 (*(undefined1 *)0x0063a578u)
+#else
 extern undefined1 DAT_0063a578;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a574 (*(undefined1 *)0x0063a574u)
+#else
 extern undefined1 DAT_0063a574;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a59c (*(undefined1 *)0x0063a59cu)
+#else
 extern undefined1 DAT_0063a59c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a598 (*(undefined1 *)0x0063a598u)
+#else
 extern undefined1 DAT_0063a598;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a594 (*(undefined1 *)0x0063a594u)
+#else
 extern undefined1 DAT_0063a594;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a5bc (*(undefined1 *)0x0063a5bcu)
+#else
 extern undefined1 DAT_0063a5bc;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a5b8 (*(undefined1 *)0x0063a5b8u)
+#else
 extern undefined1 DAT_0063a5b8;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063a5b4 (*(undefined1 *)0x0063a5b4u)
+#else
 extern undefined1 DAT_0063a5b4;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a4b4 (*(int *)0x0063a4b4u)
+#else
 extern int _DAT_0063a4b4;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a4dc (*(int *)0x0063a4dcu)
+#else
 extern int _DAT_0063a4dc;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a4d8 (*(int *)0x0063a4d8u)
+#else
 extern int _DAT_0063a4d8;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a4d4 (*(int *)0x0063a4d4u)
+#else
 extern int _DAT_0063a4d4;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a4fc (*(int *)0x0063a4fcu)
+#else
 extern int _DAT_0063a4fc;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a4f8 (*(int *)0x0063a4f8u)
+#else
 extern int _DAT_0063a4f8;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a4f4 (*(int *)0x0063a4f4u)
+#else
 extern int _DAT_0063a4f4;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a51c (*(int *)0x0063a51cu)
+#else
 extern int _DAT_0063a51c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a518 (*(int *)0x0063a518u)
+#else
 extern int _DAT_0063a518;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a514 (*(int *)0x0063a514u)
+#else
 extern int _DAT_0063a514;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a53c (*(int *)0x0063a53cu)
+#else
 extern int _DAT_0063a53c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a538 (*(int *)0x0063a538u)
+#else
 extern int _DAT_0063a538;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a534 (*(int *)0x0063a534u)
+#else
 extern int _DAT_0063a534;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a55c (*(int *)0x0063a55cu)
+#else
 extern int _DAT_0063a55c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a558 (*(int *)0x0063a558u)
+#else
 extern int _DAT_0063a558;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a554 (*(int *)0x0063a554u)
+#else
 extern int _DAT_0063a554;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a57c (*(int *)0x0063a57cu)
+#else
 extern int _DAT_0063a57c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a578 (*(int *)0x0063a578u)
+#else
 extern int _DAT_0063a578;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a574 (*(int *)0x0063a574u)
+#else
 extern int _DAT_0063a574;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a59c (*(int *)0x0063a59cu)
+#else
 extern int _DAT_0063a59c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a598 (*(int *)0x0063a598u)
+#else
 extern int _DAT_0063a598;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a594 (*(int *)0x0063a594u)
+#else
 extern int _DAT_0063a594;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a5bc (*(int *)0x0063a5bcu)
+#else
 extern int _DAT_0063a5bc;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a5b8 (*(int *)0x0063a5b8u)
+#else
 extern int _DAT_0063a5b8;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define _DAT_0063a5b4 (*(int *)0x0063a5b4u)
+#else
 extern int _DAT_0063a5b4;
+#endif
 // MATCH: 0x00406370 FUN_00406370
 /* [C2 2026-06-03] `void FUN_00406370(void)`. Body 0x00406370..0x00406408. Pure zero-init of
    subsystem B (10-slot array at 0x0063a490… */
