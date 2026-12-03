@@ -1,5 +1,17 @@
 not met, stop moved from 0x0045ba10 to the audio timer call of original 0x005aa180 (no hooks.csv row, no re/match source) after the first race frame and render frame (RO_RFWAD-t1, 0x0040d110 executed, 0x005a75b0 and 0x005afa00 bound PROVISIONAL and passed); race ticks completed 0 (clean build of 0376fbbbd); placeholders on path 41 (RFWAD) / 42 (RFWA), census on 7320290be (endrun/ENDRUN.md)
 
+> **Hand-off to the run 63 stack worker (2026-12-03, run 62 end)**
+> 1. Branch orch/RACE-BIND-62 @ b5ebf63b9 (queued, drain 9), code = 0376fbbbd on head 3d7f08ea6. Clean builds only (rule 45): `py -3.12 verify/raceload_20261203/bind62/clean_build.py <sha>` (object exe to D:/MashedWT/RACE-BIND-62_data/exes/ddk_clean_<sha>.exe).
+> 2. Scored arm: RFWAD (RFWA + MASHED_OT_RL_D110=1), `run_arms.py RO_RFWAD-<rep>` under test-slot + mashed_lock; RFWA is the side arm. Records: `bind62/arm_report.py <label> ddk_clean_<sha>.exe <arm dir> no "clean build"` (4th argument = own-image executable, measured no; I passed yes by mistake once, section 0i).
+> 3. RFWAD-t1: anchor reached, 0x0040d110 executed, race frame and render frame entered, 0 race ticks; the stop is the OT_TIMER path where the bound C4 0x005a9ff0 calls 0x005aa180 (no hooks.csv row, no re/match source; bulk race-load stop). Source worker starts it in run 63.
+> 4. RFWA-t1 still AVs at exe+0x6B560 (read 0x80, RW core, log 651) since p1: not investigated, RFWAD does not reach it.
+> 5. Bound PROVISIONAL this run (P4, log/orch/DECISIONS.md): 0x0053dba0, 0x0053dea0, 0x004b42c0, 0x004228f0, 0x0045efe0, 0x005a75b0, 0x005afa00. A new timer bind goes in state/audio/rules.tsv (prov_bind), then write / sync / externs --apply / `bindings --profile audio --rva <rva>` (a run without --rva retags 62 stop rows) / codeptr_inventory.py --write.
+> 6. Bulk state: L0-approved rules in state/bulk (callee_override 00496530 00495fe0 PortTop_Replay_00495fe0, alias 004957a0, alias 00421930). After any bind that gives a bulk keep-ref a bound caller, run `porttop_bind.py refs --profile raceload` (Match/PortTop_BulkRefs.cpp), else selftest --applied fails; it did after 0x005afa00 (0x005a9ff0 / 0x005ae170).
+> 7. Placeholders on path (census, endrun/ENDRUN.md): RFWAD 41, RFWA 42 (start 50). Re-run: placeholders/targets.py + endrun/targets_ext.py (adds the map-scan rows targets.py lacks) + census_exe.py + build_table.py.
+> 8. Menu walk (capflake_runs.py OFF/ON/OFF/ON, clean VS2022 and object exes): s11 on 0376fbbbd 8 of 8 = head's 12 hashes; every RW-core-route change keeps the librw knob path unchanged (RwCore_FrameRoute selectors).
+> 9. Worktree reaper: `.worktrees\RACE-BIND-62` was removed while I was idle after a queue (09:36). Lock it while you work (`git worktree lock ... --reason`), unlock at the end; push after every commit so nothing is lost.
+> 10. Arm data: D:/MashedWT/RACE-BIND-62_{data,root,clean}; ref1 D:/MashedWT/RO-REF-NAME_data/ref1; tick-1 re-join endrun/make_tick1.py <sha>.
+
 # RESULT RACE-TICK-BIND-0045BA10-STATIC (run 62, stack worker, orch/RACE-BIND-62)
 
 Worker claude-opus-5-5 high on claude3. Worktree `.worktrees\RACE-BIND-62` (from orch/integration 50a1fec43), arm root
