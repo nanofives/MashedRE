@@ -129,9 +129,8 @@ LAB_005b16e4:
   if (!((*(volatile byte *)(param_5 + 0x62) & 0x40) == 0)) {
     *(volatile int *)(param_5 + 0x62) = 0xffffffbf & *(volatile int *)(param_5 + 0x62);
     if (4 != param_3) {
-      iVar9 = param_5[0x20];
-      if ((0x80e == iVar9) || (0x80d == iVar9)) {
-        if (0x80d == iVar9) {
+      if ((param_5[0x20] == 0x80e) || (param_5[0x20] == 0x80d)) {
+        if (param_5[0x20] == 0x80d) {
           *(volatile int *)(param_5 + 0x62) = 0x40 | *(volatile int *)(param_5 + 0x62);
           FUN_005ab2f0(param_5[10],10 + param_5,0x80e,0x20 + param_5,FUN_005b15e0,param_5);
           return;
@@ -239,7 +238,7 @@ LAB_005b1ee3:
         (*(S27_free)param_5[0x42])(param_5[0x46],param_5[0x43]);
       }
       if (0 == (*(volatile int *)(param_5 + 0x62) & 0x200)) {
-        if (0 == (*(volatile int *)(param_5 + 0x62) & 0x400)) goto LAB_005b16e4;
+        if (0 == (param_5[0x62] & 0x400)) goto LAB_005b16e4;
         iVar9 = *(int *)(0x20 + param_5[0x46]);
         *(volatile int *)(param_5 + 0x62) = 0xfffffbff & *(volatile int *)(param_5 + 0x62);
         if (!((4 == param_3) || (0x80f != param_5[0x20]))) {
