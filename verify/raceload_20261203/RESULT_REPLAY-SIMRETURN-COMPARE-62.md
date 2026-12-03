@@ -1,5 +1,18 @@
 # RESULT REPLAY-SIMRETURN-COMPARE-62 (run 62, claude3, Opus 5.5 medium, 2026-12-03)
 
+<!-- run63-state -->
+**state (run 63, 2026-12-03 13:04 local, before the token-leak reboot):** worktree .worktrees\REPLAY-SIMRETURN-COMPARE-62
+re-created and locked. 1bd70d44b merged (48de576f9; one conflict in re/frida/detorig.py: --simret and RACE-TICK-CENSUS --census-sites
+blocks, both kept, py_compile and node --check OK). Stack verify/savelink_20261023/stacks/RFWADSR.txt = @RFWAD +
+MASHED_REPLAY_TRACE_SIMRET=1 (46f4c8da6). Original-side script verify/raceload_20261203/simret63/run_orig.py = ref_arms.py @ 79059c515
+recipe (RAW_NEW, root D:\MashedWT\RO-REF-FIXED-LOAD_root) + extra args, data D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/orig63.
+One VS2022 build of the merged branch queued (test-slot, CPU wait), killed if not done by 13:40. NOT done yet (all after the reboot):
+(1) merge orch/RACE-BIND-63 only at the sha L0 forwards as built; (2) clean object build of that head (simret62/clean_build.py);
+(3) port arm RO_RFWADSR-* trap 1 on it (simret62/arm_report.py); (4) original capture `run_orig.py s63a --simret 0x004111c0` in the
+same boot as REF-REFRESH's new refs; (5) simret_compare.py both sides, prov_compare with re/frida/oracle_allowed_set.tsv from
+orch/ORACLE-ALLOWED-SET-62 (record its sha); (6) first divergent block and its writer; (7) frida temp folder count.
+<!-- run63-state -->
+
 **DIVERGENT: the first sim-return compare of race state (original vs exe) differs in 231 non-masked blocks with VALUE dwords
 (173 of them equal at the tick-300 record and different at the sim return). First divergent block 0x0060cc00..0x0060d000,
 dword 0x0060cce8 (original 0x00000000, exe 0x006d0000), writer 0x0045de80 on both sides, source bytes = uninitialised
