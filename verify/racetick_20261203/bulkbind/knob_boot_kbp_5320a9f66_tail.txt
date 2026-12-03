@@ -1,0 +1,3 @@
+[RWC_CORE] [RWC-FRAME-TITLE-LOGO] 0x00550b00("panel0.dff") call 4: RtFS manager [0x007dc75c] = 0 -> piz/disk (0x004b5350 shim) = 1
+[ORIG_TOP] [RW_FS] 0x004cc230(2, 1, "panel0.dff"): 9981 bytes from piz -> memory stream 0FE13E60
+[RW_BIND] RpClumpStreamRead(0x0FE13E60) -> rw::Clump::streamRead 118BBC58 (9969 bytes, 17 atomics)

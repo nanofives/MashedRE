@@ -1,10 +1,12 @@
-Bound 126 of 164 roots (122 by bulk wrappers: 95 match, 27 c4=frida-replay; 4 reuse the stack's own wrappers), stopped 38 (32 cpp-unclean, 6 link-unclean), dropped 25 (dual copies); knob boot AV on the clean build, the same AV on the stack tip cce4a49a3
+Bound 126 of 164 roots (122 by bulk wrappers: 95 match, 27 c4=frida-replay; 4 reuse the stack's own wrappers), stopped 38 (32 cpp-unclean, 6 link-unclean), dropped 25 (dual copies); clean trap-1 arm RO_RFWA-f1 = e1 (stop 0x00487de0, race ticks 0, stop report)
 
 # RESULT RACE-TICK-BULK-BIND-62 (run 62, bulk profile, Opus 5.5 medium, claude3)
 
-Branch orch/RACE-TICK-BULK-BIND-62, based on orch/RACE-BIND-62 @ 5320a9f66, merged with orch/RACE-BIND-62 @ cce4a49a3 at
-the row end (`MERGE_cce4a49a3.md`). Merged instead of rebased because the branch was already pushed.
-Commits: cp1 6c886a5fc + d6e1f4d5b, cp2 4e6062f7d, merge 89adf22a5, RESULT: this commit.
+Branch orch/RACE-TICK-BULK-BIND-62, based on orch/RACE-BIND-62 @ 5320a9f66, merged with orch/RACE-BIND-62 @ cce4a49a3
+(`MERGE_cce4a49a3.md`, 89adf22a5), then with the stack tip 2e8862624 (`MERGE_2e8862624.md`, c1e3adf4b). These are merges, not
+rebases: the branch was already pushed. Commits: cp1 6c886a5fc + d6e1f4d5b, cp2 4e6062f7d, merges 89adf22a5 and c1e3adf4b,
+RESULT 2e0152f7d and this commit. The arm and the numbers below are for the tree of c1e3adf4b. This commit adds only evidence
+files under verify/.
 
 ## 1. Scope and order
 
@@ -52,6 +54,7 @@ commit that added the RVA's row, then compares them with HEAD's blob. `cp1_repla
 | cp1 | 2652/2816 | 111 | 19 | 53 | `cp1_ddkobj_summary.json` |
 | cp2 | 2700/2876 | 122 | 19 | 54 | `cp2_ddkobj_summary.json`, `cp2_ddk_delta.txt` |
 | merged with the stack cce4a49a3 | 2707/2885 | 124 | 19 | 54 | `merge_ddkobj_summary.json`, `merge_ddk_delta_vs_cp2.txt` |
+| merged with the stack tip 2e8862624 (c1e3adf4b), also the clean build | **2732/2909** | **124** | **19** | 53 | `merge2_ddkobj_summary.json`, `merge2_ddk_delta_vs_merge1.txt`, `clean_build_c1e3adf4b.txt` (rva-lint NEW 0) |
 
 The refusals keep the same 3 kinds (14 externalized-static-register-convention, 1 static-global-unmapped, 4
 wrapper-redefines-globals). At no step did a function leave IDENTICAL, no earlier DIFFERENT unit changed, and no refusal was
@@ -70,7 +73,7 @@ Pairs "listed unit -> 100% neighbour that fell back to its VS2022 body": none (n
 
 | check | result |
 |---|---|
-| `porttop_bind.py selftest --applied` | PASS at cp1 (`cp1_selftest_applied.txt`), cp2 (`cp2_selftest_applied.txt`) and on the merged tree (`final_selftest_applied.txt`) |
+| `porttop_bind.py selftest --applied` | PASS at cp1, cp2, merge 1 (`final_selftest_applied.txt`) and merge 2 (`merge2_selftest_applied.txt`) |
 | VS2022 build | Build OK at cp1, cp2 and on the merged tree (incremental) |
 | object build (MASHED_DDKOBJ=1) | Build OK at cp1, cp2 and on the merged tree (incremental); clean worktree build of 89adf22a5: Build OK |
 | match.py --bytes + relocheck.py, every new match bind | 98 of 98 BYTE-IDENTICAL, relocheck OK (cp1 50, cp2 48; 95 stay bulk binds after the merge) |
@@ -81,26 +84,48 @@ Pairs "listed unit -> 100% neighbour that fell back to its VS2022 body": none (n
 | mashed_lock status before every build / check / arm | free, HELD by other rows, or merge-train PRIORITY-HOLD (cp1 build 1 waited by itself) |
 | frida-<hash> folders | 23 before, 0 new after (no harness run), 0 deleted |
 
-## 5. Knob boot + code-trap self-test (rule 45: clean build)
+## 5. Clean-build arm (rule 45) and knob boots
 
-Clean worktree `.worktrees/RACE-TICK-BULK-BIND-62-clean` at 89adf22a5, fresh object build. Env: `MASHED_ORIG_TOP=1
-MASHED_DETERMINISTIC=1 MASHED_DET_FRAMES=600 MASHED_CODE_TRAP=1`. Root D:/MashedWT/RACE-TICK-BULK-BIND-62_root (original\
-plus original\mashed_image.bin sha256 81CC7775...). test-slot outside, mashed_lock inside. Exe and log sha256:
-`knob_boot_sha256.txt`.
+Clean object build of c1e3adf4b (`clean_build.py`, a copy of the stack worker's tool: git archive into
+D:/MashedWT/RACE-TICK-BULK-BIND-62_clean/c1e3adf4b). Object exe ddk_clean_c1e3adf4b.exe sha256 724c376a...; VS2022 exe
+80c730f9...; ddkobj and rva-lint as in section 3 (`clean_build_c1e3adf4b.txt`). Root D:/MashedWT/RACE-TICK-BULK-BIND-62_root
+(original\ plus original\mashed_image.bin sha256 81CC7775...). test-slot outside, mashed_lock inside.
 
-| exe | code-trap self-test | knob boot |
-|---|---|---|
-| object build mashed_re_ddk.exe (ff3a9393...), clean build of 89adf22a5 | PASS (0 of 7 failed) | **AV** 0xC0000005 after 3.9 s |
-| VS2022 mashed_re.exe (d937a90e...), clean build of 89adf22a5 | PASS | AV after 3.6 s |
-| control: VS2022 mashed_re.exe (c7caf929...), clean build of the stack tip cce4a49a3 (no bulk change of this row) | PASS | AV after 3.3 s, same last line |
+**RO_RFWA-f1** (run_arms.py, stack RFWA = ROLOADRWCA + OT_RACEFRAME + OT_RENDERFRAME, ROAUDINIT knobs, MASHED_CODE_TRAP=1,
+clean build): `arm_RO_RFWA-f1.md`, `RAW_SHA256_RO_RFWA-f1.txt`. STOP REPORT, not a score. Code trap armed (mode 1),
+self-test 16647 checks 0 fails. Boot: matched 0x00402750 AppInitialiseOnBootup returned 1. Load completes: race anchor at
+tick 300. First call of the bound race frame 0x004111c0 returns. Stop: the render-frame named stop 0x00487de0 (caller
+0x0040bde0). Race ticks completed 0. Full-run ref1 compare IDENTICAL-FOR-N 16 of 300, first NEW block 0x67e800 at record 16
+(`fd_ref1_RO_RFWA-f1.md`). Anchor-aligned compare 0 of 0 (`fd_ref1_RO_RFWA-f1_aligned.md`). Own-image data pages executable:
+no. Both compare files equal RO_RFWA-e1's line for line, apart from the arm name (stack worker, clean build of 2dd5f57af).
 
-All three logs end at the same line. The boot is in the panel load: Panel.piz is mounted, panel.txd has 13 of 13
-textures, then `RpClumpStreamRead -> rw::Clump::streamRead (9969 bytes, 17 atomics)` for panel0.dff, and no line follows
-(`knob_boot_kb_ddk_tail.txt`, `knob_boot_kb_tip_vs_tail.txt`). The code trap reports no trap. The crash is already on the
-stack tip without this row's binds, so this row did not add it. The crashing function is not identified: no handler line,
-and Windows wrote no WER event. [UNCERTAIN] whether it is the boot panel path that 5320a9f66 introduced (0x00402750 calls
-the matched 0x0041b450). Test: the same knob boot on a clean build of 33d89abf0. This is a stack-branch question for L0 or
-the stack worker. No race arm ran here, so there is no score line.
+Knob boots on the same clean exes (`knob_boot_*.txt`, sha256 in `knob_boot_sha256.txt`):
+
+| boot | env | 0x00402750 path | result |
+|---|---|---|---|
+| kbs_ddk, kbs_vs | ORIG_TOP + DETERMINISTIC + OT_AUDIOINIT + RWC_CORE + RWC_FRAME (the stack worker's knob boot) | stand-in | rc 0x5257F001 = the designed MASHED_RWC_FRAME end, after 0.6 / 1.3 s |
+| kbp_ddk (and kb_ddk / kb_vs of 89adf22a5) | ORIG_TOP + DETERMINISTIC + DET_FRAMES=600 + CODE_TRAP=1 (plain) | stand-in ("0x004924f0 data init: stand-in ... run inside the 0x00402750 stand-in") | AV 0xC0000005 after 1.4 to 3.9 s, the code-trap self-test passes |
+| RO_RFWA-f1 | the RFWA arm env (above) | matched ("0x00402750 AppInitialiseOnBootup (matched) returned 1") | the boot passes |
+
+Which env runs which path: an env with MASHED_OT_RACELOAD (the arm) runs the matched 0x00402750. Without it, the boot is the
+0x00402750 stand-in (the hand boot chain in Match/PortTop_00402750.cpp / _Pieces.cpp). The stack's knob env ends at the
+first present, before the panel load. The plain env runs on into the stand-in's panel load and faults there.
+
+**Crash ruled in against 0x0041b450 (L0 item 2):** plain knob boot, clean VS2022 builds:
+
+| commit | result |
+|---|---|
+| 33d89abf0 | **PASS**: `WinMain 0x00492370 returned 0 after 600 frames`, rc 0, 8.8 s (`knob_boot_kbp_33d89abf0_vs.txt`, tail `knob_boot_kbp_33d89abf0_tail.txt`) |
+| 5320a9f66 | **AV** 0xC0000005 after 3.5 s; the last line is the panel0.dff RpClumpStreamRead (17 atomics), same as on cce4a49a3 and c1e3adf4b (`knob_boot_kbp_5320a9f66_vs.txt`, tail `knob_boot_kbp_5320a9f66_tail.txt`) |
+
+`git diff 33d89abf0 5320a9f66 -- mashedmod` holds 2 rebinds. In the 0x00402750 stand-in, `FUN_0041b450` changes from
+`PortTop_StandIn04E_0041b450` to the matched `PortTop_Local_0041b4d0_0041b450`, and its `SI(0041b450, "Panel family")` line is
+dropped. The other is the race-frame forwarder 0x0042a6b0 -> 0x004b3d80. The panel0.dff load is the last line before the
+fault, so the AV comes with the stand-in boot calling the matched 0x0041b450. The faulting instruction is not pinned: the code
+trap does not fire (the fault is in exe code, not in a trapped page), and Windows wrote no WER event. [UNCERTAIN] which
+instruction inside 0x0041b450's call tree faults. Test: the plain knob boot of 5320a9f66 under a debugger (the faulting EIP
+and its map symbol). The stack worker owns this, and the arm path (matched 0x00402750) is not affected. None of this row's
+binds touches it: the AV reproduces on 5320a9f66, the base of this branch, with none of its commits.
 
 ## 6. State changes outside the bulk profile (rule 3, all with the tool)
 
@@ -116,11 +141,10 @@ the stack worker. No race arm ran here, so there is no score line.
 
 ## 7. Not done, next
 
-1. The tick-1 list of RACE-TICK-CENSUS-TICK1-ORIG did not arrive. Every bindable candidate is already rooted, so the
-   list can only reorder or confirm.
-2. Raise lane: 38 unclean roots (`cp1_unclean.tsv`, `cp2_unclean.tsv`). The bulk profile keeps `c_emit` false (cp1's
-   listing history). Binding the C2632 group as C units (BIND-CUNCLEAN-AS-C) is a profile decision for L0.
-3. 153 c4_unbound candidates that already have an exe body (`reuse`) were not rooted: rooting them would change no code,
-   only the plans' bookkeeping.
-4. 136 candidates have no re/match source at the binder's level: hand-path C4 by the frida route, or file-local.
-5. The knob-boot AV is already on the stack tip (section 5).
+1. The tick-1 list of RACE-TICK-CENSUS-TICK1-ORIG did not arrive. Every bindable candidate is already rooted.
+2. c_emit for bulk (L0 item 3): not possible as data. The bulk wrapper style has no C-unit branch (`MERGE_2e8862624.md`,
+   `cemit_trial_errors.txt`: 31 C units failed with C2059 inside `extern "C"`). A binder tool row is needed: `wrapper_text_bulk`
+   emits a .c unit without `extern "C"`, the way `wrapper_text` does for `self.cemit`. After that, this row's 38 unclean roots
+   (`cp1_unclean.tsv`, `cp2_unclean.tsv`) plus the 59 older bulk cpp-unclean rvas re-plan; the trial plan bound 37 more.
+3. 153 c4_unbound candidates already have an exe body (`reuse`) and were not rooted. 136 have no re/match source.
+4. The plain knob-boot AV (section 5) belongs to the stack (5320a9f66, 0x0041b450 in the stand-in boot).
