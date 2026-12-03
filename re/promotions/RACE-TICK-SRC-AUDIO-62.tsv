@@ -1,0 +1,3 @@
+rva	route	evidence	result
+0x005b7a90	match	re/match/s27/005b7a90.c	verify/raceload_20261203/RESULT_RACE-TICK-SRC-AUDIO-62.md
+0x005b7750	match	re/match/s27/005b7750.c	verify/raceload_20261203/RESULT_RACE-TICK-SRC-AUDIO-62.md
