@@ -132,6 +132,44 @@ default off), binder selftest (no bind state touched).
 sha256 lists: simret62/RAW_SHA256_RO_RFWASR-e1.txt, RAW_SHA256_RO_RFWASR-w2.txt (exe arms), RAW_SHA256_orig.txt
 (orig/s1, s0, sw2 and logs). Exe arm data under arms/, original runs under orig/, exes under exes/.
 
+## 9. Writers of the new blocks, by group (L0 follow-up, 2026-12-03)
+
+Write watches on both sides: exe arms RO_RFWASR-wa1 / wa2 / wb1 (6a0e24f6e, 554c41dc, clean build, trap 1, watch from tick 299,
+hits written at the sim return), original runs oa1 / oa2 / oa3 / ob1 / ob2 (ref1 argv + `--simret 0x004111c0 --watch <2 VAs>
+--watch-from install`). Window = after record 300 and at or before the sim return (original: rec 300 and N <= the run's simret N;
+exe: every hit, the file is written at the sim return). One representative dword per block; the 0x00641000..0x00644000 blocks
+carry the same value pattern (0x0f6c8010 x n), so 0x006412e8 and 0x006440a8 stand for them. Table builder:
+simret62/watch_table.py (reads the watch.jsonl files; the full-run table is simret62/watch_groups_AB.md). Raw hits:
+simret62/watch_exe_RO_RFWASR-{wa1,wa2,wb1}.jsonl, simret62/watch_orig_{oa1,oa2,oa3,ob1,ob2}.jsonl.
+
+### Group A: 0x0063c800..0x00644000 (9 new VALUE blocks: 0x0063c800, 0x0063dc00, 0x0063e000, 0x0063fc00, 0x00640000, 0x00641000, 0x00642000, 0x00643000, 0x00644000)
+
+| dword | original writer in the window (N, anchor = simret N) | value | exe |
+|---|---|---|---|
+| 0x0063c804 | 0x0041a942 in 0x0041a8d0 (N 3624, anchor 3633) | 0x00020003 | no write from tick 299 on, 0 |
+| 0x0063dc10 | 0x004223c1 in 0x004223b0, then 0x004c1894 in 0x004c1840 x6 (N 3605); stack 0x004c1840 <- 0x004222f0 <- RpClumpForAllAtomics 0x004e66d0 <- 0x004223b0 <- 0x0041fe10 | 0x3e600d1b | no write, 0 |
+| 0x0063e004 | 0x00420608 in 0x00420420 (N 3615, anchor 3631) | 0x153434a0 | no write, 0 |
+| 0x0063fc8c | 0x00421aa4 in 0x00421a90 (N 3623) | 0x0063fb90 | no write, 0 |
+| 0x006412e8, 0x006440a8 | 0x00422503 in 0x004224d0 MenuSlotInit <- 0x00420420 (N 3604 / 3622, anchor 3632) | 0x0f731070 | no write, 0 |
+
+(Zero fills by 0x004b6520 -> 0x004b64e0 also hit these words; zero on both sides, no divergence from them.)
+
+- Every original store is in the tick-300 frame BEFORE the race anchor (N 3595..3624 < anchor 3631..3633), i.e. in the end
+  of the race load, not in 0x004111c0.
+- Static callers (re/match sources): 0x00420420 <- 0x0040d110 (and 0x0041fe10); 0x0041fe10 <- 0x00420420; 0x0041a8d0 <-
+  0x0040d110 (and 0x0041a4a0); 0x00421a90 <- 0x004220d0 <- 0x0040d110; 0x0040d110 <- 0x0040d270 (Course::Finish).
+- **Exe class: stand-in.** On the RFWA stack, 0x0040d110 is the PORT-OT-RACE counting stand-in
+  (Match/PortTop_StandInsRL.cpp:46, :87; e1 log line 609 "rva 0x0040d110: stand-in (PORT-OT-RACE)"): `MASHED_OT_RL_D110` is
+  not in the stack (RUNLOG env), so the byte-matched PortTop_Bound_0040d110 does not run and none of 0x00420420, 0x0041a8d0,
+  0x004220d0 / 0x00421a90, 0x0041fe10 / 0x004223b0 / 0x004c1840 runs. The exe makes no store to any of the six dwords in the
+  window (wa1, wa2: 0 hits on them).
+
+## 10. Not done / next (after section 9)
+
+- 0x0040d110's subtree is the producer of group A (and, through 0x0041f000, of group B +0x90, section 11). Its callees on the
+  `MASHED_OT_RL_D110=1` path are named stops (0x0040cea0 / 0x0041a8d0 / 0x00420420, Match/PortTop_BulkStops.cpp); binding them
+  is a raceload bind-state row (the stack's), not this one.
+
 ## 8. Not done / next
 
 - The 172 other new VALUE blocks have no writer named. The ones nonzero on the original and 0 on the exe in
