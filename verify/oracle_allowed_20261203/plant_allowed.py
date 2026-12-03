@@ -71,14 +71,37 @@ for block, (words, _) in sorted(pc.VARIANT_BLOCKS.items()):
         good = v[0].startswith(want) and (want == "IDENTICAL" or hex(block) in v[2])
         ok &= good
         res.append((f"{block:#010x} {kind} ({len(ws)} words{', +rec 300' if extra else ''})", want, v))
-# MASK:audio block 0x007dcc00 (IOBUF row present): planted hash change at record 303 alone must stay IDENTICAL (MASK row wins)
+# MASK:audio block 0x007dcc00: planted hash change at record 303 alone must stay IDENTICAL (MASK row wins)
 v = score(plant("007dcc00_maskaudio", 0x007dcc00, set(), False, 303))
 ok &= v[0].startswith("IDENTICAL")
 res.append(("0x007dcc00 hash at rec 303 (MASK:audio)", "IDENTICAL", v))
 
-# IOBUF unit checks: block column 2, raw word w at column 3, k = 1
-lo = next(iter(pc.IOBUF_BLOCKS))
-w = sorted(pc.ALLOWED["entries"][pc.IOBUF_BLOCKS[lo][2]])[0]
+# Neighbour plants (parent condition 2, run 63): for every contiguous run of entry words, the word just below and the word just
+# above, planted alone (dumps + that block's hash at every record): each must be caught in its block.
+for eid, words in sorted(pc.ALLOWED["entries"].items()):
+    ws = sorted(words)
+    runs, cur = [], [ws[0]]
+    for v in ws[1:]:
+        if v == cur[-1] + 4:
+            cur.append(v)
+        else:
+            runs.append(cur); cur = [v]
+    runs.append(cur)
+    for r in runs:
+        for nb, side in ((r[0] - 4, "below"), (r[-1] + 4, "above")):
+            if nb in pc.VARIANT_WORDS:
+                res.append((f"{eid} neighbour {nb:#010x} ({side})", "skip", ("another entry's word",)))
+                continue
+            blk = nb & ~0x3ff
+            v = score(plant(f"nb_{nb:08x}", blk, {nb}, True, None))
+            good = v[0].startswith("DIVERGED") and hex(blk) in v[2]
+            ok &= good
+            res.append((f"{eid} neighbour {nb:#010x} ({side}, block {blk:#010x})", "DIVERGED", v))
+
+# IOBUF unit checks on a synthetic entry (no IOBUF row is active in the set): block column 2, raw word w at column 3, k = 1
+lo, w = 0x007dd000, 0x007dd010
+pc.IOBUF_BLOCKS[lo] = ({w}, 1, "SYNTH")
+pc.ALLOWED["entries"]["SYNTH"] = {w}
 rawpos = {w: 3}
 mk = lambda rows: [list(r) for r in rows]
 ra = mk([[0, 0, 1, 7]] * 4)
@@ -90,6 +113,7 @@ for name, rr, i, want in cases:
     got = pc.iobuf_ok(rr, ra, i, 2, lo, rawpos, 4)
     ok &= got == want
     res.append((f"iobuf_ok: {name}", str(want), (str(got),)))
+del pc.IOBUF_BLOCKS[lo], pc.ALLOWED["entries"]["SYNTH"]
 
 lines = [f"{a}\twant {b}\tgot {c}" for a, b, c in res]
 lines.append("PLANT TEST " + ("PASS" if ok else "FAIL"))
