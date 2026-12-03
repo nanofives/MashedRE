@@ -131,3 +131,24 @@ Instructions that differ (rule 40, both below or at 90%):
 Checks before the commit: `cut -f1 re/match/ADMITTED.tsv | sort | uniq -d` and
 `git show HEAD:re/match/PROVISIONAL.tsv | cut -f1 | sort | uniq -d` print nothing. VS2022 C++ compile (MATCH_PORT) of
 0x0045efe0: OK.
+
+## 4. 0x005b7a90 (no row before; caller 0x005b74c0, 4 calls): BYTE-IDENTICAL, promotion row
+
+New source `re/match/s27/005b7a90.c` (flags `/O2 /Ob1 /G5`, ddk), from the listing (`decomp_pc.py --create --callees`,
+pool slot Mashed_pool10; the function is Ghidra-missed, extent 0x005b7a90..0x005b7b20 from `re/console/pc_funcs.csv`).
+0x005b74c0 (audio C4) stores it in slot +0x3c of the audio-stream object (`mov [esi+0x3c],0x5b7a90` at 0x005b770d).
+Body: `FUN_005b0f10(param_1, param_2)`; `*param_2 = 0`; `FUN_005b11f0(&local)` on a 0x44-byte local; 14 of the
+local's first 15 dwords copied to param_2+0x1c..+0x54 (+0x4c is not written: no store to `[esi+0x4c]` in
+0x005b7ab4..0x005b7b18); returns param_1. The copies are written in the original's store order
+(0x1c, 0x34, 0x38, 0x24, 0x2c, 0x30, 0x28, 0x20, 0x54, 0x50, 0x3c, 0x40, 0x48, 0x44): offset order gives 45.7%.
+
+| check | result |
+|---|---|
+| match.py --bytes | 100.0%, 46/46, 145 B, 0 differing unmasked bytes, BYTE-IDENTICAL |
+| relocheck.py | OK checked=2 unchecked=0 |
+| VS2022 C++ compile (MATCH_PORT) | OK |
+| hooks.csv | C1 row added with `re/tools/c1_add.py` (re-classify skill, "C1 row for a game function that has none"), CHANGELOG `(none)->C1` |
+| c4_reclass.py batch --tsv re/promotions/RACE-TICK-SRC-AUDIO-62.tsv (dry run) | `0x005b7a90 match PASS byte-identical 145 B, relocheck OK (2/0)`; 1 pass, 0 refused |
+
+C4 count of this row so far: 1 by match (`c4=match`), 0 by replay. Rule 20: this promotion TSV merges with the binder row
+that regenerates the plans (the stack branch), not alone.

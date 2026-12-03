@@ -26,6 +26,8 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-03  0x005b7a90  FUN_005b7a90  (none)->C1  added (RACE-TICK-SRC-AUDIO-62): handler stored by 0x005b74c0 (audio C4, audio-stream object installer) into slot +0x3c (mov [esi+0x3c] at 0x005b770d), next to 0x005b7880 / 0x005b7980; Ghidra-missed, extent from re/console/pc_funcs.csv; class A race tick wall of RACE-TICK-MAP-62 (caller 0x005b74c0, 4 calls); evidence: verify/raceload_20261203/RESULT_RACE-TICK-SRC-AUDIO-62.md
+2026-12-03  0x005b7750  FUN_005b7750  (none)->C1  added (RACE-TICK-SRC-AUDIO-62): handler stored by 0x005b74c0 (audio C4, audio-stream object installer) into slot +0x28 (mov [esi+0x28] at 0x005b76f0), next to 0x005b7880 / 0x005b7980; Ghidra-missed, extent from re/console/pc_funcs.csv; class A race tick wall of RACE-TICK-MAP-62 (caller 0x005b74c0, 4 calls); evidence: verify/raceload_20261203/RESULT_RACE-TICK-SRC-AUDIO-62.md
 2026-12-02  0x00454b30  FUN_00454b30  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/00454b30.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md
 2026-12-02  0x00453690  FUN_00453690  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/00453690.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md
 2026-12-02  0x0045abb0  FUN_0045abb0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/racepath/0045abb0.c; evidence: verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md
