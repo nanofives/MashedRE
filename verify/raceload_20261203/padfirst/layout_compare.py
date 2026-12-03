@@ -25,25 +25,18 @@ def sections(exe):
 
 
 def masked_sha(d, pe):
+    import pefile
     b = bytearray(d)
-    b[pe + 8:pe + 12] = b"\0\0\0\0"            # TimeDateStamp
-    b[pe + 24 + 64:pe + 24 + 68] = b"\0\0\0\0"  # CheckSum
-    # debug directory timestamps and the PDB GUID/age also change per link: mask every RSDS record and the debug dir
-    for m in re.finditer(rb"RSDS", b):
-        b[m.start():m.start() + 24] = b"\0" * 24
-    dd_rva, dd_sz = struct.unpack_from("<II", b, pe + 24 + 96 + 8 * 6)
-    if dd_rva:
-        _, _, secs = sections(bytes(d))
-        base = struct.unpack_from("<I", d, pe + 52)[0]
-        for name, va, vs, ch in secs:
-            if va - base <= dd_rva < va - base + vs:
-                o = pe + 24 + struct.unpack_from("<H", d, pe + 20)[0]
-                for i in range(len(secs)):
-                    so = o + 40 * i
-                    if struct.unpack_from("<I", d, so + 12)[0] == va - base:
-                        raw = struct.unpack_from("<I", d, so + 20)[0] + dd_rva - (va - base)
-                        for k in range(dd_sz // 28):
-                            b[raw + 28 * k + 4:raw + 28 * k + 8] = b"\0\0\0\0"
+    b[pe + 8:pe + 12] = bytes(4)            # TimeDateStamp
+    b[pe + 24 + 64:pe + 24 + 68] = bytes(4)  # CheckSum
+    p = pefile.PE(data=bytes(d), fast_load=True)
+    p.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_DEBUG']])
+    for e in getattr(p, 'DIRECTORY_ENTRY_DEBUG', []):   # per-link debug timestamps and the RSDS GUID / age / path
+        o = e.struct.get_file_offset()
+        b[o + 4:o + 8] = bytes(4)
+        if e.struct.PointerToRawData:
+            r = e.struct.PointerToRawData
+            b[r:r + e.struct.SizeOfData] = bytes(e.struct.SizeOfData)
     return hashlib.sha256(bytes(b)).hexdigest()
 
 
