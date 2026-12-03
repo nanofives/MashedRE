@@ -1,0 +1,2 @@
+   bytes: 1047 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0055b080	OK	checked=8	unchecked=0	0055b080.c	
