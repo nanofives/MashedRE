@@ -1,4 +1,4 @@
-Counter({'bind': 483, 'reuse': 103, 'stop': 64}) Counter({'match': 375, 'provisional': 65, 'admitted': 24, 'replay': 19})
+Counter({'bind': 483, 'reuse': 103, 'stop': 64}) Counter({'match': 376, 'provisional': 64, 'admitted': 24, 'replay': 19})
 00405890 reuse Pred405890 C4
 004075a0 reuse PortTop_Bound_004075a0 C4
 00407600 bind re/match/s01/00407600.c C4
@@ -331,7 +331,7 @@ Counter({'bind': 483, 'reuse': 103, 'stop': 64}) Counter({'match': 375, 'provisi
 005ab010 stop  C2
 005ab040 bind re/match/s25/005ab040.c C4
 005ab070 bind re/match/s25/005ab070.c C4
-005ab090 bind re/match/s25/005ab090.c C2
+005ab090 bind re/match/s25/005ab090.c C4
 005ab100 stop  -
 005ab150 bind re/match/s25/005ab150.c C4
 005ab180 bind re/match/s25/005ab180.c C4

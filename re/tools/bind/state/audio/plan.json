@@ -5265,7 +5265,7 @@
 "005ab090": [
 "bind",
 "re/match/s25/005ab090.c",
-"provisional",
+"match",
 [
 "00550670",
 "005ab100",
