@@ -1,4 +1,4 @@
-not met (in progress): 6 of 6 functions sourced and listed (0x005b7750 and 0x005b7a90 BYTE-IDENTICAL with promotion rows; 0x00463640 and 0x005af8f0 admitted, EQUIV; 0x0045efe0 and 0x005c7330 PROVISIONAL on the ref1 replay). Left: byte-match attempts on 0x0045efe0 and 0x005c7330.
+not met (scope done, one function short of a byte match): 6 of 6 functions sourced and listed. Byte-identical with promotion rows: 0x005b7750, 0x005b7a90, 0x005c7330 (3 by match). Admitted, EQUIV: 0x00463640, 0x005af8f0. PROVISIONAL on the ref1 replay: 0x0045efe0 (byte match not reached, section 6).
 
 # RESULT RACE-TICK-SRC-AUDIO-62 (run 62, 2026-12-03)
 
@@ -175,4 +175,68 @@ or the zero result of either call.
 | hooks.csv | C1 row added with `re/tools/c1_add.py` in `d4e10dea5` |
 | c4_reclass.py batch --tsv re/promotions/RACE-TICK-SRC-AUDIO-62.tsv (dry run) | `0x005b7a90 match PASS byte-identical 145 B, relocheck OK (2/0)`, `0x005b7750 match PASS byte-identical 290 B, relocheck OK (7/0)`: 2 pass, 0 refused |
 
-C4 count of this row: 2 by match (`c4=match`), 0 by replay, 2 admitted (not C4), 2 provisional (not C4).
+C4 count at that point: 2 by match (`c4=match`), 0 by replay, 2 admitted (not C4), 2 provisional (not C4). Final counts in section 7.
+
+## 6. 0x0045efe0 byte match: not reached (stays PROVISIONAL)
+
+The single root difference (0x0045f12b: the original keeps the double `22050.0 - sin(DAT_0069059c) * 500.0` in st0,
+`fld st(0)` / `fstp dword [eax+0x3c]` / `fstp dword [esp]` into FUN_005a6dc0, `fstp st(0)` on the `h == 0` path) was
+not reproduced. What was measured in this row, beyond the attempts in section 3:
+
+- **rw9044** on the current source: 77.9% (`/O2 /GS /Ob1` and `/O2 /Ob1 /G5`), worse than ddk 89.8%. This is game
+  code, not the RW range.
+- **Compiler probes** (XP DDK `cl`, small test files in the session scratchpad):
+  - Set-ups tried: a double local, a float local, a struct member (float or double), a one-element array, an
+    `__inline` helper with a float or double parameter, and the double-evaluating macro with a file-static phase
+    global (so `sin` can be CSE'd).
+  - Every one stores the value once as a float temp (`fst dword [esp]`) and pushes it from memory (`mov ecx,[esp];
+    push ecx`): c2 13.00.9178 CSEs the float conversion and keeps it in memory.
+  - `/Op`, `/G6`, `/G7` and `/Ox /Og /Oi` did not change that.
+- **Corpus scan:** `jmp +2; fstp st(0)` with `fld st(0)` occurs in 32 functions of the image. The 11 of them with a
+  `re/match` source score 13.6% to 93.0%, none byte-identical, including the same-file sibling 0x00464ca0 (92.7%,
+  same residual in its header).
+- **[UNCERTAIN]:** the original's compiler build is not settled. These measurements do not show whether a source form
+  exists for this c2 at all. Not added to the register: it blocks no milestone, the body runs PROVISIONAL.
+
+## 7. 0x005c7330: BYTE-IDENTICAL under rw9044 (was PROVISIONAL), promotion row
+
+L0 asked for a bounded try to keep `x * 0.5f + 0.5f`. New source `re/match/s28/005c7330.c` (`// TOOLCHAIN rw9044`,
+flags `/O2 /Ob1 /G5`), rewritten from the listing:
+
+- **Conversions:** the three float-to-int conversions are the original's inline-asm truncating sequence (`fnstcw`,
+  `fld`, `or ah,0xc`, `fldcw`, `fistp`, `fldcw`), written as an `__inline` helper holding that `__asm` block. The
+  function body itself is C.
+- **Table sqrt:** works on the float's bits through a float / uint / ushort[2] union. The masked mantissa is written
+  back (0x005c7392) and the table index (0x00633b48) is the high word read at +2 (0x005c73a0).
+- **Arithmetic:** `x * 0.5f + 0.5f` as the original computes it. The multiply is a literal and the add goes through
+  `DAT_005cc32c`. Both through the extern made cl factor it (the old source's `(x + 1.0f) * 0.5f`). The extern on
+  `255.0f` made rw9044 load the constant first.
+
+| step | result |
+|---|---|
+| old source (ddk / rw9044) | 29.3% / 29.3% |
+| union + asm helper, ddk / rw9044 | 85.4% / 92.7%, 123/123, same 449 B |
+| rw9044 + literals 255.0f / 0.5f / 1.0f | **100.0%, 123/123, 449 B, 0 differing unmasked bytes, BYTE-IDENTICAL** |
+| relocheck.py | OK checked=12 unchecked=0 (literal bytes checked against the original operands 0x5cc32c / 0x5cc320 / 0x5cd04c) |
+| VS2022 C++ compile (MATCH_PORT) | OK (x86 `__asm` accepted) |
+| c4_reclass.py batch --tsv re/promotions/RACE-TICK-SRC-AUDIO-62.tsv (dry run) | `0x005c7330 match PASS byte-identical 449 B, relocheck OK (12/0)`, 3 pass, 0 refused |
+
+- **PROVISIONAL.tsv:** the 0x005c7330 row is removed in the same commit. L0 had said a byte match replaces it; the
+  drop rule's tool does not list it because no exe TU includes the source yet.
+- **UNCERTAIN register:** the arithmetic line from section 3 is marked RESOLVED.
+- **Replay evidence:** the PROV-INSITU-REF1 replay was on the old source. The C4 here rests on the byte match alone
+  (L-93), which needs no replay.
+
+### Final counts (this row)
+
+| class | RVAs |
+|---|---|
+| C4 by match (`c4=match`, promotion TSV, applied by the train) | 0x005b7750, 0x005b7a90, 0x005c7330 |
+| C4 by replay | none |
+| admitted, EQUIV (not C4) | 0x00463640, 0x005af8f0 |
+| PROVISIONAL (not C4) | 0x0045efe0 |
+
+- **Not run:** `porttop_bind.py selftest --applied`, because the merge train held PRIORITY-HOLD + SOLO at the check.
+  This branch ships a promotion TSV, so it merges with the stack's binder regeneration (rule 20).
+- **Not done in this row:** no build, no ddkobj check, no game arm, no harness run (so no frida-<hash> folders), no
+  binding.
