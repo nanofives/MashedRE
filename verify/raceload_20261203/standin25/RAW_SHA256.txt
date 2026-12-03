@@ -1,0 +1,3 @@
+f10473fd853d08eb3e08372a9c7f3fe0c0c85c31f2ff006abbf0a80b4aa2a563 *D:/MashedWT/STANDIN-CLASS-25_data/sc25_boot_on.log
+732ef45df5c6a1404adb7160b98bbed09db4b6063279a281ed3d528573c577db *D:/MashedWT/STANDIN-CLASS-25_data/runs.tsv
+8c4db5d868ed579ab7c6d4c703cdc6fdf2301f1387fea6a362678f2b08628f75 *D:/MashedWT/standin25_objbuild.log
