@@ -1,0 +1,6 @@
+   !                                              | mov dword ptr [esp + 0x14], edx
+   !                                              | jmp dword ptr [eax + 0x44]
+   bytes: 45 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x005ab100	OK	checked=2	unchecked=0	005ab100.c	
+[1/2] 0x005ab710 match PASS byte-identical 617 B, relocheck OK (27/2)
+[2/2] 0x005ab100 match PASS extent override: 3 members = 310 B, each byte-identical, relocheck OK (6/0)
