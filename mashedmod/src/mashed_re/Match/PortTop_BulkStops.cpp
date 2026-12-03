@@ -880,10 +880,6 @@ int PortTop_BulkStop_00544a70(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
 int PortTop_BulkStop_00544ad0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00544ad0u, "0x00420420", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00544ad0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00550670: declared (none found) by ; link-unclean: LNK2019 __strncpy unresolved
-int PortTop_BulkStop_00550670(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00550670u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00550670u, 0u, _ReturnAddress()); return 0; }
 // stop rva 0055b080: declared int * by 0x0055b030; no matched or admitted source
 int PortTop_BulkStop_0055b080(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x0055b080u, "0x0055b030", n, _ReturnAddress(), ex);
@@ -988,10 +984,6 @@ int PortTop_BulkStop_005b0a70(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
 int PortTop_BulkStop_005b0f90(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x005b0f90u, "0x005b7b30", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x005b0f90u, 0u, _ReturnAddress()); return 0; }
-// stop rva 005b1030: declared (none found) by ; link-unclean: LNK2019 _thunk_FUN_005b10a0 unresolved
-int PortTop_BulkStop_005b1030(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x005b1030u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x005b1030u, 0u, _ReturnAddress()); return 0; }
 // stop rva 005b29e0: declared void by 0x005b7b30; no matched or admitted source
 int PortTop_BulkStop_005b29e0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x005b29e0u, "0x005b7b30", n, _ReturnAddress(), ex);

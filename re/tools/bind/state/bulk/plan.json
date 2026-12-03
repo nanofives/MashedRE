@@ -3321,8 +3321,13 @@
 []
 ],
 "00550670": [
-"stop",
-"link-unclean: LNK2019 __strncpy unresolved"
+"bind",
+"re/match/rwl04/00550670.c",
+"match",
+[
+"00550580"
+],
+[]
 ],
 "00551fe0": [
 "bind",
@@ -3632,8 +3637,14 @@
 []
 ],
 "005b1030": [
-"stop",
-"link-unclean: LNK2019 _thunk_FUN_005b10a0 unresolved"
+"bind",
+"re/match/s26/005b1030.c",
+"match",
+[
+"005b10a0",
+"005b10e0"
+],
+[]
 ],
 "005b1080": [
 "bind",
@@ -5037,6 +5048,11 @@
 "00541d40": [
 "stop"
 ],
+"00550580": [
+"reuse",
+"RwCore_00550580",
+"RwCore/RwCore_00550580.cpp"
+],
 "0052e0e0": [
 "stop"
 ],
@@ -5108,6 +5124,16 @@
 "reuse",
 "PortTop_Bound_005aea00",
 "Match/PortTop_005aea00.cpp"
+],
+"005b10a0": [
+"reuse",
+"PortTop_Bound_005b10a0",
+"Match/PortTop_005b10a0.cpp"
+],
+"005b10e0": [
+"reuse",
+"AudioTableDispatchAt8",
+"Audio/AudioTableDispatch.cpp"
 ],
 "005aeda0": [
 "stop"
