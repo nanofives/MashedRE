@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Ob1 /G5
-/* MATCH-S25 h3 0x005ab710: by hand from the Ghidra structure (gotos kept, base pointer piVar4 = param_5 + 4, true arities: 00550950 4 args, 005509b0 3, 00550bc0 1, 005ab980 1). 44.9% (regs 62.6%, ops 74.2%, 196/198 ins). Residual (b): large function, structure only: original keeps param_2/param_3 in ecx/edi with a dec/dec switch on param_4 (1/2/5) where ours emits cmp chains; budget spent, no permuter. */
+// TOOLCHAIN rw9044
+/* MATCH-S25 h3 0x005ab710: 44.9% raised to 100% byte-identical (RACE-TICK-SRC-005AB710, run 63, rw9044 /O2 /Ob1 /G5). Levers: param_3 copied to a local (st) at entry, so the default call keeps param_3 in ecx and the loop keeps st in ebx; switch (param_4) with the state-5 test written as if (state == 5) { state = 3; break; } before the callback (puts the wait block on the case-5 fall-through); the four 0x007dd608..614 stores in the original order; (x / 0x800 * 0x800) for the 2 KB alignment (shr/shl, the & form folds to and); piVar4[3] += before uVar3 +=; the 0x007dd624 list node read into its own local q and both q and piVar4 assigned in each arm of the 0x007dd608 test (the original keeps the node in eax and piVar4 in esi). */
 /* ---- MATCH-S11 preamble (same text in every re/match/s11 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
 #ifndef MATCH_PREAMBLE
@@ -47,29 +48,34 @@ void FUN_005ab710(undefined4 param_1,int param_2,int param_3,int param_4,int par
   uint uVar3;
   int *piVar4;
   uint uVar5;
+  int st;
+  int *q;
   piVar4 = (int *)(param_5 + 4);
-  if (param_4 != 1) {
-    if (param_4 == 2) {
-      *(int *)(param_5 + 0x28) = param_2;
+  st = param_3;
+  switch (param_4) {
+  case 1:
+  case 5:
+    break;
+  case 2:
+    piVar4[9] = param_2;
+  default:
+    if (piVar4[2] == 5) {
+      piVar4[2] = 3;
+      break;
     }
-    else if (param_4 == 5) goto LAB_005ab736;
-    if (*(int *)(param_5 + 0xc) != 5) {
-      (**(S25_cb5 *)(param_5 + 0x38))(param_1,param_2,param_3,param_4,*(undefined4 *)(param_5 + 0x3c));
-      return;
-    }
-    *(undefined4 *)(param_5 + 0xc) = 3;
+    (*(S25_cb5)piVar4[0xd])(param_1,param_2,param_3,param_4,piVar4[0xe]);
+    return;
   }
-LAB_005ab736:
   WaitForSingleObject(DAT_007dd618,0xffffffff);
   do {
     if (piVar4[2] == 4) {
       piVar4[2] = 3;
-      if ((param_3 != 4) && (param_2 == piVar4[0xb])) {
+      if ((st != 4) && (param_2 == piVar4[0xb])) {
         if ((undefined1 *)piVar4[0xc] == &DAT_007dce08) {
+          DAT_007dd614 = param_2;
+          DAT_007dd608 = piVar4;
           DAT_007dd60c = param_1;
           DAT_007dd610 = piVar4[10];
-          DAT_007dd608 = piVar4;
-          DAT_007dd614 = param_2;
         }
         else {
           piVar4[6] = piVar4[6] + param_2;
@@ -82,17 +88,17 @@ LAB_005ab736:
     else {
 LAB_005ab7d2:
       uVar3 = piVar4[3];
-      uVar5 = uVar3 & 0xfffff800;
+      uVar5 = ((uint)(uVar3) / 0x800 * 0x800);
       if ((DAT_007dd608 == piVar4) && (DAT_007dd610 == uVar5)) {
         iVar1 = FUN_005ab980(piVar4);
-        uVar3 = uVar3 + iVar1;
         piVar4[3] = piVar4[3] + iVar1;
-        uVar5 = uVar3 & 0xfffff800;
-        param_3 = 2;
+        uVar3 = uVar3 + iVar1;
+        uVar5 = ((uint)(uVar3) / 0x800 * 0x800);
+        st = 2;
       }
       if (piVar4[5] != 0) {
-        if ((((piVar4[6] & 3U) == 0) && (uVar3 == uVar5)) && (0x7ff < (uint)piVar4[5])) {
-          uVar3 = piVar4[5] & 0xfffff800;
+        if ((((piVar4[6] & 3U) == 0) && (uVar3 == uVar5)) && ((uint)piVar4[5] >= 0x800)) {
+          uVar3 = ((uint)(piVar4[5]) / 0x800 * 0x800);
           piVar4[0xc] = piVar4[6];
           if (piVar4 == DAT_007dd608) {
             DAT_007dd608 = (int *)0x0;
@@ -121,21 +127,25 @@ LAB_005ab7d2:
       }
     }
     piVar4[2] = 1;
-    (*(S25_cb5)piVar4[0xd])(piVar4[7],piVar4[4],param_3,param_4,piVar4[0xe]);
+    (*(S25_cb5)piVar4[0xd])(piVar4[7],piVar4[4],st,param_4,piVar4[0xe]);
     piVar4 = (int *)0x0;
     WaitForSingleObject(DAT_007dd620,0xffffffff);
-    if ((int **)DAT_007dd624 == (int **)&DAT_007dd624) {
-      ReleaseSemaphore(DAT_007dd61c,1,(long *)0);
+    q = DAT_007dd624;
+    if (q != (int *)&DAT_007dd624) {
+      piVar4 = DAT_007dd608;
+      if ((piVar4 != (int *)0x0) && (*piVar4 != 0)) {
+        q = piVar4;
+      }
+      else {
+        piVar4 = q;
+      }
+      *(int *)q[1] = *q;
+      *(int *)(*q + 4) = q[1];
+      *q = 0;
+      piVar4[2] = 3;
     }
     else {
-      piVar4 = DAT_007dd624;
-      if ((DAT_007dd608 != (int *)0x0) && (*DAT_007dd608 != 0)) {
-        piVar4 = DAT_007dd608;
-      }
-      *(int *)piVar4[1] = *piVar4;
-      *(int *)(*piVar4 + 4) = piVar4[1];
-      *piVar4 = 0;
-      piVar4[2] = 3;
+      ReleaseSemaphore(DAT_007dd61c,1,(long *)0);
     }
     ReleaseSemaphore(DAT_007dd620,1,(long *)0);
     DAT_007dd62c = piVar4;
