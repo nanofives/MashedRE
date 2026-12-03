@@ -26,6 +26,7 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-03  0x00430250  FUN_00430250  C3->C4  route match (L-93): byte-identical + relocheck OK, re/match/s07/00430250.c; evidence: verify/match_20261203/RESULT_RACE-TICK-SRC-53DBA0-430250.md
 2026-12-03  0x00544bf0  FUN_00544bf0  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl04/00544bf0.c; evidence: verify/racetick_20261203/src544bf0/RESULT_RACE-TICK-SRC-00544BF0.md
 2026-12-03  0x005b7a90  FUN_005b7a90  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s27/005b7a90.c; evidence: verify/raceload_20261203/RESULT_RACE-TICK-SRC-AUDIO-62.md
 2026-12-03  0x005b7750  FUN_005b7750  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s27/005b7750.c; evidence: verify/raceload_20261203/RESULT_RACE-TICK-SRC-AUDIO-62.md
