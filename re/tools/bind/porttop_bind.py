@@ -794,9 +794,16 @@ class Binder:
         anchor for the rva and each group member (the raceload refs file /includes them while no bound caller exists)."""
         P = self.P
         _, src, kind, cs, local = self.plan[rva]
+        is_c = rva in self.cemit
         fn = self.wrapper_path(rva)
         fill = dict(mark=P['own_mark'], rva=rva, src=src, ev=self.evidence_text(rva, kind))
         L = [l % fill for l in P['hdr']]
+        if is_c:
+            # HB-BIND-BULK-CEMIT (run 62): a c_emit bulk profile's cpp-unclean rva is a C unit, as in wrapper_text
+            # (BIND-CUNCLEAN-AS-C): no extern "C" block, the C preamble, the excess-argument forms, plain Keep anchors.
+            L.append('// C unit (BIND-CUNCLEAN-AS-C, re/tools/bind/porttop_bind.py): as C++ (MATCH_PORT, VS2022) the source fails')
+            L.append('// with %s (state/%s/cpp_unclean.txt); cl compiles a .c as C, same exe symbol, C-linkage callees.'
+                     % (self.unclean[rva].split()[0], self.name))
         L += ['// RVA-LINT: ORIGTOP-ONLY', '#ifdef MASHED_STANDALONE', '#define MATCH_PORT 1', '#define FUN_%s PortTop_Bound_%s' % (rva, rva)]
         for c in cs:
             if (rva, c) in P['callee_override']:
@@ -804,6 +811,18 @@ class Binder:
                 continue
             pc = self.plan[c]
             note = {'reuse': '   // exe body (%s)' % (pc[2] if pc[0] == 'reuse' else ''), 'bind': '', 'stop': '   // named stop'}[pc[0]]
+            ex = call_excess(rd(src), c) if is_c else None
+            if ex and pc[0] == 'reuse' and pc[2].startswith('lib:'):
+                L += lib_keep_args(rd(src), c, self.sym(c), note, ex)   # BIND-LIB-VOIDPROTO, as wrapper_text
+                continue
+            if ex:
+                # C2197 in C: the function-like form drops the arguments the source's own prototype does not declare
+                n, mx = ex
+                ps = ['a%d' % k for k in range(n)]
+                L.append('#define FUN_%s(%s) %s(%s)   // %sthe source passes %d argument(s), its prototype declares %d'
+                         % (c, ', '.join(ps + ['...']), self.sym(c), ', '.join(ps),
+                            (note.strip()[3:] + '; ') if note else '', mx, n))
+                continue
             L.append('#define FUN_%s %s%s' % (c, self.sym(c), note))
         for c in local:
             if (rva, c) in self.local_shared:
@@ -826,17 +845,30 @@ class Binder:
         for c in sorted(set(x.lower() for x in re.findall(r'FUN_([0-9a-fA-F]{8})', st)) - done):
             if re.search(fundef % c, st, re.I | re.M):
                 L.append('#define FUN_%s PortTop_Local_%s_%s   // defined in this source, not a bound rva' % (c, rva, c))
+        if P['thunk_names']:
+            # HB-BIND-BULK-THUNKNAMES (run 62): as wrapper_text, a Ghidra `thunk_FUN_<x>` callee name (a thunk that jumps
+            # to x, not defined in this source) binds to x's exe body
+            for c in cs:
+                if re.search(r'\bthunk_FUN_%s\b' % c, st) and not re.search(r'^[A-Za-z_][^;=(\n]*\bthunk_FUN_%s\s*\([^;{]*\)\s*\{' % c, st, re.M):
+                    L.append('#define thunk_FUN_%s %s   // Ghidra thunk name of the jump to 0x%s: the port calls its exe body' % (c, self.sym(c), c))
         if 'FID_conflict__wprintf' in st:
             L.append('#define FID_conflict__wprintf PortTop_Printf04G   // printf -> log (Match/PortTop_0040bbb0.cpp)')
         L += self.extra_pre.get(rva, [])
-        L.append('extern "C" {')
-        L += self.extra_in.get(rva, [])
-        L += ['#include "../../../../%s"' % src, '}']
+        if is_c:
+            if not any('MATCH_PREAMBLE' in l for l in self.extra_pre.get(rva, [])):
+                L += cunit_preamble(src)
+            L += self.extra_in.get(rva, [])
+            L += ['#include "../../../../%s"' % src]
+        else:
+            L.append('extern "C" {')
+            L += self.extra_in.get(rva, [])
+            L += ['#include "../../../../%s"' % src, '}']
         # a body the matched source defines `static` has no external symbol and no caller in its own TU, so the compiler
         # drops it: take its address once (the object build then promotes it, ddkobj.py "externalized static")
         for c in [rva] + members:
-            L.append('extern "C" { void *PortTop_Keep_%s = (void *)PortTop_Bound_%s; }   // anchor: BulkRefs /include%s' % (
-                c, c, ' (the source defines it static)' if re.search(r'^\s*static\b[^\n;{(]*\bFUN_%s\s*\(' % c, st, re.I | re.M) else ''))
+            a = 'void *PortTop_Keep_%s = (void *)PortTop_Bound_%s;' % (c, c)
+            L.append('%s   // anchor: BulkRefs /include%s' % (a if is_c else 'extern "C" { %s }' % a,
+                ' (the source defines it static)' if re.search(r'^\s*static\b[^\n;{(]*\bFUN_%s\s*\(' % c, st, re.I | re.M) else ''))
         L.append('#endif // MASHED_STANDALONE')
         return fn, NL.join(L) + NL
 

@@ -600,6 +600,15 @@ int Replay_RawPollNoDevice(void) {
     if (g_on && g_c.rawNoDevice) { ++g_pollSkipped; return 1; }
     return 0;
 }
+// RACE-BIND-62 (run 62, PLACEHOLDERS_followup.md (A)): the replay input seam at the device read 0x00495fe0 (re/match/s16/00495fe0.c:
+// the joypad poll, FUN_00495870 per device for i < DAT_00772fac). The matched 0x00496530 (the input globals, reached through the
+// linked 0x004967e0 on the RW core frame route) calls it here; with MASHED_REPLAY and raw_poll "no device" it reports no device
+// (returns without polling), the form the original side uses at the same address (DESIGN section 3).
+void PortTop_Bound_00495fe0(void);
+void PortTop_Replay_00495fe0(void) {
+    if (Replay_RawPollNoDevice()) return;
+    PortTop_Bound_00495fe0();
+}
 
 // the tick boundary: the matched 0x00493480 calls this in place of 0x00493390 (MatchS15_00493480.cpp, exe)
 void PortTop_Replay_00493390(void) {

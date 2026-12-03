@@ -10,7 +10,7 @@
 #define FUN_00477e60 PortTop_Bound_00477e60
 #define FUN_00477f50 PortTop_Bound_00477f50
 #define FUN_004b4ad0 PortTop_Bound_004b4ad0
-#define FUN_004c3d90 PortTop_RRStop_004c3d90   // named stop
+#define FUN_004c3d90 RwCoreLift_004c3d90   // exe body (RwCore/RwCore_Lifted_00.cpp)
 extern "C" {
 #include "../../../../re/match/s05/00422570.c"
 }

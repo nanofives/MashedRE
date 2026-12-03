@@ -1,0 +1,76 @@
+{
+"kind": "prov",
+"stage": "end",
+"rows": [
+{
+"rva": "0x00495780",
+"calls_boot": 1,
+"calls_before_warp": 1,
+"calls_to_anchor": 1,
+"calls_total": 1
+}
+],
+"installed": [
+{
+"rva": "0x00495780",
+"count_only": true
+}
+],
+"snaps": {
+"0x00426e10:enter": {
+"seq": 0,
+"n": 3532,
+"tick": 300,
+"tid": 8628,
+"counts": [
+1
+]
+},
+"0x004111c0:enter": {
+"seq": 1,
+"n": 3632,
+"tick": 300,
+"tid": 8628,
+"counts": [
+1
+]
+},
+"0x004111c0:leave": {
+"seq": 2,
+"n": 3632,
+"tick": 300,
+"tid": 8628,
+"counts": [
+1
+]
+},
+"0x00426030:enter": {
+"seq": 3,
+"n": 3635,
+"tick": 300,
+"tid": 8628,
+"counts": [
+1
+]
+},
+"0x00426030:leave": {
+"seq": 4,
+"n": 3635,
+"tick": 300,
+"tid": 8628,
+"counts": [
+1
+]
+},
+"0x004111c0:enter#2": {
+"seq": 5,
+"n": 3643,
+"tick": 301,
+"tid": 8628,
+"counts": [
+1
+]
+}
+},
+"fpmask": null
+}

@@ -36,3 +36,19 @@ unclean_reuse	004914b0
 alias	004b42c0	PortTop_Bound_004b42c0	Match/PortTop_004b42c0.cpp
 # RACE-BIND-62 (run 62, L0, orch/RACE-TICK-SRC-FRAME-62 @ 342431055, verify/raceload_20261203/RESULT_RACE-TICK-SRC-FRAME-62.md): class-A render-frame stop 0x004228f0 (caller 0x00420050), PROVISIONAL 90.0%, in-situ ref1 replay IDENTICAL-FOR-N 600 of 600 2 of 2, body executed 10135 times; class P4
 prov_bind	004228f0
+# RACE-BIND-62 (L0 hand-off #4, orch/RACE-TICK-SRC-00404320 @ acdfc03a7): 0x00404320 (re/match/s01/00403fa0.c, byte match, re/promotions/RACE-TICK-SRC-00404320.tsv) and its 6 matched callees have one exe body each, raceload's wrappers; reuse them
+alias	00404320	PortTop_Bound_00404320	Match/PortTop_00404320.cpp
+alias	00403c60	PortTop_Bound_00403c60	Match/PortTop_00403c60.cpp
+alias	00403d30	PortTop_Bound_00403d30	Match/PortTop_00403d30.cpp
+alias	00403db0	PortTop_Bound_00403db0	Match/PortTop_00403db0.cpp
+alias	00403ed0	PortTop_Bound_00403ed0	Match/PortTop_00403ed0.cpp
+alias	004041c0	PortTop_Bound_004041c0	Match/PortTop_004041c0.cpp
+alias	00427ad0	PortTop_Bound_00427ad0	Match/PortTop_00427ad0.cpp
+# RACE-BIND-62 (run 62): render-frame stops reached by RO_RFWA-e1 / f1 (0x00487de0, caller 0x0040bde0) and the other cpp-unclean stops of RACE-TICK-MAP-62 classA_tickmap.tsv that raceload links as byte-identical C units (Match/PortTop_<rva>.c): reuse them
+unclean_reuse	00487de0
+unclean_reuse	00413f50
+unclean_reuse	004189c0
+unclean_reuse	00413a40
+unclean_reuse	00406130
+# RACE-BIND-62 (run 62): 0x004c3d90 (class-A tick window, RACE-TICK-MAP-62 classA_tickmap.tsv) reuses the one exe body raceload binds (alias of RACE-LOAD-004E99B0); the run-53 race_owned.txt reason no longer blocks (rule 8)
+alias	004c3d90	RwCoreLift_004c3d90	RwCore/RwCore_Lifted_00.cpp

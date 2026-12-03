@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_0040bde0 PortTop_Bound_0040bde0
 #define FUN_00412100 PortTop_Bound_00412100   // exe body (Match/PortTop_00412100.c)
-#define FUN_00413f50 PortTop_RRStop_00413f50   // named stop
+#define FUN_00413f50 PortTop_Bound_00413f50   // exe body (Match/PortTop_00413f50.c)
 #define FUN_00421560 PortTop_Bound_00421560   // exe body (Match/PortTop_00421560.c)
 #define FUN_00457610 PortTop_Bound_00457610   // exe body (Match/PortTop_00457610.c)
 #define FUN_00475d30 PortTop_Bound_00475d30
@@ -15,7 +15,7 @@
 #define FUN_00477810 PortTop_Bound_00477810
 #define FUN_00486220 PortTop_Bound_00486220
 #define FUN_00486f50 PortTop_Bound_00486f50   // exe body (Match/PortTop_00486f50.c)
-#define FUN_00487de0 PortTop_RRStop_00487de0   // named stop
+#define FUN_00487de0 PortTop_Bound_00487de0   // exe body (Match/PortTop_00487de0.c)
 #define FUN_0048ad50 PortTop_Bound_0048ad50   // exe body (Match/PortTop_0048ad50.c)
 #define FUN_0048baf0 PortTop_Bound_0048baf0   // exe body (Match/PortTop_0048baf0.c)
 #define FUN_0048e7b0 PortTop_Bound_0048e7b0

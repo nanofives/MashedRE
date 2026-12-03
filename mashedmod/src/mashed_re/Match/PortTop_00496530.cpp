@@ -7,8 +7,8 @@
 #define MATCH_PORT 1
 #define FUN_00496530 PortTop_Bound_00496530
 #define FUN_0045b350 RwInitNullStub   // exe body (Match/MatchS09_0045b350.cpp)
-#define FUN_004957a0 PortTop_BulkStop_004957a0   // named stop
-#define FUN_00495fe0 PortTop_Bound_00495fe0
+#define FUN_004957a0 PortTop_Bound_004957a0   // exe body (Match/PortTop_004957a0.cpp)
+#define FUN_00495fe0 PortTop_Replay_00495fe0   // Match/PortTop_Replay.cpp: replay input seam (no device under MASHED_REPLAY raw_poll no device), else PortTop_Bound_00495fe0
 #define FUN_00496100 PortTop_Bound_00496100
 #define FUN_004972b0 PortTop_Bound_004972b0
 #define FUN_00497310 PortTop_Bound_00497310   // exe body (Match/PortTop_00497310.cpp)

@@ -1,0 +1,110 @@
+{
+"kind": "prov",
+"stage": "end",
+"rows": [
+{
+"rva": "0x004936f0",
+"calls_boot": 3,
+"calls_before_warp": 3,
+"calls_to_anchor": 3,
+"calls_total": 3
+},
+{
+"rva": "0x00493700",
+"calls_boot": 3,
+"calls_before_warp": 3,
+"calls_to_anchor": 3,
+"calls_total": 3
+},
+{
+"rva": "0x00428450",
+"calls_boot": 102,
+"calls_before_warp": 102,
+"calls_to_anchor": 206,
+"calls_total": 206
+}
+],
+"installed": [
+{
+"rva": "0x004936f0",
+"count_only": true
+},
+{
+"rva": "0x00493700",
+"count_only": true
+},
+{
+"rva": "0x00428450",
+"count_only": true
+}
+],
+"snaps": {
+"0x00426e10:enter": {
+"seq": 0,
+"n": 3532,
+"tick": 300,
+"tid": 8652,
+"counts": [
+3,
+3,
+108
+]
+},
+"0x004111c0:enter": {
+"seq": 1,
+"n": 3632,
+"tick": 300,
+"tid": 8652,
+"counts": [
+3,
+3,
+206
+]
+},
+"0x004111c0:leave": {
+"seq": 2,
+"n": 3632,
+"tick": 300,
+"tid": 8652,
+"counts": [
+3,
+3,
+206
+]
+},
+"0x00426030:enter": {
+"seq": 3,
+"n": 3635,
+"tick": 300,
+"tid": 8652,
+"counts": [
+3,
+3,
+206
+]
+},
+"0x00426030:leave": {
+"seq": 4,
+"n": 3635,
+"tick": 300,
+"tid": 8652,
+"counts": [
+3,
+3,
+206
+]
+},
+"0x004111c0:enter#2": {
+"seq": 5,
+"n": 3643,
+"tick": 301,
+"tid": 8652,
+"counts": [
+3,
+3,
+206
+]
+}
+},
+"fpmask": null
+}

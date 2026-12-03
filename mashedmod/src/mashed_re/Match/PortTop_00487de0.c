@@ -20,5 +20,4 @@ typedef unsigned char bool;
 #define MGLOBALA(T, n, N, a) enum { mglobala_##n }
 #define DAT_00703050 (*(undefined1 *)0x00703050u)   // MGLOBAL re/match/s14/00487de0.c:27
 #include "../../../../re/match/s14/00487de0.c"
-void *PortTop_Keep_00487de0 = (void *)PortTop_Bound_00487de0;   // anchor: Match/PortTop_BulkRefs.cpp /include (no bound caller yet)
 #endif // MASHED_STANDALONE

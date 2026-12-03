@@ -1,0 +1,60 @@
+rva	src	route	match_bytes	relocheck
+00487e30	re/match/s14/00487e30.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+0048a060	re/match/s14/0048a130.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+0048aa50	re/match/s14/0048aa50.c	frida-replay	85.4% no bytes line	OK
+0048f780	re/match/s15/0048f780.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+004a2be9	re/match/s17/004a2be9.c	frida-replay	50.0% no bytes line	0x004a2be9	BAD	checked=2	unchecked=0	004a2be9.c	+0x9 _FUN_004a2bb8: ours 0x004a2bb8 vs orig 0x0049eddf
+004c3c60	re/match/s19/004c3c60.c	frida-replay	97.3% no bytes line	OK
+004e8910	re/match/rwl02/004e8910.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005402d0	re/match/rwl03/005402d0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+00547bf0	re/match/s24/00547bf0.c	frida-replay	71.6% no bytes line	OK
+00551fe0	re/match/rwl04/00551fe0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+00559bc0	re/match/rwl05/00559bc0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+00559be0	re/match/rwl05/00559be0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+0055ae50	re/match/rwl05/0055ae50.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+0055b030	re/match/rwl05/0055b030.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+0055b060	re/match/rwl05/0055b060.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+0055c230	re/match/rwl05/0055c230.c	frida-replay	93.4% no bytes line	OK
+00563810	re/match/rwl05/00563810.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+00565c20	re/match/rwl06/00565c20.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005663a0	re/match/rwl06/005663a0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+0056aae0	re/match/rwl06/0056aae0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+0056ba30	re/match/rwl06/0056ba30.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+0056f0a0	re/match/rwl06/0056f0a0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005757d0	re/match/rwl06/005757d0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+00578b20	re/match/rwl06/00578b20.c	frida-replay	90.6% no bytes line	0x00578b20	BAD	checked=5	unchecked=0	00578b20.c	+0x25 _FUN_0055c2d0: ours 0x0055c2d0 vs orig 0x47e38b47; +0x40 _FUN_0055c2d0: ours 0x0055c2d0 vs orig 0x45318b62
+00578e50	re/match/rwl06/00578e50.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005a9ff0	re/match/s25/005a9ff0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005aa8a0	re/match/s25/005aa8a0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005ab190	re/match/s25/005ab190.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005ab2f0	re/match/s25/005ab2f0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005ab340	re/match/s25/005ab340.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005ab560	re/match/s25/005ab560.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005ab980	re/match/s25/005ab980.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005ae170	re/match/s26/005ae170.c	frida-replay	61.9% no bytes line	OK
+005aeed0	re/match/s26/005aeed0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b0360	re/match/s26/005b0360.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b03e0	re/match/s26/005b03e0.c	frida-replay	85.9% no bytes line	OK
+005b0970	re/match/s26/005b0970.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b09c0	re/match/s26/005b09c0.c	frida-replay	79.7% no bytes line	0x005b09c0	BAD	checked=1	unchecked=0	005b09c0.c	+0x7f _FUN_005b1140: ours 0x005b1140 vs orig 0x0756f298
+005b0a90	re/match/s26/005b0a90.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b0b10	re/match/s26/005b0b10.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b0b40	re/match/s26/005b0b40.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b0b60	re/match/s26/005b0b60.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b0df0	re/match/s26/005b0df0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b0e70	re/match/s26/005b0e70.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b0ec0	re/match/s26/005b0ec0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b1080	re/match/s26/005b1080.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b11d0	re/match/s27/005b11d0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b11f0	re/match/s27/005b11f0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b3020	re/match/s27/005b3020.c	frida-replay	53.5% no bytes line	OK
+005b6710	re/match/s27/005b6710.c	frida-replay	87.5% no bytes line	0x005b6710	BAD	checked=2	unchecked=0	005b6710.c	+0x34 _FUN_005b6760: ours 0x005b6760 vs orig 0xf9dc2a54; +0x4d _FUN_005b6910: ours 0x005b6910 vs orig 0x51ec2a6d
+005b6760	re/match/s27/005b6760.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b7b30	re/match/s27/005b7b30.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b8040	re/match/s27/005b8040.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b8090	re/match/s27/005b8090.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b8130	re/match/s27/005b8130.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b81d0	re/match/s27/005b81d0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005bb820	re/match/s27/005bb820.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005c90a0	re/match/s28/005c90a0.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005c9120	re/match/s28/005c9120.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK

@@ -6,7 +6,7 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_00420420 PortTop_Bound_00420420
-#define FUN_00420290 PortTop_RFStop_00420290   // named stop
+#define FUN_00420290 PortTop_Bound_00420290   // exe body (Match/PortTop_00420290.cpp)
 #define FUN_004223b0 PortTop_Bound_004223b0
 #define FUN_004224d0 PortTop_Bound_004224d0
 #define FUN_004260a0 GetDat00657438   // exe body (Match/MatchS06_004260a0.cpp)
@@ -34,8 +34,8 @@
 #define FUN_00543d70 RwCore_00543d70   // exe body (RwCore/RwCore_00543d70.cpp)
 #define FUN_00543e10 PortTop_Bound_00543e10
 #define FUN_005449f0 PortTop_Bound_005449f0
-#define FUN_00544a70 PortTop_BulkStop_00544a70   // named stop
-#define FUN_00544ad0 PortTop_BulkStop_00544ad0   // named stop
+#define FUN_00544a70 PortTop_Bound_00544a70   // exe body (Match/PortTop_00544a70.cpp)
+#define FUN_00544ad0 PortTop_Bound_00544ad0   // exe body (Match/PortTop_00544ad0.cpp)
 #define FUN_0041f330 PortTop_Local_00420420_0041f330   // file-local in this source
 #define FUN_0041f360 PortTop_Local_00420420_0041f360   // file-local in this source
 #define FUN_0041fe10 PortTop_Local_00420420_0041fe10   // file-local in this source

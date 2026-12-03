@@ -1,0 +1,16 @@
+(1) tick-1 functions: 181, bytes 29888
+  head (94b2963a3): bound 134 / 26414 B, c4_unbound 39 / 2659 B, source_not_c4 1 / 29 B, PROVISIONAL 2 / 252 B, no_source 4 / 498 B, no_row 1 / 36 B
+  stack (681cf20ef): bound 134 / 26414 B, c4_unbound 39 / 2659 B, source_not_c4 1 / 29 B, PROVISIONAL 2 / 252 B, no_source 4 / 498 B, no_row 1 / 36 B
+  without an exe body on the stack tip: 47, bytes 3474
+  of these, an exe body outside the plans: RW core 3, ddkcrt member 9; no exe body at all: 35, bytes 2276
+(2) race_run c4_unbound at f60937fba: 526, bytes 143777
+  bound: 159 / 43510 B
+  reuse: 15 / 3720 B
+  held: 2 / 265 B
+  failed link: 4 / 1473 B
+  failed C++: 3 / 301 B
+  dual copy dropped: 21 / 6933 B
+  no re/match source: library identity: 166 / 54176 B
+  no re/match source: 21 / 6265 B
+  never attempted: 135 / 27134 B
+  of which lane C (unmerged) binds: 2

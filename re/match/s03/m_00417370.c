@@ -4,8 +4,14 @@
 /* MATCH-S03 (worker). 100% both, byte-identical. Raw converter 80%: Ghidra dropped the x87 operand of
    FUN_004a2c48 (= _ftol, takes ST0): the int is (int)(DAT_0089a360 - 10.0f), 10.0f = [0x005cc55c] (read
    from the image). Records at 0x0089a4fc, stride 0x74. */
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0089a360 (*(float *)0x0089a360u)
+#else
 extern float DAT_0089a360;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0089a4fc (*(char (*)[1])0x0089a4fcu)
+#else
 extern char DAT_0089a4fc[];
 #endif
 

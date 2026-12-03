@@ -1,0 +1,42 @@
+{
+"arm": "RO_RFWA-g1",
+"exe": "D:/MashedWT/PLACEHOLDERS-RFWA-62_data/exes/ddk_clean_5808ab292.exe",
+"pid": 4540,
+"why": "NtTerminateProcess",
+"targets": 4,
+"attach_fail": [],
+"rows": [
+{
+"addr": "0x0009a5d0",
+"target": "MenuLaunchRace",
+"calls": 0,
+"at_anchor": 0,
+"at_rf_enter": 0,
+"at_rf_leave": 0
+},
+{
+"addr": "0x000abc00",
+"target": "PortTop_HandFrameGameFlow",
+"calls": 301,
+"at_anchor": 300,
+"at_rf_enter": 300,
+"at_rf_leave": 300
+},
+{
+"addr": "0x001c4640",
+"target": "GameFlow_RequestRace",
+"calls": 0,
+"at_anchor": 0,
+"at_rf_enter": 0,
+"at_rf_leave": 0
+},
+{
+"addr": "0x001c4770",
+"target": "GameFlow_Update",
+"calls": 301,
+"at_anchor": 300,
+"at_rf_enter": 300,
+"at_rf_leave": 300
+}
+]
+}

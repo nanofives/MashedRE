@@ -6,9 +6,19 @@
    Class: none (exact). */
 typedef struct { int d[29]; } Rec74;
 typedef struct { int v; int p[4]; } Ent20;
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0089a4c0 (*(Rec74 (*)[4])0x0089a4c0u)
+#else
 extern Rec74 DAT_0089a4c0[4];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_008032d4 (*(Ent20 (*)[4])0x008032d4u)
+#else
 extern Ent20 DAT_008032d4[4];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0089a36c (*(int *)0x0089a36cu)
+#else
 extern int DAT_0089a36c;
 #endif
 void FUN_00413fe0(void)

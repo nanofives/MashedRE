@@ -1253,7 +1253,18 @@
 "Util/UtilLeaves_ab6.cpp"
 ],
 "00401da0": [
-"stop"
+"bind",
+"re/match/s01/00401da0.c",
+"match",
+[
+"00426cf0",
+"00467210",
+"004c1480",
+"004c4d20",
+"004c5010",
+"004c51a0"
+],
+[]
 ],
 "004e6680": [
 "reuse",
@@ -2641,6 +2652,21 @@
 "MashedCrt_ftol2_004a2c48",
 "Match/PortTop_CrtHelpers.cpp"
 ],
+"00426cf0": [
+"reuse",
+"GetDat0066d6e4",
+"Match/MatchS06_00426cf0.cpp"
+],
+"004c4d20": [
+"reuse",
+"RwCore_004c4d20",
+"RwCore/RwCore_004c4d20.cpp"
+],
+"004c5010": [
+"reuse",
+"RwCore_004c5010",
+"RwCore/RwCore_004c5010.cpp"
+],
 "00402f80": [
 "reuse",
 "CupFloatInit",
@@ -3105,7 +3131,9 @@
 []
 ],
 "00544bf0": [
-"stop"
+"reuse",
+"PortTop_Bound_00544bf0",
+"Match/PortTop_00544bf0.cpp"
 ],
 "0048d140": [
 "stop"
@@ -3199,11 +3227,6 @@
 "Global66d6d8Get",
 "Match/MatchS06_00426bb0.cpp"
 ],
-"00426cf0": [
-"reuse",
-"GetDat0066d6e4",
-"Match/MatchS06_00426cf0.cpp"
-],
 "0046cbb0": [
 "reuse",
 "PortTop_Bound_0046cbb0",
@@ -3256,7 +3279,15 @@
 []
 ],
 "00420290": [
-"stop"
+"bind",
+"re/match/s05/00420290.c",
+"admitted",
+[
+"0041f120",
+"00426de0",
+"00426df0"
+],
+[]
 ],
 "00422470": [
 "bind",
@@ -3376,11 +3407,6 @@
 "0057c210"
 ],
 []
-],
-"004c4d20": [
-"reuse",
-"RwCore_004c4d20",
-"RwCore/RwCore_004c4d20.cpp"
 ],
 "004307a0": [
 "stop"
@@ -3828,8 +3854,9 @@
 []
 ],
 "004c3d90": [
-"stop",
-"owned by RACE rows (run 53, race_owned.txt)"
+"reuse",
+"RwCoreLift_004c3d90",
+"RwCore/RwCore_Lifted_00.cpp"
 ],
 "0047f1e0": [
 "bind",
@@ -3914,11 +3941,6 @@
 ],
 []
 ],
-"004c5010": [
-"reuse",
-"RwCore_004c5010",
-"RwCore/RwCore_004c5010.cpp"
-],
 "00426090": [
 "reuse",
 "GlobalDat0066ce58Get",
@@ -3930,6 +3952,21 @@
 "match",
 [],
 []
+],
+"0041f120": [
+"reuse",
+"PortTop_Bound_0041f120",
+"Match/PortTop_0041f120.cpp"
+],
+"00426de0": [
+"reuse",
+"FrontendFloatGet426de0",
+"Match/MatchS06_00426de0.cpp"
+],
+"00426df0": [
+"reuse",
+"FrontendFloatGet426df0",
+"Match/MatchS06_00426df0.cpp"
 ],
 "00422440": [
 "bind",

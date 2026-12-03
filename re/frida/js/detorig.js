@@ -881,6 +881,170 @@ function provSnapInstall() {
   }
 }
 
+// ---------------------------------------------------------------- RACE-TICK-CENSUS-TICK1-ORIG (cfg.census)
+// Counting INT3 census of the original from the race anchor on. No Interceptor: at the anchor (main thread, inside the
+// clock call that sees DAT_00771968 == 3) every site in cfg.census.sites gets 0xCC. A native vectored handler, first in
+// the chain, counts each hit, restores the byte, single-steps one instruction (TF) and writes 0xCC back, so every call
+// is counted. The tick entry cfg.census.tick (0x004111c0) splits the counts: tick_n = its main-thread enters so far, and
+// an INT3 at the return address of each enter closes that tick. Counting stops at the leave of enter #limit.
+// st (u32): 0 armed, 1 seq, 2 tick_n, 3 in_tick, 4 tick va, 5 retbp addr, 6 retbp byte, 7 retbp active, 8 main tid,
+// 9 done, 10 limit, 11 seq at leave#1, 12 foreign int3, 13 foreign single-step, 14 pending overflow, 15 GetCurrentThreadId,
+// 16 index lo, 17 index hi, 18 sites, 19 counted hits, 20 tick1 done, 21 nested tick enters, 22 retbp other-thread,
+// 23 last stray single-step eip, 24 seq at done, 25 hits after done, 26 seq at enter#1, 27 sites with a mismatching byte (skipped); 64.. pending tid,
+// 128.. pending addr, 192.. pending kind (1 site, 2 retbp).
+// tb record (u32 x 12): 0 va, 1 byte, 2 calls anchor..enter#1 (main), 3 calls in tick 1 (main), 4 calls in ticks 1..limit
+// (main), 5 calls enter#1..leave#limit (main, in or between ticks), 6 calls on other threads, 7 first seq (1-based, 0 never),
+// 8 first return address, 9 first tid, 10 first state (tick_n << 2 | in_tick << 1 | main), 11 calls between ticks (main).
+let CS = null;
+function censusArm() {
+  const C = CFG.census;
+  if (!C || CS) return null;
+  const sites = C.sites, n = sites.length, NR = 12;
+  const pg = (b) => Math.ceil(Math.max(b, 1) / Process.pageSize) * Process.pageSize;
+  let lo = 0xffffffff, hi = 0;
+  for (const s of sites) { if (s[0] < lo) lo = s[0]; if (s[0] + 1 > hi) hi = s[0] + 1; }
+  const st = K(Memory.alloc(pg(1024)));
+  const tb = K(Memory.alloc(pg(n * NR * 4)));
+  const ix = K(Memory.alloc(pg((hi - lo) * 2)));
+  const cm = K(new CModule(`
+extern unsigned int st[];
+extern unsigned int tb[];
+extern unsigned short ix[];
+#define NR 12
+typedef long (__attribute__((stdcall)) *ICE)(volatile long *, long, long);
+static int pend(unsigned int tid, unsigned int a, unsigned int kind) {   /* one slot per thread, claimed with InterlockedCompareExchange */
+  unsigned int i, f = 64;
+  for (i = 0; i < 64; i++) if (st[64 + i] == tid) { f = i; break; }
+  if (f == 64) for (i = 0; i < 64; i++) if (st[64 + i] == 0 && ((ICE)st[50])((volatile long *)&st[64 + i], (long)tid, 0) == 0) { f = i; break; }
+  if (f == 64) { st[14]++; return 0; }
+  st[128 + f] = a; st[192 + f] = kind; return 1;
+}
+int __attribute__((stdcall)) veh(unsigned int *ep) {
+  unsigned int *er = (unsigned int *)ep[0];
+  unsigned char *cx = (unsigned char *)ep[1];
+  unsigned int code = er[0];
+  unsigned int *eip = (unsigned int *)(cx + 0xB8), *efl = (unsigned int *)(cx + 0xC0), *esp = (unsigned int *)(cx + 0xC4);
+  unsigned int ip = *eip;
+  if (code == 0x80000003u) {
+    unsigned int tid = ((unsigned int (__attribute__((stdcall)) *)(void))st[15])();
+    if (st[7] && ip == st[5]) {
+      *(unsigned char *)ip = (unsigned char)st[6];
+      if (tid == st[8]) {
+        st[7] = 0; st[3] = 0;
+        if (st[2] == 1 && !st[20]) { st[20] = 1; st[11] = st[1]; }
+        if (st[2] >= st[10]) { st[9] = 1; st[24] = st[1]; }
+        return -1;
+      }
+      st[22]++;
+      if (pend(tid, ip, 2)) *efl |= 0x100u;
+      return -1;
+    }
+    if (ip >= st[16] && ip < st[17]) {
+      unsigned int k = ix[ip - st[16]];
+      if (k) {
+        unsigned int *r = &tb[(k - 1) * NR];
+        if (r[0] == ip) {
+          unsigned int main = (tid == st[8]);
+          *(unsigned char *)ip = (unsigned char)r[1];
+          if (st[9] || !st[0]) { st[25]++; return -1; }
+          if (main && ip == st[4]) {
+            if (st[3]) st[21]++;
+            else {
+              st[2]++; st[3] = 1;
+              if (st[2] == 1) st[26] = st[1] + 1;
+              if (!st[7]) { unsigned int ra = *(unsigned int *)(*esp); st[5] = ra; st[6] = *(unsigned char *)ra; *(unsigned char *)ra = 0xCC; st[7] = 1; }
+            }
+          }
+          st[1]++; st[19]++;
+          if (!r[7]) { r[7] = st[1]; r[8] = *(unsigned int *)(*esp); r[9] = tid; r[10] = (st[2] << 2) | (st[3] << 1) | main; }
+          if (!main) r[6]++;
+          else if (st[2] == 0) r[2]++;
+          else { if (st[3]) { r[4]++; if (st[2] == 1) r[3]++; } else r[11]++; r[5]++; }
+          if (pend(tid, ip, 1)) *efl |= 0x100u;
+          return -1;
+        }
+      }
+    }
+    st[12]++;
+    return 0;
+  }
+  if (code == 0x80000004u) {
+    unsigned int tid = ((unsigned int (__attribute__((stdcall)) *)(void))st[15])(), i;
+    for (i = 0; i < 64; i++) if (st[64 + i] == tid && st[192 + i]) break;
+    if (i == 64) { st[13]++; st[23] = ip; *efl &= ~0x100u; return -1; }   /* stray step (a TF a stepped pushfd kept): counted, TF cleared */
+    {
+      unsigned int a = st[128 + i], kd = st[192 + i];
+      st[192 + i] = 0;
+      if (kd == 1) { if (!st[9] && st[0]) *(unsigned char *)a = 0xCC; }
+      else if (kd == 2) { if (st[7] && st[5] == a) *(unsigned char *)a = 0xCC; }
+      *efl &= ~0x100u;
+      return -1;
+    }
+  }
+  if (code >= 0xC0000000u && code != 0xC000008Fu && code != 0xC00002B5u && !st[28]) {
+    unsigned int k, sp = *esp;
+    st[28] = code; st[29] = ip; st[30] = er[6]; st[31] = er[5]; st[32] = ((unsigned int (__attribute__((stdcall)) *)(void))st[15])();
+    for (k = 0; k < 24; k++) st[256 + k] = (sp >= 0x10000u) ? ((unsigned int *)sp)[k] : 0;
+    st[33] = *(unsigned int *)(cx + 0xB0); st[34] = *(unsigned int *)(cx + 0xAC); st[35] = *(unsigned int *)(cx + 0xA8);
+    st[36] = *(unsigned int *)(cx + 0xA4); st[37] = *(unsigned int *)(cx + 0xB4); st[38] = *(unsigned int *)(cx + 0xA0); st[39] = *(unsigned int *)(cx + 0x9C); st[40] = sp;
+    ((void (__attribute__((stdcall)) *)(unsigned int))st[51])(1500);
+  }
+  return 0;
+}
+`, { st, tb, ix }));
+  for (let i = 0; i < 300; i++) st.add(i * 4).writeU32(0);
+  // index table and records; a site whose live byte is not the on-disk byte (an Interceptor patch of this agent) is skipped
+  const skipped = [];
+  let armedN = 0;
+  const live = [];
+  sites.forEach((s, i) => {
+    const p = ga(s[0]);
+    const b = p.readU8();
+    const r = tb.add(i * NR * 4);
+    for (let k = 0; k < NR; k++) r.add(k * 4).writeU32(0);
+    r.writeU32(p.toUInt32() >>> 0); r.add(4).writeU32(b);
+    if (b !== s[1]) { skipped.push(['0x' + s[0].toString(16), b, s[1]]); return; }
+    ix.add((s[0] - lo) * 2).writeU16(i + 1);
+    live.push(p);
+  });
+  const tick = C.tick >>> 0;
+  st.add(4 * 4).writeU32(ga(tick).toUInt32() >>> 0);
+  st.add(8 * 4).writeU32((CFG.main || Process.getCurrentThreadId()) >>> 0);
+  st.add(10 * 4).writeU32(C.limit >>> 0);
+  st.add(15 * 4).writeU32(Process.getModuleByName('kernel32.dll').getExportByName('GetCurrentThreadId').toUInt32());
+  st.add(50 * 4).writeU32(Process.getModuleByName('kernel32.dll').getExportByName('InterlockedCompareExchange').toUInt32());
+  st.add(51 * 4).writeU32(Process.getModuleByName('kernel32.dll').getExportByName('Sleep').toUInt32());
+  st.add(16 * 4).writeU32(ga(lo).toUInt32() >>> 0);
+  st.add(17 * 4).writeU32(ga(hi).toUInt32() >>> 0);
+  st.add(18 * 4).writeU32(n);
+  st.add(27 * 4).writeU32(skipped.length);
+  const add = new NativeFunction(Process.getModuleByName('kernel32.dll').getExportByName('AddVectoredExceptionHandler'), 'pointer', ['uint', 'pointer']);
+  const vk = Object.keys(cm).find((k) => /^_?veh/.test(k));
+  if (!vk) throw new Error('census veh not exported: ' + Object.keys(cm));
+  const h = add(1, cm[vk]);
+  // the whole site span writable once: the handler writes the bytes without VirtualProtect
+  const pLo = ga(lo).and(ptr(Process.pageSize - 1).not()), span = ((ga(hi).toUInt32() >>> 0) - (pLo.toUInt32() >>> 0) + Process.pageSize) & ~(Process.pageSize - 1);
+  Memory.protect(pLo, span, 'rwx');
+  st.writeU32(1);
+  for (const p of live) { p.writeU8(0xcc); armedN++; }
+  CS = { st, tb, n, NR, sent: {}, handler: h.toString(), armed: armedN, skipped };
+  send({ kind: 'census_arm', sites: n, armed: armedN, skipped, main: st.add(32).readU32(), tick: '0x' + tick.toString(16), limit: C.limit, n_clock: N() });
+  CS.timer = setInterval(() => censusPoll(), 100);
+  return { sites: n, armed: armedN, skipped: skipped.length };
+}
+function censusStats() { const a = []; for (let i = 0; i < 28; i++) a.push(CS.st.add(i * 4).readU32()); return a; }
+function censusFault() { const a = []; for (let i = 28; i < 41; i++) a.push('0x' + (CS.st.add(i * 4).readU32() >>> 0).toString(16)); const sk = []; for (let i = 256; i < 280; i++) sk.push('0x' + (CS.st.add(i * 4).readU32() >>> 0).toString(16)); return { code_eip_addr_rw_tid_eax_ecx_edx_ebx_ebp_esi_edi_esp: a, stack: sk }; }
+function censusSend(stage) {
+  if (!CS || CS.sent[stage]) return;
+  CS.sent[stage] = 1;
+  send({ kind: 'census', stage, stats: censusStats(), n: CS.n, nr: CS.NR, n_clock: N() }, CS.tb.readByteArray(CS.n * CS.NR * 4));
+}
+function censusPoll() {
+  if (!CS) return;
+  if (CFG.census.live) { try { if (!CS.lf) CS.lf = new File(CFG.census.live, 'w'); CS.lf.write(JSON.stringify({ n: N(), stats: censusStats(), fault: CS.st.add(28 * 4).readU32() ? censusFault() : null }) + String.fromCharCode(10)); CS.lf.flush(); } catch (e) { } }
+  if (CS.st.add(20 * 4).readU32()) censusSend('t1');
+  if (CS.st.add(9 * 4).readU32()) { censusSend('final'); clearInterval(CS.timer); }
+}
 // ---------------------------------------------------------------- PROV-CRASH-12 first-fault catcher (cfg.crash)
 // An exception handler (no Interceptor) records the first real fault: type, faulting address, memory op, all registers,
 // 64 stack dwords from esp, 32 code bytes from eip-16, and which --prov blob holds eip. A JS timer samples the main
@@ -1150,6 +1314,8 @@ function install() {
       else if (CFG.negctl) { const p = ga(CFG.negctl); p.writeU32((p.readU32() + 1) >>> 0); }
       send({ kind: 'race', n: raceN, dn_warp: raceN - warpN, tick: TK ? TK.st.add(8).readU32() : null, frames_7f101c: ga(0x007f101c).readU32(),
              clk_7f0ff0: ga(0x007f0ff0).readU32(), clk_7f0ff4: ga(0x007f0ff4).readU32(), pins: pins3, witness: witness(), rw_polls: RW.polls, rw_waits: RW.waits, fs_polls: RW.fsPolls, fs_waits: RW.fsWaits });
+      // RACE-TICK-CENSUS-TICK1-ORIG: armed after the race message, so its witness bytes are the unarmed ones
+      if (CFG.census) { try { censusArm(); } catch (e) { send({ kind: 'census_err', msg: '' + e }); } }
       if (CFG.watch && CFG.watch.length) send({ kind: 'info', msg: watchArm() });
       if (CFG.rec && TK) { recAnchor = tickNow(); REC.add(8).writeU32(TK.st.add(8).toUInt32()); REC.writeU32(1); }
       if (CFG.inputTick) { const t0 = tickNow(); for (const [dt, c, v] of CFG.input) tickSchedule(t0 + dt, () => { CTL.add(c * 4).writeS32(v); }); }
@@ -1175,6 +1341,7 @@ function install() {
           const nr = REC.add(4).readU32();
           send({ kind: 'inputrec', rows: nr, overflow: REC.add(12).readU32(), tick_anchor: recAnchor }, nr ? REC.add(68 * 4).readByteArray(nr * 12) : new ArrayBuffer(0));
         }
+        if (CS) censusSend('end');
         send({ kind: 'done', n: N(), rw_polls: RW.polls, rw_waits: RW.waits, fs_polls: RW.fsPolls, fs_waits: RW.fsWaits });
       });
     };

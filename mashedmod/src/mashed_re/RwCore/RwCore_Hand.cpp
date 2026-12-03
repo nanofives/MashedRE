@@ -31,9 +31,7 @@ void* __stdcall RwCoreHand_Direct3DCreate9(unsigned sdkVersion) {
     return MashedD3D9Wrap_Direct3DCreate9(sdkVersion);
 }
 
-// HAND 0x004ccef0 RwCoreHand_004ccef0
-// rva 0x004ccef0: push [esp+4]; call 0x004a45fb (CRT malloc); add esp,4; ret. RwGlobals +0x108 (0x004cce20 default).
-void* RwCoreHand_004ccef0(std::size_t size, unsigned /*hint*/) { return std::malloc(size); }
+// RACE-BIND-62 (run 62, L0 hand-off #6, RWCORE-HAND-3-AFTER-ANCHOR @ 7b7cd34dc): 0x004ccef0 no longer has a hand body here; RwCore_004ccef0.cpp compiles re/match/s20/004ccef0.c (byte match, relocheck OK, the original calls CRT malloc 0x004a45fb).
 
 // HAND 0x004ccf00 RwCoreHand_004ccf00
 // rva 0x004ccf00: push [esp+8]; push [esp+4+4]; call 0x004a467e (CRT calloc); add esp,8; ret. RwGlobals +0x114.
@@ -109,51 +107,7 @@ int RwCoreHand_004dd0b0(void) {
     return (CpuidEdx(0x80000001u) & 0x80000000u) != 0;
 }
 
-// HAND 0x004cca80 RwCoreHand_004cca80
-// rva 0x004cca80 (0x004cca80..0x004ccb9d), installed at 0x007d3fe0 by RwEngineInit 0x004c32b0 when initFlags bit 0 is
-// clear. Argument 0 = a record r: +0 entry size, +4 entries per block, +8 bitmap bytes, +0xc alignment, +0x10 / +0x14
-// block list head (next, prev). Walks the blocks from r+0x10 (0x004cca8b): per bitmap byte (block + 8 + i), 0xff skips
-// 8 entries (0x004ccb94); else the first clear bit, highest first (0x80 >> bit, 0x004ccacc), counted against the
-// entries left in the block, is set and the entry address returned:
-//   ((align + block + bitmapBytes + 7) & ~(align - 1)) + (bit + i * 8) * entrySize      (0x004ccae8..0x004ccb08)
-// With none free: a new block of entriesPerBlock * entrySize + align + bitmapBytes + 7 bytes from [RwGlobals+0x108]
-// (size, argument 1) (0x004ccb2c..0x004ccb48), NULL -> 0; bitmap zeroed (rep stos, 0x004ccb61), linked at the head
-// (0x004ccb6a..0x004ccb7a), first bit set (byte 0x80, 0x004ccb7c), entry 0 returned (0x004ccb80..0x004ccb8c).
-std::uint32_t RwCoreHand_004cca80(std::uint32_t r, std::uint32_t hint) {
-    const std::uint32_t head = r + 0x10;
-    const std::uint32_t nbytes = U32(r + 8);
-    std::uint32_t found = 0;
-    for (std::uint32_t blk = U32(r + 0x10); blk != head && !found; blk = U32(blk)) {
-        std::uint32_t left = U32(r + 4);
-        for (std::uint32_t i = 0; i < nbytes && !found; ++i) {
-            std::uint8_t* const bm = reinterpret_cast<std::uint8_t*>(static_cast<std::uintptr_t>(blk + 8 + i));
-            if (*bm == 0xff) { left -= 8; continue; }
-            for (std::uint32_t bit = 0; bit < 8; ++bit, --left) {
-                if (left == 0) break;
-                const std::uint8_t mask = static_cast<std::uint8_t>(0x80u >> bit);
-                if (!(*bm & mask)) {
-                    *bm = static_cast<std::uint8_t>(*bm | mask);
-                    const std::uint32_t align = U32(r + 0xc);
-                    found = ((align + blk + nbytes + 7) & ~(align - 1)) + (bit + i * 8) * U32(r);
-                    break;
-                }
-            }
-        }
-    }
-    if (found) return found;
-    typedef std::uint32_t (*Malloc)(std::uint32_t, std::uint32_t);
-    const std::uint32_t size = U32(r + 4) * U32(r) + U32(r + 0xc) + nbytes + 7;
-    const std::uint32_t blk = reinterpret_cast<Malloc>(static_cast<std::uintptr_t>(U32(RwG() + 0x108)))(size, hint);
-    if (!blk) return 0;
-    std::memset(reinterpret_cast<void*>(static_cast<std::uintptr_t>(blk + 8)), 0, nbytes);
-    U32(blk + 4) = head;
-    U32(blk) = U32(head);
-    U32(U32(head) + 4) = blk;
-    U32(head) = blk;
-    *reinterpret_cast<std::uint8_t*>(static_cast<std::uintptr_t>(blk + 8)) = 0x80;
-    const std::uint32_t align = U32(r + 0xc);
-    return (blk + align + nbytes + 7) & ~(align - 1);
-}
+// RACE-BIND-62 (run 62, L0 hand-off #6, RWCORE-HAND-3-AFTER-ANCHOR @ 7b7cd34dc): 0x004cca80 no longer has a hand body here; RwCore_004cca80.cpp compiles re/match/rwl01/004cca80.c (PROVISIONAL 43.6%, in-situ ref1 replay 600 of 600).
 
 // ---- _rwcseg 0x005cb000..0x005cb451 (run 38): the original carries these as hand asm, so the body is the anchored
 // disassembly transcribed instruction for instruction (naked). Their re/match sources are raw g2s output that does not

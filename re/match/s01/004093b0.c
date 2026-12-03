@@ -7,7 +7,11 @@
    FUN_004a3384 = CRT acos stack entry, declared as a plain function (pilot finding 5). Calls static callee
    0x00409330 as a plain cdecl extern. */
 typedef struct { float x, y, z; } V3;
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_006146f0 (*(V3 *)0x006146f0u)
+#else
 extern V3 DAT_006146f0;
+#endif
 int FUN_00409330(int v, int n);
 float *FUN_00426cc0(int h);
 double FUN_004a3384(double x);  /* acos, CRT stack entry */

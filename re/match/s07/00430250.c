@@ -1,10 +1,8 @@
 // FLAGS: /O2 /GS /Ob1
-/* MATCH-S07 h4 0x00430250: best 71.4% (regs 71.4%, ops 85.7%), 21/21 ins, every instruction in place except the
-   block order. Raw converter 71.4% with an untyped table walk; this form types it (int **, 13 x 20-byte records).
-   Residual (b) block layout: the original emits the shared `xor eax,eax; ret` right after the param_2 test (jne
-   over it, the not-found exit jumps back to it); this compiler places it at the end for every form tried:
-   nested if / early return / do-while / for with break / return in the loop / ternary / result variable / an
-   __inline lookup helper, plus the permuter (88 compiles, no gain). */
+/* MATCH-S07 h4 0x00430250: 100% BYTE-IDENTICAL under ddk /O2 /GS /Ob1 (RACE-TICK-SRC-53DBA0-430250, run 62, 2026-12-03;
+   was 71.4%). Lever: `if (param_2 == 0) return 0; else { ... if (i == 0xd) return 0; else return &DAT_007f0cb0[i]; }`.
+   The explicit else arms keep the shared `xor eax,eax; ret` right after the param_2 test (0x00430258) and the
+   not-found exit jumps back into it (0x0043026f); every form without the else arms placed it at the end. */
 /* ---- MATCH-S07 preamble (same text in every re/match/s07 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
 #ifndef MATCH_PREAMBLE
@@ -37,15 +35,17 @@ Rec007f0cb0 *FUN_00430250(int param_1, int param_2)
   int **tbl;
   int i;
 
-
-  if (param_2 != 0) {
+  if (param_2 == 0)
+    return 0;
+  else {
     tbl = FUN_0040d430();
     for (i = 0; i < 0xd; i++) {
       if (*tbl[i] == param_1)
         break;
     }
-    if (i != 0xd)
-      return DAT_007f0cb0 + i;
+    if (i == 0xd)
+      return 0;
+    else
+      return &DAT_007f0cb0[i];
   }
-  return 0;
 }

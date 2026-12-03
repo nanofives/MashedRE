@@ -1,6 +1,10 @@
 // TOOLCHAIN rw9044
 // FLAGS: /O2 /Ob1 /G5
-/* MATCH-RWL04 0x00544bf0 h1: best 74.3% (regs 77.1%, ops 92.4%). Residue: f5c copy done in int regs (orig fld/fstp), error block/frame placement (orig keeps sub esp,8 first, push edi after je). Class (b). */
+/* RACE-TICK-SRC-00544BF0 (run 62): 0x00544bf0 under rw9044, from 0x00544ad0's matched source (orch/RACE-TICK-SRC-544A70-544AD0-420290
+   @ e091a5b90: the same structs and the INTERP_DIRTY macro). RenderWare RpMorph plugin: sets the atomic's morph time; when the
+   plugin data holds another geometry or no current interpolator it takes the geometry's first interpolator (none -> returns the
+   atomic). Error pluginID 0x105 at 0x00544cee. The RW API name is [UNCERTAIN] (no symbol in the image): RpMorphAtomicSetTime by its
+   signature in rpmorph.h. The C4 claim rests on the bytes. */
 /* ---- MATCH-S11 preamble (same text in every re/match/s11 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
 #ifndef MATCH_PREAMBLE
@@ -23,56 +27,102 @@ typedef unsigned char bool;
 #endif
 #endif
 /* ---- end preamble ---- */
-typedef struct E { int p0; int p4; int p8; } E;
-typedef struct Ob {
-  char pad0[4]; int x4; char pad8[0x10]; int x18; char pad1c[0x30]; unsigned int f4c;
-  short s50; short s52; float f54; float f58; float f5c;
-} Ob;
-typedef struct Sl { int *a; float p4; int p8; } Sl;
+typedef struct MorphInterpD0 MorphInterpD0;
+struct MorphInterpD0             /* RpMorphInterpolator, 0x14 bytes */
+{
+    int flags;                   /* +0x00 */
+    short startMorphTarget;      /* +0x04 */
+    short endMorphTarget;        /* +0x06 */
+    float time;                  /* +0x08 */
+    float recipTime;             /* +0x0c */
+    MorphInterpD0 *next;         /* +0x10 */
+};
+typedef struct MorphGeomDataD0   /* geometry plugin data at geometry + DAT_007dc670 */
+{
+    int numInterpolators;        /* +0x00 */
+    void *callBack;              /* +0x04 */
+    MorphInterpD0 *interpolators; /* +0x08 */
+} MorphGeomDataD0;
+typedef struct MorphAtomicDataD0 /* atomic plugin data at atomic + DAT_007dc66c */
+{
+    MorphInterpD0 *currentInterpolator; /* +0x00 */
+    float time;                  /* +0x04 */
+    void *geometry;              /* +0x08 */
+} MorphAtomicDataD0;
+typedef struct AtomicInterpD0    /* RpInterpolator */
+{
+    int flags;                   /* +0x00 */
+    short startMorphTarget;      /* +0x04 */
+    short endMorphTarget;        /* +0x06 */
+    float time;                  /* +0x08 */
+    float recipTime;             /* +0x0c */
+    float position;              /* +0x10 */
+} AtomicInterpD0;
+typedef struct AtomicD0
+{
+    unsigned char type, subType, flags, privateFlags;
+    void *parent;                /* +0x04 */
+    char pad08[0x10];
+    void *geometry;              /* +0x18 */
+    char pad1c[0x30];
+    AtomicInterpD0 interpolator; /* +0x4c */
+} AtomicD0;
+typedef struct RwErrorD0 { int pluginID; int errorCode; } RwErrorD0;
 MGLOBAL(int, DAT_007dc66c, 0x007dc66c);
 MGLOBAL(int, DAT_007dc670, 0x007dc670);
-MGLOBAL(float, DAT_005cc320, 0x005cc320);
-void FUN_004c0e50(int p0);
-int FUN_004d7ff0(int p0);
-int FUN_004d8480(int *p0);
-#define DIRTY(o) do { (o)->f4c |= 3; if ((((o)->f4c & 4) == 0) && ((o)->x4 != 0)) { FUN_004c0e50((o)->x4); } } while (0)
+void *FUN_004c0e50(void *frame);
+int FUN_004d7ff0(int code, ...);
+RwErrorD0 *FUN_004d8480(RwErrorD0 *err);
+
+/* flags |= (DIRTYINSTANCE | DIRTYSPHERE); if !(flags & NOFRAMEDIRTY) and the atomic has a frame, update it */
+#define INTERP_DIRTY_D0(_intrp, _atomic) \
+     (_intrp)->flags |= (int)(1 | 2), \
+     ((!((_intrp)->flags & 4)) ? (((_atomic)->parent) ? (FUN_004c0e50((_atomic)->parent)) : (0)) : (0))
+
 // MATCH: 0x00544bf0 FUN_00544bf0
-Ob * FUN_00544bf0(Ob *param_1,int param_2)
+AtomicD0 *FUN_00544bf0(AtomicD0 *atomic, float time)
 {
-  int piVar1;
-  int iVar3;
-  int iVar5;
-  int local_8;
-  int local_4;
-  float f;
-  
-  iVar3 = param_1->x18;
-  if (iVar3 != 0) {
-  piVar1 = DAT_007dc66c + (int)param_1;
-  if ((*(int *)(DAT_007dc66c + 8 + (int)param_1) != iVar3) || (iVar5 = *(int *)piVar1, iVar5 == 0)) {
-    iVar5 = *(int *)(DAT_007dc670 + 8 + iVar3);
-    *(int *)(piVar1 + 8) = iVar3;
-    *(int *)piVar1 = iVar5;
-    if (iVar5 == 0) {
-      return param_1;
+    void *geometry;
+
+    geometry = atomic->geometry;
+    if (geometry)
+    {
+        MorphAtomicDataD0 *atomicData;
+
+        atomicData = (MorphAtomicDataD0 *)((char *)atomic + DAT_007dc66c);
+        if ((atomicData->geometry != geometry) || (!atomicData->currentInterpolator))
+        {
+            atomicData->currentInterpolator = ((MorphGeomDataD0 *)((char *)geometry + DAT_007dc670))->interpolators;
+            atomicData->geometry = geometry;
+        }
+        if (atomicData->currentInterpolator)
+        {
+        atomicData->time = time;
+
+        ((&atomic->interpolator)->startMorphTarget = (short)(atomicData->currentInterpolator->startMorphTarget),
+         INTERP_DIRTY_D0(&atomic->interpolator, atomic), (&atomic->interpolator));
+        ((&atomic->interpolator)->endMorphTarget = (short)(atomicData->currentInterpolator->endMorphTarget),
+         INTERP_DIRTY_D0(&atomic->interpolator, atomic), (&atomic->interpolator));
+        ((&atomic->interpolator)->position = (atomicData->time),
+         INTERP_DIRTY_D0(&atomic->interpolator, atomic), (&atomic->interpolator));
+        {
+            float t = atomicData->currentInterpolator->time;
+
+            ((&atomic->interpolator)->time = t,
+             (&atomic->interpolator)->recipTime = (float)(1.0) / t,   /* 1.0f = the constant at 0x005cc320 */
+             INTERP_DIRTY_D0(&atomic->interpolator, atomic), (&atomic->interpolator));
+        }
+        }
+
+        return atomic;
     }
-  }
-  *(int *)(piVar1 + 4) = param_2;
-  param_1->s50 = *(short *)(iVar5 + 4);
-  DIRTY(param_1);
-  param_1->s52 = *(short *)(*(int *)piVar1 + 6);
-  DIRTY(param_1);
-  f = *(float *)(piVar1 + 4);
-  param_1->f5c = f;
-  DIRTY(param_1);
-  f = *(float *)(*(int *)piVar1 + 8);
-  param_1->f54 = f;
-  param_1->f58 = DAT_005cc320 / f;
-  DIRTY(param_1);
-  return param_1;
-  }
-  local_8 = 0x105;
-  local_4 = FUN_004d7ff0(1);
-  FUN_004d8480(&local_8);
-  return 0;
+
+    {
+        RwErrorD0 err;
+
+        err.pluginID = 0x105;
+        err.errorCode = FUN_004d7ff0(1);
+        FUN_004d8480(&err);
+    }
+    return 0;
 }

@@ -1,0 +1,20 @@
+EXTERNS re/match/pilot/a1_00432080.c 6
+EXTERNS re/match/s01/004093b0.c 1
+EXTERNS re/match/s01/00409790.c 3
+EXTERNS re/match/s01/raw/00406370.c 55
+EXTERNS re/match/s01/raw/00407a40.c 1
+EXTERNS re/match/s01/raw/004098a0.c 1
+EXTERNS re/match/s03/raw_00415860.c 1
+EXTERNS re/match/s03/raw_00416230.c 1
+EXTERNS re/match/s03/raw_0041b510.c 1
+sources with unguarded extern data: 9
+GUARDED re/match/pilot/a1_00432080.c 6 match.py --bytes BYTE-IDENTICAL
+GUARDED re/match/s01/004093b0.c 1 match.py --bytes BYTE-IDENTICAL
+GUARDED re/match/s01/00409790.c 3 match.py --bytes BYTE-IDENTICAL
+GUARDED re/match/s01/raw/00406370.c 55 match.py --bytes BYTE-IDENTICAL
+GUARDED re/match/s01/raw/00407a40.c 1 match.py --bytes BYTE-IDENTICAL
+GUARDED re/match/s01/raw/004098a0.c 1 match.py --bytes BYTE-IDENTICAL
+GUARDED re/match/s03/raw_00415860.c 1 match.py --bytes BYTE-IDENTICAL
+GUARDED re/match/s03/raw_00416230.c 1 match.py --bytes BYTE-IDENTICAL
+GUARDED re/match/s03/raw_0041b510.c 1 match.py --bytes BYTE-IDENTICAL
+guarded 9 sources; 0 not byte-identical after the edit (revert those with git checkout)

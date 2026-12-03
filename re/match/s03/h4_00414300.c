@@ -17,14 +17,33 @@
    that no statement/term order changes.
    0x00414a70 notes: the progress value of the scanned car and the out-float of the second FUN_0046d6d0
    call are ONE variable (`prog`, stack slot 0x14): that single merge took 79.1% -> 100%. */
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005d757c (*(float *)0x005d757cu)
+#else
 extern float DAT_005d757c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005cc320 (*(float *)0x005cc320u)
+#else
 extern float DAT_005cc320;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005cc558 (*(float *)0x005cc558u)
+#else
 extern float DAT_005cc558;
+#endif
 int FUN_0046d510(float *p0, int p1);
 float FUN_004c3b30(float p0);
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005cd0ac (*(float *)0x005cd0acu)
+#else
 extern float DAT_005cd0ac;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005cc348 (*(float *)0x005cc348u)
+#else
 extern float DAT_005cc348;
+#endif
 float FUN_00408a50(int p0);
 int FUN_0040e370(int p0);
 int FUN_0040e470(int p0);
@@ -32,7 +51,6 @@ int FUN_00426bb0(void);
 int FUN_0046d4a0(int *p0, int p1);
 int FUN_0046d6d0(float *p0, int p1);
 float FUN_004c3ac0(float *p0);
-#endif
 int FUN_00414300(int car, float *a, float *b, float *pt, float radius, float *out)
 {
   float x;

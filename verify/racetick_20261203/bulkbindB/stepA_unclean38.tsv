@@ -1,0 +1,39 @@
+rva	was	now	body_or_reason
+00406370	cpp-unclean	bind	re/match/s01/raw/00406370.c C4 Clear10x3_63a494
+00407a40	cpp-unclean	bind	re/match/s01/raw/00407a40.c C4 Table8a9640Get
+004098a0	cpp-unclean	bind	re/match/s01/raw/004098a0.c C4 Ret63a5f0
+00412880	cpp-unclean	bind	re/match/s03/h1_00412880.c C4 thunk_FUN_00412190
+00412cf0	cpp-unclean	bind	re/match/s03/h2_00412cf0.c C4 FUN_00412cf0
+00413fe0	cpp-unclean	bind	re/match/s03/h2_00413fe0.c C4 FUN_00413fe0
+00414030	cpp-unclean	bind	re/match/s03/h4_00417180.c C4 AiSplineBankTimerReset
+00414490	cpp-unclean	bind	re/match/s03/h2_00414490.c C4 FUN_00414490
+004148b0	cpp-unclean	bind	re/match/s03/h4_004148b0.c C4 FUN_004148b0
+00414a70	cpp-unclean	bind	re/match/s03/h4_00414300.c C4 FUN_00414a70
+004150e0	cpp-unclean	bind	re/match/s03/h2_004150e0.c C4 FUN_004150e0
+00415190	cpp-unclean	bind	re/match/s03/h2_00415190.c C4 AiLeaderProgressRangeGate
+00415860	cpp-unclean	bind	re/match/s03/raw_00415860.c C4 InteractionCooldownSet
+00415e20	cpp-unclean	bind	re/match/s03/h2_00415e20.c C4 AiSteeringAngleError
+004161e0	cpp-unclean	bind	re/match/s03/h3_004161e0.c C4 AiSplineTargetInit
+00416230	cpp-unclean	bind	re/match/s03/raw_00416230.c C4 Table89a500Set
+00417370	cpp-unclean	bind	re/match/s03/m_00417370.c C4 FUN_00417370
+00417640	cpp-unclean	bind	re/match/s03/h3_00417640.c C4 FUN_00417640
+00418860	cpp-unclean	bind	re/match/s03/h3_00418860.c C4 FUN_00418860
+004189a0	cpp-unclean	bind	re/match/s03/raw_004189a0.c C4 FUN_004189a0
+004189f0	cpp-unclean	bind	re/match/s03/h1_004189f0.c C4 thunk_FUN_00419760
+0041b510	cpp-unclean	bind	re/match/s03/raw_0041b510.c C4 HudCounterReset
+0041b540	link-unclean	stop	link-unclean: LNK2019 _FUN_0041af50_body unresolved C4 FUN_0041b540
+00432080	link-unclean	stop	link-unclean: LNK2019 _DAT_0067ecac unresolved (plain extern data) C4 RaceEndCheckFinish
+00456c70	link-unclean	stop	link-unclean: LNK2019 _PortTop_Bound_00455fe0 unresolved C4 FUN_00456c70
+0045b9d0	cpp-unclean	bind	re/match/s10/0045b9d0.c C4 FUN_0045b9d0
+00470670	link-unclean	stop	link-unclean: LNK2019 _PortTop_Local_00470670_0046ddb0 unresolved C4 VehicleControlUpdate
+0047cd50	cpp-unclean	bind	re/match/s13/0047cd50.c C4 FUN_0047cd50
+00487d60	cpp-unclean	bind	re/match/s14/00487d60.c C4 FUN_00487d60
+00417180	cpp-unclean	reuse	PortTop_Bound_00417180 C4 FUN_00417180
+004c2b80	cpp-unclean	bind	re/match/rwta/004c2b80.c C4 FUN_004c2b80
+004c2bb0	cpp-unclean	bind	re/match/rwta/004c2bb0.c C4 FUN_004c2bb0
+004e44e0	cpp-unclean	bind	re/match/g2sh/004e44e0.c C4 FUN_004e44e0
+00535690	cpp-unclean	bind	re/match/g2sh/00535690.c C4 FUN_00535690
+00543500	cpp-unclean	bind	re/match/rwtb/00543500.c C4 FUN_00543500
+005440e0	cpp-unclean	bind	re/match/g2sh/005440e0.c C4 FUN_005440e0
+00550670	link-unclean	stop	link-unclean: LNK2019 __strncpy unresolved C4 FUN_00550670
+005b1030	link-unclean	stop	link-unclean: LNK2019 _thunk_FUN_005b10a0 unresolved C4 FUN_005b1030

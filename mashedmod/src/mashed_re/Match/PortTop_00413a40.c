@@ -9,5 +9,4 @@
 #define MATCH_PORT 1
 #define FUN_00413a40 PortTop_Bound_00413a40
 #include "../../../../re/match/s03/perm_00413a40.c"
-void *PortTop_Keep_00413a40 = (void *)PortTop_Bound_00413a40;   // anchor: Match/PortTop_BulkRefs.cpp /include (no bound caller yet)
 #endif // MASHED_STANDALONE

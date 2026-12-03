@@ -342,3 +342,20 @@
 004721e0
 # RACE-BIND-62 (run 62): 0x004075a0 (audio, caller 0x00464a50; class-A tick-window wall) re/match/s01/raw/004075a0.c BYTE-IDENTICAL, relocheck OK, c4=match re-earned (re/promotions/RACE-BIND-62-MATCH.tsv); a C unit (C2632 as C++). Bound here so its C-unit wrapper takes the hdr template (the audio header style keeps and re-adds the C-unit lines); audio aliases it
 004075a0
+# RACE-BIND-62 (run 62, L0 decision (2)): the boot 0x00402750 stand-ins with C4 match sources (PortTop_00402750.cpp), roots so each has one exe body the boot call site binds; 0x0041eaa0 writes DAT_0063e49c / DAT_0063e4a0 that the render frame 0x0041ebb0 reads (RO_RFWA-d1 AV)
+0041eaa0
+0041bec0
+0041cb10
+0041d6e0
+0041def0
+0041c100
+0041db90
+0041a1e0
+00418980
+# RACE-BIND-62 (run 62, L0 hand-off #5, orch/RACE-TICK-SRC-544A70-544AD0-420290 @ e39f6ceb1): 0x00544a70 / 0x00544ad0 (rw9044 byte matches, the RpMorph callees of the boot init 0x0048ae00 and stops in the 0x0040d110 closure) and 0x0048ae00 itself (C4 match; the boot caller 0x0040bbb0 runs it through the RW core frame route selector)
+00544a70
+00544ad0
+0048ae00
+# RACE-BIND-62 (run 62, PLACEHOLDERS_followup.md (A)): 0x004957a0, callee of the input-globals writer 0x00496530 (bulk); its byte-matched source has no exe body (MatchS16_004957a0.cpp is not an exe TU)
+004957a0
+00421930

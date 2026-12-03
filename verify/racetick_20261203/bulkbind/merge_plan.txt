@@ -1,0 +1,822 @@
+Counter({'reuse': 323, 'stop': 279, 'bind': 219}) Counter({'match': 191, 'replay': 28})
+00401570 reuse PortTop_Bound_00401570 C4 EntryTableScanByKey
+00401da0 stop  C2 FUN_00401da0
+00401ee0 reuse EntityTableSelectUpdate C4 EntityTableSelectUpdate
+00405540 stop  C2 FUN_00405540
+00405890 reuse Pred405890 C4 Pred405890
+00406370 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 Clear10x3_63a494
+004074a0 bind re/match/s01/004074a0.c C4 FUN_004074a0
+00407600 reuse PortTop_Bound_00407600 C4 Player::GetPositionPtr
+00407a20 reuse GetAiLapCounter C4 GetAiLapCounter
+00407a40 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 Table8a9640Get
+00407be0 bind re/match/s01/00407be0.c C4 FUN_00407be0
+00408a50 reuse PerCarRaceProgressGet C4 FUN_00408a50
+00408ad0 reuse RaceScoreFloatGetBySlot C4 RaceScoreFloatGetBySlot
+00408af0 reuse AiVehicleFieldPtrGet C4 AiVehicleFieldPtrGet
+00409330 reuse PortTop_Bound_00409330 C4 FUN_00409330
+004093b0 bind re/match/s01/004093b0.c C4 FUN_004093b0
+004096a0 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s01/raw/004096a0.c C4 FUN_004096a0
+00409790 bind re/match/s01/00409790.c C4 FUN_00409790
+004098a0 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 Ret63a5f0
+0040b290 bind re/match/s02/0040b290.c C4 FUN_0040b290
+0040ba60 bind re/match/s02/0040ba60.c C4 Active4Slots40ba60
+0040cd90 bind re/match/s02/0040cd90.c C4 thunk_FUN_00425ef0
+0040cea0 reuse PortTop_Bound_0040cea0 C4 FUN_0040cea0
+0040d020 reuse Orig_0040d020 C4 FUN_0040d020
+0040d110 bind re/match/topm01/0040d110.c C4 FUN_0040d110
+0040d250 reuse DoubleDerefIndexedGetter C4 DoubleDerefIndexedGetter
+0040dc90 reuse PortTop_Bound_0040dc90 C4 UtilSlotIndexCondGet
+0040e180 stop  C4 MostSeparatedPair
+0040e340 reuse GetLiveCarCount C4 GetLiveCarCount
+0040e350 reuse GetRenderSubMode C4 GetRenderSubMode
+0040e370 reuse IsCarSlotActive C4 FUN_0040e370
+0040e470 reuse CarSlotStateGet C4 CarSlotStateGet
+0040e4a0 reuse PortTop_Bound_0040e4a0 C4 ElapsedTimeGet
+00411350 reuse PortTop_Bound_00411350 C4 Replay::TimeFormat
+00411750 bind re/match/s02/00411750.c C4 ReplayStartLap
+00411d90 bind re/match/topm01/00411d90.c C4 Replay::CreateOrLoad
+00412880 stop cpp-unclean: C3861 'PortTop_Bound_00412190': no se encontr¢ el identificador C4 thunk_FUN_00412190
+00412cf0 stop cpp-unclean: C3861 'RwCore_004c3ac0': no se encontr¢ el identificador C4 FUN_00412cf0
+00413fe0 stop cpp-unclean: C2065 'DAT_0089a36c': identificador no declarado C4 FUN_00413fe0
+00414030 stop cpp-unclean: C2065 'DAT_008032d4': identificador no declarado C4 AiSplineBankTimerReset
+00414490 stop cpp-unclean: C3861 'GetRenderSubMode': no se encontr¢ el identificador C4 FUN_00414490
+00414570 stop  C2 FUN_00414570
+004148b0 stop cpp-unclean: C2065 'DAT_0089a368': identificador no declarado C4 FUN_004148b0
+00414a70 stop cpp-unclean: C2065 'DAT_005d757c': identificador no declarado C4 FUN_00414a70
+00414c30 stop  C2 FUN_00414c30
+00414f00 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/pilot/a1_00414f00.c C4 AiTrackObjSeek
+00415020 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s03/h2_00415020.c C4 AiLastPlaceFrustration
+004150e0 stop cpp-unclean: C2065 'DAT_007f1a9c': identificador no declarado C4 FUN_004150e0
+00415190 stop cpp-unclean: C3861 'AiVehicleFloat4Get': no se encontr¢ el identificador C4 AiLeaderProgressRangeGate
+00415220 stop  C4 FUN_00415220
+00415860 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 InteractionCooldownSet
+00415880 bind re/match/racepath/00415880.c C4 FUN_00415880
+00415d00 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s03/h2_00415d00.c C4 FUN_00415d00
+00415e20 stop cpp-unclean: C3861 'PtrCompute881ec8': no se encontr¢ el identificador C4 AiSteeringAngleError
+00416060 stop  C4 FUN_00416060
+004161e0 stop cpp-unclean: C3861 'PtrCompute881ec8': no se encontr¢ el identificador C4 AiSplineTargetInit
+00416230 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 Table89a500Set
+00416250 bind re/match/t01g/00416250.c C4 FUN_00416250
+00416a30 stop  C2 FUN_00416a30
+00417180 stop cpp-unclean: C2065 'DAT_008032d4': identificador no declarado C4 FUN_00417180
+00417370 stop cpp-unclean: C2065 'DAT_0089a4fc': identificador no declarado C4 FUN_00417370
+00417640 stop cpp-unclean: C3861 'GameStateFlagGet': no se encontr¢ el identificador C4 FUN_00417640
+00417730 reuse VehicleRaceAngleGet C4 VehicleRaceAngleGet
+004177b0 bind re/match/racepath/004177b0.c C4 FUN_004177b0
+00417da0 stop  C2 FUN_00417da0
+00418560 bind re/match/racepath/00418560.c C4 FUN_00418560
+00418860 stop cpp-unclean: C2065 'DAT_00801ca0': identificador no declarado C4 FUN_00418860
+004189a0 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 FUN_004189a0
+004189f0 stop cpp-unclean: C3861 'PortTop_RFStop_00419760': no se encontr¢ el identificador C4 thunk_FUN_00419760
+0041a8d0 stop cpp-unclean: C2065 'DAT_0063c630': identificador no declarado C4 FUN_0041a8d0
+0041b510 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 HudCounterReset
+0041b540 stop link-unclean: LNK2019 _FUN_0041af50_body unresolved C4 FUN_0041b540
+0041e980 reuse PortTop_Bound_0041e980 C4 TrackNodeRecordFind
+0041ecc0 bind re/match/s04/0041ecc0.c C4 FUN_0041ecc0
+0041ef60 bind re/match/s04/0041ef60.c C4 Player::WriteFieldZero
+0041efc0 reuse PortTop_Bound_0041efc0 C4 Car::GetLapProgress
+0041f060 bind re/match/s04/0041f060.c C4 FUN_0041f060
+0041f0d0 bind re/match/s04/0041f0d0.c C4 MaskGet41f0d0
+0041f120 bind re/match/s04/0041f120.c C4 Player::ComputeVehicleToCameraVec
+0041f220 bind re/match/s04/0041f220.c C4 FUN_0041f220
+0041f300 bind re/match/s04/0041f300.c C4 Table63dc6cGet
+0041f330 reuse PortTop_Bound_0041f330 C4 FUN_0041f330
+0041fe10 reuse PortTop_Bound_0041fe10 C4 FUN_0041fe10
+00420230 bind re/match/s05/00420230.c C4 FUN_00420230
+00420290 stop  C2 FUN_00420290
+00420420 bind re/match/s05/00420420.c C4 FUN_00420420
+004215e0 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s05/00420de0.c C4 FUN_004215e0
+00421630 bind re/match/s05/00421630.c C4 FUN_00421630
+004218b0 bind re/match/s05/004218b0.c C4 PhysBodyCreateAttach
+004218d0 reuse PortTop_Bound_004218d0 C4 PhysWorldBodyBuild
+00421930 reuse BodyGeometryFirstDword C4 FUN_00421930
+00421a90 bind re/match/s05/004220d0.c C4 FUN_00421a90
+00421ba0 reuse PortTop_Bound_00421ba0 C4 FUN_00421ba0
+004220d0 reuse PortTop_Bound_004220d0 C4 FUN_004220d0
+004222f0 reuse PortTop_Bound_004222f0 C4 FUN_004222f0
+004223b0 bind re/match/s05/004223b0.c C4 FUN_004223b0
+004224d0 bind re/match/s05/004224d0.c C4 MenuSlotInit
+00425ef0 reuse ActiveSlotCount C4 ActiveSlotCount
+00426060 reuse PortTop_Bound_00426060 C4 TrackPhysWorld1Get
+00426090 reuse GlobalDat0066ce58Get C4 GlobalDat0066ce58Get
+004260a0 reuse GetDat00657438 C4 GetDat00657438
+004260b0 reuse GetDat0065743c C4 GetDat0065743c
+00426460 reuse PortTop_Local_004264d0_00426460 C4 FUN_00426460
+004264d0 reuse PortTop_Bound_004264d0 C4 FUN_004264d0
+00426bb0 reuse Global66d6d8Get C4 CameraPath::GetCount
+00426c00 reuse GameStateFlagGet C4 FUN_00426c00
+00426cc0 reuse VehicleTable4cPtrGet C4 VehicleTable4cPtrGet
+00426d00 reuse FrontendArraySlotGet C4 FrontendArraySlotGet
+00426de0 reuse FrontendFloatGet426de0 C4 FUN_00426de0
+00426df0 reuse FrontendFloatGet426df0 C4 FUN_00426df0
+00428a30 reuse PortTop_Bound_00428a30 C4 FUN_00428a30
+00428bf0 reuse PortTop_Bound_00428bf0 C4 FUN_00428bf0
+00428d30 reuse PortTop_Bound_00428d30 C4 FUN_00428d30
+00429240 reuse FUN_00429240 C4 FUN_00429240
+004292c0 reuse UtilWritePtr C4 sub_004292c0
+004292d0 reuse FUN_004292d0 C4 sub_004292d0
+004299d0 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s06/004299d0.c C4 TimeRecord::WriteTrackBest
+0042a470 reuse PortTop_Bound_0042a470 C4 FUN_0042a470
+0042a5d0 reuse PortTop_Bound_0042a5d0 C4 FUN_0042a5d0
+0042a6b0 reuse PortTop_Bound_0042a6b0 C4 FUN_0042a6b0
+0042a8d0 reuse PortTop_Bound_0042a8d0 C4 FUN_0042a8d0
+0042b8b0 reuse ScreenWidthGet C4 ScreenWidthGet
+0042b8c0 reuse ScreenHeightGet C4 ScreenHeightGet
+0042f0b0 reuse GetFrameCounterPlus73 C4 GetFrameCounterPlus73
+0042f500 reuse GetDat0067ea64 C4 GetDat0067ea64
+0042f6a0 reuse GetRaceSubMode C4 GetRaceSubMode
+0042f7a0 reuse GhostFlagReset C4 GhostMode::Clear
+0042fe30 reuse RaceEndFlagIfEndMode C4 RaceEndFlagIfEndMode
+00430820 reuse PortTop_Bound_00430820 C4 Global67ed6cGet
+00431d70 bind re/match/s07/00431d70.c C4 Course::GetLeaderIndex
+00432080 stop link-unclean: LNK2019 _DAT_0067ecac unresolved (plain extern data) C4 RaceEndCheckFinish
+00441700 bind re/match/s08/00441700.c C4 Camera::SetupFOV
+00441760 bind re/match/s08/00441760.c C4 Camera::Apply
+00441820 bind re/match/s08/00441820.c C4 CameraPath::SamplePoint
+00441b30 bind re/match/s08/00441b30.c C4 CamEntryBuild441b30
+00441c80 bind re/match/s08/00441c80.c C4 CamCarMidpoint441c80
+00442410 bind re/match/s08/00442410.c C4 CameraSlotFieldPtrGet
+00442420 bind re/match/s08/00442420.c C4 CameraSlotFloatGet
+00442440 bind re/match/s08/00442440.c C4 FUN_00442440
+00442600 bind re/match/s08/00442600.c C4 CamEntriesInit442600
+004427c0 stop  C2 Spectator::SelectCamera
+00442a20 bind re/match/s08/00442a20.c C4 Camera::InitWithMatrix
+00442a60 bind re/match/s08/00442a60.c C4 Spectator::ComputeDistances
+00443080 reuse PortTop_Bound_00443080 C4 AiTargetEnableGet
+00443440 stop  C2 FUN_00443440
+004464c0 stop  C4 CameraEntry::DispatchAll
+00446520 bind re/match/s08/00446520.c C4 FUN_00446520
+004522d0 reuse RwCore_004522d0 C4 FUN_004522d0
+00454a30 bind re/match/s09/00454a30.c C4 Table688304Get
+00454c60 bind re/match/s09/00454c60.c C4 FUN_00454c60
+00454cd0 bind re/match/s09/00454cd0.c C4 FUN_00454cd0
+00455fe0 bind re/match/s09/00455fe0.c C4 FUN_00455fe0
+00456140 bind re/match/s09/00456140.c C4 FUN_00456140
+004568d0 bind re/match/s09/004568d0.c C4 FUN_004568d0
+00456c70 stop link-unclean: LNK2019 _PortTop_Bound_00455fe0 unresolved C4 FUN_00456c70
+00456c90 bind re/match/s09/00456c90.c C4 thunk_FUN_00456c70
+00456ce0 bind re/match/s09/00456ce0.c C4 FUN_00456ce0
+00456d00 bind re/match/s09/00456d00.c C4 FUN_00456d00
+004576b0 reuse AnyActive4576b0 C4 AnyActive4576b0
+00458630 reuse PortTop_Bound_00458630 C4 FUN_00458630
+004588c0 bind re/match/s09/004588c0.c C4 FUN_004588c0
+00458920 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s09/00458920.c C4 FUN_00458920
+00458c70 reuse PortTop_StandInRL_00458c70 C4 FUN_00458c70
+00458d00 reuse PortTop_Bound_00458d00 C4 FUN_00458d00
+00458dd0 reuse PortTop_Bound_00458dd0 C4 FUN_00458dd0
+00458fd0 reuse PortTop_Bound_00458fd0 C4 FUN_00458fd0
+00459000 bind re/match/s09/00459000.c C4 FUN_00459000
+00459400 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/pilot/a7_00459400.c C4 FUN_00459400
+00459620 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s09/00459620.c C4 FUN_00459620
+0045a0f0 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s09/0045a0f0.c C4 VehPwrState68ba00Get
+0045a110 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s09/0045a110.c C4 PtrGet68ba1c
+0045a190 bind re/match/s09/0045a190.c C4 FUN_0045a190
+0045b350 reuse RwInitNullStub C4 RwInitNullStub
+0045b9d0 stop cpp-unclean: C2440 '=': no se puede realizar la conversi¢n de 'void **' a 'undefined **' C4 FUN_0045b9d0
+0045baa0 bind re/match/s10/0045bfa0.c C4 PowerupTypeLookup
+0045bfa0 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s10/0045bfa0.c C4 PowerupSlotActivate
+0045bfd0 bind re/match/s10/0045bfd0.c C4 thunk_FUN_00426060
+0045bfe0 reuse PortTop_Bound_0045bfe0 C4 Bezier::GetLocate
+0045bff0 bind re/match/s10/0045bff0.c C4 Pred45bff0
+0045c010 bind re/match/s10/0045c010.c C4 PowerupPickupWrapper
+0045c350 reuse PortTop_Bound_0045c350 C4 Bezier::Interpolate
+0045c550 bind re/match/s10/0045c550.c C4 FUN_0045c550
+0045d3f0 reuse PortTop_Bound_0045d3f0 C4 FUN_0045d3f0
+0045d430 reuse PortTop_Bound_0045d430 C4 FUN_0045d430
+00462500 reuse Set603868_1 C4 Set603868_1
+00462510 reuse Set603868_0 C4 Set603868_0
+00466b50 reuse PortTop_Bound_00466b50 C4 FUN_00466b50
+004671a0 reuse RwCore_004671a0 C4 BackBuffRasterOpen
+004671d0 reuse PortTop_Bound_004671d0 C4 FUN_004671d0
+00467210 reuse PortTop_Bound_00467210 C4 sub_00467210
+00467350 bind re/match/s11/00467350.c C4 VehicleSlipTimerTick
+00468b40 reuse VehicleContactHistoryLookup C4 VehicleContactHistoryLookup
+00468b80 stop  - 
+0046c7b0 reuse PortTop_Bound_0046c7b0 C4 VehicleSlotGetter
+0046c7d0 bind re/match/s11/0046c7d0.c C4 FUN_0046c7d0
+0046cb30 reuse PortTop_Bound_0046cb30 C4 Player::GetOffset3D
+0046cbb0 reuse PortTop_Bound_0046cbb0 C4 VehicleCarStateRead
+0046cc10 reuse VehicleFloatFieldAsInt C4 VehicleFloatFieldAsInt
+0046cc40 bind re/match/s11/0046cc40.c C4 FUN_0046cc40
+0046d4a0 reuse PtrCompute881ec8 C4 PtrCompute881ec8
+0046d4d0 bind re/match/s11/0046d4d0.c C4 VehiclePhysicsMatrixSet
+0046d510 reuse PortTop_Bound_0046d510 C4 VehicleVelocityWorldGet
+0046d6a0 reuse PortTop_Bound_0046d6a0 C4 VehTbl8820acGet1
+0046d6d0 reuse PortTop_Bound_0046d6d0 C4 VehTbl881f84Get1
+0046d740 bind re/match/s11/0046d740.c C4 VehicleVec3At6E4Set
+0046d880 bind re/match/s11/0046d880.c C4 FUN_0046d880
+0046da80 bind re/match/s11/0046da80.c C4 VehicleTrackInteraction
+0046dd80 reuse Float61313cGet C4 Float61313cGet
+0046dd90 bind re/match/s11/0046dd90.c C4 VehField8816f4Set
+00470670 stop link-unclean: LNK2019 _PortTop_Local_00470670_0046ddb0 unresolved C4 VehicleControlUpdate
+004722e0 reuse RwCore_004722e0 C4 FUN_004722e0
+00472330 reuse PortTop_Bound_00472330 C4 FUN_00472330
+00472650 reuse PortTop_Bound_00472650 C4 FUN_00472650
+004726b0 bind re/match/s11/004726b0.c C4 FUN_004726b0
+00472820 bind re/match/s11/00472820.c C4 FUN_00472820
+004728a0 bind re/match/s11/004728a0.c C4 FUN_004728a0
+004744a0 bind re/match/s11/004744a0.c C4 FUN_004744a0
+00474d60 reuse Orig_00474d60 C4 FUN_00474d60
+00474d80 reuse PortTop_Bound_00474d80 C4 ByteFlag474d80
+00474de0 reuse PortTop_Bound_00474de0 C4 FUN_00474de0
+00474e70 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s12/00474e70.c C4 FUN_00474e70
+00475210 bind re/match/s12/00475210.c C4 FUN_00475210
+00475f30 bind re/match/s12/00475f30.c C4 FUN_00475f30
+00475f50 bind re/match/s12/00475f50.c C4 FUN_00475f50
+004769a0 reuse ParticleEmitter_SetPosition C4 ParticleEmitter_SetPosition
+004769d0 reuse ParticleEmitter_SetVelocity C4 ParticleEmitter_SetVelocity
+004769f0 reuse ParticleEmitter_SetColour C4 ParticleEmitter_SetColour
+00476a30 reuse ParticleEmitter_SetScalar C4 ParticleEmitter_SetScalar
+00476d00 reuse MultiArrayScatter476d00 C4 FUN_00476d00
+00476df0 reuse PortTop_Bound_00476df0 C4 FUN_00476df0
+00477f00 bind re/match/s12/00477f00.c C4 FUN_00477f00
+0047a130 reuse PortTop_Bound_0047a130 C4 FUN_0047a130
+0047cd50 stop cpp-unclean: C2664 'void PortTop_Bound_00486460(undefined4 *,undefined4)': el argumento 1 no puede convertirse de 'int' a 'undefi C4 FUN_0047cd50
+0047d240 bind re/match/s13/0047d240.c C4 VehiclePhysicsBodyPlace
+0047d640 stop  C2 FUN_0047d640
+0047def0 stop  C2 FUN_0047def0
+0047e9c0 bind re/match/s13/0047e9c0.c C4 PhysicsSceneInitSequence
+0047f230 bind re/match/s13/0047f230.c C4 FUN_0047f230
+0047f290 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s13/0047f290.c C4 FUN_0047f290
+004809e0 bind re/match/s13/004809e0.c C4 VehicleRespawnTeleport
+00480b70 bind re/match/s13/00480b70.c C4 FUN_00480b70
+00480d60 stop  C2 FUN_00480d60
+00481e00 bind re/match/s13/00481e00.c C4 FUN_00481e00
+004820e0 bind re/match/s13/004820e0.c C4 FUN_004820e0
+00482730 bind re/match/s13/00482730.c C4 PhysicsBodySetMaterialColor
+00482860 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s13/00482860.c C4 FUN_00482860
+00482900 stop  C3 ReplayGetSize
+00482930 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s13/00482930.c C4 Replay::New
+00483a30 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s13/00483a30.c C4 FUN_00483a30
+00483d10 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s13/00483d10.c C4 Replay::Load
+00484280 bind re/match/s14/00484280.c C4 FUN_00484280
+00484cf0 reuse PortTop_Bound_00484cf0 C4 FUN_00484cf0
+00487d60 stop cpp-unclean: C2664 'void PortTop_Bound_00476df0(int)': el argumento 1 no puede convertirse de 'undefined1 *' a 'int' C4 FUN_00487d60
+00487e20 bind re/match/s14/00487e20.c C4 thunk_FUN_00535700
+00487e30 bind re/match/s14/00487e30.c C4 thunk_FUN_00535910
+00489c60 reuse Orig_00489c60 C4 FUN_00489c60
+00489ce0 bind re/match/s14/00489ce0.c C4 FUN_00489ce0
+00489da0 bind re/match/s14/00489da0.c C4 FUN_00489da0
+0048a060 bind re/match/s14/0048a130.c C4 FUN_0048a060
+0048a850 reuse PortTop_Bound_0048a850 C4 FUN_0048a850
+0048aa50 bind re/match/s14/0048aa50.c C4 FUN_0048aa50
+0048f780 bind re/match/s15/0048f780.c C4 FUN_0048f780
+00490020 stop  C2 FUN_00490020
+00495280 reuse PortTop_PizFs_Mount_00495280 C4 FUN_00495280
+004952f0 reuse PortTop_PizFs_Unmount_004952f0 C4 FUN_004952f0
+00495790 reuse Orig_00495790 C4 Global772facGet
+004957a0 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s16/004957a0.c C4 FUN_004957a0
+00495fe0 bind re/match/s16/00495fe0.c C4 FUN_00495fe0
+00496100 bind re/match/s16/00496100.c C4 FUN_00496100
+00496530 bind re/match/s16/004967e0.c C4 FUN_00496530
+004967e0 stop  C2 FUN_004967e0
+004972b0 bind re/match/s16/004972b0.c C4 FUN_004972b0
+00497310 reuse PortTop_Bound_00497310 C4 FUN_00497310
+00497450 reuse Pred497450 C4 Pred497450
+004987b0 reuse DbgPrintf_004987b0 C4 FUN_004987b0
+0049c790 stop  C4 CBaseRenderer::GetSampleTimes
+0049c800 stop  C4 FUN_0049c800
+0049c810 stop  C4 FUN_0049c810
+0049c840 stop  C4 FUN_0049c840
+0049c8c0 stop  C4 CBaseRenderer::Render
+0049c990 stop  C4 FUN_0049c990
+0049d0a0 stop  C4 FUN_0049d0a0
+0049d0c0 stop  C4 CBaseVideoRenderer::RecordFrameLateness
+0049d1d0 stop  C4 FUN_0049d1d0
+0049d240 stop  C4 FUN_0049d240
+0049d270 stop  C4 FUN_0049d270
+0049d320 stop  C4 CBaseVideoRenderer::SendQuality
+0049d490 stop  C4 CBaseVideoRenderer::ShouldDrawSampleNow
+0049d8f0 stop  C4 CBaseVideoRenderer::ScheduleSample
+0049e0d0 stop  C4 CBaseRenderer::WaitForRenderTime
+0049e6c0 stop  C4 FUN_0049e6c0
+0049e850 stop  C4 CBaseRenderer::Receive
+0049e9d0 stop  C4 CBaseRenderer::SendEndOfStream
+0049eae0 stop  C4 CRendererInputPin::Receive
+0049fcc0 stop  C4 FUN_0049fcc0
+0049ffb0 stop  C4 CBaseInputPin::CheckStreaming
+004a21a0 stop  C4 FUN_004a21a0
+004a2bb8 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s17/004a2bb8.c C4 report_failure
+004a2be9 bind re/match/s17/004a2be9.c C4 __security_check_cookie
+004a2c48 reuse MashedCrt_ftol2_004a2c48 C4 FUN_004a2c48
+004a2cbd reuse PortTop_Crt_004a2cbd C4 printf
+004a3384 reuse MashedCrt_acos_004a3384 C2 CRT::acos
+004a3907 reuse MashedCrt_finite_004a3907 C4 FUN_004a3907
+004a4554 stop  C4 __heap_alloc
+004a45cf stop  C4 __nh_malloc
+004a45fb reuse MashedCrt_malloc_004a45fb C4 _malloc
+004a460d reuse MashedCrt_free_004a460d C4 _free
+004a467e bind re/match/s17/004a467e.c C4 _calloc
+004a4b6e stop  C4 __amsg_exit
+004a4da0 stop  C4 __aulldvrm
+004a4e40 reuse MashedCrt_aulldiv_004a4e40 C4 FUN_004a4e40
+004a4ea8 stop  C4 FUN_004a4ea8
+004a4fc1 stop  C4 write_char
+004a4ff4 stop  C4 write_multi_char
+004a5018 stop  C4 write_string
+004a504f bind re/match/s17/004a504f.c C4 FUN_004a504f
+004a59bf stop  C4 CrtSehEpilog
+004a5aaf stop  C4 FUN_004a5aaf
+004a5bee stop  C4 FUN_004a5bee
+004a5d92 stop  C4 FUN_004a5d92
+004a5f4a stop  C4 FUN_004a5f4a
+004a5f9c stop  C4 FUN_004a5f9c
+004a5fbf stop  C4 FUN_004a5fbf
+004a6047 stop  C4 FUN_004a6047
+004a77eb bind re/match/s17/004a77eb.c C4 FUN_004a77eb
+004a7800 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s17/004a7800.c C4 FUN_004a7800
+004a787f bind re/match/s17/004a787f.c C4 __lock
+004a842d stop  C4 FUN_004a842d
+004a8828 stop  C4 FUN_004a8828
+004a9410 stop  C2 _strlen
+004aac76 stop  C4 ___sbh_alloc_block
+004aaf72 stop  C4 __callnewh
+004aaf90 stop  C2 _memset
+004ac3ab stop  C4 FUN_004ac3ab
+004ac435 stop  C4 FUN_004ac435
+004ac777 stop  C4 FUN_004ac777
+004ac7f0 stop  C4 FUN_004ac7f0
+004ac953 stop  C4 FUN_004ac953
+004ac985 stop  C4 FUN_004ac985
+004ac9d2 stop  C4 FUN_004ac9d2
+004aca44 stop  C4 FUN_004aca44
+004aca78 stop  C4 FUN_004aca78
+004acaf3 stop  C4 FUN_004acaf3
+004acc4b stop  C2 FUN_004acc4b
+004ad0b4 stop  C4 FUN_004ad0b4
+004b044b stop  C4 FUN_004b044b
+004b046c stop  C4 FUN_004b046c
+004b04ca stop  C4 FUN_004b04ca
+004b04f8 stop  C4 FUN_004b04f8
+004b0609 stop  C2 FUN_004b0609
+004b3fc0 reuse Orig_004b3fc0 C4 FUN_004b3fc0
+004b40c0 reuse RenderElemArrayCopy C4 FUN_004b40c0
+004b4130 bind re/match/s18/004b4130.c C4 FUN_004b4130
+004b4140 bind re/match/s18/004b4140.c C4 FUN_004b4140
+004b4430 stop  C2 Camera::BuildFrame
+004b4b60 reuse PortTop_Bound_004b4b60 C4 FUN_004b4b60
+004b4cd0 reuse PortTop_Bound_004b4cd0 C4 Bezier::QueryWrapper
+004b5080 stop  C2 FUN_004b5080
+004b5190 reuse RwCore_004b5190 C4 FUN_004b5190
+004b5260 bind re/match/s18/004b5260.c C4 FUN_004b5260
+004b52c0 reuse RwCore_004b52c0 C4 FUN_004b52c0
+004b5360 bind re/match/s18/004b5360.c C4 thunk_FUN_005507b0
+004b5370 bind re/match/s18/004b5370.c C4 thunk_FUN_00550910
+004b5380 bind re/match/s18/004b5380.c C4 thunk_FUN_00550950
+004b5390 bind re/match/s18/004b5390.c C4 thunk_FUN_005509b0
+004b53a0 bind re/match/s18/004b53a0.c C4 thunk_FUN_00550bc0
+004b5580 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s18/004b5580.c C4 ClumpForAllAtomics_Cb4b5560
+004b6480 reuse Orig_004b6480 C4 BitArrayClear
+004b6520 reuse Orig_004b6520 C4 ZeroFillWrapper
+004b6590 bind re/match/s18/004b6590.c C4 thunk_FUN_004b67a0
+004b67a0 reuse PortTop_Bound_004b67a0 C4 FUN_004b67a0
+004b6b90 bind re/match/s18/004b6b90.c C4 FUN_004b6b90
+004b7210 stop  C4 FUN_004b7210
+004b7280 stop  C4 FUN_004b7280
+004b7530 stop  C4 FUN_004b7530
+004b75d0 stop  C4 FUN_004b75d0
+004b7960 stop  C4 FUN_004b7960
+004b79a0 stop  C4 f_call
+004b7a20 stop  C4 f_parser
+004b7ca0 stop  C4 FUN_004b7ca0
+004b7cc0 stop  C4 FUN_004b7cc0
+004b7d20 stop  C4 FUN_004b7d20
+004b7fd0 bind re/match/s18/004b7fd0.c C4 FUN_004b7fd0
+004b7ff0 stop  C2 FUN_004b7ff0
+004b8080 bind re/match/s18/004b8080.c C4 FUN_004b8080
+004b82a0 stop  C4 FUN_004b82a0
+004b8340 stop  C4 FUN_004b8340
+004b9540 stop  C4 FUN_004b9540
+004b9630 stop  C4 FUN_004b9630
+004b97f0 stop  C4 FUN_004b97f0
+004b9850 stop  C4 FUN_004b9850
+004b9890 stop  C4 FUN_004b9890
+004b9b00 stop  C4 FUN_004b9b00
+004b9bb0 stop  C4 FUN_004b9bb0
+004b9eb0 stop  C4 FUN_004b9eb0
+004ba140 stop  C4 FUN_004ba140
+004ba9e0 stop  C4 FUN_004ba9e0
+004bab00 stop  C4 FUN_004bab00
+004bc440 stop  C4 FUN_004bc440
+004bccc0 stop  C4 FUN_004bccc0
+004bee20 stop  C4 lfunc_newupval
+004bee60 stop  C4 lfunc_newproto
+004bf080 stop  C4 lcode_getlabel
+004bf0b0 stop  C4 lcode_checkstack
+004bf0f0 stop  C4 lcode_storestring_or_storek
+004bf110 stop  C4 lcode_storeNumber
+004bf180 stop  C4 lcode_numberK
+004bf200 stop  C4 lcode_setreg_or_loadnil
+004bf280 stop  C4 lcode_setreturns
+004bfa40 stop  C4 lcode_codeABC_nil
+004bfa60 stop  C4 lcode_codeABx
+004c06c0 stop  C4 FUN_004c06c0
+004c0870 reuse RwCore_004c0870 C4 FUN_004c0870
+004c0910 reuse RwCore_004c0910 C4 FUN_004c0910
+004c0a60 reuse RwCore_004c0a60 C4 FUN_004c0a60
+004c0b10 reuse RwCore_004c0b10 C4 FUN_004c0b10
+004c0e50 reuse RwCore_004c0e50 C4 FUN_004c0e50
+004c0ed0 reuse RwCore_004c0ed0 C4 FUN_004c0ed0
+004c1210 reuse RwCore_004c1210 C4 FUN_004c1210
+004c1340 reuse PortTop_Bound_004c1340 C4 FUN_004c1340
+004c1480 reuse PortTop_Bound_004c1480 C4 FUN_004c1480
+004c1520 reuse PortTop_Bound_004c1520 C4 FUN_004c1520
+004c15c0 reuse RwCore_004c15c0 C4 FUN_004c15c0
+004c1b40 reuse PortTop_Bound_004c1b40 C4 FUN_004c1b40
+004c1c80 reuse RwCore_004c1c80 C4 FUN_004c1c80
+004c2b80 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 FUN_004c2b80
+004c2bb0 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 FUN_004c2bb0
+004c2dc0 reuse RwCore_004c2dc0 C4 FUN_004c2dc0
+004c39b0 reuse RwCore_004c39b0 C4 RwV3dNormalize
+004c3ac0 reuse RwCore_004c3ac0 C4 Vec3Magnitude
+004c3b30 reuse RwCore_004c3b30 C4 FastSqrt
+004c3c60 bind re/match/s19/004c3c60.c C4 Vec2Normalize
+004c3d60 reuse RwCore_004c3d60 C4 FUN_004c3d60
+004c3d90 stop cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada C4 FUN_004c3d90
+004c3df0 reuse RwV3dTransformPoints C4 RwV3dTransformPoints
+004c45f0 reuse RwCore_004c45f0 C4 FUN_004c45f0
+004c4670 reuse RwCore_004c4670 C4 thunk_FUN_004c4680
+004c4d20 reuse RwCore_004c4d20 C4 RwMatrixRotate
+004c4dc0 reuse RwCore_004c4dc0 C3 RwMatrixInvertEntry
+004c5010 reuse RwCore_004c5010 C3 RwMatrixScale
+004c51a0 reuse RwCore_004c51a0 C3 RwMatrixTranslate
+004c5a60 reuse RwCore_004c5a60 C4 FUN_004c5a60
+004c5c00 reuse RwCore_004c5c00 C4 FUN_004c5c00
+004c5c80 reuse RwCore_004c5c80 C4 FUN_004c5c80
+004cac10 reuse PortTop_Bound_004cac10 C4 FUN_004cac10
+004cb070 reuse RwCore_004cb070 C4 FUN_004cb070
+004cb0b0 reuse RwCore_004cb0b0 C4 FUN_004cb0b0
+004cb0f0 reuse RwCore_004cb0f0 C4 FUN_004cb0f0
+004cb130 reuse RwCore_004cb130 C4 FUN_004cb130
+004cb190 reuse RwCore_004cb190 C4 FUN_004cb190
+004cb330 reuse RwCore_004cb330 C4 FUN_004cb330
+004cb4c0 reuse RwCore_004cb4c0 C4 FUN_004cb4c0
+004cb840 reuse RwCore_004cb840 C4 FUN_004cb840
+004cbb70 reuse RwCore_004cbb70 C4 FUN_004cbb70
+004ccc50 reuse RwCore_004ccc50 C4 FUN_004ccc50
+004ccde0 reuse RwCore_004ccde0 C4 FUN_004ccde0
+004d0290 reuse RwCore_004d0290 C4 FUN_004d0290
+004d1640 reuse RwCore_004d1640 C4 FUN_004d1640
+004d1d20 reuse RwCore_004d1d20 C4 FUN_004d1d20
+004d2980 reuse RwCore_004d2980 C4 rwD3D8NativeTextureRasterCreate
+004d3450 reuse PortTop_Bound_004d3450 C4 FUN_004d3450
+004d34d0 reuse PortTop_Bound_004d34d0 C4 FUN_004d34d0
+004d38b0 reuse RwCore_004d38b0 C4 rwD3D8CheckTextureFormat
+004d53b0 reuse RwCore_004d53b0 C4 D3d9State_Flush
+004d5480 reuse RwCore_004d5480 C4 FUN_004d5480
+004d54d0 reuse RwCore_004d54d0 C4 FUN_004d54d0
+004d54f0 reuse RwCore_004d54f0 C4 FUN_004d54f0
+004d6b90 reuse RwCore_004d6b90 C4 D3d9State_SetStage0Filter
+004d6c40 reuse RwCore_004d6c40 C4 FUN_004d6c40
+004d6c90 reuse RwCore_004d6c90 C4 FUN_004d6c90
+004d6ce0 reuse RwCore_004d6ce0 C4 FUN_004d6ce0
+004d6e60 reuse RwCore_004d6e60 C4 TexStageCacheGet
+004d6e70 reuse RwCore_004d6e70 C4 FUN_004d6e70
+004d7100 reuse RwCore_004d7100 C4 FUN_004d7100
+004d71f0 reuse RwCore_004d71f0 C4 FUN_004d71f0
+004d7480 reuse RwCore_004d7480 C4 FUN_004d7480
+004d7ac0 reuse RwCore_004d7ac0 C4 D3d9State_FogBlendToggle
+004d7c10 reuse RwCore_004d7c10 C4 FUN_004d7c10
+004d7db0 reuse RwCore_004d7db0 C4 RwPluginExtensionSlotGet
+004d7ff0 reuse Orig_004d7ff0 C4 RwIdentityPassthrough
+004d8480 reuse RwCore_004d8480 C4 RwErrSlotWrite
+004d84e0 reuse RwCore_004d84e0 C4 RwErrorGet
+004d8560 reuse UtilReturnOne4d8560 C4 FUN_004d8560
+004db770 reuse RwCore_004db770 C4 FUN_004db770
+004dba60 reuse RwCore_004dba60 C4 FUN_004dba60
+004dc5b0 reuse RwCore_004dc5b0 C4 FUN_004dc5b0
+004dcbb0 reuse RwCore_004dcbb0 C4 FUN_004dcbb0
+004dcd30 reuse RwCore_004dcd30 C4 FUN_004dcd30
+004df750 reuse RwCore_004df750 C4 FUN_004df750
+004df8a0 reuse RwCore_004df8a0 C4 FUN_004df8a0
+004df910 reuse RwCore_004df910 C4 PixEncode4444
+004e3bd0 reuse PortTop_Bound_004e3bd0 C4 FUN_004e3bd0
+004e3e70 reuse PortTop_Bound_004e3e70 C4 FUN_004e3e70
+004e3ea0 reuse PortTop_Bound_004e3ea0 C4 FUN_004e3ea0
+004e41b0 reuse RwCore_004e41b0 C4 FUN_004e41b0
+004e42d0 reuse RwCore_004e42d0 C4 FUN_004e42d0
+004e44e0 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 FUN_004e44e0
+004e45b0 reuse RwCore_004e45b0 C4 RwFrameRemoveChild
+004e4800 reuse RwCore_004e4800 C4 FUN_004e4800
+004e5fc0 reuse RwCore_004e5fc0 C4 FUN_004e5fc0
+004e6680 bind re/match/s21/004e6680.c C4 RpClumpRender
+004e66d0 reuse RwCore_004e66d0 C4 RpClumpForAllAtomics
+004e68a0 reuse RwCore_004e68a0 C4 FUN_004e68a0
+004e6920 reuse RwCore_004e6920 C4 FUN_004e6920
+004e6ab0 reuse RwCore_004e6ab0 C2 FUN_004e6ab0
+004e6e00 reuse RwCore_004e6e00 C4 RpClumpDestroy
+004e6fb0 bind re/match/rwl02/004e6fb0.c C4 FUN_004e6fb0
+004e7e10 reuse RwCore_004e7e10 C4 FUN_004e7e10
+004e7fa0 reuse RwCore_004e7fa0 C4 FUN_004e7fa0
+004e8910 bind re/match/rwl02/004e8910.c C4 FUN_004e8910
+004e8940 reuse RwCore_004e8940 C4 FUN_004e8940
+004eb320 reuse PortTop_Bound_004eb320 C4 FUN_004eb320
+004f3cb0 reuse RwCore_004f3cb0 C4 PtrArrayFindLastIndex
+004f4540 reuse PortTop_Bound_004f4540 C4 FUN_004f4540
+004f77f0 reuse RwCore_004f77f0 C4 FUN_004f77f0
+004f8660 reuse RwCore_004f8660 C4 PluginDataDwordA
+005142d0 reuse PortTop_Bound_005142d0 C4 FUN_005142d0
+005142f0 reuse PortTop_Bound_005142f0 C4 FUN_005142f0
+00515680 stop  C4 FUN_00515680
+00515710 stop  C4 FUN_00515710
+00515740 stop  C4 FUN_00515740
+00515770 stop  C2 FUN_00515770
+005157c0 stop  C4 FUN_005157c0
+005159d0 stop  C2 FUN_005159d0
+00515fd0 stop  C2 FUN_00515fd0
+005163a0 stop  C2 FUN_005163a0
+00516c40 bind re/match/s23/00516c40.c C4 png_sig_cmp
+00516cc0 stop  C4 png_zalloc
+00516d20 bind re/match/s23/00516d20.c C4 thunk_png_free
+00516d30 stop  C4 png_reset_crc
+00516d50 bind re/match/s23/00516d50.c C4 png_calculate_crc
+00516da0 bind re/match/s23/00516da0.c C4 png_create_info_struct
+00516de0 bind re/match/s23/00516de0.c C4 png_free_data
+005171a0 bind re/match/s23/005171a0.c C4 FUN_005171a0
+00517200 bind re/match/s23/00517200.c C4 FUN_00517200
+00517250 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/00517250.c C4 FUN_00517250
+00517270 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/00517270.c C4 FUN_00517270
+005172b0 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/005172b0.c C4 FUN_005172b0
+00517380 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/00517380.c C4 FUN_00517380
+005173d0 stop  C4 Set5173d0
+005173f0 bind re/match/s23/005173f0.c C4 FUN_005173f0
+005175d0 stop  C4 FUN_005175d0
+00517940 bind re/match/s23/00517940.c C4 FUN_00517940
+00517da0 bind re/match/s23/00517da0.c C4 FUN_00517da0
+00517e00 stop  C4 FUN_00517e00
+00518080 bind re/match/s23/00518080.c C4 FUN_00518080
+00518140 bind re/match/s23/00518140.c C4 FUN_00518140
+005183a0 stop  C4 FUN_005183a0
+005183c0 stop  C4 FUN_005183c0
+005184b0 stop  C4 FUN_005184b0
+005184f0 stop  C4 FUN_005184f0
+00518570 bind re/match/s23/00518570.c C4 Rmw518570
+00519270 bind re/match/s23/00519270.c C4 png_do_read_transformations
+005196f0 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/005196f0.c C4 FUN_005196f0
+00519820 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/00519820.c C4 FUN_00519820
+005199f0 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/005199f0.c C4 FUN_005199f0
+00519af0 stop  C4 FUN_00519af0
+00519bc0 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/00519bc0.c C4 FUN_00519bc0
+00519e30 stop  C4 FUN_00519e30
+00519f70 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/00519f70.c C4 FUN_00519f70
+0051a6c0 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/0051a6c0.c C4 png_do_expand_palette
+0051b750 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/0051b750.c C4 FUN_0051b750
+0051bb40 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/0051bb40.c C4 FUN_0051bb40
+0051bd70 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/0051bd70.c C4 FUN_0051bd70
+0051c100 stop  C4 FUN_0051c100
+0051c9f0 stop  C4 FUN_0051c9f0
+0051ca10 bind re/match/s23/0051ca10.c C4 FUN_0051ca10
+005207c0 stop  C2 png_create_struct_2
+00520850 stop  C4 png_destroy_struct
+00520870 stop  C2 FUN_00520870
+005208c0 stop  C2 FUN_005208c0
+00520930 stop  C2 png_free
+00520960 stop  C4 FUN_00520960
+00520990 stop  C4 FUN_00520990
+005209d0 bind re/match/s23/005209d0.c C4 Set5209d0
+00522970 bind re/match/s23/00522970.c C4 FUN_00522970
+00522ab0 stop  C4 FUN_00522ab0
+00522b00 stop  C4 FUN_00522b00
+00522b50 bind re/match/s23/00522b50.c C4 FUN_00522b50
+00522cc0 stop  C4 FUN_00522cc0
+00522ce0 stop  C2 FUN_00522ce0
+00523110 stop  C3 LoadBE523110
+00523140 stop  C4 png_crc_read
+00523170 bind re/match/s23/00523170.c C4 FUN_00523170
+005232c0 bind re/match/s23/005232c0.c C4 FUN_005232c0
+00523640 bind re/match/s23/00523640.c C4 FUN_00523640
+005238c0 bind re/match/s23/005238c0.c C4 FUN_005238c0
+00523cd0 bind re/match/s23/00523cd0.c C4 FUN_00523cd0
+00527ee0 bind re/match/s23/00527ee0.c C4 FUN_00527ee0
+00528200 stop  C4 FUN_00528200
+00528630 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/00528630.c C4 FUN_00528630
+00528810 bind re/match/s23/00528810.c C4 FUN_00528810
+00528ba0 stop  C4 FUN_00528ba0
+00528e00 stop  C4 zcalloc
+00528e20 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s23/00528e20.c C4 zcfree
+0052a890 stop  C4 FUN_0052a890
+0052a9c0 stop  C4 FUN_0052a9c0
+0052aa40 stop  C2 FUN_0052aa40
+0052b750 bind re/match/s23/0052b750.c C4 FUN_0052b750
+0052b7e0 stop  C4 FUN_0052b7e0
+0052b820 bind re/match/s23/0052b820.c C4 FUN_0052b820
+0052bf20 stop  C4 FUN_0052bf20
+0052bf40 bind re/match/s23/0052bf40.c C4 FUN_0052bf40
+0052bff0 bind re/match/s23/0052bff0.c C4 inflate_table
+0052c4a0 bind re/match/s23/0052c4a0.c C4 inflate_fast_huffman_setup
+0052c660 stop  C4 FUN_0052c660
+0052c7a0 bind re/match/s23/0052c7a0.c C4 FUN_0052c7a0
+0052ddc0 reuse RwCore_0052ddc0 C4 FUN_0052ddc0
+0052ddf0 reuse RwCore_0052ddf0 C4 FUN_0052ddf0
+0052de60 bind re/match/s23/0052de60.c C4 FUN_0052de60
+0052e0e0 stop  C2 FUN_0052e0e0
+0052e4e0 reuse PortTop_Bound_0052e4e0 C4 FUN_0052e4e0
+0052e500 reuse PortTop_Bound_0052e500 C4 FUN_0052e500
+005333a0 reuse RwCore_005333a0 C4 FUN_005333a0
+00533840 reuse PortTop_Bound_00533840 C4 FUN_00533840
+00534ad0 reuse PortTop_Bound_00534ad0 C4 FUN_00534ad0
+00534af0 reuse PortTop_Bound_00534af0 C4 FUN_00534af0
+00535690 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 FUN_00535690
+005356f0 bind re/match/rwl03/005356f0.c C4 FUN_005356f0
+00535700 reuse PortTop_Bound_00535700 C4 FUN_00535700
+00535910 reuse PortTop_Bound_00535910 C4 FUN_00535910
+00538310 reuse RwCore_00538310 C4 FUN_00538310
+005386b0 reuse PortTop_Bound_005386b0 C4 FUN_005386b0
+00538bd0 reuse RwCore_00538bd0 C4 FUN_00538bd0
+00538c30 reuse PortTop_Bound_00538c30 C4 FUN_00538c30
+00538c80 reuse PortTop_Bound_00538c80 C4 FUN_00538c80
+0053d040 bind re/match/rwl03/0053d040.c C4 FUN_0053d040
+0053d090 bind re/match/rwl03/0053d090.c C4 FUN_0053d090
+0053d200 reuse RwCore_0053d200 C4 FUN_0053d200
+0053d3e0 reuse PortTop_Bound_0053d3e0 C4 FUN_0053d3e0
+0053d400 bind re/match/rwl03/0053d400.c C4 FUN_0053d400
+0053d460 reuse PortTop_Bound_0053d460 C4 FUN_0053d460
+0053d5a0 reuse RwCore_0053d5a0 C4 FUN_0053d5a0
+0053de50 bind re/match/rwl03/0053de50.c C4 FUN_0053de50
+0053e690 bind re/match/rwl03/0053e690.c C4 FUN_0053e690
+0053e6f0 bind re/match/rwl03/0053e6f0.c C4 FUN_0053e6f0
+0053e730 bind re/match/rwl03/0053e730.c C4 FUN_0053e730
+0053e760 bind re/match/rwl03/0053e760.c C4 FUN_0053e760
+0053e790 bind re/match/rwl03/0053e790.c C4 FUN_0053e790
+0053e7f0 bind re/match/rwl03/0053e7f0.c C4 FUN_0053e7f0
+0053ec40 reuse PortTop_Bound_0053ec40 C4 FUN_0053ec40
+0053ec60 reuse PortTop_Bound_0053ec60 C4 FUN_0053ec60
+0053f150 reuse RwCore_0053f150 C4 FUN_0053f150
+0053f9b0 reuse PortTop_Bound_0053f9b0 C4 FUN_0053f9b0
+0053fa20 reuse RwCore_0053fa20 C4 FUN_0053fa20
+0053fa90 reuse PortTop_Bound_0053fa90 C4 FUN_0053fa90
+0053fb00 reuse RwCore_0053fb00 C4 FUN_0053fb00
+0053fb70 reuse RwCore_0053fb70 C4 FUN_0053fb70
+0053fba0 bind re/match/rwl03/0053fba0.c C4 FUN_0053fba0
+0053fbb0 reuse RwCore_0053fbb0 C2 FUN_0053fbb0
+0053fd30 reuse RwCore_0053fd30 C4 FUN_0053fd30
+0053fea0 bind re/match/rwl03/0053fea0.c C4 FUN_0053fea0
+005401d0 bind re/match/rwl03/005401d0.c C4 FUN_005401d0
+00540260 reuse RwCore_00540260 C4 FUN_00540260
+005402d0 bind re/match/rwl03/005402d0.c C4 FUN_005402d0
+00543500 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 FUN_00543500
+00543b10 reuse RwCore_00543b10 C4 FUN_00543b10
+00543b20 reuse RwCore_00543b20 C4 FUN_00543b20
+00543b90 bind re/match/rwl04/00543b90.c C4 FUN_00543b90
+00543bb0 reuse PortTop_Bound_00543bb0 C4 FUN_00543bb0
+00543d40 reuse RwCore_00543d40 C4 FUN_00543d40
+00543d70 reuse RwCore_00543d70 C4 FUN_00543d70
+00543df0 reuse RwCore_00543df0 C4 FUN_00543df0
+00543e10 bind re/match/rwl04/00543e10.c C4 FUN_00543e10
+005440e0 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 FUN_005440e0
+005444a0 reuse PortTop_Bound_005444a0 C4 FUN_005444a0
+005449f0 bind re/match/rwl04/005449f0.c C4 FUN_005449f0
+00544a70 stop  C2 FUN_00544a70
+00544ad0 stop  C2 FUN_00544ad0
+00544e00 reuse PortTop_Bound_00544e00 C4 FUN_00544e00
+00544f10 reuse PortTop_Bound_00544f10 C4 FUN_00544f10
+00547bf0 bind re/match/s24/00547bf0.c C4 FUN_00547bf0
+005492d0 reuse PortTop_Bound_005492d0 C4 FUN_005492d0
+00549310 reuse PortTop_Bound_00549310 C4 FUN_00549310
+0054a000 reuse PortTop_Bound_0054a000 C4 FUN_0054a000
+0054a0f0 reuse PortTop_Bound_0054a0f0 C4 FUN_0054a0f0
+00550670 stop link-unclean: LNK2019 __strncpy unresolved C4 FUN_00550670
+005507b0 reuse RwCore_005507b0 C4 VFS_Open
+00550910 reuse RwCore_00550910 C4 FUN_00550910
+00550950 reuse RwCore_00550950 C4 RwsStreamRead
+005509b0 reuse RwCore_005509b0 C4 FUN_005509b0
+00550bc0 reuse RwCore_00550bc0 C4 VfsStreamGetType
+005518f0 reuse PortTop_Bound_005518f0 C4 FUN_005518f0
+00551a50 reuse Orig_00551a50 C4 FUN_00551a50
+00551c40 reuse RwCore_00551c40 C4 FUN_00551c40
+00551cf0 reuse RwCore_00551cf0 C4 FUN_00551cf0
+00551fd0 reuse RwCore_00551fd0 C4 FUN_00551fd0
+00551fe0 bind re/match/rwl04/00551fe0.c C4 FUN_00551fe0
+00557d90 reuse PortTop_Bound_00557d90 C4 FUN_00557d90
+00559bc0 bind re/match/rwl05/00559bc0.c C4 FUN_00559bc0
+00559be0 bind re/match/rwl05/00559be0.c C4 FUN_00559be0
+0055ab30 reuse PortTop_Bound_0055ab30 C4 FUN_0055ab30
+0055ac00 reuse PortTop_Bound_0055ac00 C4 RwpShapeActiveBitSet
+0055ad30 reuse PortTop_Bound_0055ad30 C4 FUN_0055ad30
+0055ade0 reuse PortTop_Bound_0055ade0 C4 FUN_0055ade0
+0055ae50 bind re/match/rwl05/0055ae50.c C4 FUN_0055ae50
+0055ae70 reuse PortTop_Bound_0055ae70 C4 PhysicsSceneBodySetShapeFlags
+0055b030 bind re/match/rwl05/0055b030.c C4 FUN_0055b030
+0055b060 bind re/match/rwl05/0055b060.c C4 FUN_0055b060
+0055b080 stop  C3 FUN_0055b080
+0055b650 reuse PortTop_Bound_0055b650 C4 FUN_0055b650
+0055b940 reuse PortTop_Bound_0055b940 C4 PhysicsBodySetMass
+0055c000 stop  C3 RwpGjkSupportMap
+0055c0f0 stop  C4 FUN_0055c0f0
+0055c230 bind re/match/rwl05/0055c230.c C4 FUN_0055c230
+0055c2d0 reuse FUN_0055c2d0 C4 FUN_0055c2d0
+0055c4a0 reuse PortTop_Bound_0055c4a0 C4 PhysicsBodySetRestitution
+0055c4f0 reuse PortTop_Bound_0055c4f0 C4 PhysicsBodySetFriction
+0055c540 reuse PortTop_Bound_0055c540 C4 FUN_0055c540
+0055dec0 reuse UtilDeref55dec0 C4 FUN_0055dec0
+0055dff0 reuse PortTop_Bound_0055dff0 C4 RwpBodyRefreshGate
+0055e200 stop  C4 RwpSolverContextSet
+0055fe50 stop  C4 FUN_0055fe50
+0055fea0 stop  C4 FUN_0055fea0
+0055ff70 stop  C4 FUN_0055ff70
+0055ff90 stop  C4 FUN_0055ff90
+00561040 stop  C4 FUN_00561040
+00561390 stop  C4 FUN_00561390
+00561c50 stop  C4 FUN_00561c50
+00561e60 stop  C4 FUN_00561e60
+00561e80 stop  C4 FUN_00561e80
+00563810 bind re/match/rwl05/00563810.c C4 FUN_00563810
+00563e70 reuse PortTop_Bound_00563e70 C4 FUN_00563e70
+00563f60 reuse PortTop_Bound_00563f60 C4 FUN_00563f60
+005641b0 reuse PortTop_Bound_005641b0 C4 FUN_005641b0
+005646c0 reuse PortTop_Bound_005646c0 C4 FUN_005646c0
+00565120 reuse PortTop_Bound_00565120 C4 FUN_00565120
+005651b0 reuse PortTop_Bound_005651b0 C4 FUN_005651b0
+00565550 stop  C4 FUN_00565550
+00565c20 bind re/match/rwl06/00565c20.c C4 FUN_00565c20
+005663a0 bind re/match/rwl06/005663a0.c C4 FUN_005663a0
+00568990 stop  C3 FUN_00568990
+0056a7a0 stop  C2 FUN_0056a7a0
+0056aae0 bind re/match/rwl06/0056aae0.c C4 FUN_0056aae0
+0056b7a0 stop  C4 FUN_0056b7a0
+0056ba30 bind re/match/rwl06/0056ba30.c C4 FUN_0056ba30
+0056f0a0 bind re/match/rwl06/0056f0a0.c C4 FUN_0056f0a0
+0056f1f0 stop  C4 FUN_0056f1f0
+005757d0 bind re/match/rwl06/005757d0.c C4 FUN_005757d0
+00578610 stop  C3 FUN_00578610
+00578b20 bind re/match/rwl06/00578b20.c C4 FUN_00578b20
+00578e50 bind re/match/rwl06/00578e50.c C4 FUN_00578e50
+0057c210 reuse PortTop_Bound_0057c210 C4 RwpBodyTableLookup
+0057c220 reuse PortTop_Bound_0057c220 C4 RWP37WorldSlotAssign
+0057c2e0 reuse PortTop_Bound_0057c2e0 C4 FUN_0057c2e0
+0057c300 reuse PortTop_Bound_0057c300 C4 RWP37BodyCreate
+0057c420 reuse PortTop_Bound_0057c420 C4 FUN_0057c420
+0057c500 reuse PortTop_Bound_0057c500 C4 RWP37WorldCreate
+0057c550 reuse PortTop_Bound_0057c550 C4 FUN_0057c550
+0057ca30 stop  C2 FUN_0057ca30
+005a6670 reuse PortTop_Bound_005a6670 C4 FUN_005a6670
+005a9ff0 bind re/match/s25/005a9ff0.c C4 FUN_005a9ff0
+005aa0c0 reuse PortTop_Bound_005aa0c0 C3 AudioTreeWalkPredicateSearch
+005aa180 stop  - 
+005aa560 reuse PortTop_Bound_005aa560 C2 FUN_005aa560
+005aa8a0 bind re/match/s25/005aa8a0.c C4 FUN_005aa8a0
+005aa8d0 stop  - 
+005aaac0 reuse PortTop_Bound_005aaac0 C4 FUN_005aaac0
+005ab040 reuse PortTop_Bound_005ab040 C4 FUN_005ab040
+005ab100 stop  - 
+005ab190 bind re/match/s25/005ab190.c C4 FUN_005ab190
+005ab2f0 bind re/match/s25/005ab2f0.c C4 FUN_005ab2f0
+005ab340 bind re/match/s25/005ab340.c C4 FUN_005ab340
+005ab560 bind re/match/s25/005ab560.c C4 FUN_005ab560
+005ab710 stop  C2 FUN_005ab710
+005ab980 bind re/match/s25/005ab980.c C4 FUN_005ab980
+005aba20 reuse PortTop_Bound_005aba20 C2 FUN_005aba20
+005adf30 reuse AudioFmtKeyCompare C4 AudioFmtKeyCompare
+005ae170 bind re/match/s26/005ae170.c C4 FUN_005ae170
+005aea00 reuse PortTop_Bound_005aea00 C4 FUN_005aea00
+005aeda0 stop  C3 AudioShiftAddMul64
+005aeea0 reuse AudioSemaphoreCreate C4 AudioSemaphoreCreate
+005aeed0 bind re/match/s26/005aeed0.c C4 FUN_005aeed0
+005b0360 bind re/match/s26/005b0360.c C4 FUN_005b0360
+005b03e0 bind re/match/s26/005b03e0.c C4 FUN_005b03e0
+005b0970 bind re/match/s26/005b0970.c C4 FUN_005b0970
+005b09c0 reuse PortTop_Bound_005b09c0 C4 FUN_005b09c0
+005b0a70 stop  - 
+005b0a90 bind re/match/s26/005b0a90.c C4 FUN_005b0a90
+005b0b10 bind re/match/s26/005b0b10.c C4 FUN_005b0b10
+005b0b40 bind re/match/s26/005b0b40.c C4 FUN_005b0b40
+005b0b60 bind re/match/s26/005b0b60.c C4 FUN_005b0b60
+005b0df0 reuse PortTop_Bound_005b0df0 C4 FUN_005b0df0
+005b0e70 bind re/match/s26/005b0e70.c C4 FUN_005b0e70
+005b0ec0 bind re/match/s26/005b0ec0.c C4 FUN_005b0ec0
+005b0f90 stop  C3 FUN_005b0f90
+005b1030 stop link-unclean: LNK2019 _thunk_FUN_005b10a0 unresolved C4 FUN_005b1030
+005b1080 bind re/match/s26/005b1080.c C4 FUN_005b1080
+005b11d0 bind re/match/s27/005b11d0.c C4 FUN_005b11d0
+005b11f0 reuse PortTop_Bound_005b11f0 C4 FUN_005b11f0
+005b29e0 stop  C2 FUN_005b29e0
+005b3020 bind re/match/s27/005b3020.c C4 FUN_005b3020
+005b6710 bind re/match/s27/005b6710.c C4 FUN_005b6710
+005b6760 bind re/match/s27/005b6760.c C4 FUN_005b6760
+005b6910 stop  C2 FUN_005b6910
+005b6b00 stop  C3 FUN_005b6b00
+005b7b30 bind re/match/s27/005b7b30.c C4 FUN_005b7b30
+005b8040 bind re/match/s27/005b8040.c C4 FUN_005b8040
+005b8090 bind re/match/s27/005b8090.c C4 FUN_005b8090
+005b8130 bind re/match/s27/005b8130.c C4 FUN_005b8130
+005b81d0 bind re/match/s27/005b81d0.c C4 FUN_005b81d0
+005b9320 reuse PortTop_Bound_005b9320 C4 FUN_005b9320
+005b93a0 bind re/match/s27/005b93a0.c C4 FUN_005b93a0
+005b9410 reuse AudioSourceLoopSet C4 AudioSourceLoopSet
+005b9460 reuse PortTop_Bound_005b9460 C4 FUN_005b9460
+005bb820 bind re/match/s27/005bb820.c C4 FUN_005bb820
+005c1cb7 stop  C4 FUN_005c1cb7
+005c1f1c stop  C4 __setjmp3
+005c229b stop  C4 _rand
+005c2470 stop  C4 shortsort
+005c31d0 bind re/match/s28/005c31d0.c C4 FUN_005c31d0
+005c6b40 bind re/match/s28/005c6b40.c C4 FUN_005c6b40
+005c7500 bind re/match/s28/005c7500.c C4 AudioMixerRateCompute
+005c7570 bind re/match/s28/005c7570.c C4 FUN_005c7570
+005c75b0 reuse AudioVoiceField8cGet C4 AudioVoiceField8cGet
+005c75c0 reuse PortTop_Bound_005c75c0 C4 FUN_005c75c0
+005c7fe0 reuse PortTop_Bound_005c7fe0 C4 FUN_005c7fe0
+005c8910 stop  C2 FUN_005c8910
+005c90a0 bind re/match/s28/005c90a0.c C4 FUN_005c90a0
+005c9120 bind re/match/s28/005c9120.c C4 Init5c9120
+005c91f0 bind re/match/s28/005c91f0.c C4 FUN_005c91f0

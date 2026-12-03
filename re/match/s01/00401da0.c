@@ -28,8 +28,16 @@ typedef struct Slot {
   int a[4];         /* +0x40 */
   int b[6];         /* +0x50 */
 } Slot;             /* 0x68 */
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_00636ac0 (*(Slot * *)0x00636ac0u)
+#else
 extern Slot *DAT_00636ac0;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_00636ac4 (*(float *)0x00636ac4u)
+#else
 extern float DAT_00636ac4;
+#endif
 void FUN_00426cf0(void);
 RwMatrix *FUN_00467210(int p0);
 RwFrame *FUN_004c1480(RwFrame *f, RwMatrix *m, int op);

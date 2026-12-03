@@ -1,0 +1,14 @@
+identical 2732 -> 2763
+different 124 -> 126
+not_in_map 53 -> 54
+functions 2909 -> 2943
+units 3068 -> 3099
+units_linked 2744 -> 2775
+refusals {'fail:externalized-static-register-convention': 14, 'fail:static-global-unmapped': 1, 'fail:wrapper-redefines-globals': 4} -> {'fail:externalized-static-register-convention': 14, 'fail:static-global-unmapped': 1, 'fail:wrapper-redefines-globals': 4}
+newly DIFFERENT: 2
+  0x00414300 c4=frida-replay size 400 diff_bytes 4 first_diff +0xf2 src re/match/s03/h4_00414300.c
+  0x00417180 c4=frida-replay size 496 diff_bytes 449 first_diff +0x1 src re/match/s03/h4_00417180.c
+no longer DIFFERENT: 0
+newly not-in-map: 1
+  0x004173b0 c4=match size 48 diff_bytes  first_diff  src re/match/s03/m_00417370.c
+no longer not-in-map: 0

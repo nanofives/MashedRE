@@ -1,0 +1,2 @@
+# RACE-TICK-BULK-BIND-62-B (run 62): cpp-unclean rvas the bulk C emit does NOT bind yet (they stay named stops).
+# RACE-TICK-BULK-BIND-62-C: 0x00550670 / 0x005b1030 released (strncpy extra_pre rule, thunk_names; HB-BIND-BULK-THUNKNAMES trial)

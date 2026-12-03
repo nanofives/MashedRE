@@ -1,0 +1,2 @@
+1d1577240721fa336a0d5c3c7edcca7ccc4bbdbcb87b77565a9d7eab23d94ded *arms/RO_RFWAW-w1.log
+b0f0d35dfb8b8530bf456a1b5bc1103447d23df4df57e7447e2dcbf707d80b80 *arms/RO_RFWAW-w1/meta.json

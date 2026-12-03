@@ -86,7 +86,8 @@ prov_bind	005a65d0
 # RO-AUDIOINIT-45D460-REACH-6: 0x004ccef0 keeps ONE exe body and ONE PROVISIONAL.tsv row, the RW core hand body
 # RwCoreHand_004ccef0 (RwCore/RwCore_Hand.cpp, PROVISIONAL.tsv line 87) that 0x004cce20 already installs at RwGlobals+0x108;
 # REACH-5's second body (re/match/s20/004ccef0.c, 0.0%, tail jmp) is no longer bound. Both bodies were std::malloc(size).
-alias	004ccef0	RwCoreHand_004ccef0	RwCore/RwCore_Hand.cpp
+# RACE-BIND-62 (L0 hand-off #6, RWCORE-HAND-3-AFTER-ANCHOR @ 7b7cd34dc): the hand body is gone; the one exe body is the RW core TU of the byte-matched re/match/s20/004ccef0.c (re/promotions/RWCORE-HAND-3-AFTER-ANCHOR.tsv)
+alias	004ccef0	RwCore_004ccef0	RwCore/RwCore_004ccef0.cpp
 # RO-AUDIOINIT-45D460-REACH-5: CRT pow (0x004a2d30, C4 libid) called by 0x005b8c40 at 0x005b91c2: the exe CRT pow body
 alias	004a2d30	RwCoreCrt_pow	RwCore/RwCore_Crt.cpp
 # RO-AUDIOINIT-45D460-REACH-5: bind the replay-verified source re/match/s26/005aeb90.c (c4=frida-replay) for 0x005b8910 / 0x005b8c40
@@ -109,3 +110,7 @@ prov_bind	0045efe0
 alias	00420d80	PortTop_Local_00421160_00420d80	Match/PortTop_00421160.cpp
 # RACE-BIND-62: 0x004075a0 binds raceload's C unit (raceload root), one exe body
 alias	004075a0	PortTop_Bound_004075a0	Match/PortTop_004075a0.c
+# RACE-BIND-62 (run 62, L0 run-end item 1, orch/RACE-TICK-SRC-005A75B0 @ 5f1953a40): the RFWAD audio-timer stop (OT_TIMER, caller 0x005a7560); re/match/s25/005a75b0.c 65.1% NOT-PROVEN, in-situ ref1 replay IDENTICAL-FOR-N 600 of 600 for 3 body runs x 3 controls (9 of 9, body executed 55,932 calls), verify/match_20261203/src5a75b0/RESULT_RACE-TICK-SRC-005A75B0.md
+prov_bind	005a75b0
+# RACE-BIND-62 (run 62, L0 run-end, orch/RACE-TICK-SRC-005AFA00 @ ef866cd95): the RFWAD audio-timer stop after 0x005a75b0 (OT_TIMER, RO_RFWAD-r1 log 686); re/match/s26/005afa00.c 83.3% rw9044, NOT-PROVEN, in-situ ref1 replay IDENTICAL-FOR-N 600 of 600 for 2 body runs x 3 controls (6 of 6, body executed 4 calls per run, all after the anchor; control c3 differs from the other four runs in 0x00773800 records 94..138, before the anchor, no body), verify/match_20261203/src5afa00/RESULT_RACE-TICK-SRC-005AFA00.md
+prov_bind	005afa00

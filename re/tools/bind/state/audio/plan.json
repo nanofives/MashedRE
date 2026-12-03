@@ -3219,8 +3219,8 @@
 ],
 "004ccef0": [
 "reuse",
-"RwCoreHand_004ccef0",
-"RwCore/RwCore_Hand.cpp"
+"RwCore_004ccef0",
+"RwCore/RwCore_004ccef0.cpp"
 ],
 "005aead0": [
 "stop"
@@ -4969,7 +4969,11 @@
 []
 ],
 "005a75b0": [
-"stop"
+"bind",
+"re/match/s25/005a75b0.c",
+"provisional",
+[],
+[]
 ],
 "0057c210": [
 "reuse",
@@ -5587,7 +5591,23 @@
 []
 ],
 "005afa00": [
-"stop"
+"bind",
+"re/match/s26/005afa00.c",
+"provisional",
+[
+"004522d0",
+"005a9e40",
+"005a9ff0",
+"005aa060",
+"005aa560",
+"005ac9e0",
+"005ad6a0",
+"005ade90",
+"005ae170",
+"005aea00",
+"005b73b0"
+],
+[]
 ],
 "005afcf0": [
 "stop"
@@ -5613,5 +5633,20 @@
 "replay",
 [],
 []
+],
+"005a9ff0": [
+"reuse",
+"PortTop_Bound_005a9ff0",
+"Match/PortTop_005a9ff0.cpp"
+],
+"005ae170": [
+"reuse",
+"PortTop_Bound_005ae170",
+"Match/PortTop_005ae170.cpp"
+],
+"005b73b0": [
+"reuse",
+"AudioFindExtension",
+"Audio/AudioLeaves_ab3.cpp"
 ]
 }

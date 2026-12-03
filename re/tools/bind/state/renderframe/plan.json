@@ -61,7 +61,9 @@
 "RwCore/RwCore_00403050.cpp"
 ],
 "00404320": [
-"stop"
+"reuse",
+"PortTop_Bound_00404320",
+"Match/PortTop_00404320.cpp"
 ],
 "0040de30": [
 "bind",
@@ -550,12 +552,14 @@
 "Match/PortTop_00413a00.c"
 ],
 "00413a40": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00c2\u00a0lido"
+"reuse",
+"PortTop_Bound_00413a40",
+"Match/PortTop_00413a40.c"
 ],
 "004189c0": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00c2\u00a0lido"
+"reuse",
+"PortTop_Bound_004189c0",
+"Match/PortTop_004189c0.c"
 ],
 "0041ebb0": [
 "reuse",
@@ -986,8 +990,9 @@
 "Match/PortTop_0041f290.cpp"
 ],
 "00406130": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00c2\u00a0lido"
+"reuse",
+"PortTop_Bound_00406130",
+"Match/PortTop_00406130.c"
 ],
 "004b59c0": [
 "bind",
@@ -1006,8 +1011,9 @@
 "Match/PortTop_00412100.c"
 ],
 "00413f50": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00c2\u00a0lido"
+"reuse",
+"PortTop_Bound_00413f50",
+"Match/PortTop_00413f50.c"
 ],
 "00421560": [
 "reuse",
@@ -1034,8 +1040,9 @@
 "Match/PortTop_00486f50.c"
 ],
 "00487de0": [
-"stop",
-"cpp-unclean: C2660 'PortTop_Bound_00487d70': la funci\u00c2\u00a2n no acepta 1 argumentos"
+"reuse",
+"PortTop_Bound_00487de0",
+"Match/PortTop_00487de0.c"
 ],
 "0048ad50": [
 "reuse",
@@ -1622,8 +1629,9 @@
 []
 ],
 "004c3d90": [
-"stop",
-"owned by RACE rows (run 53, race_owned.txt)"
+"reuse",
+"RwCoreLift_004c3d90",
+"RwCore/RwCore_Lifted_00.cpp"
 ],
 "004c4670": [
 "reuse",
