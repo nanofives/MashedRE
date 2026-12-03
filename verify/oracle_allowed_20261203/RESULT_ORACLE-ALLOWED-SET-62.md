@@ -114,6 +114,15 @@ each replay-based PROVISIONAL bind of run 62 (re/match/PROVISIONAL.tsv rows whos
 0x004228f0, 0x004cca80, 0x0053dba0, 0x0053dea0 and the 17 replay binds of BULK cp1) a body run against the new refs and the 3
 controls: IDENTICAL-FOR-N per bind, kept / demoted, demotion list for the stack worker. R49: equiv_dyn never decides.
 
+Added by L0 (2026-12-03, after phase A): **0x005ab090**, the stack's next named stop under 0x005b1260 (orch/RACE-BIND-63 @ 420079325),
+source re/match/s25/005ab090.c at 85.7%. Grep: VERDICTS.tsv (verify/provinsitu_ref1_20261121/VERDICTS.tsv:252) has an old-board in-situ
+ref1 replay IDENTICAL-FOR-600 (run b1_023950_014_6, 4 calls, write-set column "not-covered"); no UNCERTAIN_REGISTER hit, no PROVISIONAL.tsv
+row on 1bd70d44b. Its stores are all through its pointer arguments (disassembly 0x005ab09f..0x005ab0eb: [esi], [esi+4], [esi+8] and
+[eax+0x00..0x48], with eax+0x38 = 0x005ab100 and the read-completion callback 0x005ab710 pushed for the call 0x00550670 at 0x005ab0ee).
+FUN_005ab710 is the function that owns the IOBUF buffer of section 1. Phase B check for this bind besides IDENTICAL-FOR-N with 3 controls:
+the write-set (store addresses of the body run) must fall outside every MASK row. If they land in MASK:audio (0x007dc948 + 5816 B), the
+replay does not compare them and "kept" cannot rest on the replay alone; it is then reported as such.
+
 ## Checks run
 
 | check | result | file |
