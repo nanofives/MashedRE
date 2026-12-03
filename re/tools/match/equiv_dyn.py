@@ -111,7 +111,7 @@ def page_bytes(base):
         ctr = 0
         for off in range(0, PAGE, 4):
             if k + 5 > len(h):
-                h = hashlib.blake2b(struct.pack("<III", base, FLOAT_SALT, ctr), digest_size=64).digest()
+                h = hashlib.blake2b(struct.pack("<III", base & M32, FLOAT_SALT, ctr), digest_size=64).digest()
                 ctr += 1
                 k = 0
             sel, w = h[k], struct.unpack_from("<I", h, k + 1)[0]
@@ -330,6 +330,7 @@ def run_one(layout, body, state, max_ins=MAXI):
         tgt = equiv.resolve_thunk(addr) if equiv.image().in_image(addr) else addr
         name = next((n for n, v in layout.ext.items() if v == addr), None)
         livein = ()
+        n_unknown = False      # float-mix leg: the summary does not know the argument count (STK_OUT)
         # a `call dword ptr [IAT slot]` (FF 15 <slot>) reaches the slot's file value, not a function: take the pop
         # count from the import's decoration (equiv.Resolver.import_pop) and name the record by the import, so a
         # __stdcall import does not leave the stack unbalanced (EQUIV-ADMIT-1: 0x005a8890's WaitForSingleObject /
@@ -358,6 +359,7 @@ def run_one(layout, body, state, max_ins=MAXI):
             s = equiv.summary(tgt)
             P = s["P"] if s["P"] is not None else (equiv.ret_pop(tgt) or 0)
             N = s["N"] if s["N"] is not None else 0
+            n_unknown = s["N"] is None
             livein = tuple(sorted(s["livein"])) if s.get("known") else ()
         else:
             P, N = 0, 0
@@ -370,10 +372,12 @@ def run_one(layout, body, state, max_ins=MAXI):
             #     and 0x00487280's dot product w reaches the game only as that double (sub esp,8 at 0x00487bf8,
             #     fstp qword [esp] at 0x00487c27): the reassociated sum was never observed. So the record also takes
             #     the words from the callee's esp+4 up that the body wrote since the previous call, contiguous, at
-            #     most STK_OUT words past N.
+            #     most STK_OUT words, only for a callee whose summary has no argument count (N None). For a known N
+            #     the word above the arguments is a frame word: 0x00417180 (admitted) wrote one at the call to
+            #     0x00414030 (N=1) and the first version of this leg reported DIFFERS 11 of 64 from it.
             gen = len(events)
             extra = []
-            for i in range(N, N + STK_OUT):
+            for i in range(N, N + STK_OUT if n_unknown else N):
                 bs = [swrites.get(esp + 4 + 4 * i + j) for j in range(4)]
                 if not all(b is not None and b[1] == gen for b in bs):
                     break
@@ -402,6 +406,8 @@ def run_one(layout, body, state, max_ins=MAXI):
             for k, v in enumerate(raw):
                 if not (STACK_LO <= v < STACK_HI or (v >= 0x005EA000 and not OURS_BASE <= v < EXT_BASE + 0x100000)):
                     continue
+                if v + STK_WINDOW > 0x100000000:
+                    continue        # would wrap past 4 GB (Unicorn maps above it; the 32-bit body cannot read there)
                 hw = hashlib.blake2b(h + bytes([k]), digest_size=64).digest()
                 data = b"".join(struct.pack("<I", float_word(struct.unpack_from("<I", hw, 5 * j + 1)[0], hw[5 * j]))
                                 for j in range(STK_WINDOW // 4))
