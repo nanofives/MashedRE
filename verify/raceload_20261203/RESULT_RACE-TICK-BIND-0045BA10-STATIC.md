@@ -11,7 +11,7 @@ UNCERTAIN_REGISTER / VERDICTS hits (L-189): 0x004a842d 1 register line (CRT, no 
 ## 0f. cf2be3c04 (merged on 40746b0f7, drain 5; hand-off #9), the queueable state: RO_RFWA-m1 / RFWAD-m1 / RFWALUA-m1 + menu walk
 
 Since 0e: merge of orch/integration 40746b0f7 (bulk-C, TICK1-DISTANCE; generated bulk files from the tool, moved.tsv union + totals,
-my bulk rules kept); 0x0053dba0 bound PROVISIONAL (raceload prov_bind, 84.0%% rw9044, in-situ ref1 600 of 600) and 0x00430250 bound
+my bulk rules kept); 0x0053dba0 bound PROVISIONAL (raceload prov_bind, 84.0% rw9044, in-situ ref1 600 of 600) and 0x00430250 bound
 (byte match, re/promotions/RACE-TICK-SRC-53DBA0-430250.tsv), orch/RACE-TICK-SRC-53DBA0-430250 @ d60b82573.
 
 Clean build of cf2be3c04: object exe sha256 6bd98b0e252e5a1c2792ad560158fc671c58eede2f0f13caec2b3c8c5aee9d17, VS2022 9ec96a14...;
@@ -30,7 +30,7 @@ IDENTICAL 2775/2955, DIFFERENT 127, refusals 19, provisional VS2022 units 307; r
 | honest stop | **the same stop as RO_RFWA-l1**: AV in 0x0041efc0 (_PortTop_Bound_0041efc0+0x10) under 0x00463640 in the audio tick after the first race frame and render frame, log 651 | 0x0053dea0 race-load stop (caller 0x0053dba0) inside 0x0040d110, log 632-633 | the Lua route passes the boot (0x00430250 bound); then the same AV as RFWA, log 651 |
 | own-image data pages executable | no | no | no |
 
-Open source wall: 0x0053dea0 (1416 B, C2, re/match/rwl03/0053dea0.c 88.8%% rw9044; no row in RACE-TICK-MAP-62 classes_w2_w1.tsv).
+Open source wall: 0x0053dea0 (1416 B, C2, re/match/rwl03/0053dea0.c 88.8% rw9044; no row in RACE-TICK-MAP-62 classes_w2_w1.tsv).
 
 ## 0e. 681cf20ef (merged on 94b2963a3, drain 4), the queueable state: RO_RFWA-l1 / RFWAD-l1 / RFWALUA-l1 + menu walk
 
