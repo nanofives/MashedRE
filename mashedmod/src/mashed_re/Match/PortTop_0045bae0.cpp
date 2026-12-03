@@ -63,7 +63,22 @@ static void PortTop_PWI_Log(const char* fmt, ...) {
 }
 
 // Call site of rva 0x0047b9b0 (L-114): C++ overload taking the source's argument types (the string, &tmp, the registrar).
+extern "C" bool RwCore_FrameRoute(void);
+extern "C" unsigned PortTop_Bound_0047b9b0(unsigned name, unsigned out, void* registrar);   // Match/PortTop_0047b9b0.* (Lua route)
 static void PortTop_PWI_Call0047b9b0(const char* name, int* out, void (*registrar)(void)) {
+    // RACE-BIND-62 (run 62, PLACEHOLDERS_RFWA.tsv @ 51a165d0e): the C4 match body (vendored Lua 4.0, L-97) with the real registrar on the RW core
+    // frame route; the L-114 hand runner below stays the path everywhere else.
+    // Sub-knob MASHED_OT_BOOT_LUA (default OFF, RACE-BIND-62): the script's Set_Track_Powerups 0x0047b280 calls 0x00430250,
+    // which has no exe body yet (RO_RFWA-j1: race-load stop before the anchor); the stack RFWALUA sets it.
+    static int luaKnob = -1;
+    if (luaKnob < 0) { const char* const v = std::getenv("MASHED_OT_BOOT_LUA"); luaKnob = (v && v[0] == '1') ? 1 : 0; }
+    if (luaKnob && RwCore_FrameRoute()) {
+        const unsigned r = PortTop_Bound_0047b9b0(static_cast<unsigned>(reinterpret_cast<unsigned long>(name)),
+                                                  static_cast<unsigned>(reinterpret_cast<unsigned long>(out)),
+                                                  reinterpret_cast<void*>(registrar));
+        PortTop_PWI_Log("rva 0x0047b9b0: matched body (Lua route) returned %u for %s", r, name);
+        return;
+    }
     (void)out;
     (void)registrar;
     unsigned len = 0;
@@ -88,7 +103,7 @@ static void PortTop_PWI_Call0047b9b0(const char* name, int* out, void (*registra
 #define FUN_004587a0 PortTop_PWI_Call004587a0
 #define FUN_00453f30 Orig_00453f30
 #define FUN_0047b9b0 PortTop_PWI_Call0047b9b0
-#define FUN_00440bc0 PortTop_PWI_NotRun_00440bc0
+#define FUN_00440bc0 PortTop_Bound_00440bc0   // RACE-BIND-62 (run 62, PLACEHOLDERS_RFWA.tsv @ 51a165d0e): the C4 registrar (Match/PortTop_00440bc0.c); the hand runner ignores it
 #define FUN_00411f30 Orig_00411f30
 #define FUN_004039c0 Orig_004039c0
 // callees of the uncalled Orig_0045bba0 (traps)

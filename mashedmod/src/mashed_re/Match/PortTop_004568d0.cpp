@@ -14,7 +14,7 @@
 #define FUN_004c0ed0 RwCore_004c0ed0   // exe body (RwCore/RwCore_004c0ed0.cpp)
 #define FUN_004c1480 PortTop_Bound_004c1480   // exe body (Match/PortTop_004c1480.cpp)
 #define FUN_004c1520 PortTop_Bound_004c1520   // exe body (Match/PortTop_004c1520.cpp)
-#define FUN_004c3d90 PortTop_RFStop_004c3d90   // named stop
+#define FUN_004c3d90 PortTop_BulkStop_004c3d90   // named stop
 #define FUN_004c4dc0 RwCore_004c4dc0   // exe body (RwCore/RwCore_004c4dc0.cpp)
 extern "C" {
 #include "../../../../re/match/s09/004568d0.c"

@@ -10,5 +10,4 @@
 #define FUN_00413f50 PortTop_Bound_00413f50
 #define FUN_004770a0 PortTop_Bound_004770a0   // exe body (Match/PortTop_004770a0.cpp)
 #include "../../../../re/match/s03/raw_00413f50.c"
-void *PortTop_Keep_00413f50 = (void *)PortTop_Bound_00413f50;   // anchor: Match/PortTop_BulkRefs.cpp /include (no bound caller yet)
 #endif // MASHED_STANDALONE

@@ -1,0 +1,4 @@
+# RACE-BIND-62 (run 62): RFWA with the boot Lua route on: 0x0045bae0 runs powerups_all.lua through the C4 0x0047b9b0 (vendored Lua 4.0)
+# with the registrar 0x00440bc0 (sub-knob MASHED_OT_BOOT_LUA, default OFF, Match/PortTop_0045bae0.cpp). Stops at 0x00430250 until it has a body.
+@RFWA
+MASHED_OT_BOOT_LUA=1

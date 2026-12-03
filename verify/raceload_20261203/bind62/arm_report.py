@@ -19,6 +19,9 @@ out = [f"# {label} (RACE-BIND-62): {'STOP REPORT, not a score (rule 29)' if bad 
        f"code_trap {m.get('code_trap')}  rc {m.get('rc')}  selftest {m.get('selftest')}",
        f"race {m.get('race')}",
        f"own-image data pages executable: {ownx} (measured: B16-GUARD-SECTION-CLASS MapRange fix in the tree, execute-exe-data trap kind armed)",
+       "placeholders on path: inventory pending (rule 46; verify/raceload_20261203/placeholders/PLACEHOLDERS_RFWA.tsv not committed yet)",
+       ("end-of-load path: 0x0040d110 executed (MASHED_OT_RL_D110=1)" if any("MASHED_OT_RL_D110" in l and "=1" in l for l in open(D / f"arms/{label}/meta.json")) or "RFWAD" in label
+        else ("race anchor reached with the end-of-load path (0x0040d110) not executed" if (m.get("race") or {}).get("tick") else "race anchor not reached; end-of-load path (0x0040d110) not executed")),
        f"stop/trap/AV lines: {len(bad)}"] + ["  " + h[:360] for h in hits[:40]] + [
        f"full-run ref1 compare: fd_ref1_{label}.md", f"anchor-aligned ref1 compare: fd_ref1_{label}_aligned.md"]
 (OUTD / f"arm_{label}.md").write_text("\n".join(out) + "\n")

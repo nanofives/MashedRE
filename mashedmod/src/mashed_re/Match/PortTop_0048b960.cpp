@@ -13,7 +13,7 @@
 #define FUN_004a2c48 MashedCrt_ftol2_004a2c48   // exe body (Match/PortTop_CrtHelpers.cpp)
 #define FUN_004b40f0 PortTop_Bound_004b40f0
 #define FUN_004c1340 PortTop_Bound_004c1340   // exe body (Match/PortTop_004c1340.cpp)
-#define FUN_00544bf0 PortTop_RFStop_00544bf0   // named stop
+#define FUN_00544bf0 PortTop_Bound_00544bf0   // exe body (Match/PortTop_00544bf0.cpp)
 extern "C" {
 #include "../../../../re/match/s14/0048b960.c"
 }

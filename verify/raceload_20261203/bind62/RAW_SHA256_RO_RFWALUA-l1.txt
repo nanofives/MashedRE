@@ -1,0 +1,4 @@
+b93a5cce82cb02f9d81fcfd2867936e38aa82b3a56cc33c6170efe95d64a429a *arms/RO_RFWALUA-l1.log
+a2d6faf7ab304a9d61944bb91b02160f44c7aadcdf08e1545849d6daabe075c7 *arms/RO_RFWALUA-l1/meta.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *arms/RO_RFWALUA-l1/ticks.bin
+64c77fbb4434075e658901d65ecbfebe1c2ef19c81ecd0386b9f3dba8b9d6da2 *exes/ddk_clean_681cf20ef.exe

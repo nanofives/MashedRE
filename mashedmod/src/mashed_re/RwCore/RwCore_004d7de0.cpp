@@ -6,7 +6,7 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_004c2d70 RwCore_004c2d70
-#define FUN_004cca80 RwCoreHand_004cca80
+#define FUN_004cca80 RwCore_004cca80
 #define FUN_004d7de0 RwCore_004d7de0
 #define FUN_004d7ff0 Orig_004d7ff0
 #define FUN_004d8480 RwCore_004d8480

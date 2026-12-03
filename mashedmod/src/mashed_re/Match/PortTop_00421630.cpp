@@ -8,7 +8,7 @@
 #define FUN_00421630 PortTop_Bound_00421630
 #define FUN_0041f220 PortTop_Bound_0041f220
 #define FUN_004215e0 PortTop_BulkStop_004215e0   // named stop
-#define FUN_004c3d90 PortTop_RFStop_004c3d90   // named stop
+#define FUN_004c3d90 PortTop_BulkStop_004c3d90   // named stop
 #define FUN_004c4dc0 RwCore_004c4dc0   // exe body (RwCore/RwCore_004c4dc0.cpp)
 extern "C" {
 #include "../../../../re/match/s05/00421630.c"

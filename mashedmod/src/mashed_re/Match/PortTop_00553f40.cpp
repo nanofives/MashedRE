@@ -12,7 +12,7 @@
 #define MATCH_PORT 1
 // FUN_00553f40 also names the recursion on +0x14.
 #define FUN_00553f40 Orig_00553f40
-#define FUN_005c4ad0 PortTop_StandInHIA_005c4ad0   // stand-in, Match/PortTop_StandInsHIA.cpp (96.7% source, L-115 class not yet ruled)
+#define FUN_005c4ad0 PortTop_SelHIA_005c4ad0   // RACE-BIND-62 (run 62, PLACEHOLDERS_RFWA.tsv @ 51a165d0e): RwCore_005c4ad0 (C4 match) on the RW core frame route, else   // stand-in, Match/PortTop_StandInsHIA.cpp (96.7% source, L-115 class not yet ruled)
 #define FUN_005c4c60 PortTop_StandInHIA_005c4c60   // stand-in, Match/PortTop_StandInsHIA.cpp: runs only for a non-zero +0x4
 #define FUN_005c4d30 Orig_005c4d30   // matched, Match/PortTop_005c4d30.cpp (PORT-OT-HUD-2)
 #define FUN_0055deb0 PortTop_StandInHIA_0055deb0   // stand-in, Match/PortTop_StandInsHIA.cpp: runs only for +0x4 == -1

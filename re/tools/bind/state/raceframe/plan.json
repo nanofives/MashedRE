@@ -3131,7 +3131,9 @@
 []
 ],
 "00544bf0": [
-"stop"
+"reuse",
+"PortTop_Bound_00544bf0",
+"Match/PortTop_00544bf0.cpp"
 ],
 "0048d140": [
 "stop"
@@ -3277,7 +3279,15 @@
 []
 ],
 "00420290": [
-"stop"
+"bind",
+"re/match/s05/00420290.c",
+"admitted",
+[
+"0041f120",
+"00426de0",
+"00426df0"
+],
+[]
 ],
 "00422470": [
 "bind",
@@ -3844,8 +3854,9 @@
 []
 ],
 "004c3d90": [
-"stop",
-"owned by RACE rows (run 53, race_owned.txt)"
+"reuse",
+"RwCoreLift_004c3d90",
+"RwCore/RwCore_Lifted_00.cpp"
 ],
 "0047f1e0": [
 "bind",
@@ -3941,6 +3952,21 @@
 "match",
 [],
 []
+],
+"0041f120": [
+"reuse",
+"PortTop_Bound_0041f120",
+"Match/PortTop_0041f120.cpp"
+],
+"00426de0": [
+"reuse",
+"FrontendFloatGet426de0",
+"Match/MatchS06_00426de0.cpp"
+],
+"00426df0": [
+"reuse",
+"FrontendFloatGet426df0",
+"Match/MatchS06_00426df0.cpp"
 ],
 "00422440": [
 "bind",

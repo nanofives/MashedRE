@@ -90,8 +90,8 @@ rva	source	best_pct	exe_symbol	path	note
 0x004cc5e0	re/match/s20/004cc5e0.c	59.8	RwCore_004cc5e0	MASHED_ORIG_TOP + MASHED_RWC_CORE	NOT-PROVEN source (L-126 (6)), knob path only, never C4 by this status
 0x004cc6e0	re/match/s20/004cc6e0.c	45.9	RwCore_004cc6e0	MASHED_ORIG_TOP + MASHED_RWC_CORE	NOT-PROVEN source (L-126 (6)), knob path only, never C4 by this status
 0x004cc820	re/match/rwl01/004cc820.c	74.5	RwCore_004cc820	MASHED_ORIG_TOP + MASHED_RWC_CORE	NOT-PROVEN source (L-126 (6)), knob path only, never C4 by this status
-0x004cca80	RwCore/RwCore_Hand.cpp		RwCoreHand_004cca80	MASHED_ORIG_TOP + MASHED_RWC_CORE	hand body from the disassembly, knob path only
-0x004ccef0	RwCore/RwCore_Hand.cpp		RwCoreHand_004ccef0	MASHED_ORIG_TOP + MASHED_RWC_CORE	hand body from the disassembly, knob path only
+0x004cca80	re/match/rwl01/004cca80.c		RwCore_004cca80	MASHED_ORIG_TOP + MASHED_RWC_CORE	NOT-PROVEN source (L-126 (6)), knob path only, never C4 by this status
+0x004ccef0	re/match/s20/004ccef0.c		RwCore_004ccef0	MASHED_ORIG_TOP + MASHED_RWC_CORE	NOT-PROVEN source (L-126 (6)), knob path only, never C4 by this status
 0x004ccf00	RwCore/RwCore_Hand.cpp		RwCoreHand_004ccf00	MASHED_ORIG_TOP + MASHED_RWC_CORE	hand body from the disassembly, knob path only
 0x004cd500	re/match/s20/004cd500.c	83.3	RwCore_004cd500	MASHED_ORIG_TOP + MASHED_RWC_CORE	NOT-PROVEN source (L-126 (6)), knob path only, never C4 by this status
 0x004cd550	re/match/s20/004cd550.c	50.0	RwCore_004cd550	MASHED_ORIG_TOP + MASHED_RWC_CORE	NOT-PROVEN source (L-126 (6)), knob path only, never C4 by this status

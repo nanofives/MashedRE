@@ -305,13 +305,13 @@ rva	kind	source	best_pct	exe_symbol
 0x004cc820	provisional	re/match/rwl01/004cc820.c	74.5	RwCore_004cc820
 0x004cc9e0	match100	re/match/rwl01/004cc9e0.c	100.0	RwCore_004cc9e0
 0x004cc9f0	match100	re/match/rwl01/004cc9f0.c	100.0	RwCore_004cc9f0
-0x004cca80	hand	RwCore/RwCore_Hand.cpp		RwCoreHand_004cca80
+0x004cca80	provisional	re/match/rwl01/004cca80.c		RwCore_004cca80
 0x004ccba0	match100	re/match/rwl01/004ccba0.c	100.0	RwCore_004ccba0
 0x004ccc50	match100	re/match/rwl01/004ccc50.c	100.0	RwCore_004ccc50
 0x004ccce0	match100	re/match/s20/004ccce0.c	100.0	RwCore_004ccce0
 0x004ccde0	match100	re/match/rwl01/004ccde0.c	100.0	RwCore_004ccde0
 0x004cce20	match100	re/match/rwl01/004cce20.c	100.0	RwCore_004cce20
-0x004ccef0	hand	RwCore/RwCore_Hand.cpp		RwCoreHand_004ccef0
+0x004ccef0	provisional	re/match/s20/004ccef0.c		RwCore_004ccef0
 0x004ccf00	hand	RwCore/RwCore_Hand.cpp		RwCoreHand_004ccf00
 0x004ccf20	match100	re/match/s20/004ccf20.c	100.0	RwCore_004ccf20
 0x004cd070	match100	re/match/s20/004cd070.c	100.0	RwCore_004cd070

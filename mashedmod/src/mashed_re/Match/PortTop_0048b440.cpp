@@ -19,7 +19,7 @@
 #define FUN_00476df0 PortTop_Bound_00476df0
 #define FUN_004c1340 PortTop_Bound_004c1340   // exe body (Match/PortTop_004c1340.cpp)
 #define FUN_004c1520 PortTop_Bound_004c1520   // exe body (Match/PortTop_004c1520.cpp)
-#define FUN_00544bf0 PortTop_RFStop_00544bf0   // named stop
+#define FUN_00544bf0 PortTop_Bound_00544bf0   // exe body (Match/PortTop_00544bf0.cpp)
 #define FUN_0048aff0 PortTop_Local_0048b440_0048aff0   // file-local in this source
 #define FUN_0048b230 PortTop_Local_0048b440_0048b230   // file-local in this source
 extern "C" {

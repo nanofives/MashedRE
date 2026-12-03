@@ -13,8 +13,8 @@
 #define FUN_0040e350 GetRenderSubMode   // exe body (Match/MatchS02_0040e350.cpp)
 #define FUN_00411ce0 PortTop_Bound_00411ce0
 #define FUN_00413a00 PortTop_Bound_00413a00   // exe body (Match/PortTop_00413a00.c)
-#define FUN_00413a40 PortTop_RRStop_00413a40   // named stop
-#define FUN_004189c0 PortTop_RRStop_004189c0   // named stop
+#define FUN_00413a40 PortTop_Bound_00413a40   // exe body (Match/PortTop_00413a40.c)
+#define FUN_004189c0 PortTop_Bound_004189c0   // exe body (Match/PortTop_004189c0.c)
 #define FUN_0041ebb0 PortTop_Bound_0041ebb0   // exe body (Match/PortTop_0041ebb0.c)
 #define FUN_00420050 PortTop_Bound_00420050
 #define FUN_004219c0 PortTop_Bound_004219c0

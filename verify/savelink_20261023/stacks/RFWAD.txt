@@ -1,0 +1,4 @@
+# RACE-BIND-62 (run 62, L0 item from REPLAY-SIMRETURN-COMPARE-62 @ 5cfbf1128 section 9): RFWA with the end-of-race-load path on: 0x0040d270 calls
+# the bound 0x0040d110 (Match/PortTop_0040d110.cpp, bulk profile) instead of the PORT-OT-RACE counting stand-in (Match/PortTop_StandInsRL.cpp)
+@RFWA
+MASHED_OT_RL_D110=1
