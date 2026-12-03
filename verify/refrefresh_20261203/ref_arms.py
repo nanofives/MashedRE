@@ -16,8 +16,17 @@ LOCK = r"C:\Users\maria\Desktop\Proyectos\Mashed\.worktrees\orch-integration\re\
 REFD = Path("D:/MashedWT/RO-REF-NEWBOARD_data")
 CTLD = Path("D:/MashedWT/REF-REFRESH-ON-NEW-BOARD_data")
 ROOT = os.environ.get("ROOT", r"D:\MashedWT\RO-REF-FIXED-LOAD_root")
-RAW = ("0x00603400-0x00603800,0x00614400-0x00614800,0x00618000-0x00618400,0x006dcc00-0x006dd400,"
-       "0x00773800-0x00773c00,0x007dd000-0x007dd400,0x007f0c00-0x007f1400")
+# --tick-raw list. RAW_OLD = the RO-REF-NAME list (REFERENCE_RO-REF-NAME.json argv, 2026-11-16; p1..p3 of this row ran with it).
+# RAW = RAW_OLD plus the four hash-only blocks of ORACLE-ALLOWED-SET-62 (orch/ORACLE-ALLOWED-SET-62 383bcccde,
+# re/frida/oracle_allowed_set.tsv): 0x0068bc00-0x0068c000, 0x00773c00-0x00774000, 0x00911c00-0x00912000, 0x00912800-0x00912c00,
+# so prov_compare decides them dword by dword on every tick. Every run compared with the new refs must use this exact RAW string
+# (prov_compare asserts equal recw). RAWSET=old selects RAW_OLD.
+RAW_OLD = ("0x00603400-0x00603800,0x00614400-0x00614800,0x00618000-0x00618400,0x006dcc00-0x006dd400,"
+           "0x00773800-0x00773c00,0x007dd000-0x007dd400,0x007f0c00-0x007f1400")
+RAW_NEW = ("0x00603400-0x00603800,0x00614400-0x00614800,0x00618000-0x00618400,0x0068bc00-0x0068c000,0x006dcc00-0x006dd400,"
+           "0x00773800-0x00773c00,0x00773c00-0x00774000,0x007dd000-0x007dd400,0x007f0c00-0x007f1400,0x00911c00-0x00912000,"
+           "0x00912800-0x00912c00")
+RAW = RAW_OLD if os.environ.get("RAWSET") == "old" else RAW_NEW
 FILES = ("MASHED.exe", "MASHED.exe.unpatched", "gamesave.bin", "videocfg.bin", "mashed_re_dev.asi", "mashed_qol.asi",
          "d3d9.dll", "d3d9_real.dll", "dinput8.dll", "dinput8_real.dll")
 
