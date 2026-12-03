@@ -136,6 +136,14 @@ re/tools/bind/state/_shared/rules.tsv, and they link the VS2022 /Ox /fp:precise 
   0x005ab090, both IDENTICAL in BYTECHECK), DIFFERENT 127 (= head), refusals 20 (= head), rva-lint NEW 0. No unit newly refused
   (rule 40). PROVISIONAL.tsv duplicate rvas: none.
 
+- 0x005ab710 (merge d947c9ced, bind 8f268e5f1) and 0x005ab100 (merge b8b1595b9: extent 310 B, 0x005ab130 / 0x005ab200 folded as
+  file-locals; bind 63c84887e): both c4=match, match.py BYTE-IDENTICAL (617 B; 45 B + extent members), relocheck OK (27/2 with 2 import
+  thunks unchecked; 2/0), promotion re/promotions/RACE-TICK-SRC-005AB710.tsv dry run 2 PASS. No new named stop: 0x005ab100's callees
+  0x005ab560 (bulk bound), 0x00550bc0 / 0x005509b0 (RwCore TUs) have bodies. Bulk stops of both rvas became reuses, named in
+  state/bulk/moved.tsv with totals; selftest --applied PASS (binder_selftest_applied_11.txt).
+- Clean build 63c84887e: ddk a246a7dd..., VS2022 ad7f7c71..., IDENTICAL 2791/2970 (head 758210f95 2787/2966, +4: 0x005b1260,
+  0x005ab090, 0x005ab710, 0x005ab100, all IDENTICAL in BYTECHECK), DIFFERENT 127, refusals 20 (= head), rva-lint NEW 0.
+
 ## Checks run
 
 | check | result |
