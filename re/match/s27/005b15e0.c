@@ -210,10 +210,10 @@ LAB_005b1ceb:
             uVar6 = (uint)param_5[0x58] / (iVar9 + 0x38U);
             uVar7 = (uint)param_5[0x5c] / (iVar9 + 0x14U);
             param_5[0x59] = uVar6;
-            iVar3 = uVar6 * iVar9;
             param_5[0x58] = iVar3;
             iVar3 = param_5[0x51] + iVar3;
             param_5[0x52] = iVar3;
+            iVar3 = uVar6 * iVar9;
             iVar3 = iVar3 + param_5[0x59] * 0x14;
             param_5[0x65] = iVar3;
             param_5[0x66] = param_5[0x59] * 0x10 + iVar3;
@@ -272,8 +272,8 @@ LAB_005b1ceb:
             }
             uVar4 = *(int *)(param_5[0x46] + 0x10);
             param_5[0x4f] = uVar4;
-            param_5[0x50] = uVar4;
             uVar4 = FUN_005b3020(param_5);
+            param_5[0x50] = uVar4;
             param_5[0x3b] = uVar4;
             param_5[0x62] = param_5[0x62] | 0x8000;
             FUN_005b30e0(param_5,0,0);
