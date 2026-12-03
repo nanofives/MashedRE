@@ -1,0 +1,7 @@
+D:/MashedWT/RACE-TICK-SRC-0053DEA0_data/orig/a1: records 600, allowed blocks 12 (incl. 0x0068bc00), records with another differing block: 1
+  record 301 blocks ['0x7dcc00', '0x7dd000']
+D:/MashedWT/RACE-TICK-SRC-0053DEA0_data/orig/a2: records 600, allowed blocks 12 (incl. 0x0068bc00), records with another differing block: 1
+  record 311 blocks ['0x7dcc00', '0x7dd000']
+D:/MashedWT/RACE-TICK-SRC-0053DEA0_data/orig/a3: records 600, allowed blocks 12 (incl. 0x0068bc00), records with another differing block: 0
+D:/MashedWT/RACE-TICK-SRC-0053DEA0_data/orig/a4: records 600, allowed blocks 12 (incl. 0x0068bc00), records with another differing block: 0
+D:/MashedWT/RACE-TICK-SRC-0053DEA0_data/orig/x2: records 600, allowed blocks 12 (incl. 0x0068bc00), records with another differing block: 0
