@@ -371,3 +371,5 @@ alias	0041a060	PortTop_Local_004194f0_0041a060	Match/PortTop_004194f0.c
 not_local	00427ad0	004277a0
 # RACE-BIND-62 (L0 hand-off #9, orch/RACE-TICK-SRC-53DBA0-430250 @ d60b82573, verify/match_20261203/RESULT_RACE-TICK-SRC-53DBA0-430250.md): 0x0053dba0, the RFWAD stop inside 0x0040d110 (caller 0x0053d460), PROVISIONAL 84.0% rw9044, in-situ ref1 replay 600 of 600 2 of 2, body executed 16 times; class P4
 prov_bind	0053dba0
+# RACE-BIND-62 (L0 hand-off #10, orch/RACE-TICK-SRC-0053DEA0 @ 554fb87ba, verify/match_20261203/src53dea0/RESULT_RACE-TICK-SRC-0053DEA0.md): 0x0053dea0, the RFWAD stop under 0x0053dba0 inside 0x0040d110, PROVISIONAL 88.8% rw9044; [UNCERTAIN] replay evidence: 2 of 5 in-situ runs IDENTICAL-FOR-N 600 of 600, 3 differ at tick 1 before the body is installed (0x0068bcec / 0x0068bcfc), 2 of those also at records 301 / 311 (0x007dcc00 / 0x007dd000); class P4 (L0 decision)
+prov_bind	0053dea0
