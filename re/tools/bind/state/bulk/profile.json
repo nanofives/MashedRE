@@ -10,6 +10,7 @@
   "force_old_binds": false,
   "force_roots": false,
   "c_emit": true,
+  "thunk_names": true,
   "_c_emit": "RACE-TICK-BULK-BIND-62-B (run 62, L0 2026-12-03): true, cpp-unclean rvas bind as C units (HB-BIND-BULK-CEMIT wrapper_text_bulk C branch; held ones in c_hold.txt); was false: cp1 kept its cpp-unclean rvas as named stops; raceload binds them as C units (BIND-CUNCLEAN-AS-C) and bound_wins reuses those bodies",
   "listing": "full",
   "roots_only_reason": "outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source %s",

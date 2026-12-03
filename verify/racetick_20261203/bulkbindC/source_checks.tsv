@@ -1,0 +1,3 @@
+rva	src	route	match_bytes	relocheck
+00550670	re/match/rwl04/00550670.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK
+005b1030	re/match/s26/005b1030.c	match	100.0% BYTE-IDENTICAL (relocations masked)	OK

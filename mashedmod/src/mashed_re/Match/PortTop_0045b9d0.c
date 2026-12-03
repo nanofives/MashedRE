@@ -10,6 +10,7 @@
 #define FUN_0045b9d0 PortTop_Bound_0045b9d0
 #define FUN_00456c70 PortTop_BulkStop_00456c70   // named stop
 #define FUN_0045b350 RwInitNullStub   // exe body (Match/MatchS09_0045b350.cpp)
+#define thunk_FUN_00456c70 PortTop_BulkStop_00456c70   // Ghidra thunk name of the jump to 0x00456c70: the port calls its exe body
 #define MATCH_PREAMBLE 1   // C unit (BIND-C-EMIT-MGLOBAL): the source preamble is replaced by these lines (its MGLOBAL is `extern T n` in C, unresolved in the exe)
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned __int64 undefined8;
