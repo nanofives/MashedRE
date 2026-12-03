@@ -1,4 +1,4 @@
-not met, stop moved from 0x0045ba10 to the frame-render stop 0x00487de0 (caller 0x0040bde0, render frame); the first bound race-frame call 0x004111c0 returns; race ticks completed 0
+not met, stop moved from 0x0045ba10 to the frame-render stop 0x00487de0 (caller 0x0040bde0, render frame); the first bound race-frame call 0x004111c0 returns; race ticks completed 0 (RO_RFWA-f1, clean build of 5808ab292)
 
 # RESULT RACE-TICK-BIND-0045BA10-STATIC (run 62, stack worker, orch/RACE-BIND-62)
 
@@ -7,6 +7,33 @@ Worker claude-opus-5-5 high on claude3. Worktree `.worktrees\RACE-BIND-62` (from
 (builds\, exes\, arms\), clean-build trees `D:\MashedWT\RACE-BIND-62_clean\<sha>`.
 UNCERTAIN_REGISTER / VERDICTS hits (L-189): 0x004a842d 1 register line (CRT, no action); 0x0045ba10, 0x00418990, 0x0041b450,
 0x0041eaa0, 0x004721e0, 0x004075a0, 0x00404320, 0x0041ebb0, 0x00476df0: none.
+
+## 0a. Latest scored record (rule 29 / 45): RO_RFWA-f1 on 5808ab292 (based on fcd731f1a), STOP REPORT; menu walk
+
+5808ab292 = 2dd5f57af + the boot selectors: the ten boot inits (0x0041b450 and the nine of section 0) run their matched bodies
+only on the RW core frame route (`PortTop_Sel04E_<rva>`, Match/PortTop_00402750_Pieces.cpp, `RwCore_FrameRoute()` =
+MASHED_RWC_CORE + MASHED_RWC_FRAME); the librw knob path (MASHED_ORIG_TOP=1 alone) keeps the stand-ins.
+
+| item | value |
+|---|---|
+| exe | D:/MashedWT/RACE-BIND-62_data/exes/ddk_clean_5808ab292.exe, **clean build** (git archive), sha256 2bd5df8ceb3b400fa3d97f11acd3cbffec380a288b53f3d490be947d9727c868; VS2022 exe sha256 351af8409f88b98cb259d779e7472a13b40beceaf9b9fb3de983a6b9f4ed27ff |
+| object build | IDENTICAL 2634/2781, DIFFERENT 96 (same set), refusals 19; rva-lint NEW 0; selftest --applied PASS (bind62/clean_build_5808ab292.txt) |
+| race ticks completed | 0 |
+| anchor-aligned compare | 0 of 0, bind62/fd_ref1_RO_RFWA-f1_aligned.md |
+| full-run compare | IDENTICAL-FOR-N 16 of 300, first NEW block 0x67e800 at record 16, bind62/fd_ref1_RO_RFWA-f1.md |
+| _rand by the anchor | 202 (ref1 202), holdrand before 0xCEB0657A at the anchor pin |
+| honest stop | 0x00487de0 frame-render named stop, caller 0x0040bde0 (same as e1: the RW core route still runs the matched boot bodies) |
+| own-image data pages executable | no |
+| record | bind62/arm_RO_RFWA-f1.md, bind62/RAW_SHA256_RO_RFWA-f1.txt |
+
+Menu walk (12 captures, capflake_runs.py OFF@dflt ON@dflt OFF@dflt ON@dflt, ON = MASHED_ORIG_TOP=1, KNOB_EXE = each clean exe,
+root D:/MashedWT/RACE-BIND-62_root), table bind62/menuwalk_runs.tsv (raw runs.tsv sha256 030f9e39...5d3672):
+
+| exes | result |
+|---|---|
+| head fcd731f1a clean VS2022 + object (head_vs, head_ddk) | 16 of 16 runs rc 0, one hash list (the reference) |
+| 2dd5f57af clean VS2022 + object (b62_vs, b62_ddk) | OFF 4 of 4 = reference; **ON 4 of 4 rc 0xC0000005, no captures**: the matched panel / target dff loaders on the librw path fault after the dff read (same crash as RACE-TICK-BULK-BIND-62's knob boot of cce4a49a3) |
+| 5808ab292 clean VS2022 + object (s2_vs, s2_ddk) | **8 of 8 runs rc 0, the same 12 hashes as head**: captures unchanged ON against OFF and against head; class P1 (DECISIONS.md) |
 
 ## 0. Latest scored record (rule 29 / 45): RO_RFWA-e1 on 2dd5f57af (based on orch/integration fcd731f1a), STOP REPORT
 
