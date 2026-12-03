@@ -1,4 +1,4 @@
-not met, stop moved from 0x0045ba10 to the audio tick after the first race frame and render frame: AV in 0x0041efc0 (record 0x0063dc48 = 0) under 0x00463640; race ticks completed 0 (RO_RFWA-l1, clean build of 681cf20ef); placeholders on path 39
+not met, stop moved from 0x0045ba10 to the audio tick after the first race frame and render frame: AV in 0x0041efc0 (record 0x0063dc48 = 0) under 0x00463640; race ticks completed 0 (RO_RFWA-m1, clean build of cf2be3c04, same stop as l1); placeholders on path 39; RFWAD stops at 0x0053dea0
 
 # RESULT RACE-TICK-BIND-0045BA10-STATIC (run 62, stack worker, orch/RACE-BIND-62)
 
@@ -7,6 +7,30 @@ Worker claude-opus-5-5 high on claude3. Worktree `.worktrees\RACE-BIND-62` (from
 (builds\, exes\, arms\), clean-build trees `D:\MashedWT\RACE-BIND-62_clean\<sha>`.
 UNCERTAIN_REGISTER / VERDICTS hits (L-189): 0x004a842d 1 register line (CRT, no action); 0x0045ba10, 0x00418990, 0x0041b450,
 0x0041eaa0, 0x004721e0, 0x004075a0, 0x00404320, 0x0041ebb0, 0x00476df0: none.
+
+## 0f. cf2be3c04 (merged on 40746b0f7, drain 5; hand-off #9), the queueable state: RO_RFWA-m1 / RFWAD-m1 / RFWALUA-m1 + menu walk
+
+Since 0e: merge of orch/integration 40746b0f7 (bulk-C, TICK1-DISTANCE; generated bulk files from the tool, moved.tsv union + totals,
+my bulk rules kept); 0x0053dba0 bound PROVISIONAL (raceload prov_bind, 84.0%% rw9044, in-situ ref1 600 of 600) and 0x00430250 bound
+(byte match, re/promotions/RACE-TICK-SRC-53DBA0-430250.tsv), orch/RACE-TICK-SRC-53DBA0-430250 @ d60b82573.
+
+Clean build of cf2be3c04: object exe sha256 6bd98b0e252e5a1c2792ad560158fc671c58eede2f0f13caec2b3c8c5aee9d17, VS2022 9ec96a14...;
+IDENTICAL 2775/2955, DIFFERENT 127, refusals 19, provisional VS2022 units 307; rva-lint NEW 0; selftest --applied PASS
+(binder_selftest_applied_12.txt). Menu walk s7_vs / s7_ddk: 8 of 8 runs rc 0 with the head's 12 hashes.
+
+| item | RO_RFWA-m1 | RO_RFWAD-m1 | RO_RFWALUA-m1 |
+|---|---|---|---|
+| race ticks completed | 0 | 0 | 0 |
+| anchor | reached | not reached | reached |
+| anchor-aligned compare | 0 of 0 | n/a | 0 of 0 |
+| full-run compare | IDENTICAL-FOR-N 16 of 300 | 16 of 300 | 16 of 300 |
+| _rand by the anchor | 202 | n/a | 202 |
+| end-of-load path | not executed | 0x0040d110 executed | not executed |
+| placeholders on path | 39 | 38 (and 0x0040d110) | 38 (and 0x0047b9b0) |
+| honest stop | **the same stop as RO_RFWA-l1**: AV in 0x0041efc0 (_PortTop_Bound_0041efc0+0x10) under 0x00463640 in the audio tick after the first race frame and render frame, log 651 | 0x0053dea0 race-load stop (caller 0x0053dba0) inside 0x0040d110, log 632-633 | the Lua route passes the boot (0x00430250 bound); then the same AV as RFWA, log 651 |
+| own-image data pages executable | no | no | no |
+
+Open source wall: 0x0053dea0 (1416 B, C2, re/match/rwl03/0053dea0.c 88.8%% rw9044; no row in RACE-TICK-MAP-62 classes_w2_w1.tsv).
 
 ## 0e. 681cf20ef (merged on 94b2963a3, drain 4), the queueable state: RO_RFWA-l1 / RFWAD-l1 / RFWALUA-l1 + menu walk
 
