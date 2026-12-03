@@ -1,6 +1,6 @@
 // FLAGS: /O2 /Ob1 /G5
 // TOOLCHAIN rw9044
-/* MATCH-S27 0x005b15e0 (RACE-TICK-SRC-005B15E0, run 63): work in progress, not matched. Start: Ghidra decompilation, flag tests as volatile byte reads, 0x20000 branch flipped (23.2%). The context+0x44 callback 0x005b1260 installs (push 0x5b15e0 at 0x005b14d3). */
+/* MATCH-S27 0x005b15e0 (RACE-TICK-SRC-005B15E0, run 63): PARKED at 62.7% (regs 48.5%, ops 80.6%, 695/711 insns), not matched. Flag word +0x188 written through volatile (each statement reloads and stores, as at 0x005b1773..0x005b1797); residue = the register plan (original: param_3 in ebp, iVar9 in edi, see verify/match_20261203/src5b15e0/RESULT_RACE-TICK-SRC-005B15E0.md). equiv.py NOT-PROVEN: not admitted, not provisional. */
 /* ---- MATCH-S11 preamble (same text in every re/match/s11 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
 #ifndef MATCH_PREAMBLE
