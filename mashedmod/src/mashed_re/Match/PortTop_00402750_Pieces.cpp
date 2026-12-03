@@ -289,6 +289,11 @@ void PortTop_Bound_00429290(int a, int b);
 extern "C" { unsigned g_PortTop_PizCbCalls = 0; }
 int PortTop_Sel_00429290(int a, int b) {
     ++g_PortTop_PizCbCalls;
+    // one line per call (MASHED_OT_PIZCB=1 only): the count before a named stop that exits inside the callback
+    static int lg = -1;
+    if (lg < 0) { const char* const k = std::getenv("MASHED_OT_PIZCB"); lg = (k && k[0] == '1') ? 1 : 0; }
+    if (lg) Log04E("[PIZ_CB] callback call %u (args %08X %08X), phase %u", g_PortTop_PizCbCalls, static_cast<unsigned>(a),
+                   static_cast<unsigned>(b), static_cast<unsigned>(*reinterpret_cast<volatile unsigned char*>(0x00771968u)));
     static int knob = -1;
     if (knob < 0) {
         const char* const v = std::getenv("MASHED_OT_TITLETICK");
