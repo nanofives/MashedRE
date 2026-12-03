@@ -319,3 +319,110 @@ totals	Counter({'stop': 227, 'reuse': 181, 'bind': 97}) Counter({'match': 96, 'r
 0057ca30	-	0057ca30 stop  C2 FUN_0057ca30	RACE-TICK-BULK-BIND-62 cp1 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
 005c1cb7	-	005c1cb7 stop  C4 FUN_005c1cb7	RACE-TICK-BULK-BIND-62 cp1 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
 totals	Counter({'stop': 227, 'reuse': 181, 'bind': 97}) Counter({'match': 96, 'replay': 1})	Counter({'reuse': 307, 'stop': 250, 'bind': 164}) Counter({'match': 146, 'replay': 18})	plan totals after the moves (RACE-TICK-BULK-BIND-62 cp1 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind); supersedes the totals rows above)
+00417180	-	00417180 stop cpp-unclean: C2065 'DAT_008032d4': identificador no declarado C4 FUN_00417180	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+00487e30	-	00487e30 bind re/match/s14/00487e30.c C4 thunk_FUN_00535910	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+0048a060	-	0048a060 bind re/match/s14/0048a130.c C4 FUN_0048a060	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+0048a850	-	0048a850 reuse PortTop_Bound_0048a850 C4 FUN_0048a850	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse, now bound as PortTop_Bound_0048a850 (RVA 0x0048a850)
+0048aa50	-	0048aa50 bind re/match/s14/0048aa50.c C4 FUN_0048aa50	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+0048f780	-	0048f780 bind re/match/s15/0048f780.c C4 FUN_0048f780	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+004a2bb8	-	004a2bb8 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s17/004a2bb8.c C4 report_failure	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+004a2be9	-	004a2be9 bind re/match/s17/004a2be9.c C4 __security_check_cookie	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+004c1b40	-	004c1b40 reuse PortTop_Bound_004c1b40 C4 FUN_004c1b40	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse, now bound as PortTop_Bound_004c1b40 (RVA 0x004c1b40)
+004c2b80	-	004c2b80 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 FUN_004c2b80	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+004c2bb0	-	004c2bb0 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 FUN_004c2bb0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+004c3c60	-	004c3c60 bind re/match/s19/004c3c60.c C4 Vec2Normalize	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+004d7ff0	-	004d7ff0 reuse Orig_004d7ff0 C4 RwIdentityPassthrough	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse
+004d8480	-	004d8480 reuse RwCore_004d8480 C4 RwErrSlotWrite	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse
+004e44e0	-	004e44e0 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 FUN_004e44e0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+004e8910	-	004e8910 bind re/match/rwl02/004e8910.c C4 FUN_004e8910	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+0052e0e0	-	0052e0e0 stop  C2 FUN_0052e0e0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+00535690	-	00535690 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 FUN_00535690	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+00535910	-	00535910 reuse PortTop_Bound_00535910 C4 FUN_00535910	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse, now bound as PortTop_Bound_00535910 (RVA 0x00535910)
+005402d0	-	005402d0 bind re/match/rwl03/005402d0.c C4 FUN_005402d0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+00543500	-	00543500 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 FUN_00543500	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005440e0	-	005440e0 stop cpp-unclean: C2632 'char' seguido de 'bool' no es v lido C4 FUN_005440e0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+00547bf0	-	00547bf0 bind re/match/s24/00547bf0.c C4 FUN_00547bf0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+00550670	-	00550670 stop link-unclean: LNK2019 __strncpy unresolved C4 FUN_00550670	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+00551fe0	-	00551fe0 bind re/match/rwl04/00551fe0.c C4 FUN_00551fe0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+00559bc0	-	00559bc0 bind re/match/rwl05/00559bc0.c C4 FUN_00559bc0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+00559be0	-	00559be0 bind re/match/rwl05/00559be0.c C4 FUN_00559be0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+0055ae50	-	0055ae50 bind re/match/rwl05/0055ae50.c C4 FUN_0055ae50	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+0055b030	-	0055b030 bind re/match/rwl05/0055b030.c C4 FUN_0055b030	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+0055b060	-	0055b060 bind re/match/rwl05/0055b060.c C4 FUN_0055b060	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+0055b080	-	0055b080 stop  C3 FUN_0055b080	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+0055c0f0	-	0055c0f0 stop  C4 FUN_0055c0f0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+0055c230	-	0055c230 bind re/match/rwl05/0055c230.c C4 FUN_0055c230	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+0055c2d0	-	0055c2d0 reuse FUN_0055c2d0 C4 FUN_0055c2d0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse
+00563810	-	00563810 bind re/match/rwl05/00563810.c C4 FUN_00563810	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+00565550	-	00565550 stop  C4 FUN_00565550	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+00565c20	-	00565c20 bind re/match/rwl06/00565c20.c C4 FUN_00565c20	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005663a0	-	005663a0 bind re/match/rwl06/005663a0.c C4 FUN_005663a0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+00568990	-	00568990 stop  C3 FUN_00568990	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+0056a7a0	-	0056a7a0 stop  C2 FUN_0056a7a0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+0056aae0	-	0056aae0 bind re/match/rwl06/0056aae0.c C4 FUN_0056aae0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+0056b7a0	-	0056b7a0 stop  C4 FUN_0056b7a0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+0056ba30	-	0056ba30 bind re/match/rwl06/0056ba30.c C4 FUN_0056ba30	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+0056f0a0	-	0056f0a0 bind re/match/rwl06/0056f0a0.c C4 FUN_0056f0a0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+0056f1f0	-	0056f1f0 stop  C4 FUN_0056f1f0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005757d0	-	005757d0 bind re/match/rwl06/005757d0.c C4 FUN_005757d0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+00578610	-	00578610 stop  C3 FUN_00578610	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+00578b20	-	00578b20 bind re/match/rwl06/00578b20.c C4 FUN_00578b20	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+00578e50	-	00578e50 bind re/match/rwl06/00578e50.c C4 FUN_00578e50	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005a9ff0	-	005a9ff0 bind re/match/s25/005a9ff0.c C4 FUN_005a9ff0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005aa0c0	-	005aa0c0 reuse PortTop_Bound_005aa0c0 C3 AudioTreeWalkPredicateSearch	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse, now bound as PortTop_Bound_005aa0c0 (RVA 0x005aa0c0)
+005aa180	-	005aa180 stop  - 	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005aa560	-	005aa560 reuse PortTop_Bound_005aa560 C2 FUN_005aa560	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse, now bound as PortTop_Bound_005aa560 (RVA 0x005aa560)
+005aa8a0	-	005aa8a0 bind re/match/s25/005aa8a0.c C4 FUN_005aa8a0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005aa8d0	-	005aa8d0 stop  - 	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005aaac0	-	005aaac0 reuse PortTop_Bound_005aaac0 C4 FUN_005aaac0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse, now bound as PortTop_Bound_005aaac0 (RVA 0x005aaac0)
+005ab100	-	005ab100 stop  - 	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005ab190	-	005ab190 bind re/match/s25/005ab190.c C4 FUN_005ab190	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005ab2f0	-	005ab2f0 bind re/match/s25/005ab2f0.c C4 FUN_005ab2f0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005ab340	-	005ab340 bind re/match/s25/005ab340.c C4 FUN_005ab340	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005ab560	-	005ab560 bind re/match/s25/005ab560.c C4 FUN_005ab560	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005ab710	-	005ab710 stop  C2 FUN_005ab710	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005ab980	-	005ab980 bind re/match/s25/005ab980.c C4 FUN_005ab980	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005ad0b0	-	005ad0b0 reuse PortTop_Bound_005ad0b0 C2 FUN_005ad0b0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse, now bound as PortTop_Bound_005ad0b0 (RVA 0x005ad0b0)
+005ad6a0	-	005ad6a0 reuse PortTop_Bound_005ad6a0 C4 FUN_005ad6a0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse, now bound as PortTop_Bound_005ad6a0 (RVA 0x005ad6a0)
+005adf30	-	005adf30 reuse AudioFmtKeyCompare C4 AudioFmtKeyCompare	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse
+005ae170	-	005ae170 bind re/match/s26/005ae170.c C4 FUN_005ae170	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005aea00	-	005aea00 reuse PortTop_Bound_005aea00 C4 FUN_005aea00	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse, now bound as PortTop_Bound_005aea00 (RVA 0x005aea00)
+005aeda0	-	005aeda0 stop  C3 AudioShiftAddMul64	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005aeea0	-	005aeea0 reuse AudioSemaphoreCreate C4 AudioSemaphoreCreate	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse
+005aeed0	-	005aeed0 bind re/match/s26/005aeed0.c C4 FUN_005aeed0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b0360	-	005b0360 bind re/match/s26/005b0360.c C4 FUN_005b0360	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b03e0	-	005b03e0 bind re/match/s26/005b03e0.c C4 FUN_005b03e0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b0970	-	005b0970 bind re/match/s26/005b0970.c C4 FUN_005b0970	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b09c0	-	005b09c0 bind re/match/s26/005b09c0.c C4 FUN_005b09c0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b0a70	-	005b0a70 stop  - 	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005b0a90	-	005b0a90 bind re/match/s26/005b0a90.c C4 FUN_005b0a90	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b0b10	-	005b0b10 bind re/match/s26/005b0b10.c C4 FUN_005b0b10	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b0b40	-	005b0b40 bind re/match/s26/005b0b40.c C4 FUN_005b0b40	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b0b60	-	005b0b60 bind re/match/s26/005b0b60.c C4 FUN_005b0b60	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b0df0	-	005b0df0 bind re/match/s26/005b0df0.c C4 FUN_005b0df0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b0e70	-	005b0e70 bind re/match/s26/005b0e70.c C4 FUN_005b0e70	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b0ec0	-	005b0ec0 bind re/match/s26/005b0ec0.c C4 FUN_005b0ec0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b0f90	-	005b0f90 stop  C3 FUN_005b0f90	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005b1030	-	005b1030 stop link-unclean: LNK2019 _thunk_FUN_005b10a0 unresolved C4 FUN_005b1030	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005b1080	-	005b1080 bind re/match/s26/005b1080.c C4 FUN_005b1080	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b1140	-	005b1140 reuse PortTop_Bound_005b1140 C4 FUN_005b1140	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> reuse, now bound as PortTop_Bound_005b1140 (RVA 0x005b1140)
+005b11d0	-	005b11d0 bind re/match/s27/005b11d0.c C4 FUN_005b11d0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b11f0	-	005b11f0 bind re/match/s27/005b11f0.c C4 FUN_005b11f0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b1240	-	005b1240 stop  - 	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005b1250	-	005b1250 stop  - 	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005b29e0	-	005b29e0 stop  C2 FUN_005b29e0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005b3020	-	005b3020 bind re/match/s27/005b3020.c C4 FUN_005b3020	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b6710	-	005b6710 bind re/match/s27/005b6710.c C4 FUN_005b6710	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b6760	-	005b6760 bind re/match/s27/005b6760.c C4 FUN_005b6760	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b6910	-	005b6910 stop  C2 FUN_005b6910	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005b6b00	-	005b6b00 stop  C3 FUN_005b6b00	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005b7b30	-	005b7b30 bind re/match/s27/005b7b30.c C4 FUN_005b7b30	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b8040	-	005b8040 bind re/match/s27/005b8040.c C4 FUN_005b8040	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b8090	-	005b8090 bind re/match/s27/005b8090.c C4 FUN_005b8090	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b8130	-	005b8130 bind re/match/s27/005b8130.c C4 FUN_005b8130	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005b81d0	-	005b81d0 bind re/match/s27/005b81d0.c C4 FUN_005b81d0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005bb820	-	005bb820 bind re/match/s27/005bb820.c C4 FUN_005bb820	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005c8910	-	005c8910 stop  C2 FUN_005c8910	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> stop
+005c90a0	-	005c90a0 bind re/match/s28/005c90a0.c C4 FUN_005c90a0	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+005c9120	-	005c9120 bind re/match/s28/005c9120.c C4 Init5c9120	RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind): - -> bind
+totals	Counter({'stop': 227, 'reuse': 181, 'bind': 97}) Counter({'match': 96, 'replay': 1})	Counter({'reuse': 322, 'stop': 281, 'bind': 223}) Counter({'match': 194, 'replay': 29})	plan totals after the moves (RACE-TICK-BULK-BIND-62 cp2 roots (race_run c4_unbound, verify/racetick_20261203/bulkbind); supersedes the totals rows above)

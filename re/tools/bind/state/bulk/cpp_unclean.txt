@@ -82,3 +82,10 @@
 0045b9d0	C2440 '=': no se puede realizar la conversi¢n de 'void **' a 'undefined **'
 0047cd50	C2664 'void PortTop_Bound_00486460(undefined4 *,undefined4)': el argumento 1 no puede convertirse de 'int' a 'undefi
 00487d60	C2664 'void PortTop_Bound_00476df0(int)': el argumento 1 no puede convertirse de 'undefined1 *' a 'int'
+00417180	C2065 'DAT_008032d4': identificador no declarado
+004c2b80	C2632 'char' seguido de 'bool' no es v lido
+004c2bb0	C2632 'char' seguido de 'bool' no es v lido
+004e44e0	C2632 'char' seguido de 'bool' no es v lido
+00535690	C2632 'char' seguido de 'bool' no es v lido
+00543500	C2632 'char' seguido de 'bool' no es v lido
+005440e0	C2632 'char' seguido de 'bool' no es v lido

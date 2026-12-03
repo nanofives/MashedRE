@@ -3021,6 +3021,562 @@
 "stop",
 "cpp-unclean: C2664 'void PortTop_Bound_00476df0(int)': el argumento 1 no puede convertirse de 'undefined1 *' a 'int'"
 ],
+"00417180": [
+"stop",
+"cpp-unclean: C2065 'DAT_008032d4': identificador no declarado"
+],
+"00487e30": [
+"bind",
+"re/match/s14/00487e30.c",
+"match",
+[
+"00535910"
+],
+[]
+],
+"0048a060": [
+"bind",
+"re/match/s14/0048a130.c",
+"match",
+[
+"00472650",
+"00487e20",
+"00487e30",
+"004c1b40",
+"004c3ac0"
+],
+[
+"0048a130"
+]
+],
+"0048aa50": [
+"bind",
+"re/match/s14/0048aa50.c",
+"replay",
+[
+"00472650",
+"0048a850",
+"004c39b0"
+],
+[]
+],
+"0048f780": [
+"bind",
+"re/match/s15/0048f780.c",
+"match",
+[
+"00472650"
+],
+[]
+],
+"004a2be9": [
+"bind",
+"re/match/s17/004a2be9.c",
+"replay",
+[
+"004a2bb8"
+],
+[]
+],
+"004c2b80": [
+"stop",
+"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+],
+"004c2bb0": [
+"stop",
+"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+],
+"004c3c60": [
+"bind",
+"re/match/s19/004c3c60.c",
+"replay",
+[
+"004d7ff0",
+"004d8480"
+],
+[]
+],
+"004e44e0": [
+"stop",
+"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+],
+"004e8910": [
+"bind",
+"re/match/rwl02/004e8910.c",
+"match",
+[],
+[]
+],
+"00535690": [
+"stop",
+"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+],
+"005402d0": [
+"bind",
+"re/match/rwl03/005402d0.c",
+"match",
+[],
+[]
+],
+"00543500": [
+"stop",
+"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+],
+"005440e0": [
+"stop",
+"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+],
+"00547bf0": [
+"bind",
+"re/match/s24/00547bf0.c",
+"replay",
+[],
+[]
+],
+"00550670": [
+"stop",
+"link-unclean: LNK2019 __strncpy unresolved"
+],
+"00551fe0": [
+"bind",
+"re/match/rwl04/00551fe0.c",
+"match",
+[
+"0052e0e0"
+],
+[]
+],
+"00559bc0": [
+"bind",
+"re/match/rwl05/00559bc0.c",
+"match",
+[],
+[]
+],
+"00559be0": [
+"bind",
+"re/match/rwl05/00559be0.c",
+"match",
+[],
+[]
+],
+"0055ae50": [
+"bind",
+"re/match/rwl05/0055ae50.c",
+"match",
+[
+"00565550"
+],
+[]
+],
+"0055b030": [
+"bind",
+"re/match/rwl05/0055b030.c",
+"match",
+[
+"00559bc0",
+"0055b080"
+],
+[]
+],
+"0055b060": [
+"bind",
+"re/match/rwl05/0055b060.c",
+"match",
+[
+"00559be0"
+],
+[]
+],
+"0055c230": [
+"bind",
+"re/match/rwl05/0055c230.c",
+"replay",
+[
+"0055c0f0"
+],
+[]
+],
+"00563810": [
+"bind",
+"re/match/rwl05/00563810.c",
+"match",
+[],
+[]
+],
+"00565c20": [
+"bind",
+"re/match/rwl06/00565c20.c",
+"match",
+[
+"004c3ac0"
+],
+[]
+],
+"005663a0": [
+"bind",
+"re/match/rwl06/005663a0.c",
+"match",
+[],
+[]
+],
+"0056aae0": [
+"bind",
+"re/match/rwl06/0056aae0.c",
+"match",
+[
+"0056a7a0"
+],
+[]
+],
+"0056ba30": [
+"bind",
+"re/match/rwl06/0056ba30.c",
+"match",
+[
+"00568990",
+"0056b7a0"
+],
+[]
+],
+"0056f0a0": [
+"bind",
+"re/match/rwl06/0056f0a0.c",
+"match",
+[
+"0056f1f0"
+],
+[]
+],
+"005757d0": [
+"bind",
+"re/match/rwl06/005757d0.c",
+"match",
+[
+"0055c230"
+],
+[]
+],
+"00578b20": [
+"bind",
+"re/match/rwl06/00578b20.c",
+"replay",
+[
+"0055c2d0"
+],
+[]
+],
+"00578e50": [
+"bind",
+"re/match/rwl06/00578e50.c",
+"match",
+[
+"005757d0",
+"00578610"
+],
+[]
+],
+"005a9ff0": [
+"bind",
+"re/match/s25/005a9ff0.c",
+"match",
+[
+"005aa0c0",
+"005aa180"
+],
+[]
+],
+"005aa8a0": [
+"bind",
+"re/match/s25/005aa8a0.c",
+"match",
+[
+"005aa8d0",
+"005aaac0"
+],
+[]
+],
+"005ab190": [
+"bind",
+"re/match/s25/005ab190.c",
+"match",
+[
+"005ab560"
+],
+[]
+],
+"005ab2f0": [
+"bind",
+"re/match/s25/005ab2f0.c",
+"match",
+[
+"005ab100",
+"005ab560"
+],
+[]
+],
+"005ab340": [
+"bind",
+"re/match/s25/005ab340.c",
+"match",
+[
+"005ab100",
+"005ab560"
+],
+[]
+],
+"005ab560": [
+"bind",
+"re/match/s25/005ab560.c",
+"match",
+[
+"005ab710",
+"005aeed0"
+],
+[]
+],
+"005ab980": [
+"bind",
+"re/match/s25/005ab980.c",
+"match",
+[],
+[]
+],
+"005ae170": [
+"bind",
+"re/match/s26/005ae170.c",
+"replay",
+[],
+[]
+],
+"005aeed0": [
+"bind",
+"re/match/s26/005aeed0.c",
+"match",
+[],
+[]
+],
+"005b0360": [
+"bind",
+"re/match/s26/005b0360.c",
+"match",
+[
+"005b03e0",
+"005b0a90",
+"005b0b40"
+],
+[]
+],
+"005b03e0": [
+"bind",
+"re/match/s26/005b03e0.c",
+"replay",
+[
+"005adf30"
+],
+[]
+],
+"005b0970": [
+"bind",
+"re/match/s26/005b0970.c",
+"match",
+[
+"005aa560",
+"005b0a70"
+],
+[]
+],
+"005b09c0": [
+"bind",
+"re/match/s26/005b09c0.c",
+"replay",
+[
+"005b1140"
+],
+[]
+],
+"005b0a90": [
+"bind",
+"re/match/s26/005b0a90.c",
+"match",
+[
+"005aea00"
+],
+[]
+],
+"005b0b10": [
+"bind",
+"re/match/s26/005b0b10.c",
+"match",
+[
+"004522d0"
+],
+[]
+],
+"005b0b40": [
+"bind",
+"re/match/s26/005b0b40.c",
+"match",
+[
+"005b0b10"
+],
+[]
+],
+"005b0b60": [
+"bind",
+"re/match/s26/005b0b60.c",
+"match",
+[],
+[]
+],
+"005b0df0": [
+"bind",
+"re/match/s26/005b0df0.c",
+"match",
+[
+"005ad0b0",
+"005ad6a0"
+],
+[]
+],
+"005b0e70": [
+"bind",
+"re/match/s26/005b0e70.c",
+"match",
+[],
+[]
+],
+"005b0ec0": [
+"bind",
+"re/match/s26/005b0ec0.c",
+"match",
+[],
+[]
+],
+"005b1030": [
+"stop",
+"link-unclean: LNK2019 _thunk_FUN_005b10a0 unresolved"
+],
+"005b1080": [
+"bind",
+"re/match/s26/005b1080.c",
+"match",
+[],
+[]
+],
+"005b11d0": [
+"bind",
+"re/match/s27/005b11d0.c",
+"match",
+[],
+[]
+],
+"005b11f0": [
+"bind",
+"re/match/s27/005b11f0.c",
+"match",
+[
+"005b1240",
+"005b1250"
+],
+[]
+],
+"005b3020": [
+"bind",
+"re/match/s27/005b3020.c",
+"replay",
+[
+"005aeda0"
+],
+[]
+],
+"005b6710": [
+"bind",
+"re/match/s27/005b6710.c",
+"replay",
+[
+"005b6760",
+"005b6910"
+],
+[]
+],
+"005b6760": [
+"bind",
+"re/match/s27/005b6760.c",
+"match",
+[
+"005b6b00"
+],
+[]
+],
+"005b7b30": [
+"bind",
+"re/match/s27/005b7b30.c",
+"match",
+[
+"005b0f90",
+"005b11d0",
+"005b29e0"
+],
+[]
+],
+"005b8040": [
+"bind",
+"re/match/s27/005b8040.c",
+"match",
+[
+"005aeea0"
+],
+[]
+],
+"005b8090": [
+"bind",
+"re/match/s27/005b8090.c",
+"match",
+[],
+[]
+],
+"005b8130": [
+"bind",
+"re/match/s27/005b8130.c",
+"match",
+[],
+[]
+],
+"005b81d0": [
+"bind",
+"re/match/s27/005b81d0.c",
+"match",
+[],
+[]
+],
+"005bb820": [
+"bind",
+"re/match/s27/005bb820.c",
+"match",
+[
+"005aba20"
+],
+[]
+],
+"005c90a0": [
+"bind",
+"re/match/s28/005c90a0.c",
+"match",
+[
+"005b9320",
+"005c8910",
+"005c9120"
+],
+[]
+],
+"005c9120": [
+"bind",
+"re/match/s28/005c9120.c",
+"match",
+[],
+[]
+],
 "00550950": [
 "reuse",
 "RwCore_00550950",
@@ -3795,10 +4351,6 @@
 "00416a30": [
 "stop"
 ],
-"00417180": [
-"stop",
-"outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s03/h4_00417180.c"
-],
 "00417da0": [
 "stop"
 ],
@@ -4157,6 +4709,151 @@
 "stop"
 ],
 "005c1cb7": [
+"stop"
+],
+"00535910": [
+"reuse",
+"PortTop_Bound_00535910",
+"Match/PortTop_00535910.cpp"
+],
+"004c1b40": [
+"reuse",
+"PortTop_Bound_004c1b40",
+"Match/PortTop_004c1b40.cpp"
+],
+"0048a850": [
+"reuse",
+"PortTop_Bound_0048a850",
+"Match/PortTop_0048a850.cpp"
+],
+"004a2bb8": [
+"stop",
+"outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s17/004a2bb8.c"
+],
+"004d7ff0": [
+"reuse",
+"Orig_004d7ff0",
+"Match/PortTop_004d7ff0.cpp"
+],
+"004d8480": [
+"reuse",
+"RwCore_004d8480",
+"RwCore/RwCore_004d8480.cpp"
+],
+"0052e0e0": [
+"stop"
+],
+"00565550": [
+"stop"
+],
+"0055b080": [
+"stop"
+],
+"0055c0f0": [
+"stop"
+],
+"0056a7a0": [
+"stop"
+],
+"00568990": [
+"stop"
+],
+"0056b7a0": [
+"stop"
+],
+"0056f1f0": [
+"stop"
+],
+"0055c2d0": [
+"reuse",
+"FUN_0055c2d0",
+"Collision/RwpSolverBroadphase3.cpp"
+],
+"00578610": [
+"stop"
+],
+"005aa0c0": [
+"reuse",
+"PortTop_Bound_005aa0c0",
+"Match/PortTop_005aa0c0.cpp"
+],
+"005aa180": [
+"stop"
+],
+"005aa8d0": [
+"stop"
+],
+"005aaac0": [
+"reuse",
+"PortTop_Bound_005aaac0",
+"Match/PortTop_005aaac0.cpp"
+],
+"005ab100": [
+"stop"
+],
+"005ab710": [
+"stop"
+],
+"005adf30": [
+"reuse",
+"AudioFmtKeyCompare",
+"Audio/AudioFmtKey.cpp"
+],
+"005aa560": [
+"reuse",
+"PortTop_Bound_005aa560",
+"Match/PortTop_005aa560.cpp"
+],
+"005b0a70": [
+"stop"
+],
+"005b1140": [
+"reuse",
+"PortTop_Bound_005b1140",
+"Match/PortTop_005b1140.cpp"
+],
+"005aea00": [
+"reuse",
+"PortTop_Bound_005aea00",
+"Match/PortTop_005aea00.cpp"
+],
+"005ad0b0": [
+"reuse",
+"PortTop_Bound_005ad0b0",
+"Match/PortTop_005ad0b0.cpp"
+],
+"005ad6a0": [
+"reuse",
+"PortTop_Bound_005ad6a0",
+"Match/PortTop_005ad6a0.cpp"
+],
+"005b1240": [
+"stop"
+],
+"005b1250": [
+"stop"
+],
+"005aeda0": [
+"stop"
+],
+"005b6910": [
+"stop"
+],
+"005b6b00": [
+"stop"
+],
+"005b0f90": [
+"stop"
+],
+"005b29e0": [
+"stop"
+],
+"005aeea0": [
+"reuse",
+"AudioSemaphoreCreate",
+"Audio/AudioDSound.cpp"
+],
+"005c8910": [
 "stop"
 ]
 }
