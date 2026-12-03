@@ -1,0 +1,1524 @@
+rva	name	calls_in_ticks_1_300	calls_span_enter1_leave300	calls_between_ticks	calls_tick1	calls_pre_tick1	calls_other_threads	first_order	first_where	size	state	confidence	match_pct	provisional	bound_in	stop_in	subsystem	source
+0x004a4220	__allmul	12	3002	2990	0	1	0	1	pre	52	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004a4170	__alldiv	0	2990	2990	0	1	1	2	pre	170	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x0045b350	RwInitNullStub	617	6894	6277	8	1	6035	3	pre	1	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse,audio:reuse,bulk:reuse		render	re/match/s09/0045b350.c;re/match/s30/0045b350.c
+0x005c9d00	GetRaceEndTrigger	0	4046	4046	0	1	0	4	pre	3	bound	C4	100.0		raceload:reuse		util	re/match/gffu/005c9d00.c;re/match/s28/005c9d00.c
+0x004111c0	FUN_004111c0	300	300	0	1	0	0	5	tick1	1498	bound	C4	84.7		raceframe:bind		util	re/match/t01g/004111c0.c
+0x00426ba0	HudDrawEnabled	300	898	598	1	0	0	6	tick1	6	bound	C4	100.0		raceframe:reuse,renderframe:reuse		hud	re/match/s06/00426ba0.c
+0x0055dec0	FUN_0055dec0	1894	9813	7919	49	0	0	7	tick1	7	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse		util	re/match/s24/0055dec0.c
+0x0042f6a0	GetRaceSubMode	7693	10671	2978	10	0	0	8	tick1	6	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse,audio:reuse,bulk:reuse,gates:reuse		util	re/match/s07/0042f6a0.c
+0x00426c10	TimerDispatch10	1	1	0	1	0	0	9	tick1	28	bound	C4	100.0		raceframe:bind		util	re/match/s06/00426c10.c
+0x0041ea40	GlobalField63d7e4_30	1	1	0	1	0	0	10	tick1	9	bound	C4	100.0		raceframe:bind		gameplay	re/match/s04/0041ea40.c
+0x0041e920	FUN_0041e920	1	1	0	1	0	0	11	tick1	9	bound	C4	100.0		raceframe:bind		gameplay	re/match/s04/0041e920.c
+0x00480100	FUN_00480100	2	2	0	1	0	0	13	tick1	562	bound	C4	100.0		raceload:bind,raceframe:reuse		physics	re/match/s13/00480100.c
+0x0047d080	FUN_0047d080	96	96	0	48	0	0	14	tick1	105	bound	C4	100.0		raceload:bind,raceframe:reuse		physics	re/match/s13/0047d080.c
+0x0057c210	RwpBodyTableLookup	11160	11160	0	84	0	0	15	tick1	14	bound	C4	-		raceload:bind,raceframe:reuse,audio:reuse,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwps/0057c210.c
+0x0047d100	FUN_0047d100	96	96	0	48	0	0	17	tick1	36	bound	C4	100.0		raceload:bind,raceframe:reuse		physics	re/match/s13/0047d100.c
+0x004b5240	FUN_004b5240	84728	84728	0	48	0	0	18	tick1	29	bound	C4	100.0		raceload:reuse,raceframe:reuse		vehicle	re/match/s18/004b5240.c
+0x004c45f0	FUN_004c45f0	5684	8076	2392	84	0	0	20	tick1	12	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse		render	re/match/s19/004c45f0.c
+0x004c0e50	FUN_004c0e50	3500	7686	4186	36	0	0	21	tick1	125	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse		render	re/match/s19/004c0e50.c
+0x0055dff0	RwpBodyRefreshGate	1712	1712	0	36	0	0	22	tick1	83	bound	C4	-		raceload:bind,raceframe:reuse,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwps/0055dff0.c
+0x0057c420	FUN_0057c420	1276	1276	0	36	0	0	23	tick1	30	bound	C4	100.0		raceload:bind,raceframe:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/0057c420.c
+0x0055bd80	FUN_0055bd80	2536	2536	0	72	0	0	24	tick1	85	bound	C4	100.0		raceload:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055bd80.c
+0x00563090	FUN_00563090	36	36	0	18	0	0	25	tick1	169	bound	C1	-	y	raceload:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/00563090.c
+0x0055ab30	FUN_0055ab30	1260	1260	0	36	0	0	26	tick1	117	bound	C4	-		raceload:bind,raceframe:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwps/0055ab30.c
+0x00565260	FUN_00565260	1288	1288	0	48	0	0	27	tick1	747	bound	C4	-	y	raceload:bind,raceframe:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwps/00565260.c
+0x00563f60	FUN_00563f60	1288	1288	0	48	0	0	28	tick1	221	bound	C4	-		raceload:bind,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwps/00563f60.c
+0x00564c80	FUN_00564c80	1280	1280	0	36	0	0	29	tick1	1179	bound	C4	-		raceload:bind,raceframe:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwps/00564c80.c
+0x005646c0	FUN_005646c0	1280	1280	0	36	0	0	30	tick1	1465	bound	C4	-	y	raceload:bind,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwps/005646c0.c
+0x004a3440	CrtStackProbe	1284	3676	2392	36	0	0	31	tick1	61	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x00563e70	FUN_00563e70	272	272	0	136	0	0	32	tick1	239	bound	C4	-		raceload:bind,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwps/00563e70.c
+0x00564310	FUN_00564310	4967	4967	0	140	0	0	34	tick1	663	bound	C4	15.4	y	raceload:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/00564310.c
+0x005c229b	_rand	4967	4967	0	140	0	0	35	tick1	34	bound	C4	-		raceload:reuse	bulk	third-party-library[msvc-crt-tail]	
+0x004a8828	FUN_004a8828	4967	4969	2	140	0	0	36	tick1	113	c4_unbound	C4	-	y		bulk	third-party-library[msvc-crt-main]	
+0x005641b0	FUN_005641b0	1326	1326	0	58	0	0	46	tick1	351	bound	C4	-		raceload:bind,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwps/005641b0.c
+0x0055ac00	RwpShapeActiveBitSet	2892	2892	0	36	0	0	47	tick1	78	bound	C4	-		raceload:bind,raceframe:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwps/0055ac00.c
+0x00487280	FUN_00487280	81	81	0	36	0	0	50	tick1	2679	bound	C2	-	y	raceload:bind,raceframe:reuse		render	re/match/racepath/00487280.c
+0x004260b0	GetDat0065743c	1273	1273	0	36	0	0	51	tick1	6	bound	C4	100.0		raceload:reuse,raceframe:reuse,bulk:reuse		frontend	re/match/s06/004260b0.c
+0x004c0ed0	FUN_004c0ed0	18947	135085	116138	36	0	0	52	tick1	31	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse,bulk:reuse		render	re/match/s19/004c0ed0.c
+0x004c4dc0	RwMatrixInvertEntry	81	10335	10254	36	0	0	53	tick1	225	bound	C3	91.2	y	raceload:reuse		util	re/match/s19/004c4dc0.c
+0x00538c80	FUN_00538c80	5302	5460	158	36	0	0	54	tick1	202	bound	C4	100.0		raceload:bind,raceframe:reuse		third-party-library[renderware]	re/match/rwl03/00538c80.c
+0x00538d60	FUN_00538d60	1570	1570	0	36	0	0	55	tick1	2961	bound	C2		y	raceload:bind		third-party-library[renderware]	re/match/rwl03/00538d60.c
+0x004c3b90	FastInvSqrt	50576	70426	19850	24	0	0	56	tick1	87	bound	C4	100.0		raceload:reuse		util	re/match/s19/004c3b90.c
+0x00487180	FUN_00487180	48	48	0	24	0	0	57	tick1	247	bound	C1	11.7	y	raceload:bind		render	re/match/racepath/00487180.c;re/match/tlr/00487180.c
+0x004e55d0	FUN_004e55d0	48	48	0	24	0	0	58	tick1	129	bound	C4	100.0		raceload:reuse		third-party-library[renderware]	re/match/rwl02/004e55d0.c
+0x0045c110	FUN_0045c110	48	48	0	24	0	0	59	tick1	537	bound	C4	100.0		raceload:reuse,raceframe:bind		gameplay	re/match/s10/0045c110.c
+0x0045c030	FUN_0045c030	57	57	0	24	0	0	60	tick1	211	bound	C4	98.6		raceload:bind		gameplay	re/match/s10/0045c030.c
+0x004c39b0	RwV3dNormalize	28785	40369	11584	72	0	0	61	tick1	271	bound	C4	69.9	y	raceload:reuse,raceframe:reuse,renderframe:reuse		render	re/match/s19/004c39b0.c
+0x004c51a0	RwMatrixTranslate	23044	25735	2691	48	0	0	64	tick1	323	bound	C3	14.7	y	raceload:reuse,raceframe:reuse,renderframe:reuse		render	re/match/s19/004c51a0.c
+0x004726f0	FUN_004726f0	4153	4153	0	48	0	0	65	tick1	72	bound	C4	100.0		raceload:reuse,raceframe:bind		gameplay	re/match/s11/004726f0.c
+0x004c3df0	RwV3dTransformPoints	20551	20551	0	48	0	0	69	tick1	43	bound	C4	100.0		raceload:reuse,raceframe:reuse		render	re/match/s19/004c3df0.c
+0x004dc410	FUN_004dc410	20551	20551	0	48	0	0	70	tick1	139	source_not_c4	C2	2.2	y			third-party-library[renderware]	re/match/rwl01/004dc410.c
+0x004a3384	CRT::acos	6376	6376	0	24	0	0	73	tick1	9	bound	C2	-		raceload:reuse,raceframe:reuse		util	
+0x004a70d5	FUN_004a70d5	6844	6844	0	24	0	0	74	tick1	67	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004a338d	FUN_004a338d	6376	6376	0	24	0	0	75	tick1	174	no_source	C2	-				third-party-library[msvc-crt-main]	
+0x004a70a5	FUN_004a70a5	6844	6844	0	24	0	0	76	tick1	23	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004a713b	FUN_004a713b	9535	9535	0	24	0	0	77	tick1	42	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004a7047	FUN_004a7047	9535	9535	0	24	0	0	78	tick1	60	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004ae17b	FUN_004ae17b	9535	9535	0	24	0	0	79	tick1	254	no_source	C2	-				third-party-library[msvc-crt-main]	
+0x004a820b	FUN_004a820b	9535	9535	0	24	0	0	80	tick1	546	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004a879e	FUN_004a879e	9535	9535	0	24	0	0	81	tick1	89	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004a877a	FUN_004a877a	10471	10471	0	24	0	0	82	tick1	36	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004a842d	FUN_004a842d	9535	9535	0	24	0	0	83	tick1	40	c4_unbound	C4	-			raceload,bulk	third-party-library[msvc-crt-main]	
+0x004a2be9	__security_check_cookie	9808	10412	604	25	0	0	84	tick1	14	c4_unbound	C4	50.0				boot	re/match/s17/004a2be9.c
+0x004c5010	RwMatrixScale	10681	11877	1196	24	0	0	85	tick1	398	bound	C3	84.7	y	raceload:reuse,raceframe:reuse,renderframe:reuse		render	re/match/s19/004c5010.c
+0x0049c800	FUN_0049c800	0	0	0	0	0	2013	481	tick1:other_thread	8	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049c8c0	CBaseRenderer::Render	0	0	0	0	0	2013	485	tick1:other_thread	63	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049d240	FUN_0049d240	0	0	0	0	0	2013	487	tick1:other_thread	43	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049d0c0	CBaseVideoRenderer::RecordFrameLateness	0	0	0	0	0	2013	489	tick1:other_thread	268	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049d270	FUN_0049d270	0	0	0	0	0	2013	495	tick1:other_thread	85	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049d1d0	FUN_0049d1d0	0	0	0	0	0	2013	497	tick1:other_thread	44	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049c990	FUN_0049c990	0	0	0	0	0	2013	499	tick1:other_thread	97	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049e9d0	CBaseRenderer::SendEndOfStream	0	0	0	0	0	2014	501	tick1:other_thread	154	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049c810	FUN_0049c810	0	0	0	0	0	2013	502	tick1:other_thread	48	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049eae0	CRendererInputPin::Receive	0	0	0	0	0	2012	542	tick1:other_thread	213	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049e850	CBaseRenderer::Receive	0	0	0	0	0	2012	544	tick1:other_thread	363	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049e6c0	FUN_0049e6c0	0	0	0	0	0	2012	546	tick1:other_thread	386	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049fcc0	FUN_0049fcc0	0	0	0	0	0	2012	547	tick1:other_thread	331	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049ffb0	CBaseInputPin::CheckStreaming	0	0	0	0	0	2013	549	tick1:other_thread	45	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x004a21a0	FUN_004a21a0	0	0	0	0	0	2012	551	tick1:other_thread	169	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049d8f0	CBaseVideoRenderer::ScheduleSample	0	0	0	0	0	2012	552	tick1:other_thread	38	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049c840	FUN_0049c840	0	0	0	0	0	2012	554	tick1:other_thread	124	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049c790	CBaseRenderer::GetSampleTimes	0	0	0	0	0	2012	556	tick1:other_thread	92	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049d490	CBaseVideoRenderer::ShouldDrawSampleNow	0	0	0	0	0	2012	557	tick1:other_thread	1105	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049d320	CBaseVideoRenderer::SendQuality	0	0	0	0	0	2012	559	tick1:other_thread	359	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049d0a0	FUN_0049d0a0	0	0	0	0	0	2012	561	tick1:other_thread	23	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0049e0d0	CBaseRenderer::WaitForRenderTime	0	0	0	0	0	2012	563	tick1:other_thread	99	c4_unbound	C4	-			bulk	third-party-library[directshow-baseclasses]	
+0x0055cbf0	FUN_0055cbf0	1312	1312	0	54	0	0	675	tick1	335	bound	C1	-	y	raceload:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055cbf0.c
+0x00565120	FUN_00565120	46	46	0	22	0	0	1168	tick1	60	bound	C4	-		raceload:bind,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwps/00565120.c
+0x005651b0	FUN_005651b0	46	46	0	22	0	0	1170	tick1	70	bound	C4	-		raceload:bind,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwps/005651b0.c
+0x00422b10	TimerArrayZero	1	1	0	1	0	0	2438	tick1	17	bound	C4	100.0		raceframe:reuse		util	re/match/s05/00422b10.c
+0x004a2cbd	printf	9	15	6	1	0	0	2439	tick1	86	bound	C4	-		raceload:reuse,raceframe:reuse,audio:reuse,bulk:reuse		third-party-library[msvc-crt-main]	
+0x004a5984	CrtSehProlog	1123	1192	69	1	0	0	2440	tick1	59	no_source	C2	-				boot	
+0x004a5f4a	FUN_004a5f4a	9	15	6	1	0	0	2441	tick1	35	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-main]	
+0x004a787f	__lock	9	15	6	1	0	0	2442	tick1	49	bound	C4	100.0		bulk:bind		boot	re/match/s17/004a787f.c
+0x004a5fbf	FUN_004a5fbf	9	15	6	1	0	0	2443	tick1	136	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-main]	
+0x004ac3ab	FUN_004ac3ab	9	15	6	1	0	0	2444	tick1	42	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-main]	
+0x004a504f	FUN_004a504f	89	95	6	1	0	0	2445	tick1	1909	bound	C4	100.0		bulk:bind		render	re/match/s17/004a504f.c
+0x004a4fc1	write_char	1182	1383	201	14	0	0	2446	tick1	51	c4_unbound	C4	100.0			bulk	third-party-library[msvc-crt-main]	
+0x004a6047	FUN_004a6047	9	15	6	1	0	0	2461	tick1	42	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-main]	
+0x004a2d18	FUN_004a2d18	9	15	6	1	0	0	2462	tick1	11	no_source	C2	-				render	
+0x004a5f9c	FUN_004a5f9c	9	15	6	1	0	0	2463	tick1	35	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-main]	
+0x004a77eb	FUN_004a77eb	9	15	6	1	0	0	2464	tick1	21	bound	C4	100.0		bulk:bind		boot	re/match/s17/004a77eb.c
+0x004a59bf	CrtSehEpilog	1123	1192	69	1	0	0	2465	tick1	17	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-main]	
+0x004425d0	FUN_004425d0	1	1	0	1	0	0	2466	tick1	36	bound	C4	80.0		raceframe:reuse		util	re/match/s08/004425d0.c
+0x00425b10	PlayerSlotZero	1	1	0	1	0	0	2467	tick1	81	bound	C4	100.0		raceframe:reuse		util	re/match/s05/00425b10.c
+0x00459560	FUN_00459560	1	1	0	1	0	0	2468	tick1	81	bound	C4	100.0		raceframe:bind		util	re/match/s09/00459560.c
+0x00474d60	FUN_00474d60	32	32	0	14	0	0	2469	tick1	28	bound	C4	100.0		raceload:reuse,raceframe:reuse		vehicle	re/match/s11/00474d60.c
+0x004e66d0	RpClumpForAllAtomics	633	633	0	18	0	0	2470	tick1	57	bound	C4	70.6		raceload:reuse,bulk:reuse		render	re/match/s21/004e66d0.c
+0x00474d30		76	76	0	24	0	0	2471	tick1	36	no_row		-					
+0x004b5320	FUN_004b5320	4	4	0	4	0	0	2472	tick1	43	bound	C4	100.0		raceframe:reuse		vehicle	re/match/s18/004b5320.c
+0x004b5300		4	4	0	4	0	0	2474	tick1	29	source_not_c4		-					re/match/rwfc/004b5300.c
+0x004b52f0	FUN_004b52f0	4	4	0	4	0	0	2475	tick1	16	bound	C4	100.0		raceload:reuse		render	re/match/s18/004b52f0.c
+0x004b52c0	FUN_004b52c0	4	4	0	4	0	0	2476	tick1	35	bound	C4	100.0		raceload:reuse,bulk:reuse		render	re/match/s18/004b52c0.c
+0x0041f000	TimerSlotDataCopy	12	12	0	4	0	0	2501	tick1	37	bound	C4	100.0		raceframe:reuse		util	re/match/s04/0041f000.c
+0x0046b1c0	VehicleSlotAabbExpand	12	12	0	4	0	0	2502	tick1	810	bound	C4	97.7	y	raceload:bind,raceframe:reuse		vehicle	re/match/s11/0046b1c0.c
+0x0046b540	VehicleSpawnInit	12	12	0	4	0	0	2503	tick1	1368	bound	C4	59.2		raceframe:bind		vehicle	re/match/s11/0046b540.c
+0x00430790	GetDat0067f17c	13	13	0	5	0	0	2504	tick1	6	bound	C4	100.0		raceframe:reuse,audio:reuse		util	re/match/s07/00430790.c
+0x00431d70	Course::GetLeaderIndex	12	12	0	4	0	0	2506	tick1	6	bound	C4	100.0		raceframe:reuse,bulk:bind		util	re/match/s07/00431d70.c
+0x0040ce80	PtrTable5f2770Get	12	12	0	4	0	0	2507	tick1	17	bound	C4	100.0		raceframe:reuse		gameplay	re/match/s02/0040ce80.c
+0x004c3b30	FastSqrt	9564	17112	7548	104	0	0	2508	tick1	84	bound	C4	100.0		raceload:reuse,raceframe:reuse		util	re/match/s19/004c3b30.c
+0x0041eda0	TimerBitFieldSet	12	12	0	4	0	0	2534	tick1	49	bound	C4	100.0		raceframe:reuse		util	re/match/s04/0041eda0.c
+0x0045ba00	RaceResultIndexedStore	12	12	0	4	0	0	2535	tick1	16	bound	C4	100.0		raceframe:reuse		frontend	re/match/s10/0045ba00.c
+0x0040b180	FUN_0040b180	1	1	0	1	0	0	2641	tick1	195	bound	C4	100.0		raceframe:bind		util	re/match/s02/0040b180.c
+0x0040e340	GetLiveCarCount	10190	10489	299	6	0	0	2642	tick1	6	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse,audio:reuse		util	re/match/s02/0040e340.c
+0x0042f500	GetDat0067ea64	5078	6570	1492	8	0	0	2644	tick1	6	bound	C4	100.0		raceframe:reuse,renderframe:reuse,audio:reuse		util	re/match/s07/0042f500.c
+0x0040bd80	FUN_0040bd80	2	2	0	1	0	0	2645	tick1	85	bound	C4	100.0		raceframe:bind		util	re/match/s02/0040bd80.c
+0x00412880	thunk_FUN_00412190	2	2	0	1	0	0	2646	tick1	5	c4_unbound	C4	100.0				render	
+0x00412190	FUN_00412190	2	2	0	1	0	0	2647	tick1	1159	bound	C4	-		raceload:bind,raceframe:reuse		render	re/match/nsa/00412190.c
+0x00426cf0	GetDat0066d6e4	1194	1194	0	1	0	0	2648	tick1	6	bound	C4	100.0		raceload:reuse,raceframe:reuse		frontend	re/match/s06/00426cf0.c
+0x00412130	FUN_00412130	300	300	0	1	0	0	2649	tick1	58	bound	C4	100.0		raceload:bind,renderframe:reuse		gameplay	
+0x00559ee0	FUN_00559ee0	24	24	0	12	0	0	2654	tick1	263	bound	C3	43.9	y	raceload:bind,raceframe:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/00559ee0.c
+0x004904d0	FUN_004904d0	3	3	0	1	0	0	2747	tick1	24	bound	C4	55.6		raceframe:reuse		util	re/match/s15/004904d0.c
+0x0048f260	Clear48f260	3	3	0	1	0	0	2748	tick1	26	bound	C4	55.6		raceframe:bind		util	re/match/s15/0048f260.c
+0x0048f680	StridedClear76a100	4	4	0	1	0	0	2749	tick1	24	bound	C4	55.6		raceframe:bind		util	re/match/s15/0048f680.c
+0x0048f740	FUN_0048f740	4	4	0	1	0	0	2750	tick1	39	bound	C4	66.7		raceframe:bind		util	re/match/s15/0048f740.c
+0x0048f710	StridedClear769f50	4	4	0	1	0	0	2751	tick1	24	bound	C4	55.6		raceframe:bind		util	re/match/s15/0048f710.c
+0x0048f6b0	StridedClear766a00	4	4	0	1	0	0	2752	tick1	24	bound	C4	55.6		raceframe:bind		util	re/match/s15/0048f6b0.c
+0x0048f6e0	StridedClear770718	4	4	0	1	0	0	2753	tick1	24	bound	C4	55.6		raceframe:bind		util	re/match/s15/0048f6e0.c
+0x00475a60	PendingOpQueueFlush	3	3	0	2	0	0	2754	tick1	74	bound	C4	100.0		raceframe:bind		util	re/match/s12/00475a60.c
+0x004b6520	ZeroFillWrapper	94	1290	1196	54	0	0	2755	tick1	21	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse,bulk:reuse		util	re/match/s18/004b6520.c
+0x004b64e0	FUN_004b64e0	94	1290	1196	54	0	0	2756	tick1	58	c4_unbound	C4	100.0				util	re/match/s18/004b64e0.c
+0x00476430	thunk_FUN_00475ef0	4	4	0	2	0	0	2759	tick1	5	bound	C4	100.0		raceframe:bind		util	re/match/s12/00476430.c
+0x00475ef0	FUN_00475ef0	4	4	0	2	0	0	2760	tick1	49	bound	C4	75.0		raceframe:reuse		render	re/match/s12/00475ef0.c
+0x00477730	FUN_00477730	4	4	0	2	0	0	2793	tick1	48	bound	C4	100.0		raceframe:bind		render	re/match/s12/00477730.c
+0x004773f0	FUN_004773f0	128	128	0	64	0	0	2794	tick1	84	c4_unbound	C4	100.0				render	re/match/s12/004773f0.c
+0x0048ade0	FUN_0048ade0	2	2	0	1	0	0	2826	tick1	19	bound	C4	100.0		raceframe:bind		particle	re/match/s14/0048ade0.c
+0x004b6480	BitArrayClear	4	602	598	2	0	0	2827	tick1	89	bound	C4	100.0		raceframe:reuse,bulk:reuse		util	re/match/s18/004b6480.c
+0x00487df0	Set703058_0	300	300	0	1	0	0	2829	tick1	11	bound	C4	100.0		raceload:bind,raceframe:reuse		particle	re/match/s14/00487df0.c
+0x00486f90	FUN_00486f90	2	2	0	1	0	0	2830	tick1	134	bound	C4	95.1		raceframe:bind		particle	re/match/s14/00486f90.c
+0x00486270	FUN_00486270	2	2	0	1	0	0	2831	tick1	96	bound	C4	100.0		raceframe:bind		particle	re/match/s14/00486270.c
+0x004894f0	Clear894f0	7584	7584	0	4	0	0	2832	tick1	16	bound	C4	100.0		raceframe:bind		gameplay	re/match/s14/004894f0.c
+0x0048a5d0	FUN_0048a5d0	2	2	0	1	0	0	2836	tick1	87	bound	C4	83.9		raceframe:bind		particle	re/match/s14/0048a5d0.c
+0x0048bb70	FUN_0048bb70	2	2	0	1	0	0	2837	tick1	104	bound	C4	93.9		raceframe:bind		particle	re/match/s14/0048bb70.c
+0x00413f20	ZeroFill60_63bc60	2	2	0	1	0	0	2839	tick1	36	bound	C4	78.6		raceload:bind,raceframe:reuse		util	
+0x00421080	Fill63e5a4	2	2	0	1	0	0	2840	tick1	34	bound	C4	80.0		raceframe:reuse		gameplay	re/match/s05/00421080.c
+0x00414060	FUN_00414060	1	1	0	1	0	0	2842	tick1	186	bound	C4	100.0		raceload:reuse,raceframe:reuse		util	
+0x00413fa0	FUN_00413fa0	1	1	0	1	0	0	2843	tick1	49	c4_unbound	C4	100.0				gameplay	
+0x0042fe80	GetRaceEndFlag	1	1	0	1	0	0	2848	tick1	6	c4_unbound	C4	100.0				frontend	re/match/s07/0042fe80.c
+0x00484c90	FUN_00484c90	1	1	0	1	0	0	2849	tick1	83	bound	C4	100.0		raceframe:reuse		util	re/match/s14/00484c90.c
+0x00477b40	FUN_00477b40	2	2	0	1	0	0	2851	tick1	31	bound	C4	100.0		raceframe:reuse		util	re/match/s12/00477b40.c
+0x0045be90	FUN_0045be90	1	1	0	1	0	0	2861	tick1	60	bound	C4	100.0		raceload:bind,raceframe:reuse		powerups	re/match/s10/0045be90.c
+0x00454a20	thunk_FUN_004548a0	1	1	0	1	0	0	2863	tick1	5	bound	C4	100.0		raceload:bind		gameplay	re/match/s09/00454a20.c
+0x004548a0	FUN_004548a0	1	1	0	1	0	0	2864	tick1	51	bound	C4	100.0		raceload:reuse		vehicle	re/match/s09/004548a0.c
+0x004547c0	FUN_004547c0	4	4	0	4	0	0	2865	tick1	84	c4_unbound	C4	100.0				gameplay	re/match/s09/004547c0.c
+0x004e4800	FUN_004e4800	72	72	0	58	0	0	2868	tick1	14	bound	C4	100.0		raceload:reuse		third-party-library[renderware]	re/match/rwl02/004e4800.c
+0x00454170	FUN_00454170	8	8	0	8	0	0	2881	tick1	97	c4_unbound	C4	100.0				gameplay	re/match/s09/00454170.c
+0x004c15c0	FUN_004c15c0	1209	1508	299	16	0	0	2882	tick1	180	bound	C4	100.0		raceload:reuse,renderframe:reuse,bulk:reuse		third-party-library[renderware]	re/match/rwl01/004c15c0.c
+0x004e4440	FUN_004e4440	8	8	0	8	0	0	2884	tick1	14	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl02/004e4440.c
+0x00455030	FUN_00455030	2	2	0	1	0	0	2913	tick1	48	bound	C4	100.0		raceload:bind		render	re/match/s09/00455030.c
+0x00454fa0	FUN_00454fa0	10	10	0	5	0	0	2914	tick1	75	c4_unbound	C4	100.0				render	
+0x00454ff0	FUN_00454ff0	10	10	0	5	0	0	2920	tick1	64	c4_unbound	C4	100.0				render	
+0x00458360	FUN_00458360	1	1	0	1	0	0	2974	tick1	51	c4_unbound	C4	100.0				gameplay	re/match/s09/00458360.c
+0x00458020	FUN_00458020	4	4	0	4	0	0	2975	tick1	90	c4_unbound	C4	100.0				gameplay	
+0x00457ba0	FUN_00457ba0	32	32	0	32	0	0	2991	tick1	110	c4_unbound	C4	100.0				gameplay	
+0x0045b810	FUN_0045b810	1	1	0	1	0	0	3056	tick1	24	c4_unbound	C4	100.0				gameplay	re/match/s29/0045b810.c
+0x0045b360	FUN_0045b360	4	4	0	4	0	0	3057	tick1	46	c4_unbound	C4	100.0				gameplay	re/match/s09/0045b360.c
+0x00454e40	FUN_00454e40	1	1	0	1	0	0	3065	tick1	48	c4_unbound	C4	100.0				render	re/match/s29/00454e40.c
+0x00454bd0	FUN_00454bd0	4	4	0	4	0	0	3066	tick1	44	c4_unbound	C4	100.0				render	re/match/s09/00454bd0.c
+0x00454c00	FUN_00454c00	4	4	0	4	0	0	3074	tick1	12	c4_unbound	C4	100.0				render	re/match/s09/00454c00.c
+0x0045ba10	FUN_0045ba10	4	4	0	4	0	0	3080	tick1	140	c4_unbound	C4	100.0			raceload	vehicle	
+0x00418990	thunk_FUN_004194f0	2	2	0	1	0	0	3159	tick1	5	bound	C4	100.0		raceload:bind	raceframe	hud	
+0x004194f0	FUN_004194f0	2	2	0	1	0	0	3160	tick1	51	bound	C4	100.0		raceload:bind,raceframe:reuse		gameplay	
+0x00418a30	FUN_00418a30	8	8	0	4	0	0	3161	tick1	50	c4_unbound	C4	100.0				vehicle	
+0x00418e30	FUN_00418e30	2	2	0	1	0	0	3165	tick1	26	c4_unbound	C4	100.0				render	
+0x00418de0	FUN_00418de0	8	8	0	4	0	0	3166	tick1	73	c4_unbound	C4	100.0				vehicle	
+0x00413c70	FUN_00413c70	1200	1200	0	4	0	0	3167	tick1	59	bound	C4	100.0		raceload:bind		vehicle	
+0x004661a0	FUN_004661a0	32	32	0	16	0	0	3168	tick1	74	bound	C4	100.0		raceload:bind		audio	re/match/s10/004661a0.c
+0x00492d10	Global771968Get	33	631	598	16	0	0	3169	tick1	6	bound	C4	100.0		raceload:reuse,raceframe:reuse,audio:bind		util	re/match/s15/00492d10.c
+0x00418e50	Fill64_63c508	2	2	0	1	0	0	3206	tick1	20	bound	C4	100.0		raceload:bind		render	
+0x004190f0	ClearEax4190f0	4	4	0	2	0	0	3207	tick1	9	c4_unbound	C4	100.0				gameplay	
+0x00420d40	TimerStructArrayClear	2	2	0	1	0	0	3209	tick1	55	bound	C4	100.0		raceframe:bind		util	re/match/s05/00420d40.c
+0x004222c0	TimerInitThunk	1	1	0	1	0	0	3218	tick1	5	bound	C4	100.0		raceframe:bind		util	re/match/s05/004222c0.c
+0x00422120	TimerInitLoop	2	2	0	1	0	0	3219	tick1	29	bound	C4	100.0		raceframe:bind		util	re/match/s05/00422120.c
+0x00421c50	FUN_00421c50	8	8	0	4	0	0	3220	tick1	37	c4_unbound	C4	100.0				render	
+0x00421c10	FUN_00421c10	16	16	0	8	0	0	3221	tick1	64	bound	C4	100.0		raceframe:bind		render	re/match/s05/00421c10.c
+0x0041b4d0	FUN_0041b4d0	1	1	0	1	0	0	3234	tick1	50	bound	C4	100.0		raceload:bind,raceframe:reuse		hud	
+0x0040b890	FUN_0040b890	2386	2386	0	2	0	0	3236	tick1	66	bound	C4	100.0		raceload:reuse,raceframe:bind		gameplay	re/match/s02/0040b890.c
+0x0041adb0	FUN_0041adb0	4	4	0	4	0	0	3239	tick1	102	c4_unbound	C4	100.0				render	
+0x004b5260	FUN_004b5260	8	8	0	8	0	0	3240	tick1	87	bound	C4	100.0		raceload:reuse,bulk:bind		render	re/match/s18/004b5260.c
+0x004b4140	FUN_004b4140	8	8	0	8	0	0	3241	tick1	16	bound	C4	100.0		bulk:bind		render	re/match/s18/004b4140.c
+0x004b4130	FUN_004b4130	16	16	0	16	0	0	3242	tick1	16	bound	C4	100.0		bulk:bind		render	re/match/s18/004b4130.c
+0x004b40c0	FUN_004b40c0	16	16	0	16	0	0	3243	tick1	40	bound	C4	100.0		bulk:reuse		render	re/match/s18/004b40c0.c
+0x0041cb80	sub_0041cb80	1	1	0	1	0	0	3291	tick1	53	bound	C4	100.0		raceframe:bind		util	re/match/s04/0041cb80.c
+0x0041c380	FUN_0041c380	4	4	0	4	0	0	3296	tick1	130	c4_unbound	C4	100.0				render	re/match/s04/0041c380.c
+0x00458bf0	FUN_00458bf0	1	1	0	1	0	0	3304	tick1	128	bound	C4	100.0		raceframe:bind		util	re/match/s09/00458bf0.c
+0x00407a60	FUN_00407a60	1	1	0	1	0	0	3305	tick1	40	bound	C4	100.0		raceframe:reuse		util	re/match/s01/00407a60.c;re/match/s01/raw/00407a60.c
+0x00471cf0	FUN_00471cf0	1	1	0	1	0	0	3306	tick1	245	bound	C4	91.2		raceframe:bind		camera	re/match/s11/00471cf0.c
+0x00496920	TimerTable772ffcGet	0	299	299	0	0	0	3307	after_tick1	12	c4_unbound	C4	100.0				util	re/match/s16/00496920.c
+0x004950b0	QpcTimeScaledTo3Mhz	0	2990	2990	0	0	0	3308	after_tick1	81	bound	C4	100.0		renderframe:reuse		util	re/match/s16/004950b0.c
+0x00492e90	FUN_00492e90	0	299	299	0	0	0	3311	after_tick1	1237	bound	C4	100.0		renderframe:bind		boot	re/match/s15/00492e90.c
+0x004671a0	BackBuffRasterOpen	6557	9846	3289	0	0	0	3318	after_tick1	28	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse,audio:reuse		render	re/match/s11/004671a0.c
+0x0042b930	MenuAlphaGet	50559	54446	3887	0	0	0	3319	after_tick1	6	bound	C4	100.0		raceframe:reuse,renderframe:reuse		frontend	re/match/s07/0042b930.c
+0x004c1bb0	IntroSplashRenderState	0	1495	1495	0	0	0	3320	after_tick1	40	bound	C4	100.0		renderframe:reuse		frontend	re/match/s19/004c1bb0.c
+0x004c9290	FUN_004c9290	0	1495	1495	0	0	0	3321	after_tick1	2107	source_not_c4	C1	-	y			third-party-library[renderware]	re/match/rwtb/004c9290.c
+0x00426030	FUN_00426030	0	299	299	0	0	0	3322	after_tick1	47	bound	C4	100.0		renderframe:bind		render	re/match/s05/00426030.c
+0x0041e9b0	TrackNodeFieldCmp10	298	1494	1196	0	0	0	3323	after_tick1	21	bound	C4	100.0		raceframe:bind,renderframe:reuse		render	re/match/s04/0041e9b0.c
+0x0041ea10	GlobalField63d7e4_24	0	299	299	0	0	0	3324	after_tick1	9	bound	C4	100.0		renderframe:bind		render	re/match/s04/0041ea10.c
+0x0041e8f0	TrackNodeDispatch24	0	299	299	0	0	0	3325	after_tick1	9	bound	C4	100.0		renderframe:bind		render	re/match/s04/0041e8f0.c
+0x00426670	WorldRenderDispatch_Begin	0	598	598	0	0	0	3329	after_tick1	59	bound	C4	100.0		renderframe:bind		render	re/match/s06/00426670.c
+0x004e4320	RwPluginLinkSet	0	2990	2990	0	0	0	3330	after_tick1	39	bound	C4	100.0		renderframe:bind		render	re/match/s21/004e4320.c
+0x004c1a00	IntroSplashVtableSlot6	0	2990	2990	0	0	0	3334	after_tick1	11	bound	C4	100.0		renderframe:reuse		frontend	re/match/s19/004c1a00.c
+0x004c2bb0	FUN_004c2bb0	0	2990	2990	0	0	0	3335	after_tick1	57	c4_unbound	C4	-	y			third-party-library[renderware]	re/match/rwta/004c2bb0.c
+0x004d80d0	FUN_004d80d0	0	2990	2990	0	0	0	3336	after_tick1	425	c4_unbound	C4	91.4				render	re/match/s21/004d80d0.c
+0x004c1de0	FUN_004c1de0	0	3288	3288	0	0	0	3337	after_tick1	401	no_source	C1	-	y			third-party-library[renderware]	
+0x004c4530	FUN_004c4530	1	3289	3288	0	0	0	3338	after_tick1	179	c4_unbound	C4	100.0				render	re/match/s19/004c4530.c
+0x004c42d0	MatrixNormResidual4c42d0	1	3289	3288	0	0	0	3339	after_tick1	137	c4_unbound	C4	100.0				render	re/match/s19/004c42d0.c
+0x004c4270	MatrixOrthoResidual4c4270	1	3289	3288	0	0	0	3340	after_tick1	91	c4_unbound	C4	100.0				render	re/match/s19/004c4270.c
+0x004c1f80	FUN_004c1f80	0	1793	1793	0	0	0	3341	after_tick1	1682	source_not_c4	C2	17.4	y			render	re/match/s19/004c1f80.c
+0x004c1740	FUN_004c1740	4	3292	3288	0	0	0	3346	after_tick1	190	c4_unbound	C4	100.0				unknown	re/match/s19/004c1740.c
+0x004d8350	FUN_004d8350	2682	8278	5596	0	0	0	3348	after_tick1	127	c4_unbound	C4	100.0				render	re/match/s21/004d8350.c
+0x004ccef0	FUN_004ccef0	562	609	47	0	0	0	3349	after_tick1	14	bound	C1	-	y	audio:reuse		third-party-library[renderware]	re/match/s20/004ccef0.c
+0x004a45fb	_malloc	562	609	47	0	0	0	3350	after_tick1	18	bound	C4	-		audio:reuse,bulk:reuse		third-party-library[msvc-crt-main]	
+0x004a45cf	__nh_malloc	562	609	47	0	0	0	3351	after_tick1	44	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-main]	
+0x004a4554	__heap_alloc	562	609	47	0	0	0	3352	after_tick1	111	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-main]	
+0x004c4600	RwMatrixMultiply	184760	264585	79825	0	0	0	3356	after_tick1	111	bound	C4	100.0		raceload:reuse		render	re/match/s19/004c4600.c
+0x004e6880	FUN_004e6880	0	143044	143044	0	0	0	3357	after_tick1	32	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl02/004e6880.c
+0x004d8280	FUN_004d8280	0	65155	65155	0	0	0	3358	after_tick1	122	c4_unbound	C4	100.0				render	re/match/s21/004d8280.c
+0x004ccba0	FUN_004ccba0	4	4216	4212	0	0	0	3381	after_tick1	169	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl01/004ccba0.c
+0x004e6100	RpAtomicGetWorldBoundingSphere	7152	85944	78792	0	0	0	3386	after_tick1	327	bound	C2	31.7	y	raceframe:reuse,renderframe:reuse		third-party-library[renderware]	re/match/rwl02/004e6100.c
+0x004c0b10	FUN_004c0b10	7152	85944	78792	0	0	0	3387	after_tick1	17	bound	C4	100.0		bulk:reuse		render	re/match/s19/004c0b10.c
+0x004c3d60	FUN_004c3d60	0	28457	28457	0	0	0	3390	after_tick1	38	bound	C4	100.0		raceframe:reuse,bulk:reuse		render	re/match/s19/004c3d60.c
+0x004dc4a0	FUN_004dc4a0	0	28457	28457	0	0	0	3391	after_tick1	137	c4_unbound	C4	8.8	y			third-party-library[renderware]	re/match/rwl01/004dc4a0.c
+0x004cca80	FUN_004cca80	16	4283	4267	0	0	0	3393	after_tick1	286	no_source	C1	-	y			third-party-library[renderware]	
+0x004d8300	FUN_004d8300	0	97716	97716	0	0	0	3947	after_tick1	80	source_not_c4	C2	51.6	y			render	re/match/s21/004d8300.c
+0x004ca160	FUN_004ca160	0	2990	2990	0	0	0	3948	after_tick1	2482	source_not_c4	C1	-	y			third-party-library[renderware]	re/match/rwtb/004ca160.c
+0x005cb432	FUN_005cb432	0	2990	2990	0	0	0	3949	after_tick1	31	no_source	C2	-	y			third-party-library[msvc-crt-tail]	
+0x004cb330	FUN_004cb330	0	12345	12345	0	0	0	3952	after_tick1	344	bound	C4	18.6		raceload:reuse,bulk:reuse		third-party-library[renderware]	re/match/rwl01/004cb330.c
+0x004d5480	FUN_004d5480	0	149589	149589	0	0	0	3954	after_tick1	67	bound	C4	100.0		raceload:reuse,bulk:reuse		render	re/match/s21/004d5480.c
+0x00410b30	sub_00410b30	0	299	299	0	0	0	3957	after_tick1	468	bound	C4	100.0		renderframe:bind		render	re/match/s02/00410b30.c
+0x004d7480	FUN_004d7480	0	55335	55335	0	0	0	3958	after_tick1	1479	bound	C4	96.2		bulk:reuse		render	re/match/s21/004d7480.c
+0x004d7c10	FUN_004d7c10	0	2450	2450	0	0	0	3959	after_tick1	78	bound	C4	100.0		bulk:reuse		render	re/match/s21/004d7c10.c
+0x004270f0	CourseRenderFrame	0	299	299	0	0	0	3960	after_tick1	690	bound	C4	100.0		renderframe:bind		render	re/match/s06/004270f0.c
+0x004d7ac0	D3d9State_FogBlendToggle	0	6988	6988	0	0	0	3964	after_tick1	253	bound	C4	100.0		bulk:reuse		render	re/match/s21/004d7ac0.c
+0x0041ea00	GlobalField63d7e4_20	0	299	299	0	0	0	3966	after_tick1	9	bound	C4	100.0		renderframe:bind		gameplay	re/match/s04/0041ea00.c
+0x00467210	sub_00467210	26522	27120	598	0	0	0	3967	after_tick1	54	bound	C4	100.0		raceload:reuse,raceframe:bind,renderframe:reuse,audio:reuse,bulk:reuse		render	re/match/s11/00467210.c
+0x00426d20	FUN_00426d20	0	299	299	0	0	0	3969	after_tick1	106	bound	C4	100.0		renderframe:bind		frontend	re/match/s06/00426d20.c
+0x004c1520	FUN_004c1520	18522	18821	299	0	0	0	3971	after_tick1	151	bound	C4	100.0		raceload:bind,raceframe:reuse,renderframe:reuse		render	re/match/s19/004c1520.c
+0x004c4d20	RwMatrixRotate	27901	29396	1495	0	0	0	3972	after_tick1	155	bound	C4	90.9	y	raceload:reuse,raceframe:reuse,renderframe:reuse		render	re/match/s19/004c4d20.c
+0x004c4a50	RwMatrixRotateInner	27901	29396	1495	0	0	0	3974	after_tick1	717	source_not_c4	C3	77.8	y			render	re/match/s19/004c4a50.c
+0x004c1340	FUN_004c1340	14351	15846	1495	0	0	0	3975	after_tick1	146	bound	C4	100.0		raceload:bind,raceframe:reuse,renderframe:reuse		render	re/match/s19/004c1340.c
+0x00426d90	FUN_00426d90	0	299	299	0	0	0	3977	after_tick1	34	bound	C4	100.0		renderframe:bind		frontend	re/match/s06/00426d90.c
+0x004e6680	RpClumpRender	0	5060	5060	0	0	0	3978	after_tick1	65	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse,bulk:bind		render	re/match/s21/004e6680.c
+0x005cb2a0	RwDeviceMatrixMultiply	192627	274706	82079	0	0	0	3982	after_tick1	355	source_not_c4	C3	15.6	y			render	re/match/s28/005cb2a0.c
+0x004d83d0	RwFrameSyncDirtyChildren	195488	196826	1338	0	0	0	3983	after_tick1	88	c4_unbound	C4	100.0				render	re/match/s21/004d83d0.c
+0x004721e0	FUN_004721e0	0	32231	32231	0	0	0	3984	after_tick1	256	c4_unbound	C4	-				gameplay	re/match/racepath/004721e0.c
+0x004e5f90	FUN_004e5f90	0	32231	32231	0	0	0	3991	after_tick1	47	bound	C4	100.0		raceframe:reuse		third-party-library[renderware]	re/match/rwl02/004e5f90.c
+0x004d40d0	FUN_004d40d0	0	37210	37210	0	0	0	3992	after_tick1	159	bound	C4	89.1		renderframe:reuse		render	re/match/s20/004d40d0.c
+0x004cb840	FUN_004cb840	0	383	383	0	0	0	3993	after_tick1	41	bound	C4	100.0		bulk:reuse		render	re/match/s20/004cb840.c
+0x004ea9a0	FUN_004ea9a0	0	371	371	0	0	0	3994	after_tick1	2430	source_not_c4	C2	30.1	y			third-party-library[renderware]	re/match/rwl02/004ea9a0.c;re/match/rwtb/004ea9a0.c
+0x004f8660	PluginDataDwordA	0	371	371	0	0	0	3995	after_tick1	14	bound	C4	100.0		bulk:reuse		render	re/match/s22/004f8660.c
+0x005c24e0	FUN_005c24e0	40	415	375	0	0	0	3996	after_tick1	643	c4_unbound	C4	-				third-party-library[msvc-crt-tail]	
+0x005c2470	shortsort	4	391	387	0	0	0	3997	after_tick1	106	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-tail]	
+0x004eb320	FUN_004eb320	0	1150	1150	0	0	0	3998	after_tick1	39	bound	C4	-	y	raceload:bind,bulk:reuse		third-party-library[renderware]	re/match/g2sh/004eb320.c
+0x004cb8a0	FUN_004cb8a0	0	383	383	0	0	0	4001	after_tick1	480	c4_unbound	C4	43.3				third-party-library[renderware]	re/match/rwl01/004cb8a0.c
+0x004dc5b0	FUN_004dc5b0	0	383	383	0	0	0	4002	after_tick1	404	bound	C4	80.7		bulk:reuse		third-party-library[renderware]	re/match/rwl01/004dc5b0.c
+0x004f57e0	FUN_004f57e0	0	678	678	0	0	0	4003	after_tick1	1700	source_not_c4	C2	14.2	y			render	re/match/s22/004f57e0.c
+0x004f77f0	FUN_004f77f0	0	302	302	0	0	0	4004	after_tick1	85	bound	C4	100.0		bulk:reuse		render	re/match/s22/004f77f0.c
+0x004f71f0	FUN_004f71f0	0	378	378	0	0	0	4005	after_tick1	1467	source_not_c4	C2	34.7	y			render	re/match/s22/004f71f0.c
+0x004cb4c0	FUN_004cb4c0	0	37413	37413	0	0	0	4008	after_tick1	320	bound	C4	90.2		bulk:reuse		render	re/match/s20/004cb4c0.c
+0x004d54d0	FUN_004d54d0	0	81983	81983	0	0	0	4009	after_tick1	18	bound	C4	100.0		bulk:reuse		render	re/match/s21/004d54d0.c
+0x004cbb70	FUN_004cbb70	0	32231	32231	0	0	0	4016	after_tick1	82	bound	C4	93.3		bulk:reuse		render	re/match/s20/004cbb70.c
+0x004cb190	FUN_004cb190	0	34834	34834	0	0	0	4018	after_tick1	298	bound	C4	100.0		bulk:reuse		render	re/match/s20/004cb190.c
+0x004d71f0	FUN_004d71f0	0	17741	17741	0	0	0	4020	after_tick1	6	bound	C4	100.0		bulk:reuse		render	re/match/s21/004d71f0.c
+0x004d6e70	FUN_004d6e70	0	117070	117070	0	0	0	4021	after_tick1	643	bound	C4	100.0		bulk:reuse		render	re/match/s21/004d6e70.c
+0x004d6ce0	FUN_004d6ce0	0	93903	93903	0	0	0	4022	after_tick1	375	bound	C4	100.0		bulk:reuse		render	re/match/s21/004d6ce0.c
+0x004d54f0	FUN_004d54f0	0	872890	872890	0	0	0	4023	after_tick1	90	bound	C4	100.0		bulk:reuse		render	re/match/s21/004d54f0.c
+0x004d53b0	D3d9State_Flush	0	74315	74315	0	0	0	4029	after_tick1	195	bound	C4	100.0		raceload:reuse,bulk:reuse		render	re/match/s21/004d53b0.c
+0x004d6c40	FUN_004d6c40	0	9323	9323	0	0	0	4031	after_tick1	78	bound	C4	100.0		bulk:reuse		render	re/match/s21/004d6c40.c
+0x004d6c90	FUN_004d6c90	0	9323	9323	0	0	0	4033	after_tick1	78	bound	C4	100.0		bulk:reuse		render	re/match/s21/004d6c90.c
+0x00450b10	HudIm2DQuad	0	299	299	0	0	0	4034	after_tick1	391	bound	C3	86.6	y	renderframe:reuse		hud	re/match/s08/00450b10.c
+0x004d7100	FUN_004d7100	0	47546	47546	0	0	0	4041	after_tick1	235	bound	C4	21.4		bulk:reuse		render	re/match/s21/004d7100.c
+0x004dba60	FUN_004dba60	0	323	323	0	0	0	4042	after_tick1	534	bound	C4	87.6		bulk:reuse		render	re/match/s21/004dba60.c
+0x004dcbb0	FUN_004dcbb0	0	2989	2989	0	0	0	4043	after_tick1	369	bound	C4	77.5		bulk:reuse		third-party-library[renderware]	re/match/rwl01/004dcbb0.c
+0x004db770	FUN_004db770	0	410	410	0	0	0	4044	after_tick1	206	bound	C4	100.0		bulk:reuse		render	re/match/s21/004db770.c
+0x004cb070	FUN_004cb070	0	410	410	0	0	0	4045	after_tick1	56	bound	C4	100.0		bulk:reuse		render	re/match/s20/004cb070.c
+0x004cb0b0	FUN_004cb0b0	0	410	410	0	0	0	4046	after_tick1	51	bound	C4	100.0		bulk:reuse		render	re/match/s20/004cb0b0.c
+0x004cb0f0	FUN_004cb0f0	0	410	410	0	0	0	4047	after_tick1	51	bound	C4	100.0		bulk:reuse		render	re/match/s20/004cb0f0.c
+0x004d6e60	TexStageCacheGet	0	1598	1598	0	0	0	4050	after_tick1	15	bound	C4	100.0		bulk:reuse		render	re/match/s21/004d6e60.c
+0x004cb130	FUN_004cb130	0	2989	2989	0	0	0	4055	after_tick1	90	bound	C4	100.0		raceload:reuse,bulk:reuse		render	re/match/s20/004cb130.c
+0x004924e0	FogColorGetter	0	897	897	0	0	0	4068	after_tick1	6	bound	C4	100.0		renderframe:bind		render	re/match/s15/004924e0.c
+0x00478cd0	FUN_00478cd0	0	299	299	0	0	0	4075	after_tick1	19	bound	C4	100.0		renderframe:bind		render	re/match/s12/00478cd0.c
+0x00484580	FUN_00484580	0	299	299	0	0	0	4076	after_tick1	504	bound	C4	100.0		renderframe:bind		debug-overlay	
+0x004b41b0	FUN_004b41b0	0	1	1	0	0	0	4077	after_tick1	60	bound	C4	100.0		renderframe:bind		render	re/match/s18/004b41b0.c
+0x004e5c70	RpWorldForAllWorldSectors	0	1	1	0	0	0	4078	after_tick1	89	bound	C4	100.0		raceload:reuse,renderframe:reuse		third-party-library[renderware]	re/match/rwl02/004e5c70.c
+0x004b3f20	FUN_004b3f20	0	42	42	0	0	0	4079	after_tick1	34	bound	C4	100.0		raceload:reuse,renderframe:reuse		render	re/match/s29/004b3f20.c
+0x004842b0	Clear4842b0	0	299	299	0	0	0	4121	after_tick1	23	bound	C4	100.0		renderframe:bind		debug-overlay	re/match/s14/004842b0.c
+0x004844a0	FUN_004844a0	0	299	299	0	0	0	4123	after_tick1	205	c4_unbound	C4	91.0				debug-overlay	re/match/racepath/004844a0.c
+0x004e5840	FUN_004e5840	0	299	299	0	0	0	4124	after_tick1	8	bound	C4	100.0		renderframe:bind		third-party-library[renderware]	re/match/rwl02/004e5840.c
+0x004e5820	FUN_004e5820	0	598	598	0	0	0	4125	after_tick1	21	bound	C4	100.0		raceload:reuse,renderframe:reuse		third-party-library[renderware]	re/match/rwl02/004e5820.c
+0x004e5660	RwEngineForAllPlugins	0	299	299	0	0	0	4126	after_tick1	31	bound	C4	100.0		renderframe:bind		third-party-library[renderware]	re/match/rwl02/004e5660.c
+0x004e47b0	FUN_004e47b0	0	299	299	0	0	0	4127	after_tick1	71	bound	C4	100.0		renderframe:bind		third-party-library[renderware]	re/match/rwl02/004e47b0.c
+0x004e5680	RpWorldForAllAtomicsCallback	0	4419	4419	0	0	0	4128	after_tick1	118	bound	C4	100.0		renderframe:bind		third-party-library[renderware]	re/match/rwl02/004e5680.c
+0x004f0900	FUN_004f0900	0	4419	4419	0	0	0	4129	after_tick1	11	bound	C4	100.0		renderframe:bind		render	re/match/s22/004f0900.c
+0x00484360	FUN_00484360	0	4419	4419	0	0	0	4130	after_tick1	309	bound	C4	-		renderframe:bind		render	re/match/racepath/00484360.c
+0x00543dc0	FUN_00543dc0	0	4419	4419	0	0	0	4131	after_tick1	35	bound	C4	100.0		raceload:bind,renderframe:reuse		third-party-library[renderware]	re/match/rwl04/00543dc0.c
+0x004af340	FUN_004af340	0	4419	4419	0	0	0	4133	after_tick1	135	no_source	C2	-				third-party-library[msvc-crt-main]	
+0x00550bc0	VfsStreamGetType	0	4435	4435	0	0	0	4134	after_tick1	8	bound	C4	100.0		raceload:reuse,renderframe:reuse,bulk:reuse		save	re/match/s24/00550bc0.c
+0x00543e00	FUN_00543e00	0	17676	17676	0	0	0	4135	after_tick1	15	bound	C4	100.0		renderframe:bind		third-party-library[renderware]	re/match/rwl04/00543e00.c
+0x004c1b40	FUN_004c1b40	5360	19775	14415	0	0	0	4141	after_tick1	104	bound	C4	92.7		raceframe:bind,renderframe:reuse		unknown	re/match/s19/004c1b40.c
+0x00543950	LAB_00543950	0	152	152	0	0	0	4149	after_tick1	116	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl04/00543950.c
+0x00543500	FUN_00543500	0	18297	18297	0	0	0	4182	after_tick1	504	c4_unbound	C4	-	y			third-party-library[renderware]	re/match/rwtb/00543500.c
+0x004ec130	FUN_004ec130	0	18297	18297	0	0	0	4183	after_tick1	81	c4_unbound	C4	100.0				render	re/match/s21/004ec130.c
+0x005405c0	FUN_005405c0	0	18533	18533	0	0	0	4191	after_tick1	3340	source_not_c4	C2	23.8	y			third-party-library[renderware]	re/match/rwl03/005405c0.c
+0x0047c270	FUN_0047c270	0	2603	2603	0	0	0	4523	after_tick1	85	bound	C4	92.1		renderframe:bind		camera	re/match/s13/0047c270.c
+0x0047c2d0	FUN_0047c2d0	0	2603	2603	0	0	0	4524	after_tick1	85	bound	C4	92.1		renderframe:bind		camera	re/match/s13/0047c2d0.c
+0x00484280	FUN_00484280	0	2603	2603	0	0	0	4526	after_tick1	45	c4_unbound	C4	100.0				debug-overlay	re/match/s14/00484280.c
+0x004e5190	FUN_004e5190	0	2603	2603	0	0	0	4527	after_tick1	72	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl02/004e5190.c
+0x004f8690	PluginDataDwordB	0	16	16	0	0	0	4530	after_tick1	14	c4_unbound	C4	100.0				render	re/match/s22/004f8690.c
+0x004cbbd0	FUN_004cbbd0	0	2603	2603	0	0	0	4549	after_tick1	130	c4_unbound	C4	75.5				render	re/match/s20/004cbbd0.c
+0x005439d0	LAB_005439d0	0	2	2	0	0	0	4725	after_tick1	101	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl04/005439d0.c
+0x00540340	FUN_00540340	0	10220	10220	0	0	0	4798	after_tick1	454	c4_unbound	C4	99.4				third-party-library[renderware]	re/match/rwl03/00540340.c
+0x004cb600	FUN_004cb600	0	16903	16903	0	0	0	5198	after_tick1	236	c4_unbound	C4	78.6				third-party-library[renderware]	re/match/rwl01/004cb600.c
+0x004d55b0	FUN_004d55b0	0	16903	16903	0	0	0	5223	after_tick1	1552	c4_unbound	C4	100.0				render	re/match/s21/004d55b0.c
+0x004cb740	FUN_004cb740	0	16902	16902	0	0	0	5244	after_tick1	244	c4_unbound	C4	100.0				render	re/match/s20/004cb740.c
+0x0041e9f0	GlobalField63d7e4_1c	0	299	299	0	0	0	7528	after_tick1	9	bound	C4	100.0		renderframe:bind		gameplay	re/match/s04/0041e9f0.c
+0x0041e8d0	FUN_0041e8d0	0	299	299	0	0	0	7529	after_tick1	9	bound	C4	100.0		renderframe:bind		gameplay	re/match/s04/0041e8d0.c
+0x00451460	FUN_00451460	0	299	299	0	0	0	7530	after_tick1	140	bound	C4	-		raceload:bind		render	re/match/racepath/00451460.c
+0x004914b0	RainRender	0	299	299	0	0	0	7851	after_tick1	115	bound	C4	100.0		raceload:bind,renderframe:reuse		render	re/match/s15/004914b0.c
+0x004725c0	FUN_004725c0	0	299	299	0	0	0	7855	after_tick1	41	bound	C4	100.0		raceload:bind,renderframe:reuse		render	re/match/s11/004725c0.c
+0x00420050	PerPlayerViewportRender	0	1196	1196	0	0	0	7857	after_tick1	474	bound	C2	99.3		renderframe:bind		render	re/match/s05/00420050.c
+0x004c19f0	RwVtableSlot07Call	0	2990	2990	0	0	0	7859	after_tick1	11	bound	C4	100.0		renderframe:reuse		frontend	re/match/s19/004c19f0.c
+0x00552b50	FUN_00552b50	0	1495	1495	0	0	0	7860	after_tick1	6	c4_unbound	C4	-				third-party-library[renderware]	re/match/rt2d/00552b50.c
+0x004c2b80	FUN_004c2b80	0	2990	2990	0	0	0	7861	after_tick1	47	c4_unbound	C4	-	y			third-party-library[renderware]	re/match/rwta/004c2b80.c
+0x004cab30	FUN_004cab30	0	2990	2990	0	0	0	7862	after_tick1	223	no_source	C1	-	y			third-party-library[renderware]	
+0x00426060	TrackPhysWorld1Get	2	4786	4784	0	0	0	7863	after_tick1	6	bound	C4	100.0		raceload:bind,renderframe:reuse,bulk:reuse		render	re/match/s05/00426060.c
+0x004e4350	FUN_004e4350	0	2990	2990	0	0	0	7864	after_tick1	33	bound	C4	100.0		renderframe:bind		render	re/match/s21/004e4350.c
+0x004260c0	TrackPhysWorld3Get	298	2690	2392	0	0	0	7865	after_tick1	6	bound	C4	100.0		raceframe:reuse,renderframe:bind		render	re/match/s06/004260c0.c
+0x0041f8f0	FUN_0041f8f0	0	1196	1196	0	0	0	7866	after_tick1	500	c4_unbound	C4	100.0				render	re/match/s05/0041f8f0.c
+0x004b42c0	FUN_004b42c0	0	1196	1196	0	0	0	7869	after_tick1	356	source_not_c4	C2	89.0			raceload,renderframe	render	re/match/s18/004b42c0.c
+0x004c1480	FUN_004c1480	5214	7008	1794	0	0	0	7879	after_tick1	146	bound	C4	100.0		raceload:bind,raceframe:reuse,renderframe:reuse		render	re/match/s19/004c1480.c
+0x004c52f0	RwMatrixCombine	7141	10131	2990	0	0	0	7880	after_tick1	378	bound	C4	12.6		raceload:bind,raceframe:reuse,renderframe:reuse		render	re/match/s19/004c52f0.c
+0x004c1680	FUN_004c1680	0	1196	1196	0	0	0	7882	after_tick1	137	bound	C4	100.0		renderframe:bind		render	re/match/s19/004c1680.c
+0x004c4670	thunk_FUN_004c4680	2384	3580	1196	0	0	0	7883	after_tick1	5	bound	C4	100.0		raceload:reuse,renderframe:reuse,bulk:reuse		render	re/match/s19/004c4670.c
+0x004c4680	FUN_004c4680	2384	3580	1196	0	0	0	7884	after_tick1	968	source_not_c4	C2	34.5	y			render	re/match/s19/004c4680.c
+0x00422ac0	FUN_00422ac0	0	1196	1196	0	0	0	7890	after_tick1	42	bound	C4	100.0		renderframe:bind		render	re/match/s05/00422ac0.c
+0x00422af0	SlotWordSet	0	1196	1196	0	0	0	7891	after_tick1	21	bound	C4	100.0		renderframe:bind		render	re/match/s05/00422af0.c
+0x004c2a30	FUN_004c2a30	0	1495	1495	0	0	0	7901	after_tick1	334	source_not_c4	C2	49.6	y			render	re/match/s19/004c2a30.c
+0x004c2620	FUN_004c2620	0	1495	1495	0	0	0	7905	after_tick1	1040	source_not_c4	C2	19.0	y			render	re/match/s19/004c2620.c
+0x004c3d90	FUN_004c3d90	9647	20248	10601	0	0	0	7906	after_tick1	43	bound	C4	100.0	y	raceload:reuse	raceframe,renderframe	render	re/match/s19/004c3d90.c
+0x004dc370	FUN_004dc370	9647	20248	10601	0	0	0	7907	after_tick1	154	source_not_c4	C2	2.0	y			third-party-library[renderware]	re/match/rwl01/004dc370.c
+0x00426e00	TrackLoaderFloatGet	0	1196	1196	0	0	0	7931	after_tick1	7	bound	C4	100.0		renderframe:bind		render	re/match/s06/00426e00.c
+0x00426070	TrackPhysWorld2Get	596	1792	1196	0	0	0	7932	after_tick1	6	bound	C4	100.0		raceload:reuse,renderframe:reuse		render	re/match/s06/00426070.c
+0x00422570	FUN_00422570	0	1196	1196	0	0	0	7933	after_tick1	890	bound	C4	100.0		renderframe:bind		render	re/match/s05/00422570.c
+0x004a2c48	FUN_004a2c48	103988	108772	4784	0	0	0	7935	after_tick1	117	bound	C4	-		raceload:reuse,raceframe:reuse,audio:reuse		third-party-library[msvc-crt-main]	
+0x0041faf0	VehicleShadowRender	0	1196	1196	0	0	0	8040	after_tick1	458	c4_unbound	C4	90.8				render	re/match/s05/0041faf0.c
+0x0041fcc0	TireMarkRender	0	1196	1196	0	0	0	8041	after_tick1	329	c4_unbound	C4	98.9				render	re/match/s05/0041fcc0.c
+0x004769f0	ParticleEmitter_SetColour	30188	31384	1196	0	0	0	8051	after_tick1	30	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse		render	re/match/s12/004769f0.c
+0x00476a10	FUN_00476a10	519	1715	1196	0	0	0	8052	after_tick1	30	bound	C4	100.0		raceframe:reuse,renderframe:reuse		render	re/match/s12/00476a10.c
+0x00476d00	FUN_00476d00	30188	31384	1196	0	0	0	8053	after_tick1	238	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse		render	re/match/s12/00476d00.c
+0x004e4900	FUN_004e4900	0	2392	2392	0	0	0	8082	after_tick1	77	bound	C4	100.0		raceload:reuse,renderframe:reuse		third-party-library[renderware]	re/match/rwl02/004e4900.c
+0x004f4200	FUN_004f4200	0	4	4	0	0	0	8097	after_tick1	99	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl03/004f4200.c
+0x004cc7f0	FUN_004cc7f0	0	1	1	0	0	0	8098	after_tick1	33	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl01/004cc7f0.c
+0x004cc820	FUN_004cc820	0	1	1	0	0	0	8099	after_tick1	433	c4_unbound	C4	74.5				third-party-library[renderware]	re/match/rwl01/004cc820.c
+0x004dcaa0	FUN_004dcaa0	0	4	4	0	0	0	8120	after_tick1	220	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl01/004dcaa0.c
+0x005412d0	FUN_005412d0	0	6068	6068	0	0	0	8962	after_tick1	2161	source_not_c4	C2	44.2	y			third-party-library[renderware]	re/match/rwl04/005412d0.c
+0x004cfee0	RasterPluginByteGet	0	9712	9712	0	0	0	8965	after_tick1	28	c4_unbound	C4	100.0				render	re/match/s20/004cfee0.c
+0x00541b50	FUN_00541b50	0	6068	6068	0	0	0	8973	after_tick1	490	c4_unbound	C4	83.6				third-party-library[renderware]	re/match/rwl04/00541b50.c
+0x004cff00	FUN_004cff00	0	6068	6068	0	0	0	8976	after_tick1	18	c4_unbound	C4	100.0				render	re/match/s20/004cff00.c
+0x004ebb00	FUN_004ebb00	0	8	8	0	0	0	9735	after_tick1	296	c4_unbound	C4	98.1				third-party-library[renderware]	re/match/rwl02/004ebb00.c
+0x004eba70		0	328	328	0	0	0	9737	after_tick1	137	no_row		-	y				
+0x004d6910	D3d9State_Get	0	8631	8631	0	0	0	9880	after_tick1	517	c4_unbound	C4	89.1				render	re/match/s21/004d6910.c
+0x004228f0	FUN_004228f0	0	1196	1196	0	0	0	12839	after_tick1	399	source_not_c4	C2	79.2			renderframe	render	re/match/s05/004228f0.c
+0x00411ce0	Ghost::SetupRender	0	299	299	0	0	0	27617	after_tick1	127	bound	C4	100.0		renderframe:bind		vehicle	re/match/s02/00411ce0.c
+0x0041ebb0	FUN_0041ebb0	0	299	299	0	0	0	27619	after_tick1	76	bound	C4	100.0		raceload:bind,renderframe:reuse		render	re/match/s04/0041ebb0.c
+0x00476df0	FUN_00476df0	13379	13977	598	0	0	0	27620	after_tick1	680	bound	C4	97.9		raceload:reuse,raceframe:bind		render	re/match/s12/00476df0.c
+0x00535700	FUN_00535700	6390	6988	598	0	0	0	27622	after_tick1	248	bound	C4	51.7		raceload:bind,raceframe:reuse,bulk:reuse		third-party-library[renderware]	re/match/rwl03/00535700.c
+0x00535910	FUN_00535910	1691	1990	299	0	0	0	27624	after_tick1	34	bound	C4	100.0		raceframe:bind		third-party-library[renderware]	re/match/rwl03/00535910.c
+0x004770a0	FUN_004770a0	0	13954	13954	0	0	0	27626	after_tick1	31	bound	C4	90.0		raceload:reuse,renderframe:bind		render	re/match/s12/004770a0.c
+0x00535690	FUN_00535690	0	1688	1688	0	0	0	27627	after_tick1	88	c4_unbound	C4	-	y			third-party-library[renderware]	re/match/g2sh/00535690.c
+0x00537e60	FUN_00537e60	0	1005	1005	0	0	0	27630	after_tick1	105	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl03/00537e60.c
+0x00537b20	FUN_00537b20	0	1391	1391	0	0	0	27631	after_tick1	84	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl03/00537b20.c
+0x004dcd30	FUN_004dcd30	0	2579	2579	0	0	0	27632	after_tick1	20	bound	C4	100.0		bulk:reuse		third-party-library[renderware]	re/match/rwl01/004dcd30.c
+0x004219c0	FUN_004219c0	0	299	299	0	0	0	27683	after_tick1	42	bound	C4	100.0		renderframe:bind		render	
+0x00421720	FUN_00421720	0	1196	1196	0	0	0	27684	after_tick1	33	c4_unbound	C4	100.0				render	
+0x004216b0	FUN_004216b0	0	2392	2392	0	0	0	27685	after_tick1	97	c4_unbound	C4	100.0				render	re/match/s05/004216b0.c
+0x00425e40	FUN_00425e40	0	299	299	0	0	0	27696	after_tick1	86	bound	C4	100.0		renderframe:bind		render	re/match/s05/00425e40.c
+0x00426640	FUN_00426640	0	299	299	0	0	0	28288	after_tick1	45	bound	C4	100.0		renderframe:bind		render	re/match/s06/00426640.c
+0x0041ea70	GlobalField63d7e4_3c	0	299	299	0	0	0	28290	after_tick1	9	bound	C4	100.0		renderframe:bind		gameplay	re/match/s04/0041ea70.c
+0x0041e950	FUN_0041e950	0	299	299	0	0	0	28291	after_tick1	9	bound	C4	100.0		renderframe:bind		gameplay	re/match/s04/0041e950.c
+0x004514f0	FUN_004514f0	0	299	299	0	0	0	28292	after_tick1	36	bound	C4	-		raceload:bind		render	re/match/racepath/004514f0.c
+0x0048a430	FUN_0048a430	0	299	299	0	0	0	28294	after_tick1	34	bound	C4	100.0		raceload:bind		particle	re/match/s14/0048a430.c
+0x0040bde0	FUN_0040bde0	0	299	299	0	0	0	28296	after_tick1	110	bound	C4	100.0		renderframe:bind		render	re/match/s02/0040bde0.c
+0x0048ad50	FUN_0048ad50	0	299	299	0	0	0	28297	after_tick1	134	bound	C4	100.0		raceload:bind,renderframe:reuse		particle	re/match/s14/0048ad50.c
+0x00487de0	FUN_00487de0	0	299	299	0	0	0	28298	after_tick1	12	bound	C4	100.0		raceload:bind	renderframe	particle	re/match/s14/00487de0.c
+0x00487d70	FUN_00487d70	0	299	299	0	0	0	28299	after_tick1	111	bound	C4	100.0		raceload:bind		particle	re/match/s14/00487d70.c
+0x0048e7b0	FUN_0048e7b0	0	299	299	0	0	0	28300	after_tick1	97	bound	C4	91.7		renderframe:bind		particle	re/match/s15/0048e7b0.c
+0x00457610	FUN_00457610	0	299	299	0	0	0	28303	after_tick1	49	bound	C4	100.0		raceload:bind,renderframe:reuse		gameplay	re/match/s09/00457610.c
+0x00475d30	FUN_00475d30	0	598	598	0	0	0	28308	after_tick1	81	bound	C4	100.0		renderframe:bind		render	re/match/s12/00475d30.c
+0x00486f50	FUN_00486f50	0	299	299	0	0	0	28313	after_tick1	49	bound	C4	100.0		raceload:bind,renderframe:reuse		particle	re/match/s14/00486f50.c
+0x00486220	FUN_00486220	0	299	299	0	0	0	28318	after_tick1	70	bound	C4	79.2		renderframe:bind		particle	re/match/s14/00486220.c
+0x00489910	FUN_00489910	0	2392	2392	0	0	0	28320	after_tick1	33	bound	C4	100.0		raceload:reuse,renderframe:bind		gameplay	re/match/s14/00489910.c
+0x0048fce0	FUN_0048fce0	0	299	299	0	0	0	28325	after_tick1	39	bound	C4	100.0		raceload:bind,renderframe:reuse		particle	re/match/s15/0048fce0.c
+0x0048fd40	FUN_0048fd40	0	299	299	0	0	0	28329	after_tick1	39	bound	C4	100.0		raceload:bind,renderframe:reuse		particle	re/match/s15/0048fd40.c
+0x0048fd10	FUN_0048fd10	0	299	299	0	0	0	28333	after_tick1	39	bound	C4	100.0		raceload:bind,renderframe:reuse		particle	re/match/s15/0048fd10.c
+0x00475e50	FUN_00475e50	0	598	598	0	0	0	28337	after_tick1	79	bound	C4	100.0		raceload:bind,renderframe:reuse		render	re/match/s12/00475e50.c
+0x00477810	FUN_00477810	0	598	598	0	0	0	28345	after_tick1	94	bound	C4	100.0		renderframe:bind		render	re/match/s12/00477810.c
+0x0048fd70	FUN_0048fd70	0	598	598	0	0	0	28348	after_tick1	89	bound	C4	100.0		raceload:bind,renderframe:reuse		render	re/match/s15/0048fd70.c
+0x00490490	FUN_00490490	0	598	598	0	0	0	28357	after_tick1	52	bound	C4	100.0		raceload:bind,renderframe:reuse		render	re/match/s15/00490490.c
+0x0048baf0	FUN_0048baf0	0	299	299	0	0	0	28360	after_tick1	117	bound	C4	100.0		raceload:bind,renderframe:reuse		particle	re/match/s14/0048baf0.c
+0x00413f50	FUN_00413f50	0	299	299	0	0	0	28365	after_tick1	64	bound	C4	100.0		raceload:bind	renderframe	hud	
+0x00421560	FUN_00421560	0	299	299	0	0	0	28373	after_tick1	39	bound	C4	100.0		raceload:bind,renderframe:reuse		render	re/match/s05/00421560.c
+0x00412100	FUN_00412100	0	299	299	0	0	0	28377	after_tick1	38	bound	C4	100.0		raceload:bind,renderframe:reuse		render	re/match/s02/00412100.c
+0x004891f0	FUN_004891f0	0	299	299	0	0	0	28378	after_tick1	72	bound	C4	100.0		raceload:bind,renderframe:reuse		render	re/match/s14/004891f0.c
+0x00536e90	FUN_00536e90	0	2	2	0	0	0	28385	after_tick1	330	c4_unbound	C4		y			third-party-library[renderware]	re/match/rwl03/00536e90.c
+0x00537d70	FUN_00537d70	0	386	386	0	0	0	28386	after_tick1	106	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl03/00537d70.c
+0x00477a10	FUN_00477a10	0	299	299	0	0	0	28438	after_tick1	287	bound	C4	98.0		renderframe:bind		render	re/match/s12/00477a10.c
+0x004189c0	FUN_004189c0	0	299	299	0	0	0	28451	after_tick1	25	bound	C4	100.0		raceload:bind	renderframe	render	
+0x0040e350	GetRenderSubMode	47051	50824	3773	0	0	0	28452	after_tick1	6	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse,audio:reuse,gates:reuse		ai	re/match/s02/0040e350.c
+0x0045b990	FUN_0045b990	0	299	299	0	0	0	28462	after_tick1	50	bound	C4	100.0		raceload:bind,renderframe:reuse		render	re/match/s09/0045b990.c
+0x0045a130	FUN_0045a130	0	299	299	0	0	0	28463	after_tick1	81	bound	C4	100.0		raceload:bind		gameplay	re/match/s09/0045a130.c
+0x00458b10	FUN_00458b10	0	299	299	0	0	0	28469	after_tick1	219	bound	C4	69.1		raceload:bind		gameplay	re/match/s09/00458b10.c
+0x00456c30	FUN_00456c30	0	299	299	0	0	0	28568	after_tick1	55	bound	C4	100.0		raceload:bind		gameplay	re/match/s09/00456c30.c
+0x00454130	FUN_00454130	0	299	299	0	0	0	28570	after_tick1	58	bound	C4	100.0		raceload:bind		render	re/match/s09/00454130.c
+0x00455f50	FUN_00455f50	0	299	299	0	0	0	28571	after_tick1	119	bound	C1	-	y	raceload:bind		render	re/match/racepath/00455f50.c
+0x00457b70	FUN_00457b70	0	299	299	0	0	0	28573	after_tick1	39	bound	C4	-		raceload:bind		render	re/match/racepath/00457b70.c
+0x0045abb0	FUN_0045abb0	0	299	299	0	0	0	28577	after_tick1	101	bound	C4	-		raceload:bind		render	re/match/racepath/0045abb0.c
+0x0045b300	FUN_0045b300	0	299	299	0	0	0	28588	after_tick1	79	bound	C4	-		raceload:bind		render	re/match/racepath/0045b300.c
+0x00454b30	FUN_00454b30	0	299	299	0	0	0	28591	after_tick1	154	bound	C4	-		raceload:bind		render	re/match/racepath/00454b30.c
+0x00453690	FUN_00453690	0	299	299	0	0	0	28598	after_tick1	133	bound	C4	-		raceload:bind		render	re/match/racepath/00453690.c
+0x00413a00	FUN_00413a00	0	299	299	0	0	0	28601	after_tick1	64	bound	C4	100.0		raceload:bind,renderframe:reuse		render	
+0x00413a40	FUN_00413a40	0	299	299	0	0	0	28602	after_tick1	310	bound	C4	100.0		raceload:bind	renderframe	render	
+0x004072e0	FUN_004072e0	0	299	299	0	0	0	28603	after_tick1	198	bound	C4	100.0		renderframe:bind		render	re/match/s01/004072e0.c
+0x00406130	FUN_00406130	0	299	299	0	0	0	28604	after_tick1	46	bound	C4	100.0		raceload:bind	renderframe	gameplay	re/match/s01/raw/00406130.c
+0x00404650	FUN_00404650	0	299	299	0	0	0	28605	after_tick1	79	bound	C4	100.0		renderframe:bind		render	re/match/s01/00404650.c
+0x00448730	FUN_00448730	0	299	299	0	0	0	28613	after_tick1	52	bound	C4	100.0		renderframe:bind		render	re/match/s08/00448730.c
+0x00432ad0	MenuDimOverlayFadeStep	0	299	299	0	0	0	28614	after_tick1	92	bound	C4	100.0		renderframe:bind		frontend	re/match/s08/00432ad0.c
+0x004430c0	FUN_004430c0	0	299	299	0	0	0	28615	after_tick1	24	bound	C4	100.0		renderframe:bind		frontend	re/match/s08/004430c0.c
+0x00429e10	FUN_00429e10	0	299	299	0	0	0	28620	after_tick1	1594	bound	C4	100.0		renderframe:bind		render	re/match/s06/00429e10.c
+0x00443080	AiTargetEnableGet	3564	3863	299	0	0	0	28624	after_tick1	6	bound	C4	100.0		raceframe:bind,renderframe:reuse		ai	re/match/s08/00443080.c
+0x0040df60	ConditionalRenderSubPass	0	299	299	0	0	0	28626	after_tick1	56	bound	C4	100.0		renderframe:bind		render	re/match/s02/0040df60.c
+0x00404320	PerModeRenderMachine	0	299	299	0	0	0	28627	after_tick1	802	c4_unbound	C4	98.3			raceload,renderframe	render	
+0x004671c0	GetOverlayCamera	0	1196	1196	0	0	0	28634	after_tick1	6	bound	C4	100.0		renderframe:reuse		render	re/match/s11/004671c0.c
+0x0040de30	sub_0040de30	0	299	299	0	0	0	28635	after_tick1	229	bound	C4	100.0		renderframe:bind		render	re/match/s02/0040de30.c
+0x004c1c80	FUN_004c1c80	299	897	598	0	0	0	28638	after_tick1	64	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse		hud	re/match/s19/004c1c80.c
+0x004c1c10	Camera::SetProjection	299	897	598	0	0	0	28640	after_tick1	102	bound	C4	100.0		raceload:reuse,renderframe:reuse,gates:reuse		util	re/match/s19/004c1c10.c
+0x004c1a70	CameraRecomputeProjCoeffs	299	897	598	0	0	0	28642	after_tick1	150	c4_unbound	C4	90.7	y			render	re/match/s19/004c1a70.c
+0x0040dfc0	HudIngameDispatch	0	299	299	0	0	0	28682	after_tick1	307	bound	C4	100.0		renderframe:bind		hud	re/match/s02/0040dfc0.c
+0x0040df20	sub_0040df20	0	299	299	0	0	0	28692	after_tick1	57	bound	C4	100.0		raceload:bind,renderframe:reuse		render	re/match/s02/0040df20.c
+0x004266b0	WorldRenderDispatch_End	0	598	598	0	0	0	28693	after_tick1	59	bound	C4	100.0		raceload:reuse,renderframe:bind		render	re/match/s06/004266b0.c
+0x00498bf0	DisplayActiveFlagGet	0	299	299	0	0	0	28712	after_tick1	6	bound	C4	100.0		renderframe:reuse		render	re/match/s16/00498bf0.c
+0x004c1be0	sub_004c1be0	0	299	299	0	0	0	28715	after_tick1	35	bound	C4	100.0		renderframe:reuse		frontend	re/match/s19/004c1be0.c
+0x004c7730	FUN_004c7730	0	299	299	0	0	0	28716	after_tick1	47	c4_unbound	C4	100.0				render	re/match/s19/004c7730.c
+0x004d8c40	FUN_004d8c40	0	299	299	0	0	0	28717	after_tick1	118	source_not_c4	C3	69.4	y			frontend	re/match/s21/004d8c40.c
+0x004cac10	FUN_004cac10	0	299	299	0	0	0	28718	after_tick1	639	bound	C4	-	y	raceload:bind,bulk:reuse		third-party-library[renderware]	re/match/rwtb/004cac10.c
+0x004dc8a0	FUN_004dc8a0	0	299	299	0	0	0	28719	after_tick1	49	bound	C4	58.3	y	raceload:reuse		third-party-library[renderware]	re/match/rwl01/004dc8a0.c
+0x00492440	sub_00492440	0	28704	28704	0	0	0	28723	after_tick1	125	bound	C4	100.0		renderframe:reuse		render	re/match/s15/00492440.c
+0x004926c0	AudioTickAndAvg	0	299	299	0	0	0	28819	after_tick1	173	c4_unbound	C4	100.0				boot	re/match/s15/004926c0.c
+0x00496930	Table773030Get	596	1194	598	0	0	0	28823	after_tick1	12	bound	C4	100.0		raceframe:reuse		util	re/match/s16/00496930.c
+0x0045d3f0	FUN_0045d3f0	0	299	299	0	0	0	28825	after_tick1	53	bound	C4	100.0		renderframe:reuse,audio:bind,bulk:reuse		util	re/match/s10/0045d3f0.c
+0x00550be0	FUN_00550be0	0	299	299	0	0	0	28826	after_tick1	74	bound	C4	100.0		audio:bind		util	re/match/s24/00550be0.c
+0x00550c30	FUN_00550c30	0	25425	25425	0	0	0	28827	after_tick1	28	bound	C4	100.0		audio:bind		util	re/match/s24/00550c30.c
+0x004b6630	FUN_004b6630	0	598	598	0	0	0	28832	after_tick1	16	bound	C4	-		raceload:bind		render	re/match/s18/004b6630.c
+0x005a60b0	FUN_005a60b0	0	299	299	0	0	0	28914	after_tick1	36	bound	C4	100.0		audio:bind		audio	re/match/s25/005a60b0.c
+0x005a6ea0	FUN_005a6ea0	0	299	299	0	0	0	28915	after_tick1	129	bound	C4	38.9	y	audio:bind		audio	re/match/s25/005a6ea0.c
+0x005ab040	FUN_005ab040	0	318	318	0	0	0	28916	after_tick1	41	bound	C4	100.0		audio:bind,bulk:reuse		util	re/match/s25/005ab040.c
+0x005ab070	FUN_005ab070	0	299	299	0	0	0	28917	after_tick1	21	bound	C4	100.0		audio:bind		audio	re/match/s25/005ab070.c
+0x005aad40	FUN_005aad40	0	618	618	0	0	0	28918	after_tick1	6	bound	C4	100.0		audio:bind		audio	re/match/s25/005aad40.c
+0x005aab00	FUN_005aab00	0	605	605	0	0	18779	28919	after_tick1	97	bound	C4	77.8		audio:bind		audio	re/match/s25/005aab00.c
+0x005a6670	FUN_005a6670	0	59800	59800	0	0	0	28920	after_tick1	75	bound	C4	100.0		audio:bind,bulk:reuse		audio	re/match/s25/005a6670.c
+0x005a6e10	FUN_005a6e10	0	4505	4505	0	0	0	28982	after_tick1	50	bound	C4	100.0		audio:bind		audio	re/match/s25/005a6e10.c
+0x005a6d90	FUN_005a6d90	0	4505	4505	0	0	0	28983	after_tick1	47	bound	C4	100.0		audio:bind		audio	re/match/s25/005a6d90.c
+0x005b9320	FUN_005b9320	0	4219	4219	0	0	0	28984	after_tick1	118	bound	C4	100.0		audio:bind,bulk:reuse		audio	re/match/s27/005b9320.c
+0x005a7520	FUN_005a7520	1	4199	4198	0	0	0	28985	after_tick1	61	bound	C4	100.0		audio:bind		audio	re/match/s25/005a7520.c
+0x005a75b0	FUN_005a75b0	1	4100	4099	0	0	0	28986	after_tick1	593	source_not_c4	C2	51.6	y		audio	audio	re/match/s25/005a75b0.c
+0x005c7fe0	FUN_005c7fe0	0	299	299	0	0	0	29125	after_tick1	46	bound	C4	100.0		audio:bind,bulk:reuse		audio	re/match/s28/005c7fe0.c
+0x005c70d0	FUN_005c70d0	0	9522	9522	0	0	0	29127	after_tick1	604	bound	C1	-	y	audio:bind		audio	re/match/s28/005c70d0.c
+0x005c7500	AudioMixerRateCompute	0	6001	6001	0	0	0	29155	after_tick1	101	bound	C4	89.3		audio:reuse,bulk:bind		audio	re/match/s28/005c7500.c
+0x004a4e40	FUN_004a4e40	12	6013	6001	0	0	0	29156	after_tick1	104	bound	C4	-		bulk:reuse		third-party-library[msvc-crt-main]	
+0x005c7330	FUN_005c7330	0	4828	4828	0	0	0	29157	after_tick1	449	source_not_c4	C2	29.3			audio	audio	re/match/s28/005c7330.c
+0x005c6b60	Delta5c6b60	0	9684	9684	0	0	0	29158	after_tick1	75	bound	C3	54.8	y	audio:bind		boot	re/match/s28/005c6b60.c
+0x005a6f30	FUN_005a6f30	0	299	299	0	0	0	29163	after_tick1	690	bound	C2	65.4	y	audio:bind		audio	re/match/s25/005a6f30.c
+0x005c7700	FUN_005c7700	0	299	299	0	0	0	29166	after_tick1	14	bound	C4	-		audio:bind		audio	re/match/s28/005c7700.c
+0x00466b50	FUN_00466b50	0	299	299	0	0	0	29167	after_tick1	1077	bound	C4	100.0		renderframe:reuse,audio:bind,bulk:reuse		util	re/match/s10/00466b50.c
+0x00426c00	FUN_00426c00	6817	7415	598	0	0	0	29169	after_tick1	6	bound	C4	100.0		raceload:reuse,raceframe:reuse,audio:reuse,bulk:reuse		ai	re/match/s06/00426c00.c
+0x00431b50	SinGlobalProduct431b50	0	299	299	0	0	0	29170	after_tick1	15	bound	C4	100.0		audio:reuse		util	re/match/s07/00431b50.c
+0x0045d7a0	FUN_0045d7a0	0	299	299	0	0	0	29173	after_tick1	702	bound	C2	52.6	y	audio:bind		util	re/match/s10/0045d7a0.c
+0x004728a0	FUN_004728a0	0	299	299	0	0	0	29176	after_tick1	74	bound	C4	100.0		audio:reuse,bulk:bind		util	re/match/s11/004728a0.c
+0x00472820	FUN_00472820	0	1495	1495	0	0	0	29177	after_tick1	121	bound	C4	100.0		audio:reuse,bulk:bind		util	re/match/s11/00472820.c
+0x004a3907	FUN_004a3907	0	4485	4485	0	0	0	29178	after_tick1	21	bound	C4	-	y	bulk:reuse		third-party-library[msvc-crt-main]	
+0x004417e0	FUN_004417e0	298	896	598	0	0	0	29193	after_tick1	62	bound	C4	100.0		raceframe:reuse,audio:bind		util	re/match/s08/004417e0.c
+0x004c3ac0	Vec3Magnitude	65280	72139	6859	0	0	0	29200	after_tick1	112	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse,audio:reuse,bulk:reuse,gates:reuse		util	re/match/s19/004c3ac0.c
+0x0045dfc0	FUN_0045dfc0	0	299	299	0	0	0	29202	after_tick1	46	bound	C4	100.0		audio:bind		util	re/match/s10/0045dfc0.c
+0x0045df70	FloatStep45df70	0	299	299	0	0	0	29203	after_tick1	71	bound	C4	100.0		audio:bind		util	re/match/s10/0045df70.c
+0x00431b60	SinGlobalProduct431b60	0	598	598	0	0	0	29204	after_tick1	15	bound	C4	100.0		audio:reuse		util	re/match/s07/00431b60.c
+0x00432290	Trigger432290	0	598	598	0	0	0	29205	after_tick1	37	bound	C4	100.0		audio:bind		util	re/match/s08/00432290.c
+0x00462dd0	FUN_00462dd0	0	299	299	0	0	0	29206	after_tick1	240	bound	C4	100.0		audio:bind		audio	re/match/s10/00462dd0.c
+0x004627b0	AudioStateActive	0	300	300	0	0	0	29207	after_tick1	34	bound	C4	100.0		audio:bind		audio	re/match/s10/004627b0.c
+0x005a7f70	FUN_005a7f70	0	4	4	0	0	0	29279	after_tick1	39	bound	C4	100.0		audio:bind		audio	re/match/s25/005a7f70.c
+0x005aa560	FUN_005aa560	0	20	20	0	0	0	29280	after_tick1	568	bound	C2	79.8	y	audio:bind		audio	re/match/s25/005aa560.c
+0x005aa030	FUN_005aa030	0	20	20	0	0	0	29281	after_tick1	38	bound	C4	100.0		audio:bind		audio	re/match/s25/005aa030.c
+0x005a8680	FUN_005a8680	0	4	4	0	0	0	29282	after_tick1	19	bound	C4	-		audio:bind		audio	re/match/racepath/005a8680.c
+0x005aa7e0	FUN_005aa7e0	0	20	20	0	0	0	29283	after_tick1	177	bound	C4	91.7		audio:bind		audio	re/match/s25/005aa7e0.c
+0x005aabe0	FUN_005aabe0	0	20	20	0	0	0	29284	after_tick1	24	bound	C4	100.0		audio:bind		audio	re/match/s25/005aabe0.c
+0x005adef0	FUN_005adef0	0	20	20	0	0	0	29285	after_tick1	53	bound	C4	100.0		audio:bind		audio	re/match/s26/005adef0.c
+0x005aac00	FUN_005aac00	0	5378	5378	0	0	0	29286	after_tick1	24	bound	C4	-		audio:bind		audio	re/match/s25/005aac00.c
+0x005aa7a0	FUN_005aa7a0	0	16	16	0	0	0	29546	after_tick1	60	bound	C4	82.1		audio:bind		audio	re/match/s25/005aa7a0.c
+0x005a9e60	FUN_005a9e60	0	3	3	0	0	0	29547	after_tick1	161	bound	C4	75.4		audio:bind		audio	re/match/s25/005a9e60.c
+0x005ae250	FUN_005ae250	0	2	2	0	0	0	29548	after_tick1	162	bound	C2	64.9	y	audio:bind		audio	re/match/s26/005ae250.c
+0x005ae800	AudioPoolBlockAlloc	0	31	31	0	0	0	29549	after_tick1	279	bound	C3	38.2	y	audio:bind		audio	re/match/s26/005ae800.c
+0x005ae300	FUN_005ae300	0	2	2	0	0	0	29550	after_tick1	43	bound	C4	100.0		audio:bind		audio	re/match/s26/005ae300.c
+0x005ae470	FUN_005ae470	0	2	2	0	0	0	29551	after_tick1	55	bound	C4	100.0		audio:bind		audio	re/match/s26/005ae470.c
+0x005aea00	FUN_005aea00	0	35	35	0	0	0	29552	after_tick1	12	bound	C4	100.0		audio:bind		audio	re/match/s26/005aea00.c
+0x005a9f10	FUN_005a9f10	0	16	16	0	0	0	29559	after_tick1	65	bound	C4	73.9	y	audio:bind		audio	re/match/s25/005a9f10.c
+0x005ae3a0	FUN_005ae3a0	0	8	8	0	0	0	29560	after_tick1	93	bound	C4	84.8		audio:bind		audio	re/match/s26/005ae3a0.c
+0x005ae4c0	FUN_005ae4c0	0	8	8	0	0	0	29561	after_tick1	139	bound	C3	35.5	y	audio:bind		audio	re/match/s26/005ae4c0.c
+0x005aa900	FUN_005aa900	0	20	20	0	0	0	29562	after_tick1	192	bound	C4	100.0		audio:bind		audio	re/match/s25/005aa900.c
+0x005a8390	FUN_005a8390	0	4	4	0	0	0	29563	after_tick1	195	bound	C4	100.0		audio:bind		audio	re/match/s25/005a8390.c
+0x005aefc0	FUN_005aefc0	0	4	4	0	0	0	29564	after_tick1	71	bound	C4	100.0		audio:bind		audio	re/match/s26/005aefc0.c
+0x005af070	FUN_005af070	0	4	4	0	0	0	29565	after_tick1	207	bound	C4	100.0		audio:bind		audio	re/match/s26/005af070.c
+0x005aefa0	FUN_005aefa0	0	12	12	0	0	0	29566	after_tick1	21	bound	C4	100.0		audio:reuse		audio	re/match/s26/005aefa0.c
+0x005b0b90	Init5b0b90	0	4	4	0	0	0	29569	after_tick1	32	bound	C4	100.0		audio:bind		audio	re/match/s26/005b0b90.c
+0x004a4da0	__aulldvrm	8	12	4	0	0	0	29590	after_tick1	149	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-main]	
+0x004a4ff4	write_multi_char	96	100	4	0	0	0	29591	after_tick1	36	c4_unbound	C4	100.0			bulk	third-party-library[msvc-crt-main]	
+0x004a5018	write_string	192	200	8	0	0	0	29592	after_tick1	55	c4_unbound	C4	100.0			bulk	third-party-library[msvc-crt-main]	
+0x005aab70	FUN_005aab70	0	604	604	0	0	18777	30382	after_tick1:other_thread	97	bound	C4	75.6	y	audio:bind		audio	re/match/s25/005aab70.c
+0x005a8560	FUN_005a8560	0	46	46	0	0	18779	30383	after_tick1:other_thread	215	bound	C4	100.0		audio:bind		audio	re/match/s25/005a8560.c
+0x005af010	FUN_005af010	0	46	46	0	0	18779	30385	after_tick1:other_thread	46	bound	C4	100.0		audio:bind		audio	re/match/s26/005af010.c
+0x005af510	FUN_005af510	0	46	46	0	0	18779	30387	after_tick1:other_thread	236	bound	C4	100.0		audio:bind		audio	re/match/s26/005af510.c
+0x005af2d0	FUN_005af2d0	0	46	46	0	0	18779	30389	after_tick1:other_thread	47	bound	C4	100.0		audio:bind		audio	re/match/s26/005af2d0.c
+0x005af470	FUN_005af470	0	46	46	0	0	18779	30391	after_tick1:other_thread	127	bound	C4	100.0		audio:bind		audio	re/match/s26/005af470.c
+0x005af430	FUN_005af430	0	50	50	0	0	37555	30393	after_tick1:other_thread	44	bound	C4	100.0		audio:bind		audio	re/match/s26/005af430.c
+0x005af300	FUN_005af300	0	50	50	0	0	37555	30395	after_tick1:other_thread	274	bound	C4	100.0		audio:bind		audio	re/match/s26/005af300.c
+0x005a8890	FUN_005a8890	0	4	4	0	0	0	30689	after_tick1	207	bound	C2	88.2		audio:bind		audio	re/match/s25/005a8890.c
+0x005b0c70	Init5b0c70	0	4	4	0	0	0	30690	after_tick1	44	bound	C4	100.0		audio:bind		audio	re/match/s26/005b0c70.c
+0x004648b0	FUN_004648b0	0	299	299	0	0	0	30715	after_tick1	346	bound	C4	100.0		audio:bind		audio	re/match/s10/004648b0.c
+0x0040e370	FUN_0040e370	15372	16568	1196	0	0	0	30716	after_tick1	34	bound	C4	100.0		raceframe:reuse,audio:reuse,gates:reuse		util	re/match/s02/0040e370.c
+0x00463640	FUN_00463640	0	1196	1196	0	0	0	30717	after_tick1	1521	source_not_c4	C2	94.3			audio	audio	re/match/s10/00463640.c
+0x0041efc0	Car::GetLapProgress	0	1196	1196	0	0	0	30718	after_tick1	23	c4_unbound	C4	100.0				util	re/match/s04/0041efc0.c
+0x00420d80	FUN_00420d80	0	1196	1196	0	0	0	30719	after_tick1	25	c4_unbound	C4	100.0				gameplay	re/match/s05/00420d80.c
+0x0046c7b0	VehicleSlotGetter	46906	50494	3588	0	0	0	30720	after_tick1	26	bound	C4	100.0		raceload:bind,raceframe:reuse,audio:reuse,gates:reuse		vehicle	re/match/s11/0046c7b0.c
+0x00472650	FUN_00472650	3432	5167	1735	0	0	0	30721	after_tick1	51	bound	C4	100.0		raceframe:reuse,audio:bind,gates:reuse		util	re/match/s11/00472650.c
+0x00534870	FUN_00534870	3442	5177	1735	0	0	0	30722	after_tick1	166	bound	C4	100.0		raceload:reuse,raceframe:reuse,audio:reuse		third-party-library[renderware]	re/match/rwl03/00534870.c
+0x005a66d0	FUN_005a66d0	1	113	112	0	0	0	30723	after_tick1	62	bound	C4	100.0		raceload:reuse,raceframe:reuse,audio:bind		audio	re/match/s25/005a66d0.c
+0x005a7560	FUN_005a7560	1	14	13	0	0	0	30725	after_tick1	78	bound	C4	100.0		audio:bind		audio	re/match/s25/005a7560.c
+0x0045daf0	FUN_0045daf0	0	2392	2392	0	0	0	30731	after_tick1	95	bound	C4	100.0		raceframe:reuse,audio:bind		audio	re/match/s10/0045daf0.c
+0x0046d4a0	PtrCompute881ec8	38769	41161	2392	0	0	0	30732	after_tick1	46	bound	C4	100.0		raceframe:reuse,audio:reuse,gates:reuse		ai	re/match/s11/0046d4a0.c
+0x0046d6d0	VehTbl881f84Get1	2070	4462	2392	0	0	0	30735	after_tick1	36	bound	C4	100.0		audio:bind		ai	re/match/s11/0046d6d0.c
+0x0046cc10	VehicleFloatFieldAsInt	3576	5968	2392	0	0	0	30736	after_tick1	41	bound	C4	100.0		raceframe:reuse,audio:reuse,gates:reuse		ai	re/match/s11/0046cc10.c
+0x0045e0f0	FUN_0045e0f0	1	4688	4687	0	0	0	30740	after_tick1	112	bound	C4	100.0		raceload:reuse,raceframe:reuse,audio:bind		audio	re/match/s10/0045e0f0.c
+0x004645c0	FUN_004645c0	0	1196	1196	0	0	0	30742	after_tick1	171	bound	C4	100.0		audio:bind		audio	re/match/s10/004645c0.c
+0x0046cbb0	VehicleCarStateRead	35835	39423	3588	0	0	0	30743	after_tick1	48	bound	C4	100.0		raceload:bind,raceframe:reuse,audio:reuse,gates:reuse		vehicle	re/match/s11/0046cbb0.c
+0x004644a0	FUN_004644a0	0	1196	1196	0	0	0	30745	after_tick1	278	bound	C4	100.0		audio:bind		audio	re/match/s10/004644a0.c
+0x004d8560	FUN_004d8560	0	1196	1196	0	0	0	30750	after_tick1	6	bound	C4	100.0		audio:reuse,bulk:reuse		util	re/match/s21/004d8560.c
+0x00463c80	FUN_00463c80	0	1196	1196	0	0	0	30751	after_tick1	695	bound	C4	100.0		audio:bind		audio	re/match/s10/00463c80.c
+0x00463f40	FUN_00463f40	0	1196	1196	0	0	0	30752	after_tick1	932	bound	C4	98.4		audio:bind		audio	re/match/s10/00463f40.c
+0x004642f0	FUN_004642f0	0	1196	1196	0	0	0	30753	after_tick1	422	bound	C4	100.0		audio:bind		audio	re/match/s10/004642f0.c
+0x00464a50	FUN_00464a50	0	299	299	0	0	0	30868	after_tick1	584	bound	C4	98.9		audio:bind		audio	re/match/s10/00464a50.c
+0x00425ef0	ActiveSlotCount	298	597	299	0	0	0	30869	after_tick1	175	bound	C4	100.0		raceframe:reuse,audio:reuse		frontend	re/match/s05/00425ef0.c
+0x004075a0	Global63a5d0Get	0	299	299	0	0	0	30870	after_tick1	6	c4_unbound	C4	100.0			audio	gameplay	re/match/s01/raw/004075a0.c
+0x00405890	Pred405890	0	299	299	0	0	0	30871	after_tick1	26	bound	C4	100.0		raceframe:reuse,renderframe:reuse,audio:reuse		vehicle	re/match/s01/00405890.c
+0x00425ee0	SlotWordPtrGet	0	1196	1196	0	0	0	30875	after_tick1	13	bound	C4	100.0		audio:reuse		frontend	re/match/s05/00425ee0.c
+0x0045efe0	FUN_0045efe0	0	299	299	0	0	0	30898	after_tick1	1540	source_not_c4	C2	89.8			audio	audio	re/match/s10/0045efe0.c
+0x00463590	FUN_00463590	0	299	299	0	0	0	30899	after_tick1	161	bound	C4	100.0		audio:bind		audio	re/match/s10/00463590.c
+0x00462f50	FUN_00462f50	0	299	299	0	0	0	30900	after_tick1	482	bound	C4	100.0		audio:bind		audio	re/match/s10/00462f50.c
+0x0045d3a0	FUN_0045d3a0	0	299	299	0	0	0	30904	after_tick1	68	bound	C4	100.0		audio:bind		util	re/match/s10/0045d3a0.c
+0x0045c810	FUN_0045c810	0	299	299	0	0	0	30905	after_tick1	7	bound	C4	100.0		audio:bind		util	re/match/s10/0045c810.c
+0x0045d330	FUN_0045d330	0	299	299	0	0	0	30907	after_tick1	95	bound	C4	89.7		audio:bind		util	re/match/s10/0045d330.c
+0x0045d250	FUN_0045d250	0	299	299	0	0	0	30909	after_tick1	220	bound	C4	100.0		audio:bind		audio	re/match/s10/0045d250.c
+0x0040e4b0	Race::GetSoleFinishedPlayer	0	299	299	0	0	0	30911	after_tick1	73	bound	C4	100.0		audio:bind,gates:reuse		util	re/match/s02/0040e4b0.c
+0x0040e500	FUN_0040e500	0	299	299	0	0	0	30916	after_tick1	95	bound	C4	100.0		audio:bind		gameplay	re/match/s02/0040e500.c
+0x0040b6d0	FUN_0040b6d0	2384	3580	1196	0	0	0	30917	after_tick1	12	bound	C4	100.0		raceframe:reuse,audio:reuse		util	re/match/s02/0040b6d0.c
+0x0045cab0	SlotAliveState45cab0	0	1196	1196	0	0	0	30925	after_tick1	62	bound	C4	100.0		audio:bind		gameplay	re/match/s10/0045cab0.c
+0x0045cb20	FUN_0045cb20	0	1196	1196	0	0	0	30928	after_tick1	191	bound	C4	100.0		audio:bind		gameplay	re/match/s10/0045cb20.c
+0x0045caf0	EqPredicate7f1a18	0	1196	1196	0	0	0	30929	after_tick1	48	bound	C4	100.0		audio:bind		gameplay	re/match/s10/0045caf0.c
+0x0045c640	Sel88fbc4	0	3596	3596	0	0	0	30930	after_tick1	97	bound	C4	100.0		audio:reuse		gameplay	re/match/s10/0045c640.c
+0x0045c510	FUN_0045c510	0	1196	1196	0	0	0	30931	after_tick1	54	c4_unbound	C4	100.0				gameplay	re/match/s10/0045c510.c
+0x0045c550	FUN_0045c550	0	1196	1196	0	0	0	30932	after_tick1	232	c4_unbound	C4	37.3				gameplay	re/match/s10/0045c550.c
+0x0045c4e0	ArgSearch45c4e0	0	1204	1204	0	0	0	30933	after_tick1	36	c4_unbound	C4	100.0				gameplay	re/match/s10/0045c4e0.c
+0x0045cc50	FUN_0045cc50	0	299	299	0	0	0	30961	after_tick1	47	bound	C4	100.0		audio:bind		audio	re/match/s10/0045cc50.c
+0x0045cbe0	FUN_0045cbe0	0	8	8	0	0	0	30963	after_tick1	102	bound	C4	92.5		audio:bind		gameplay	re/match/s10/0045cbe0.c
+0x0045cc80	FUN_0045cc80	0	299	299	0	0	0	30987	after_tick1	169	bound	C4	100.0		audio:bind		audio	re/match/s10/0045cc80.c
+0x0045cfe0	FUN_0045cfe0	0	299	299	0	0	0	30989	after_tick1	147	bound	C4	100.0		audio:bind		audio	re/match/s10/0045cfe0.c
+0x0045c7f0	FUN_0045c7f0	0	299	299	0	0	0	30994	after_tick1	19	bound	C4	100.0		audio:bind		audio	re/match/s10/0045c7f0.c
+0x0040e450	Flag63b908Get	0	304	304	0	0	0	30996	after_tick1	6	bound	C4	100.0		audio:reuse		util	re/match/s02/0040e450.c
+0x0045c6b0	FUN_0045c6b0	0	299	299	0	0	0	30997	after_tick1	108	bound	C4	100.0		audio:bind		audio	re/match/s10/0045c6b0.c
+0x0045d1e0	FUN_0045d1e0	0	1196	1196	0	0	0	31002	after_tick1	106	bound	C4	100.0		audio:bind		util	re/match/s10/0045d1e0.c
+0x0045d0e0	FUN_0045d0e0	0	1196	1196	0	0	0	31003	after_tick1	247	bound	C4	100.0		audio:bind		gameplay	re/match/s10/0045d0e0.c
+0x00431b70	MenuFlagDat007f0f10Get	0	1495	1495	0	0	0	31004	after_tick1	6	bound	C4	100.0		audio:reuse		frontend	re/match/s07/00431b70.c
+0x0040e470	CarSlotStateGet	7578	9970	2392	0	0	0	31005	after_tick1	15	bound	C4	100.0		raceframe:reuse,audio:reuse		frontend	re/match/s02/0040e470.c
+0x004657b0	FUN_004657b0	0	299	299	0	0	0	31019	after_tick1	374	bound	C4	100.0		audio:bind		util	re/match/s10/004657b0.c
+0x00462760	FUN_00462760	0	299	299	0	0	0	31020	after_tick1	79	bound	C4	100.0		audio:bind		audio	re/match/s10/00462760.c
+0x005a89b0	FUN_005a89b0	0	2315	2315	0	0	0	31021	after_tick1	11	bound	C4	100.0		audio:reuse		audio	re/match/s25/005a89b0.c
+0x0045db50	FloatSliderStep	0	299	299	0	0	0	31023	after_tick1	122	bound	C4	100.0		audio:reuse		util	re/match/s10/0045db50.c
+0x004647f0	FUN_004647f0	0	299	299	0	0	0	31024	after_tick1	186	bound	C4	83.3	y	audio:bind		audio	re/match/s10/004647f0.c
+0x0042b8d0	StatePhaseIsIdle	0	299	299	0	0	0	31025	after_tick1	14	bound	C4	100.0		renderframe:reuse,audio:reuse		util	re/match/s07/0042b8d0.c
+0x004631f0	FUN_004631f0	0	299	299	0	0	0	31026	after_tick1	476	bound	C4	100.0		audio:bind		audio	re/match/s10/004631f0.c
+0x00431b20	SinGlobalProduct431b20	0	52325	52325	0	0	0	31027	after_tick1	15	bound	C4	100.0		audio:reuse		audio	re/match/s07/00431b20.c
+0x0042f760	Global67f19cGet	0	299	299	0	0	0	31029	after_tick1	6	bound	C4	100.0		audio:bind		audio	re/match/s07/0042f760.c
+0x0042f770	Global67f1a0Get	0	299	299	0	0	0	31030	after_tick1	6	bound	C4	100.0		audio:bind		audio	re/match/s07/0042f770.c
+0x0042f780	Global67f1a4Get	0	299	299	0	0	0	31031	after_tick1	6	bound	C4	100.0		audio:bind		audio	re/match/s07/0042f780.c
+0x00432230	RecEq231	0	299	299	0	0	0	31032	after_tick1	35	bound	C4	100.0		audio:bind		audio	re/match/s07/00432230.c
+0x00432260	RecEq232	0	299	299	0	0	0	31033	after_tick1	35	bound	C4	100.0		audio:bind		audio	re/match/s08/00432260.c
+0x004623e0	FUN_004623e0	0	299	299	0	0	0	31034	after_tick1	213	bound	C4	100.0		audio:bind		audio	re/match/s10/004623e0.c
+0x005a6dc0	FUN_005a6dc0	0	10074	10074	0	0	0	31035	after_tick1	34	bound	C4	100.0		raceload:reuse,raceframe:reuse,audio:bind		audio	re/match/s25/005a6dc0.c
+0x005a6d60	FUN_005a6d60	0	13395	13395	0	0	0	31036	after_tick1	48	bound	C4	50.0	y	raceframe:reuse,audio:bind		audio	re/match/s25/005a6d60.c
+0x0045dd60	FUN_0045dd60	0	299	299	0	0	0	31040	after_tick1	272	bound	C2	78.7	y	audio:bind		audio	re/match/s10/0045dd60.c
+0x005baf00	MusicGroupVolumeSet	0	299	299	0	0	0	31216	after_tick1	62	bound	C3	82.6	y	audio:bind		audio	re/match/s27/005baf00.c
+0x0045d430	FUN_0045d430	0	299	299	0	0	0	31217	after_tick1	39	bound	C4	100.0		renderframe:reuse,audio:bind,bulk:reuse		util	re/match/s10/0045d430.c
+0x005a60e0	FUN_005a60e0	0	299	299	0	0	0	31218	after_tick1	38	bound	C4	100.0		audio:bind		audio	re/match/s25/005a60e0.c
+0x005af260	FUN_005af260	0	4	4	0	0	0	31224	after_tick1	56	bound	C4	100.0		audio:bind		audio	re/match/s26/005af260.c
+0x005af180	FUN_005af180	0	8	8	0	0	0	31225	after_tick1	120	bound	C4	84.6		audio:bind		audio	re/match/s26/005af180.c
+0x005af230	FUN_005af230	0	4	4	0	0	0	31226	after_tick1	47	bound	C4	79.2		audio:bind		audio	re/match/s26/005af230.c
+0x005af8f0	FUN_005af8f0	0	46	46	0	0	0	31227	after_tick1	268	source_not_c4	C2	90.8			audio	audio	re/match/s26/005af8f0.c
+0x005afa00	FUN_005afa00	0	4	4	0	0	0	31228	after_tick1	751	source_not_c4	C2	74.7				audio	re/match/s26/005afa00.c
+0x005ad6a0	FUN_005ad6a0	0	32	32	0	0	0	31229	after_tick1	67	bound	C4	100.0		audio:bind		audio	re/match/s26/005ad6a0.c
+0x005adf30	AudioFmtKeyCompare	0	8038	8038	0	0	0	31230	after_tick1	38	bound	C4	100.0		audio:reuse		audio	re/match/s26/005adf30.c
+0x005a9ff0	FUN_005a9ff0	0	8	8	0	0	0	31231	after_tick1	58	c4_unbound	C4	100.0				audio	re/match/s25/005a9ff0.c
+0x005aa0c0	AudioTreeWalkPredicateSearch	0	204	204	0	0	0	31232	after_tick1	177	bound	C3	56.2	y	audio:bind		audio	re/match/s25/005aa0c0.c
+0x005aa180		0	96	96	0	0	0	31233	after_tick1	82	no_row		-					
+0x005ad320	FUN_005ad320	0	92	92	0	0	0	31235	after_tick1	251	bound	C4	65.2		audio:bind		audio	re/match/s26/005ad320.c
+0x005addd0	AudioListInsertHead	0	16	16	0	0	0	31324	after_tick1	49	bound	C4	100.0		audio:bind		audio	re/match/s26/005addd0.c
+0x005b73b0	AudioFindExtension	0	8	8	0	0	0	32252	after_tick1	38	c4_unbound	C4	82.4				audio	re/match/s27/005b73b0.c
+0x004a9410	_strlen	140	720	580	0	0	0	32253	after_tick1	139	no_source	C2	-			bulk	boot	
+0x005ae170	FUN_005ae170	0	4	4	0	0	0	32254	after_tick1	81	c4_unbound	C4	61.9				audio	re/match/s26/005ae170.c
+0x005ade90	AudioListDrain	0	8	8	0	0	0	32255	after_tick1	50	bound	C4	100.0		audio:bind		audio	re/match/s26/005ade90.c
+0x005ae920	AudioPoolFree	0	12	12	0	0	0	32256	after_tick1	211	bound	C3	96.8		audio:bind		audio	re/match/s26/005ae920.c
+0x005a9e40	FUN_005a9e40	0	8	8	0	0	0	32264	after_tick1	32	bound	C4	100.0		audio:reuse		audio	re/match/s25/005a9e40.c
+0x005b7a90		0	4	4	0	0	0	32265	after_tick1	145	no_row		-			audio		
+0x005b0f10	Init5b0f10	0	8	8	0	0	0	32266	after_tick1	43	bound	C4	100.0		audio:bind		audio	re/match/s26/005b0f10.c
+0x005b11f0	FUN_005b11f0	0	4	4	0	0	0	32267	after_tick1	65	c4_unbound	C4	100.0				audio	re/match/s27/005b11f0.c
+0x005b7750		0	4	4	0	0	0	32555	after_tick1	290	no_row		-			audio		
+0x005b1160	RingHeaderInit	0	8	8	0	0	0	32556	after_tick1	29	c4_unbound	C4	100.0				audio	re/match/s27/005b1160.c
+0x005b0df0	FUN_005b0df0	0	8	8	0	0	0	32557	after_tick1	116	c4_unbound	C4	100.0				audio	re/match/s26/005b0df0.c
+0x005ad0b0	FUN_005ad0b0	0	16	16	0	0	0	32567	after_tick1	545	bound	C2	56.2	y	audio:bind		audio	re/match/s26/005ad0b0.c
+0x005b1260	FUN_005b1260	0	4	4	0	0	0	32622	after_tick1	663	source_not_c4	C2	63.0				audio	re/match/s27/005b1260.c
+0x005ae0b0	AudioSubStructZeroInit	0	12	12	0	0	0	32623	after_tick1	15	bound	C4	100.0		audio:reuse		audio	re/match/s26/005ae0b0.c
+0x005adfe0	AudioSubStructLinkBuffer	0	404	404	0	0	0	32624	after_tick1	33	bound	C4	100.0		audio:bind		audio	re/match/s26/005adfe0.c
+0x005ae050	AudioSubStructBFree	0	404	404	0	0	0	32625	after_tick1	39	bound	C4	100.0		audio:bind		audio	re/match/s26/005ae050.c
+0x005ae010	AudioSubStructLinkDevice	0	404	404	0	0	0	32626	after_tick1	32	bound	C4	100.0		audio:bind		audio	re/match/s26/005ae010.c
+0x005ae080	AudioSubStructAFree	0	404	404	0	0	0	32627	after_tick1	43	bound	C4	100.0		audio:bind		audio	re/match/s26/005ae080.c
+0x005b8040	FUN_005b8040	0	4	4	0	0	0	32628	after_tick1	58	c4_unbound	C4	100.0				audio	re/match/s27/005b8040.c
+0x005aeea0	AudioSemaphoreCreate	0	8	8	0	0	0	32629	after_tick1	33	bound	C4	100.0		audio:reuse		audio	re/match/s26/005aeea0.c
+0x004d8680	RwStricmp	0	4	4	0	0	0	32632	after_tick1	72	c4_unbound	C4	100.0				render	re/match/s21/004d8680.c
+0x005ab090	FUN_005ab090	0	4	4	0	0	0	32633	after_tick1	106	source_not_c4	C2	85.7				audio	re/match/s25/005ab090.c
+0x00550670	FUN_00550670	0	4	4	0	0	0	32634	after_tick1	200	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl04/00550670.c
+0x00550580	FUN_00550580	0	4	4	0	0	0	32636	after_tick1	237	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl04/00550580.c
+0x00550c50	FUN_00550c50	0	4	4	0	0	0	32638	after_tick1	298	bound	C4	80.0		audio:bind		third-party-library[renderware]	re/match/s24/00550c50.c
+0x00551410	FUN_00551410	0	4	4	0	0	0	32639	after_tick1	66	bound	C4	100.0		audio:bind		third-party-library[renderware]	re/match/rwl04/00551410.c
+0x00551460	FUN_00551460	0	4	4	0	0	0	32683	after_tick1	127	bound	C2	37.9	y	raceload:bind,audio:reuse		third-party-library[renderware]	re/match/rwl04/00551460.c
+0x004ac560	FUN_004ac560	64	68	4	0	0	0	32684	after_tick1	7	no_source	C2	-				boot	
+0x00550740	FUN_00550740	0	36	36	0	0	0	32685	after_tick1	6	bound	C4	100.0		audio:bind		third-party-library[renderware]	re/match/rwl04/00550740.c
+0x004522d0	FUN_004522d0	0	12	12	0	0	0	32777	after_tick1	12	bound	C4	100.0		raceload:reuse,audio:reuse,bulk:reuse		audio	re/match/s09/004522d0.c
+0x004a460d	_free	544	556	12	0	0	0	32778	after_tick1	104	bound	C4	-		audio:reuse,bulk:reuse		third-party-library[msvc-crt-main]	
+0x005b1110	FUN_005b1110	0	70	70	0	0	75104	32784	after_tick1	33	bound	C4	100.0		audio:bind		audio	re/match/s26/005b1110.c
+0x005b10e0	AudioTableDispatchAt8	0	74	74	0	0	75104	32785	after_tick1	38	bound	C4	100.0		audio:reuse		audio	re/match/s26/005b10e0.c
+0x005ba7f0	FUN_005ba7f0	0	299	299	0	0	0	37010	after_tick1	591	bound	C2	18.9	y	audio:bind		audio	re/match/s27/005ba7f0.c
+0x005b8c40	FUN_005b8c40	0	8380	8380	0	0	0	37012	after_tick1	1676	bound	C2	30.0	y	audio:bind		audio	re/match/s27/005b8c40.c
+0x005c75b0	AudioVoiceField8cGet	0	4089	4089	0	0	0	37040	after_tick1	11	bound	C4	100.0		audio:reuse,bulk:reuse		audio	re/match/s28/005c75b0.c
+0x00493480	FpsDiscretise	0	299	299	0	0	0	37044	after_tick1	178	c4_unbound	C4	100.0				util	re/match/s15/00493480.c
+0x00499690	WindowMsgPump	0	299	299	0	0	0	37049	after_tick1	89	c4_unbound	C4	100.0				boot	re/match/s16/00499690.c
+0x004929d0	FUN_004929d0	0	299	299	0	0	0	37050	after_tick1	790	c4_unbound	C4	100.0				util	re/match/gffu/004929d0.c;re/match/s15/004929d0.c
+0x004927c0	FUN_004927c0	0	299	299	0	0	0	37051	after_tick1	500	c4_unbound	C4	100.0				vehicle	re/match/gffu/004927c0.c;re/match/s15/004927c0.c
+0x0042c1d0	FUN_0042c1d0	0	299	299	0	0	0	37052	after_tick1	17	c4_unbound	C4	100.0				util	re/match/s07/0042c1d0.c
+0x0042c220	FUN_0042c220	0	299	299	0	0	0	37053	after_tick1	87	c4_unbound	C4	100.0				util	re/match/s07/0042c220.c
+0x00496900	SlotActiveThunk	0	299	299	0	0	0	37055	after_tick1	5	c4_unbound	C4	100.0				vehicle	re/match/s16/00496900.c
+0x00497450	Pred497450	0	1495	1495	0	0	0	37056	after_tick1	31	bound	C4	100.0		bulk:reuse		input	re/match/gffu/00497450.c;re/match/s16/00497450.c
+0x0042c1c0	FUN_0042c1c0	0	299	299	0	0	0	37060	after_tick1	6	c4_unbound	C4	100.0				util	re/match/s07/0042c1c0.c
+0x00432080	RaceEndCheckFinish	0	299	299	0	0	0	37064	after_tick1	417	c4_unbound	C4	100.0				vehicle	re/match/s07/00432080.c
+0x00492d20	IntroSplashFrameTickShim	0	299	299	0	0	0	37066	after_tick1	11	c4_unbound	C4	100.0				frontend	re/match/s15/00492d20.c
+0x004967e0	FUN_004967e0	0	299	299	0	0	0	37067	after_tick1	284	bound	C2	98.8	y	renderframe:reuse	bulk	input	re/match/s16/004967e0.c
+0x00495fe0	FUN_00495fe0	0	299	299	0	0	0	37068	after_tick1	42	bound	C4	100.0		bulk:bind		input	re/match/s16/00495fe0.c
+0x004972b0	FUN_004972b0	0	299	299	0	0	0	37070	after_tick1	85	bound	C4	91.7		bulk:bind		input	re/match/s16/004972b0.c
+0x00495790	Global772facGet	0	299	299	0	0	0	37071	after_tick1	6	bound	C4	100.0		bulk:reuse		input	re/match/s16/00495790.c
+0x00496100	FUN_00496100	0	598	598	0	0	0	37074	after_tick1	531	bound	C4	100.0		bulk:bind		input	re/match/s16/00496100.c
+0x00496530	FUN_00496530	0	299	299	0	0	0	37087	after_tick1	687	bound	C4	100.0		bulk:bind		input	
+0x00492d30	GameTickStateMachine7	0	299	299	0	0	0	37091	after_tick1	266	c4_unbound	C4	100.0				util	re/match/s15/00492d30.c
+0x00559c40	PhysicsSceneBodyRegister	16	16	0	0	0	0	38840	tick2	660	bound	C4	42.4		raceload:bind,raceframe:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/00559c40.c
+0x0055b030	FUN_0055b030	16	16	0	0	0	0	38860	tick2	46	c4_unbound	C4	100.0				third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055b030.c
+0x00559bc0	FUN_00559bc0	16	16	0	0	0	0	38861	tick2	23	c4_unbound	C4	100.0				third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/00559bc0.c
+0x0055b080	FUN_0055b080	16	16	0	0	0	0	38862	tick2	1047	source_not_c4	C3	14.5				third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055b080.c
+0x00546b10	FUN_00546b10	1645	1645	0	0	0	0	38863	tick2	214	bound	C4	86.0		raceload:bind,raceframe:reuse		vehicle	re/match/s24/00546b10.c
+0x0055ade0	FUN_0055ade0	12	12	0	0	0	0	38869	tick2	102	bound	C4	100.0		raceload:bind,raceframe:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055ade0.c
+0x0055b060	FUN_0055b060	12	12	0	0	0	0	38870	tick2	22	c4_unbound	C4	100.0				third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055b060.c
+0x00559be0	FUN_00559be0	12	12	0	0	0	0	38871	tick2	27	c4_unbound	C4	100.0				third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/00559be0.c
+0x00471ac0	FUN_00471ac0	1	1	0	0	0	0	39791	tick2	541	bound	C4	97.7		raceframe:bind		camera	re/match/s11/00471ac0.c
+0x0040e180	MostSeparatedPair	1353	1353	0	0	0	0	39792	tick2	423	c4_unbound	C4	95.1			raceframe	vehicle	re/match/s02/0040e180.c
+0x00407a20	GetAiLapCounter	1939	1939	0	0	0	0	39869	tick2	17	bound	C4	100.0		raceframe:reuse		gameplay	re/match/s01/00407a20.c;re/match/s01/raw/00407a20.c
+0x0042aab0	sub_0042aab0	1	1	0	0	0	0	39870	tick2	21	bound	C4	100.0		raceframe:reuse		util	re/match/s06/0042aab0.c
+0x0040e590	FUN_0040e590	2	2	0	0	0	0	39871	tick2	2360	bound	C4	84.6		raceframe:bind		util	re/match/t01g/0040e590.c
+0x00429820	Clear8991b0Pair	2	2	0	0	0	0	39872	tick2	21	bound	C4	100.0		raceframe:reuse		hud	re/match/s06/00429820.c
+0x0041ef80	FlagToggle63dc74	8	8	0	0	0	0	39878	tick2	55	bound	C4	100.0		raceframe:bind		util	re/match/s04/0041ef80.c
+0x0041ede0	Flag0041ede0	1200	1200	0	0	0	0	39879	tick2	112	bound	C4	100.0		raceframe:bind		util	re/match/s04/0041ede0.c
+0x0041ee50	Flag41ee50	1200	1200	0	0	0	0	39880	tick2	89	bound	C4	100.0		raceframe:bind		util	re/match/s04/0041ee50.c
+0x0040b410	RaceScoreTimerGet	16	16	0	0	0	0	39890	tick2	12	bound	C4	100.0		raceframe:bind		util	re/match/s02/0040b410.c
+0x0040b250	FUN_0040b250	2	2	0	0	0	0	39899	tick2	52	bound	C4	100.0		raceframe:reuse		util	re/match/s02/0040b250.c
+0x0046baa0	FUN_0046baa0	468	468	0	0	0	0	39933	tick2	569	bound	C4	97.5		raceframe:reuse,gates:reuse		util	re/match/s11/0046baa0.c
+0x00409290	SnapNodeToSafeStartLines	8	8	0	0	0	0	39934	tick2	110	bound	C4	100.0		raceframe:bind		util	re/match/s01/00409290.c
+0x00426bc0	GetDat0066d6e0	8	8	0	0	0	0	39935	tick2	6	bound	C4	100.0		raceframe:reuse		frontend	re/match/s06/00426bc0.c
+0x00426bd0	GetTableEntry0066d658	8	8	0	0	0	0	39936	tick2	35	bound	C4	100.0		raceframe:reuse		frontend	re/match/s06/00426bd0.c
+0x00408b00	FUN_00408b00	8	8	0	0	0	0	39937	tick2	1883	source_not_c4	C2	97.0	y		raceframe,gates	util	re/match/s01/00408b00.c
+0x00426cb0	FUN_00426cb0	7160	7160	0	0	0	0	39938	tick2	13	c4_unbound	C4	100.0				frontend	re/match/s06/00426cb0.c
+0x00426cc0	VehicleTable4cPtrGet	10997	10997	0	0	0	0	39939	tick2	13	bound	C4	100.0		raceframe:reuse		vehicle	re/match/s06/00426cc0.c
+0x004c3c60	Vec2Normalize	17978	17978	0	0	0	0	39940	tick2	250	c4_unbound	C4	97.3				render	re/match/s19/004c3c60.c
+0x004726b0	FUN_004726b0	8	8	0	0	0	0	39941	tick2	64	c4_unbound	C4	100.0				gameplay	re/match/s11/004726b0.c
+0x00426d00	FrontendArraySlotGet	9584	9584	0	0	0	0	39954	tick2	22	bound	C4	100.0		raceload:reuse		frontend	re/match/s06/00426d00.c
+0x00408a70	FrontendC2RoundI	8	8	0	0	0	0	39961	tick2	96	bound	C4	100.0		raceframe:bind		frontend	re/match/s01/00408a70.c
+0x004a5d92	FUN_004a5d92	40	40	0	0	0	0	39990	tick2	81	c4_unbound	C4	-			raceload,bulk	third-party-library[msvc-crt-main]	
+0x004a5c8a	FUN_004a5c8a	8	8	0	0	0	0	39991	tick2	104	no_source	C2	-				third-party-library[msvc-crt-main]	
+0x004ad16e	FUN_004ad16e	40	40	0	0	0	0	39992	tick2	114	no_source	C2	-				third-party-library[msvc-crt-main]	
+0x004ad0b4	FUN_004ad0b4	40	40	0	0	0	0	39993	tick2	186	c4_unbound	C4	-			raceload,bulk	third-party-library[msvc-crt-main]	
+0x004b0a43	FUN_004b0a43	40	40	0	0	0	0	39994	tick2	660	no_source	C2	-				third-party-library[msvc-crt-main]	
+0x004ad03d	FUN_004ad03d	40	40	0	0	0	0	39998	tick2	119	no_source	C2	-				third-party-library[msvc-crt-main]	
+0x004acd00	_memmove	100	100	0	0	0	0	40000	tick2	672	no_source	C2	-				boot	
+0x004a5bee	FUN_004a5bee	16	16	0	0	0	0	40001	tick2	156	c4_unbound	C4	-			raceload,bulk	third-party-library[msvc-crt-main]	
+0x004a5aaf	FUN_004a5aaf	60	60	0	0	0	0	40002	tick2	29	c4_unbound	C4	-			raceload,bulk	third-party-library[msvc-crt-main]	
+0x004704c0	FUN_004704c0	8	8	0	0	0	0	40029	tick2	420	bound	C4	91.0		raceframe:bind		vehicle	re/match/s11/004704c0.c
+0x0046d400	FUN_0046d400	1200	1200	0	0	0	0	40030	tick2	153	bound	C4	100.0		raceframe:bind,gates:reuse		render	re/match/s11/0046d400.c
+0x0046d3a0		1200	1200	0	0	0	0	40034	tick2	86	no_row		-			raceframe		
+0x0046f6c0	VehicleWheelContactSolver	2392	2392	0	0	0	0	40045	tick2	3581	source_not_c4	C2	50.7	y		raceframe	vehicle	re/match/s11/0046f6c0.c
+0x0046c5f0	FUN_0046c5f0	5976	5976	0	0	0	0	40051	tick2	210	c4_unbound	C4	100.0				vehicle	re/match/s11/0046c5f0.c
+0x00539ec0	FUN_00539ec0	3732	3890	158	0	0	0	40054	tick2	2033	bound	C2	12.4	y	raceload:bind		third-party-library[renderware]	re/match/racepath/00539ec0.c;re/match/rwl03/00539ec0.c
+0x00547450	FUN_00547450	27739	32471	4732	0	0	0	40055	tick2	1951	bound	C4	66.8		raceload:bind		track	re/match/s24/00547450.c
+0x00468b80		6406	6406	0	0	0	0	40058	tick2	509	no_row		-					
+0x0046cc40	FUN_0046cc40	2392	2392	0	0	0	0	40071	tick2	1687	c4_unbound	C4	73.1				vehicle	re/match/s11/0046cc40.c
+0x00468b40	VehicleContactHistoryLookup	9568	9568	0	0	0	0	40072	tick2	53	c4_unbound	C4	100.0				vehicle	re/match/s11/00468b40.c
+0x0047ea60	FUN_0047ea60	8	8	0	0	0	0	40078	tick2	204	bound	C4	100.0		raceframe:bind		vehicle	re/match/s13/0047ea60.c
+0x0040e3a0	PlayerColorTableGet	8	8	0	0	0	0	40082	tick2	142	bound	C4	100.0		raceframe:bind		frontend	re/match/s02/0040e3a0.c
+0x00426c30	TimerDispatch30	1	1	0	0	0	0	40664	tick2	23	bound	C4	100.0		raceframe:bind		util	re/match/s06/00426c30.c
+0x0041ea30	GlobalField63d7e4_2c	1	1	0	0	0	0	40665	tick2	9	bound	C4	100.0		raceframe:bind		gameplay	re/match/s04/0041ea30.c
+0x0045b9d0	FUN_0045b9d0	1	1	0	0	0	0	40862	tick2	36	c4_unbound	C4	100.0			raceframe	powerups	re/match/s10/0045b9d0.c
+0x00456c90	thunk_FUN_00456c70	1	1	0	0	0	0	40863	tick2	5	c4_unbound	C4	100.0				gameplay	re/match/s09/00456c90.c
+0x00456c70	FUN_00456c70	1	1	0	0	0	0	40864	tick2	24	c4_unbound	C4	100.0				gameplay	re/match/s09/00456c70.c
+0x00455fe0	FUN_00455fe0	4	4	0	0	0	0	40865	tick2	82	c4_unbound	C4	100.0				render	re/match/s09/00455fe0.c
+0x0045a3a0	FUN_0045a3a0	4	4	0	0	0	0	40973	tick2	115	c4_unbound	C4	81.0	y			gameplay	re/match/s09/0045a3a0.c
+0x00456d00	FUN_00456d00	4	4	0	0	0	0	40979	tick2	28	c4_unbound	C4	100.0				gameplay	re/match/s09/00456d00.c
+0x00456ce0	FUN_00456ce0	64	64	0	0	0	0	40995	tick2	21	c4_unbound	C4	100.0				gameplay	re/match/s09/00456ce0.c
+0x0041b510	HudCounterReset	1	1	0	0	0	0	41206	tick2	11	c4_unbound	C4	100.0			raceframe	hud	
+0x0041cbc0	FloatTableInit	1	1	0	0	0	0	41207	tick2	133	bound	C4	100.0		raceframe:reuse		util	re/match/s04/0041cbc0.c
+0x00414180	SubStateRollCountdown414180	1	1	0	0	0	0	41208	tick2	155	c4_unbound	C4	100.0			raceframe	util	
+0x004073b0	FUN_004073b0	1	1	0	0	0	0	41227	tick2	237	bound	C4	100.0		raceframe:bind		util	re/match/s01/004073b0.c
+0x00406370	Clear10x3_63a494	1	1	0	0	0	0	41228	tick2	153	c4_unbound	C4	100.0			raceframe	gameplay	re/match/s01/raw/00406370.c
+0x0042aae0	MenuIm2DQuad	0	24	24	0	0	0	60110	after_tick2	287	bound	C4	100.0		renderframe:reuse		frontend	re/match/s06/0042aae0.c
+0x00551090	FUN_00551090	0	1192	1192	0	0	0	60373	after_tick2	240	bound	C4	100.0		audio:bind		third-party-library[renderware]	re/match/s24/00551090.c
+0x004d7ff0	RwIdentityPassthrough	16	44	28	0	0	0	60374	after_tick2	5	bound	C4	100.0		raceload:reuse,renderframe:reuse,audio:reuse		render	re/match/s21/004d7ff0.c
+0x00551550	FUN_00551550	0	28	28	0	0	0	60375	after_tick2	77	bound	C4	100.0		audio:bind		third-party-library[renderware]	re/match/rwl04/00551550.c
+0x005ab710	FUN_005ab710	0	30	30	0	0	0	60376	after_tick2	617	source_not_c4	C2	44.9				audio	re/match/s25/005ab710.c
+0x005ab100		0	20	20	0	0	0	60377	after_tick2	310	no_row		-					
+0x005b15e0		0	32	32	0	0	0	60378	after_tick2	2417	no_row		-					
+0x005ab2f0	FUN_005ab2f0	0	8	8	0	0	0	60379	after_tick2	71	c4_unbound	C4	100.0				audio	re/match/s25/005ab2f0.c
+0x005ab560	FUN_005ab560	0	20	20	0	0	0	60380	after_tick2	185	c4_unbound	C4	100.0				audio	re/match/s25/005ab560.c
+0x005aeed0	FUN_005aeed0	0	20	20	0	0	0	60381	after_tick2	33	c4_unbound	C4	100.0				audio	re/match/s26/005aeed0.c
+0x00550950	RwsStreamRead	0	16	16	0	0	0	60384	after_tick2	41	bound	C4	100.0		raceload:reuse,bulk:reuse		audio	re/match/s24/00550950.c
+0x00550da0	FUN_00550da0	0	16	16	0	0	0	60385	after_tick2	369	bound	C4	100.0		audio:bind		third-party-library[renderware]	re/match/s24/00550da0.c
+0x005a6df0	FUN_005a6df0	0	15	15	0	0	0	60782	after_tick2	18	bound	C4	100.0		audio:bind		audio	re/match/s25/005a6df0.c
+0x005b9460	FUN_005b9460	0	23	23	0	0	0	60784	after_tick2	190	bound	C4	100.0		audio:bind,bulk:reuse		audio	re/match/s27/005b9460.c
+0x005c75c0	FUN_005c75c0	0	23	23	0	0	0	60786	after_tick2	71	bound	C4	100.0		audio:bind,bulk:reuse		audio	re/match/s28/005c75c0.c
+0x005b9410	AudioSourceLoopSet	0	18	18	0	0	0	60793	after_tick2	74	bound	C4	100.0		bulk:reuse		audio	re/match/s27/005b9410.c
+0x005b93a0	FUN_005b93a0	0	14	14	0	0	0	60796	after_tick2	102	bound	C4	100.0		bulk:bind		audio	re/match/s27/005b93a0.c
+0x005b92e0	FUN_005b92e0	0	15	15	0	0	0	60809	after_tick2	64	source_not_c4	C2	31.6			audio	audio	re/match/s27/005b92e0.c
+0x005c7570	FUN_005c7570	0	15	15	0	0	0	60810	after_tick2	53	bound	C4	100.0		bulk:bind		audio	re/match/s28/005c7570.c
+0x004102f0	FUN_004102f0	1	1	0	0	0	0	62066	tick3	172	c4_unbound	C4	100.0				util	re/match/s02/004102f0.c
+0x00448700	VehicleSeedWritePair	1	1	0	0	0	0	62067	tick3	43	bound	C4	100.0		raceframe:bind		vehicle	re/match/s08/00448700.c
+0x004464c0	CameraEntry::DispatchAll	214	214	0	0	0	0	62068	tick3	92	c4_unbound	C4	100.0			raceframe	util	re/match/s08/004464c0.c
+0x004430a0	Util897fe0Set	2	2	0	0	0	0	62168	tick3	10	bound	C4	100.0		raceframe:bind		util	re/match/s08/004430a0.c
+0x0040d470	FUN_0040d470	299	299	0	0	0	0	62962	tick3	285	bound	C4	100.0		raceframe:bind		util	re/match/s02/0040d470.c
+0x00405430	Pred405430	1	1	0	0	0	0	62963	tick3	39	c4_unbound	C4	100.0			raceframe	gameplay	
+0x00448220	Frontend::PostRaceResultCamera	299	299	0	0	0	0	62970	tick3	2184	bound	C2	97.0	y	raceframe:reuse,gates:bind		frontend	re/match/s08/00448220.c
+0x00446520	FUN_00446520	299	299	0	0	0	0	62975	tick3	7412	c4_unbound	C4	100.0			gates	util	re/match/s08/00446520.c
+0x0041ef60	Player::WriteFieldZero	2392	2392	0	0	0	0	62976	tick3	21	c4_unbound	C4	100.0			gates	util	re/match/s04/0041ef60.c
+0x00442600	CamEntriesInit442600	299	299	0	0	0	0	62980	tick3	349	c4_unbound	C4	100.0				util	re/match/s08/00442600.c
+0x00405540	FUN_00405540	1	1	0	0	0	0	62982	tick3	495	source_not_c4	C2	93.4				gameplay	re/match/s01/00405540.c
+0x00441b30	CamEntryBuild441b30	7	7	0	0	0	0	62984	tick3	329	c4_unbound	C4	86.7				camera	re/match/s08/00441b30.c
+0x00445aa0	CamEntryType0Step445aa0	114	114	0	0	0	0	63024	tick3	2579	source_not_c4	C3	67.4	y			util	re/match/s08/00445aa0.c
+0x00441c80	CamCarMidpoint441c80	456	456	0	0	0	0	63025	tick3	179	c4_unbound	C4	100.0				util	re/match/s08/00441c80.c
+0x004c3bf0	Vec2Length	1469	1469	0	0	0	0	63105	tick3	101	bound	C4	100.0		raceframe:reuse		render	re/match/s19/004c3bf0.c
+0x00441d40	FUN_00441d40	342	342	0	0	0	0	63124	tick3	1730	source_not_c4	C2	69.2	y			util	re/match/s08/00441d40.c
+0x00408a50	FUN_00408a50	5237	5237	0	0	0	0	63207	tick3	17	bound	C4	100.0		raceframe:reuse,renderframe:reuse,gates:reuse		frontend	re/match/s01/raw/00408a50.c
+0x00442440	FUN_00442440	228	228	0	0	0	0	63427	tick3	391	c4_unbound	C4	73.8				util	re/match/s08/00442440.c
+0x0040dc90	UtilSlotIndexCondGet	228	228	0	0	0	0	63428	tick3	24	bound	C4	100.0		renderframe:bind		util	re/match/s02/0040dc90.c
+0x0041f120	Player::ComputeVehicleToCameraVec	2388	2388	0	0	0	0	63447	tick3	150	bound	C4	100.0		bulk:bind		util	re/match/s04/0041f120.c
+0x00442a60	Spectator::ComputeDistances	299	299	0	0	0	0	63456	tick3	531	c4_unbound	C4	100.0				util	re/match/s08/00442a60.c
+0x00408ad0	RaceScoreFloatGetBySlot	2238	2238	0	0	0	0	63534	tick3	17	bound	C4	100.0		raceframe:reuse,audio:reuse		frontend	re/match/s01/raw/00408ad0.c
+0x0046cb30	Player::GetOffset3D	5358	5358	0	0	0	0	63635	tick3	126	bound	C4	100.0		raceframe:bind		util	re/match/s11/0046cb30.c
+0x00441820	CameraPath::SamplePoint	1196	1196	0	0	0	0	63644	tick3	357	c4_unbound	C4	100.0				util	re/match/s08/00441820.c
+0x00409790	FUN_00409790	1196	1196	0	0	0	0	63645	tick3	248	c4_unbound	C4	100.0				gameplay	re/match/s01/00409790.c
+0x004098a0	Ret63a5f0	1196	1196	0	0	0	0	63647	tick3	6	c4_unbound	C4	100.0				gameplay	re/match/s01/raw/004098a0.c
+0x00426bb0	CameraPath::GetCount	1805	1805	0	0	0	0	63658	tick3	6	bound	C4	100.0		raceframe:reuse		camera	re/match/s06/00426bb0.c
+0x004a3700	CRT::math_float_371d	2691	2691	0	0	0	0	63739	tick3	20	no_source	C2	-				util	
+0x004a7118	FUN_004a7118	2691	2691	0	0	0	0	63740	tick3	22	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004a371d	FUN_004a371d	2691	2691	0	0	0	0	63741	tick3	145	no_source	C2	-				third-party-library[msvc-crt-main]	
+0x004a3620	CRT::atan	598	598	0	0	0	0	63844	tick3	79	no_source	C2	-				third-party-library[msvc-crt-main]	
+0x004a7940	FUN_004a7940	598	598	0	0	0	0	63845	tick3	24	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004a795e	FUN_004a795e	598	598	0	0	0	0	63846	tick3	717	no_source	C2	-				third-party-library[msvc-crt-main]	
+0x00441760	Camera::Apply	299	299	0	0	0	0	63851	tick3	117	c4_unbound	C4	100.0				util	re/match/s08/00441760.c
+0x00441700	Camera::SetupFOV	299	299	0	0	0	0	63852	tick3	83	c4_unbound	C4	100.0				util	re/match/s08/00441700.c
+0x00405460	FUN_00405460	1	1	0	0	0	0	63877	tick3	223	bound	C4	100.0		raceframe:bind		util	re/match/s01/00405460.c
+0x004430b0	Util897fe0Get	1	1	0	0	0	0	63878	tick3	6	bound	C4	100.0		raceframe:bind		util	re/match/s08/004430b0.c
+0x0040fc00	Race::Tick	298	298	0	0	0	0	63879	tick3	621	c4_unbound	C4	100.0				util	
+0x00425a40	FUN_00425a40	298	298	0	0	0	0	63882	tick3	104	bound	C4	100.0		raceframe:bind		util	re/match/s05/00425a40.c
+0x00423b00	FUN_00423b00	298	298	0	0	0	0	63883	tick3	30	bound	C4	100.0		raceframe:bind		frontend	re/match/s05/00423b00.c
+0x00418860	FUN_00418860	410	410	0	0	0	0	63884	tick3	280	c4_unbound	C4	100.0			raceframe,gates	ai	
+0x0040e480	CarSlotStateSet	1230	1230	0	0	0	0	63890	tick3	19	bound	C4	100.0		raceframe:reuse		frontend	re/match/s02/0040e480.c
+0x004177b0	FUN_004177b0	410	410	0	0	0	0	63895	tick3	1332	c4_unbound	C4	98.7				ai	re/match/racepath/004177b0.c
+0x0046dd80	Float61313cGet	1640	1640	0	0	0	0	63897	tick3	7	c4_unbound	C4	100.0				gameplay	re/match/s11/0046dd80.c
+0x0046dd90	VehField8816f4Set	1640	1640	0	0	0	0	63898	tick3	21	c4_unbound	C4	100.0				gameplay	re/match/s11/0046dd90.c
+0x00454a30	Table688304Get	1640	1640	0	0	0	0	63924	tick3	15	c4_unbound	C4	100.0				gameplay	re/match/s09/00454a30.c
+0x00418560	FUN_00418560	1230	1230	0	0	0	0	63933	tick3	741	c4_unbound	C4	100.0				ai	re/match/racepath/00418560.c
+0x00417180	FUN_00417180	558	558	0	0	0	0	63935	tick3	486	c4_unbound	C4	76.8				ai	
+0x00416250	FUN_00416250	558	558	0	0	0	0	63936	tick3	2015	c4_unbound	C4	88.9				ai	re/match/t01g/00416250.c
+0x0046d6a0	VehTbl8820acGet1	2942	2942	0	0	0	0	63938	tick3	36	bound	C4	100.0		raceframe:reuse,audio:bind		ai	re/match/s11/0046d6a0.c
+0x00443440	FUN_00443440	1116	1116	0	0	0	0	63941	tick3	2225	source_not_c4	C2	58.4	y			ai	re/match/s08/00443440.c
+0x00443300	FUN_00443300	59706	59706	0	0	0	0	63942	tick3	307	c4_unbound	C4	100.0				ai	re/match/s08/00443300.c
+0x004233e0	HeadingAtan2ToGameAngle	6908	6908	0	0	0	0	63963	tick3	157	bound	C4	100.0		raceframe:reuse		ai	re/match/s05/004233e0.c
+0x004161e0	AiSplineTargetInit	558	558	0	0	0	0	63974	tick3	70	c4_unbound	C4	100.0				ai	
+0x00443dc0	FUN_00443dc0	558	558	0	0	0	0	63976	tick3	3464	source_not_c4	C2	57.5	y			ai	re/match/s08/00443dc0.c
+0x00416230	Table89a500Set	565	565	0	0	0	0	64090	tick3	18	c4_unbound	C4	100.0				gameplay	
+0x00414570	FUN_00414570	558	558	0	0	0	0	64309	tick3	821	source_not_c4	C2	93.0				ai	re/match/racepath/00414570.c
+0x0046d510	VehicleVelocityWorldGet	4016	4016	0	0	0	0	64344	tick3	84	bound	C4	100.0		raceframe:bind,gates:reuse		ai	re/match/s11/0046d510.c
+0x00415880	FUN_00415880	404	404	0	0	0	0	64358	tick3	1137	c4_unbound	C4	40.3				ai	re/match/racepath/00415880.c
+0x00414a70	FUN_00414a70	404	404	0	0	0	0	64360	tick3	447	c4_unbound	C4	100.0				ai	
+0x00414c30	FUN_00414c30	245	245	0	0	0	0	64376	tick3	698	source_not_c4	C2	96.5				ai	re/match/racepath/00414c30.c
+0x00484c70	WorldObjectsBaseGet	245	245	0	0	0	0	64378	tick3	18	c4_unbound	C4	100.0				ai	re/match/s14/00484c70.c
+0x004150e0	FUN_004150e0	245	245	0	0	0	0	64379	tick3	176	c4_unbound	C4	100.0				ai	
+0x00415e20	AiSteeringAngleError	477	477	0	0	0	0	64383	tick3	551	c4_unbound	C4	96.3				ai	
+0x00417640	FUN_00417640	558	558	0	0	0	0	64415	tick3	237	c4_unbound	C4	100.0				ai	
+0x00424eb0	FUN_00424eb0	298	298	0	0	0	0	65199	tick3	1039	source_not_c4	C2	98.6	y		raceframe	util	re/match/s05/00424eb0.c
+0x0046c7d0	FUN_0046c7d0	1192	1192	0	0	0	0	65206	tick3	852	c4_unbound	C4	100.0				vehicle	re/match/s11/0046c7d0.c
+0x004093b0	FUN_004093b0	927	927	0	0	0	0	65236	tick3	496	c4_unbound	C4	100.0				gameplay	re/match/s01/004093b0.c
+0x00409330	FUN_00409330	2781	2781	0	0	0	0	65265	tick3	120	bound	C4	100.0		raceload:bind,gates:reuse		gameplay	re/match/s01/00409330.c
+0x00426090	GlobalDat0066ce58Get	14429	14429	0	0	0	0	65266	tick3	6	bound	C4	100.0		raceload:reuse,raceframe:reuse		frontend	re/match/s06/00426090.c
+0x00470c70	FUN_00470c70	298	298	0	0	0	0	65450	tick3	1950	source_not_c4	C2	69.8			raceframe	vehicle	re/match/s11/00470c70.c
+0x0042fe70	VehicleDword67ea80Get	298	298	0	0	0	0	65451	tick3	6	c4_unbound	C4	100.0				vehicle	re/match/s07/0042fe70.c
+0x00467350	VehicleSlipTimerTick	298	298	0	0	0	0	65452	tick3	767	c4_unbound	C4	97.5				vehicle	re/match/s11/00467350.c
+0x0047eb30	VehiclePhysicsWorldStep	298	298	0	0	0	0	65453	tick3	1705	source_not_c4	C3	92.8				vehicle	re/match/s13/0047eb30.c
+0x0047d3c0	VehiclePhysicsWorldCreate	1	1	0	0	0	0	65456	tick3	638	source_not_c4	C2	96.5				vehicle	re/match/s13/0047d3c0.c
+0x0057c500	RWP37WorldCreate	1	1	0	0	0	0	65457	tick3	75	bound	C4	100.0		raceload:bind,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/0057c500.c
+0x00564130	FUN_00564130	1	1	0	0	0	0	65464	tick3	81	bound	C4	100.0		raceload:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/00564130.c
+0x0055b860	FUN_0055b860	1	1	0	0	0	0	65471	tick3	203	bound	C4	100.0		raceload:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055b860.c
+0x0057c1b0	FUN_0057c1b0	1	1	0	0	0	0	65472	tick3	23	bound	C4	100.0		raceload:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/0057c1b0.c
+0x0055c380	FUN_0055c380	2	2	0	0	0	0	65473	tick3	88	bound	C4	100.0		raceload:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055c380.c
+0x0055c810	PhysicsBodySetLinearVelocity	1	1	0	0	0	0	65474	tick3	44	bound	C4	100.0		raceload:bind		vehicle	re/match/s24/0055c810.c
+0x0055c4f0	PhysicsBodySetFriction	1	1	0	0	0	0	65476	tick3	76	bound	C4	100.0		raceload:bind,bulk:reuse		vehicle	re/match/s24/0055c4f0.c
+0x0055c4a0	PhysicsBodySetRestitution	1	1	0	0	0	0	65477	tick3	76	bound	C4	100.0		raceload:bind,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055c4a0.c
+0x0055bab0	PhysicsBodySetDamping	1	1	0	0	0	0	65478	tick3	12	bound	C4	100.0		raceload:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055bab0.c
+0x0055b940	PhysicsBodySetMass	1	1	0	0	0	0	65479	tick3	329	bound	C4	23.4		raceload:bind,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055b940.c
+0x0055bbf0	FUN_0055bbf0	1	1	0	0	0	0	65480	tick3	379	bound	C3	15.9	y	raceload:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055bbf0.c
+0x0055c890	FUN_0055c890	1	1	0	0	0	0	65481	tick3	850	bound	C1	-	y	raceload:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055c890.c
+0x0057c300	RWP37BodyCreate	4	4	0	0	0	0	65484	tick3	102	bound	C4	100.0		raceload:bind,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/0057c300.c
+0x0055ded0	FUN_0055ded0	4	4	0	0	0	0	65491	tick3	183	bound	C4	98.4		raceload:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055ded0.c
+0x004826d0	PhysicsCollisionBodyCreate	4	4	0	0	0	0	65498	tick3	83	c4_unbound	C4	100.0				vehicle	re/match/s13/004826d0.c
+0x00481e00	FUN_00481e00	4	4	0	0	0	0	65499	tick3	550	c4_unbound	C4	86.5	y			vehicle	re/match/s13/00481e00.c
+0x0055c000	RwpGjkSupportMap	468	468	0	0	0	0	65500	tick3	230	source_not_c4	C3	43.8				third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055c000.c
+0x0055cd40	FUN_0055cd40	468	468	0	0	0	0	65501	tick3	130	bound	C4	100.0		raceload:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055cd40.c
+0x0057ca30	FUN_0057ca30	4	4	0	0	0	0	65734	tick3	169	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0058f520	FUN_0058f520	4	4	0	0	0	0	65735	tick3	370	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0058f140	FUN_0058f140	1	1	0	0	0	0	65736	tick3	26	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x004a3a90	FUN_004a3a90	4	4	0	0	0	0	65737	tick3	57	bound	C2	-		raceload:reuse		third-party-library[msvc-crt-main]	
+0x0058e7b0	FUN_0058e7b0	4	4	0	0	0	0	65738	tick3	394	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x005c29cb	_clock	12	12	0	0	0	0	65739	tick3	67	c4_unbound	C4	-				third-party-library[msvc-crt-tail]	
+0x0059abe0	FUN_0059abe0	4	4	0	0	0	0	65742	tick3	240	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x005981c0	FUN_005981c0	4	4	0	0	0	0	65743	tick3	783	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x005984d0	FUN_005984d0	4	4	0	0	0	0	65744	tick3	1197	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x00598980	FUN_00598980	4	4	0	0	0	0	65745	tick3	1298	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x00598ea0	FUN_00598ea0	4	4	0	0	0	0	65746	tick3	1001	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x00599290	FUN_00599290	4	4	0	0	0	0	65747	tick3	515	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x005994a0	FUN_005994a0	4	4	0	0	0	0	65748	tick3	689	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x00599760	FUN_00599760	4	4	0	0	0	0	65749	tick3	1166	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x00599bf0	FUN_00599bf0	4	4	0	0	0	0	65750	tick3	878	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x00599f60	FUN_00599f60	4	4	0	0	0	0	65751	tick3	1075	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x0059a3a0	FUN_0059a3a0	4	4	0	0	0	0	65752	tick3	887	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x00594cd0	FUN_00594cd0	12	12	0	0	0	0	65753	tick3	43	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x005c1f1c	__setjmp3	4	4	0	0	0	0	65754	tick3	123	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-tail]	
+0x00589fa0	FUN_00589fa0	4	4	0	0	0	0	65755	tick3	13348	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x005c2300	_strncat	64	64	0	0	0	0	65757	tick3	309	source_not_c4	C2	4.1				boot	re/match/s28/005c2300.c
+0x004a2b60	sprintf	80	80	0	0	0	0	65758	tick3	88	bound	C4	-		raceload:reuse,renderframe:reuse,audio:reuse		third-party-library[msvc-crt-main]	
+0x0058ed00	FUN_0058ed00	36	36	0	0	0	0	65774	tick3	236	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00589e20	FUN_00589e20	4	4	0	0	0	0	65801	tick3	375	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0058d810	FUN_0058d810	4	4	0	0	0	0	65802	tick3	3991	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00594c70	FUN_00594c70	4000	4000	0	0	0	0	65845	tick3	84	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x0058f160	FUN_0058f160	4	4	0	0	0	0	66871	tick3	222	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x004ccf00	FUN_004ccf00	8	12	4	0	0	0	66872	tick3	19	no_source	C1	-	y			third-party-library[renderware]	
+0x004a467e	_calloc	8	12	4	0	0	0	66873	tick3	175	bound	C4	89.1		bulk:bind		boot	re/match/s17/004a467e.c
+0x0058f360	FUN_0058f360	28	28	0	0	0	0	66880	tick3	137	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0058f240	FUN_0058f240	4	4	0	0	0	0	66888	tick3	257	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0058f350		40	40	0	0	0	0	66891	tick3	15	no_row		-					
+0x0058d6d0	FUN_0058d6d0	4	4	0	0	0	0	66907	tick3	319	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x005830a0	FUN_005830a0	10104	10104	0	0	0	0	66908	tick3	163	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0058ee50	FUN_0058ee50	9216	9216	0	0	0	0	66909	tick3	434	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0058e940	FUN_0058e940	4	4	0	0	0	0	66927	tick3	950	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0058fae0	FUN_0058fae0	4	4	0	0	0	0	66928	tick3	601	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0057f970	FUN_0057f970	4	4	0	0	0	0	66932	tick3	1816	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00593e30	FUN_00593e30	4	4	0	0	0	0	66933	tick3	578	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x00583560	FUN_00583560	156	156	0	0	0	0	66934	tick3	316	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00582f70	FUN_00582f70	2804	2804	0	0	0	0	66937	tick3	251	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00582680	FUN_00582680	13900	13900	0	0	0	0	66940	tick3	74	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x005929c0	FUN_005929c0	4	4	0	0	0	0	66946	tick3	1532	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x004a5cf2	FUN_004a5cf2	32	32	0	0	0	0	66970	tick3	160	no_source	C2	-				third-party-library[msvc-crt-main]	
+0x004b2e15	FUN_004b2e15	32	32	0	0	0	0	66974	tick3	140	no_source	C2	-				third-party-library[msvc-crt-main]	
+0x004b04ca	FUN_004b04ca	2000	2000	0	0	0	0	66976	tick3	46	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-main]	
+0x004b046c	FUN_004b046c	576	576	0	0	0	0	66986	tick3	94	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-main]	
+0x004b044b	FUN_004b044b	2264	2264	0	0	0	0	66987	tick3	33	c4_unbound	C4	-			bulk	third-party-library[msvc-crt-main]	
+0x004a5a0c	_cropzeros	32	32	0	0	0	0	67124	tick3	75	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004b2bdd	FUN_004b2bdd	32	32	0	0	0	0	67167	tick3	568	no_source	C2	-				third-party-library[msvc-crt-main]	
+0x004b04f8	FUN_004b04f8	40	40	0	0	0	0	67193	tick3	45	c4_unbound	C4	-			raceload,bulk	third-party-library[msvc-crt-main]	
+0x004a5acc	FUN_004a5acc	24	24	0	0	0	0	67326	tick3	174	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004aaf90	_memset	4	4	0	0	0	0	67789	tick3	96	no_source	C2	-			bulk	boot	
+0x005803a0	FUN_005803a0	4	4	0	0	0	0	68684	tick3	1274	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x005940e0	FUN_005940e0	4	4	0	0	0	0	68691	tick3	944	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x005834a0	FUN_005834a0	5088	5088	0	0	0	0	68692	tick3	181	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00583f10	FUN_00583f10	8	8	0	0	0	0	68694	tick3	111	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00582f00	FUN_00582f00	96	96	0	0	0	0	68698	tick3	44	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00592fc0	FUN_00592fc0	28	28	0	0	0	0	68701	tick3	236	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x00592690	FUN_00592690	28	28	0	0	0	0	68702	tick3	308	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x00582550	FUN_00582550	32	32	0	0	0	0	68727	tick3	299	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x005836a0	FUN_005836a0	156	156	0	0	0	0	68734	tick3	704	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00580090	FUN_00580090	4	4	0	0	0	0	68735	tick3	782	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0057ee00	FUN_0057ee00	4	4	0	0	0	0	68736	tick3	557	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0059cbc0	FUN_0059cbc0	2552	2552	0	0	0	0	68739	tick3	222	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00583150	FUN_00583150	3912	3912	0	0	0	0	68749	tick3	435	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0059b360	FUN_0059b360	1660	1660	0	0	0	0	68752	tick3	117	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x0059b3e0	FUN_0059b3e0	484	484	0	0	0	0	68753	tick3	117	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x00583e40	FUN_00583e40	492	492	0	0	0	0	68785	tick3	204	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00581930	FUN_00581930	460	460	0	0	0	0	68790	tick3	258	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00596ff0	FUN_00596ff0	4	4	0	0	0	0	68791	tick3	159	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x005976c0	FUN_005976c0	2536	2536	0	0	0	0	68794	tick3	1346	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x00597c10	FUN_00597c10	2536	2536	0	0	0	0	68796	tick3	1119	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x00597350	FUN_00597350	2536	2536	0	0	0	0	68797	tick3	768	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x00595f10	FUN_00595f10	28440	28440	0	0	0	0	68798	tick3	406	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x0059b6d0	FUN_0059b6d0	32	32	0	0	0	0	68814	tick3	215	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00596f60	FUN_00596f60	48	48	0	0	0	0	68824	tick3	138	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x0057e820	FUN_0057e820	4	4	0	0	0	0	68842	tick3	1092	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0057de60	FUN_0057de60	16	16	0	0	0	0	68843	tick3	2273	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00582840	FUN_00582840	80	80	0	0	0	0	68844	tick3	238	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00582f30	FUN_00582f30	48	48	0	0	0	0	68855	tick3	58	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00582e10	FUN_00582e10	48	48	0	0	0	0	68856	tick3	86	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0059cd70	FUN_0059cd70	1892	1892	0	0	0	0	68915	tick3	108	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0057d990	FUN_0057d990	4	4	0	0	0	0	68920	tick3	1231	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00591020	FUN_00591020	4	4	0	0	0	0	68933	tick3	923	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0058f010	FUN_0058f010	836	836	0	0	0	0	69355	tick3	136	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0059cde0	FUN_0059cde0	1664	1664	0	0	0	0	69360	tick3	127	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x005903e0	FUN_005903e0	4	4	0	0	0	0	69363	tick3	484	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00590dc0	FUN_00590dc0	456	456	0	0	0	0	69368	tick3	608	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00582ac0	FUN_00582ac0	968	968	0	0	0	0	69369	tick3	68	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0058fd40	FUN_0058fd40	452	452	0	0	0	0	69370	tick3	1185	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x005905d0	FUN_005905d0	452	452	0	0	0	0	69372	tick3	815	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00590930	FUN_00590930	452	452	0	0	0	0	69374	tick3	1157	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x005808a0	FUN_005808a0	452	452	0	0	0	0	69380	tick3	531	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0059c1a0	FUN_0059c1a0	1628	1628	0	0	0	0	69383	tick3	715	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0059bab0	FUN_0059bab0	2516	2516	0	0	0	0	69384	tick3	365	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0059bd30	FUN_0059bd30	452	452	0	0	0	0	69410	tick3	98	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0059c7f0	FUN_0059c7f0	452	452	0	0	0	0	69423	tick3	775	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00581120	FUN_00581120	452	452	0	0	0	0	69424	tick3	72	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00583f80	FUN_00583f80	460	460	0	0	0	0	69433	tick3	239	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0059c470	FUN_0059c470	5064	5064	0	0	0	0	69435	tick3	887	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0059bc20	FUN_0059bc20	5064	5064	0	0	0	0	69436	tick3	241	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0059cb00	FUN_0059cb00	3076	3076	0	0	0	0	69441	tick3	185	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00582e70	FUN_00582e70	4660	4660	0	0	0	0	69450	tick3	96	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0059ced0	FUN_0059ced0	452	452	0	0	0	0	69458	tick3	760	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00584070	FUN_00584070	452	452	0	0	0	0	69459	tick3	440	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00584950	FUN_00584950	452	452	0	0	0	0	69460	tick3	758	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00591a80	FUN_00591a80	452	452	0	0	0	0	69470	tick3	512	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x00591710	FUN_00591710	2532	2532	0	0	0	0	69472	tick3	867	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x005960d0	FUN_005960d0	2512	2512	0	0	0	0	69473	tick3	1039	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x00583070	FUN_00583070	1692	1692	0	0	0	0	69484	tick3	35	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x005827f0	FUN_005827f0	1024	1024	0	0	0	0	69511	tick3	76	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0059b9a0	FUN_0059b9a0	452	452	0	0	0	0	69565	tick3	263	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0059b7b0	FUN_0059b7b0	1644	1644	0	0	0	0	69567	tick3	488	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00586040	FUN_00586040	32	32	0	0	0	0	79783	tick3	334	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00586b90	FUN_00586b90	32	32	0	0	0	0	79784	tick3	510	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x005874f0	FUN_005874f0	16	16	0	0	0	0	79785	tick3	1495	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x005824a0	FUN_005824a0	4	4	0	0	0	0	79786	tick3	176	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00585ee0	FUN_00585ee0	936	936	0	0	0	0	80277	tick3	348	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0059cca0	FUN_0059cca0	1380	1380	0	0	0	0	80279	tick3	203	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00589650	FUN_00589650	16	16	0	0	0	0	80328	tick3	232	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00587e00	FUN_00587e00	16	16	0	0	0	0	80330	tick3	1241	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0059ce60	FUN_0059ce60	16	16	0	0	0	0	80331	tick3	107	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x005833c0	FUN_005833c0	64	64	0	0	0	0	80337	tick3	223	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00582a60	FUN_00582a60	64	64	0	0	0	0	80338	tick3	90	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x005815f0	FUN_005815f0	16	16	0	0	0	0	80357	tick3	140	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00589500	FUN_00589500	16	16	0	0	0	0	80360	tick3	330	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00585890	FUN_00585890	32	32	0	0	0	0	80361	tick3	720	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00583a40	FUN_00583a40	64	64	0	0	0	0	80362	tick3	513	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00583c50	FUN_00583c50	64	64	0	0	0	0	80366	tick3	495	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00584d80	FUN_00584d80	16	16	0	0	0	0	80368	tick3	438	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00586340	FUN_00586340	48	48	0	0	0	0	80374	tick3	755	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00585660	FUN_00585660	32	32	0	0	0	0	80376	tick3	545	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00585d70	FUN_00585d70	32	32	0	0	0	0	80382	tick3	366	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00589080	FUN_00589080	336	336	0	0	0	0	80383	tick3	789	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00597090	FUN_00597090	292	292	0	0	0	0	80384	tick3	370	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x00584430	FUN_00584430	32	32	0	0	0	0	80484	tick3	680	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x005886e0	FUN_005886e0	16	16	0	0	0	0	80486	tick3	521	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x005888f0	FUN_005888f0	16	16	0	0	0	0	80489	tick3	412	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00588a90	FUN_00588a90	32	32	0	0	0	0	80490	tick3	581	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00596850	FUN_00596850	20	20	0	0	0	0	80500	tick3	827	no_source	C2	-				third-party-library[qhull-2002.1-continuation]	
+0x00582930	FUN_00582930	1944	1944	0	0	0	0	80646	tick3	228	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0059bda0	FUN_0059bda0	16	16	0	0	0	0	82986	tick3	1019	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x005826d0	FUN_005826d0	16	16	0	0	0	0	82989	tick3	284	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0057ce90	FUN_0057ce90	4	4	0	0	0	0	97897	tick3	1241	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00581320	FUN_00581320	4	4	0	0	0	0	98738	tick3	539	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x005964e0	FUN_005964e0	468	468	0	0	0	0	98869	tick3	879	c4_unbound	C4	-				third-party-library[qhull-2002.1-continuation]	
+0x00580ea0	FUN_00580ea0	4	4	0	0	0	0	100774	tick3	278	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x0057d370	FUN_0057d370	4	4	0	0	0	0	100779	tick3	519	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00563840	FUN_00563840	4	4	0	0	0	0	101006	tick3	246	source_not_c4	C2	70.3				third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/00563840.c
+0x0057c670	FUN_0057c670	4	4	0	0	0	0	101013	tick3	960	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00581170	FUN_00581170	2728	2728	0	0	0	0	101042	tick3	108	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00563940	FUN_00563940	4	4	0	0	0	0	105339	tick3	445	source_not_c4	C2	56.4				third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/00563940.c
+0x005663a0	FUN_005663a0	464	464	0	0	0	0	105340	tick3	128	c4_unbound	C4	100.0				third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/005663a0.c
+0x00565c20	FUN_00565c20	468	468	0	0	0	0	105456	tick3	174	c4_unbound	C4	100.0				third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/00565c20.c
+0x00589dc0	FUN_00589dc0	4	4	0	0	0	0	105690	tick3	88	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00589b00	FUN_00589b00	4	4	0	0	0	0	105691	tick3	698	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00582ed0	FUN_00582ed0	4988	4988	0	0	0	0	105693	tick3	48	c4_unbound	C4	-				third-party-library[qhull-2002.1]	
+0x00583960	FUN_00583960	4	4	0	0	0	0	106942	tick3	211	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x005898d0	FUN_005898d0	4	4	0	0	0	0	106943	tick3	548	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x0058f0a0	FUN_0058f0a0	4	4	0	0	0	0	106955	tick3	159	no_source	C2	-				third-party-library[qhull-2002.1]	
+0x00482140	FUN_00482140	4	4	0	0	0	0	106968	tick3	1405	source_not_c4	C2	76.8				vehicle	re/match/s13/00482140.c
+0x004e8c70	FUN_004e8c70	4	4	0	0	0	0	106969	tick3	543	source_not_c4	C2	28.9	y			third-party-library[renderware]	re/match/rwl02/004e8c70.c
+0x004f3bc0	FUN_004f3bc0	4	4	0	0	0	0	106976	tick3	15	c4_unbound	C4	100.0				render	re/match/s22/004f3bc0.c
+0x004e8750	FUN_004e8750	4	4	0	0	0	0	106977	tick3	443	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl02/004e8750.c
+0x004d8000	FUN_004d8000	16	16	0	0	0	0	106984	tick3	83	bound	C4	100.0		raceload:reuse		frontend	re/match/s21/004d8000.c
+0x00561f40	FUN_00561f40	12	12	0	0	0	0	106987	tick3	16	no_source	C1	-	y			third-party-library[RenderWare-Physics-3.7]	
+0x005440e0	FUN_005440e0	12	12	0	0	0	0	106988	tick3	24	c4_unbound	C4	-	y			third-party-library[renderware]	re/match/g2sh/005440e0.c
+0x0052e4e0	FUN_0052e4e0	4	4	0	0	0	0	106990	tick3	18	bound	C4	-	y	raceload:bind,bulk:reuse		third-party-library[renderware]	re/match/g2sh/0052e4e0.c
+0x005451f0	FUN_005451f0	4	4	0	0	0	0	106991	tick3	33	no_source	C1	-	y			third-party-library[renderware]	
+0x00549fe0	FUN_00549fe0	4	4	0	0	0	0	106992	tick3	26	source_not_c4	C1	-	y			third-party-library[renderware]	re/match/g2seq/00549fe0.c
+0x004e7fa0	FUN_004e7fa0	4	4	0	0	0	0	106993	tick3	131	bound	C4	100.0		bulk:reuse		third-party-library[renderware]	re/match/rwl02/004e7fa0.c
+0x0053ec40	FUN_0053ec40	4	4	0	0	0	0	106998	tick3	18	bound	C4	-	y	raceload:bind,bulk:reuse		third-party-library[renderware]	re/match/g2sh/0053ec40.c
+0x005516c0	FUN_005516c0	4	4	0	0	0	0	106999	tick3	29	source_not_c4	C1	-	y			third-party-library[renderware]	re/match/g2seq/005516c0.c
+0x004820e0	FUN_004820e0	468	468	0	0	0	0	107000	tick3	91	c4_unbound	C4	100.0				vehicle	re/match/s13/004820e0.c
+0x005c1cb7	FUN_005c1cb7	468	468	0	0	0	0	107001	tick3	29	c4_unbound	C4	-				third-party-library[msvc-crt-tail]	
+0x005c1a40	FUN_005c1a40	468	468	0	0	0	0	107002	tick3	631	c4_unbound	C4	-				third-party-library[msvc-crt-tail]	
+0x005c2f84	FUN_005c2f84	468	468	0	0	0	0	107004	tick3	9	source_not_c4	C2	2.4				boot	re/match/s28/005c2f84.c
+0x005c2f8d	FUN_005c2f8d	468	468	0	0	0	0	107006	tick3	157	source_not_c4	C2	11.9				boot	re/match/s28/005c2f8d.c
+0x004a7eac	FUN_004a7eac	936	936	0	0	0	0	107016	tick3	186	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004a7e12	FUN_004a7e12	1404	1404	0	0	0	0	107017	tick3	42	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004a7e3c	FUN_004a7e3c	468	468	0	0	0	0	107020	tick3	21	c4_unbound	C4	-				third-party-library[msvc-crt-main]	
+0x004e8940	FUN_004e8940	920	920	0	0	0	0	109858	tick3	82	bound	C4	100.0		bulk:reuse		third-party-library[renderware]	re/match/rwl02/004e8940.c
+0x004f3cb0	PtrArrayFindLastIndex	920	920	0	0	0	0	109859	tick3	39	bound	C4	100.0		bulk:reuse		render	re/match/s22/004f3cb0.c
+0x004f3be0	FUN_004f3be0	4	4	0	0	0	0	109860	tick3	193	c4_unbound	C4	95.6				third-party-library[renderware]	re/match/rwl03/004f3be0.c
+0x004e8910	FUN_004e8910	920	920	0	0	0	0	109867	tick3	35	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl02/004e8910.c
+0x004e8640	FUN_004e8640	4	4	0	0	0	0	110555	tick3	269	source_not_c4	C2	77.9				third-party-library[renderware]	re/match/rwl02/004e8640.c
+0x004e8a10	FUN_004e8a10	4	4	0	0	0	0	110558	tick3	595	source_not_c4	C2	58.6	y			third-party-library[renderware]	re/match/rwl02/004e8a10.c
+0x004f0ae0	FUN_004f0ae0	4	4	0	0	0	0	110559	tick3	234	c4_unbound	C4	81.8				third-party-library[renderware]	re/match/rwl03/004f0ae0.c
+0x004f3bd0	IndexedDwordFetch	920	920	0	0	0	0	110591	tick3	14	c4_unbound	C4	100.0				render	re/match/s22/004f3bd0.c
+0x004f0c50	FUN_004f0c50	920	920	0	0	0	0	110592	tick3	291	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl03/004f0c50.c
+0x004f3b00	FUN_004f3b00	4	4	0	0	0	0	111060	tick3	93	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl03/004f3b00.c
+0x004f36c0	FUN_004f36c0	4	4	0	0	0	0	111061	tick3	497	source_not_c4	C2	32.0	y			third-party-library[renderware]	re/match/rwl03/004f36c0.c
+0x004f2420		1836	1836	0	0	0	0	111069	tick3	334	no_row		-	y				
+0x004f0970	FUN_004f0970	4	4	0	0	0	0	111528	tick3	26	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl03/004f0970.c
+0x004f0d80	CountedStride0cForAll	4	4	0	0	0	0	111535	tick3	58	c4_unbound	C4	100.0				render	re/match/s22/004f0d80.c
+0x004f38c0		4	4	0	0	0	0	111536	tick3	567	no_row		-	y				
+0x004f0bd0	FUN_004f0bd0	4	4	0	0	0	0	111558	tick3	64	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl03/004f0bd0.c
+0x004e67b0	RpAtomicCreate	4	4	0	0	0	0	111566	tick3	201	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl02/004e67b0.c
+0x004c0740	FUN_004c0740	8	8	0	0	0	0	111568	tick3	76	bound	C4	100.0		raceload:reuse		render	re/match/s19/004c0740.c
+0x004e3bd0	FUN_004e3bd0	4	4	0	0	0	0	111570	tick3	48	bound	C4	-	y	raceload:bind,bulk:reuse		third-party-library[renderware]	re/match/g2sh/004e3bd0.c
+0x0053f9b0	FUN_0053f9b0	4	4	0	0	0	0	111572	tick3	18	bound	C4	-	y	raceload:bind,bulk:reuse		third-party-library[renderware]	re/match/g2sh/0053f9b0.c
+0x0053d3e0	FUN_0053d3e0	4	4	0	0	0	0	111573	tick3	18	bound	C4	-	y	raceload:bind,bulk:reuse		third-party-library[renderware]	re/match/g2sh/0053d3e0.c
+0x00534ad0	FUN_00534ad0	4	4	0	0	0	0	111574	tick3	18	bound	C4	-	y	raceload:bind,bulk:reuse		third-party-library[renderware]	re/match/g2sh/00534ad0.c
+0x0052e560	FUN_0052e560	4	4	0	0	0	0	111575	tick3	19	source_not_c4	C1	-	y			third-party-library[renderware]	re/match/g2seq/0052e560.c
+0x00544de0	FUN_00544de0	4	4	0	0	0	0	111576	tick3	23	source_not_c4	C1	-	y			third-party-library[renderware]	re/match/g2seq/00544de0.c
+0x005492b0	FUN_005492b0	4	4	0	0	0	0	111577	tick3	27	no_source	C1	-	y			third-party-library[renderware]	
+0x0057c2e0	FUN_0057c2e0	4	4	0	0	0	0	111579	tick3	18	bound	C4	-	y	raceload:bind,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/g2sh/0057c2e0.c
+0x00472330	FUN_00472330	4	4	0	0	0	0	111580	tick3	40	bound	C4	-	y	raceload:bind,bulk:reuse		unknown	re/match/g2sh/00472330.c
+0x004722e0	FUN_004722e0	4	4	0	0	0	0	111581	tick3	37	bound	C4	100.0		raceload:reuse,bulk:reuse		gameplay	re/match/s11/004722e0.c
+0x004e68a0	FUN_004e68a0	4	4	0	0	0	0	111582	tick3	124	bound	C4	100.0		raceframe:reuse,bulk:reuse		third-party-library[renderware]	re/match/rwl02/004e68a0.c
+0x004e8e90	FUN_004e8e90	4	4	0	0	0	0	111583	tick3	9	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl02/004e8e90.c
+0x004e8030	FUN_004e8030	4	4	0	0	0	0	111584	tick3	94	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl02/004e8030.c
+0x004e8ea0	FUN_004e8ea0	4	4	0	0	0	0	111585	tick3	165	bound	C4	100.0		raceload:reuse		third-party-library[renderware]	re/match/rwl02/004e8ea0.c
+0x00563810	FUN_00563810	4	4	0	0	0	0	111586	tick3	45	c4_unbound	C4	100.0				third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/00563810.c
+0x00482730	PhysicsBodySetMaterialColor	4	4	0	0	0	0	111590	tick3	107	c4_unbound	C4	94.9				vehicle	re/match/s13/00482730.c
+0x004c0b30	FUN_004c0b30	4	4	0	0	0	0	111591	tick3	51	bound	C4	100.0		raceload:reuse		third-party-library[renderware]	re/match/rwl01/004c0b30.c
+0x004c0b70	FUN_004c0b70	4	4	0	0	0	0	111593	tick3	167	c4_unbound	C4	100.0				unknown	re/match/s19/004c0b70.c
+0x00533820	FUN_00533820	4	4	0	0	0	0	111596	tick3	26	source_not_c4	C1	-	y			third-party-library[renderware]	re/match/g2seq/00533820.c
+0x004e7e30	FUN_004e7e30	4	4	0	0	0	0	111597	tick3	31	bound	C4	100.0		raceload:reuse		third-party-library[renderware]	re/match/rwl02/004e7e30.c
+0x0057c220	RWP37WorldSlotAssign	4	4	0	0	0	0	111600	tick3	74	bound	C4	100.0		raceload:bind,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/0057c220.c
+0x0047d240	VehiclePhysicsBodyPlace	4	4	0	0	0	0	111602	tick3	236	c4_unbound	C4	100.0				vehicle	re/match/s13/0047d240.c
+0x0055ae70	PhysicsSceneBodySetShapeFlags	4	4	0	0	0	0	111632	tick3	199	bound	C4	100.0		raceframe:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055ae70.c
+0x00565570	FUN_00565570	4	4	0	0	0	0	111633	tick3	28	bound	C4	100.0		raceframe:bind		third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/00565570.c
+0x00565200	FUN_00565200	4	4	0	0	0	0	111634	tick3	94	c4_unbound	C4	-			raceframe	third-party-library[RenderWare-Physics-3.7]	
+0x0057c550	FUN_0057c550	1	1	0	0	0	0	249278	tick3	62	bound	C4	100.0		raceload:bind,bulk:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/0057c550.c
+0x0055deb0	RwpWorldSolverHandle_RegAbi	298	298	0	0	0	0	249300	tick3	8	bound	C4	-		raceload:reuse		third-party-library[RenderWare-Physics-3.7]	re/match/rwfc/0055deb0.c
+0x0047ea40	PhysicsSceneStepWrapper	298	298	0	0	0	0	249301	tick3	23	c4_unbound	C4	100.0				vehicle	re/match/s13/0047ea40.c
+0x0047e9c0	PhysicsSceneInitSequence	298	298	0	0	0	0	249302	tick3	118	c4_unbound	C4	100.0				vehicle	re/match/s13/0047e9c0.c
+0x0055e200	RwpSolverContextSet	298	298	0	0	0	0	249303	tick3	11	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0055fe50	FUN_0055fe50	298	298	0	0	0	0	249304	tick3	77	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0055a1f0	FUN_0055a1f0	298	298	0	0	0	0	249305	tick3	1957	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0055fea0	FUN_0055fea0	298	298	0	0	0	0	249306	tick3	203	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x00568990	FUN_00568990	1486	1486	0	0	0	0	249307	tick3	675	source_not_c4	C3	40.6				third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/00568990.c
+0x0055ff90	FUN_0055ff90	298	298	0	0	0	0	249308	tick3	603	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x00567c60	FUN_00567c60	298	298	0	0	0	0	249309	tick3	670	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x00567f00	FUN_00567f00	298	298	0	0	0	0	249310	tick3	1460	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0055ff70	FUN_0055ff70	298	298	0	0	0	0	249311	tick3	28	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056bb30	FUN_0056bb30	298	298	0	0	0	0	249312	tick3	67	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0047d640	FUN_0047d640	298	298	0	0	0	0	249313	tick3	2181	source_not_c4	C2	45.7				hud	re/match/s13/0047d640.c
+0x00561e60	FUN_00561e60	298	298	0	0	0	0	249319	tick3	31	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x00568fd0	FUN_00568fd0	298	298	0	0	0	0	249320	tick3	354	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x00561040	FUN_00561040	298	298	0	0	0	0	249321	tick3	566	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x00561e80	FUN_00561e80	298	298	0	0	0	0	249322	tick3	31	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x00568dd0	FUN_00568dd0	298	298	0	0	0	0	249323	tick3	505	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0047def0	FUN_0047def0	298	298	0	0	0	0	249324	tick3	2738	source_not_c4	C2	85.3				hud	re/match/s13/0047def0.c
+0x00561390	FUN_00561390	298	298	0	0	0	0	249334	tick3	2239	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056c0a0	FUN_0056c0a0	298	298	0	0	0	0	249335	tick3	618	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x00561c50	FUN_00561c50	298	298	0	0	0	0	249336	tick3	517	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x00470670	VehicleControlUpdate	1192	1192	0	0	0	0	249347	tick3	802	c4_unbound	C4	98.0				vehicle	re/match/s11/00470670.c
+0x0046ddb0	VehicleWheelForceIntegrator	1192	1192	0	0	0	0	249349	tick3	3102	c4_unbound	C4	81.7				vehicle	re/match/s11/0046ddb0.c
+0x00442ce0	VehicleRubberBandSpeedModifier	1192	1192	0	0	0	0	249363	tick3	249	c4_unbound	C4	100.0				vehicle	re/match/s08/00442ce0.c
+0x00442c80	ModeGatedPlayerCheck	2384	2384	0	0	0	0	249365	tick3	63	c4_unbound	C4	100.0				util	re/match/s08/00442c80.c
+0x00467650	VehicleWheelDrivetrainUpdate	1192	1192	0	0	0	0	249373	tick3	4908	source_not_c4	C3	56.1				vehicle	re/match/s11/00467650.c
+0x00468980	VehicleAeroStabilizer	1192	1192	0	0	0	0	249389	tick3	437	source_not_c4	C3	90.1				vehicle	re/match/s11/00468980.c
+0x0046dbe0	VehicleRacePositionGet	596	596	0	0	0	0	249506	tick3	17	c4_unbound	C4	100.0				vehicle	re/match/s11/0046dbe0.c
+0x004709a0	VehicleCollisionBroadPhase	596	596	0	0	0	0	249595	tick3	705	source_not_c4	C2	55.7	y			vehicle	re/match/s11/004709a0.c
+0x0046e9e0	FUN_0046e9e0	2384	2384	0	0	0	0	249601	tick3	1419	source_not_c4	C2	81.7	y			vehicle	re/match/s11/0046e9e0.c
+0x0046d700	VehicleVec3At9C8Get	2384	2384	0	0	0	0	249605	tick3	54	c4_unbound	C4	100.0				vehicle	re/match/s11/0046d700.c
+0x00469aa0	VehicleContactScanUpdate	2384	2384	0	0	0	0	249647	tick3	841	source_not_c4	C2	60.0	y			vehicle	re/match/s11/00469aa0.c
+0x00468d80	VehicleTerrainContactSolver	2384	2384	0	0	0	0	249652	tick3	1871	source_not_c4	C2	82.1	y			vehicle	re/match/s11/00468d80.c
+0x004694e0	VehicleObjectContactSolver	2384	2384	0	0	0	0	249653	tick3	1465	source_not_c4	C2	46.5				vehicle	re/match/s11/004694e0.c
+0x00485370	DynamicObjectListGetBase	2384	2384	0	0	0	0	249654	tick3	6	c4_unbound	C4	100.0				vehicle	re/match/s14/00485370.c
+0x00485360	DynObjListGetCount	2384	2384	0	0	0	0	249655	tick3	6	c4_unbound	C4	100.0				vehicle	re/match/s14/00485360.c
+0x004809e0	VehicleRespawnTeleport	1192	1192	0	0	0	0	250168	tick3	398	c4_unbound	C4	98.4				vehicle	re/match/s13/004809e0.c
+0x00422ba0	FUN_00422ba0	298	298	0	0	0	0	250172	tick3	1071	bound	C4	92.2		raceframe:bind		ai	re/match/s05/00422ba0.c
+0x004252c0	FUN_004252c0	298	298	0	0	0	0	250177	tick3	1889	bound	C4	87.7		raceframe:bind		ai	re/match/s05/004252c0.c
+0x0040da50	FUN_0040da50	298	298	0	0	0	0	250247	tick3	265	bound	C4	91.8		raceframe:bind		util	re/match/s02/0040da50.c
+0x00420870	FUN_00420870	1192	1192	0	0	0	0	250251	tick3	970	bound	C4	72.1		raceframe:bind		gameplay	re/match/s05/00420870.c
+0x004260a0	GetDat00657438	1192	1192	0	0	0	0	250253	tick3	6	bound	C4	100.0		raceframe:reuse,bulk:reuse		frontend	re/match/s06/004260a0.c
+0x0041f3d0	FUN_0041f3d0	1192	1192	0	0	0	0	250509	tick3	281	bound	C4	100.0		raceframe:bind		gameplay	re/match/s04/0041f3d0.c
+0x0046bd60	Idx2Wheel881744Get	4768	4768	0	0	0	0	250510	tick3	50	bound	C4	100.0		raceframe:bind		gameplay	re/match/s11/0046bd60.c
+0x0046bda0	FUN_0046bda0	4768	4768	0	0	0	0	250515	tick3	104	bound	C4	100.0		raceframe:bind		gameplay	re/match/s11/0046bda0.c
+0x0041f4f0	FUN_0041f4f0	1192	1192	0	0	0	0	250558	tick3	158	c4_unbound	C4	100.0				gameplay	re/match/s04/0041f4f0.c
+0x0046bce0	FUN_0046bce0	1192	1192	0	0	0	0	250559	tick3	54	bound	C4	100.0		raceframe:bind		gameplay	re/match/s11/0046bce0.c
+0x0046bd20	VehTbl8820a0Get3	1192	1192	0	0	0	0	250560	tick3	54	bound	C4	100.0		raceframe:bind		gameplay	re/match/s11/0046bd20.c
+0x0041f590	FUN_0041f590	1192	1192	0	0	0	0	250572	tick3	384	c4_unbound	C4	78.4				gameplay	re/match/s04/0041f590.c
+0x0041f710	FUN_0041f710	1192	1192	0	0	0	0	250803	tick3	88	c4_unbound	C4	100.0				gameplay	re/match/s05/0041f710.c
+0x00484cf0	FUN_00484cf0	2794	2794	0	0	0	0	250804	tick3	231	bound	C4	96.0		raceframe:bind		world-objects	re/match/s14/00484cf0.c
+0x0041f770	FUN_0041f770	1192	1192	0	0	0	0	250805	tick3	257	c4_unbound	C4	91.5				gameplay	re/match/s05/0041f770.c
+0x0041f880	FUN_0041f880	1192	1192	0	0	0	0	250806	tick3	112	c4_unbound	C4	100.0				gameplay	re/match/s05/0041f880.c
+0x00422aa0	SlotFieldSet	1192	1192	0	0	0	0	250807	tick3	21	bound	C4	100.0		raceframe:reuse		frontend	re/match/s05/00422aa0.c
+0x00420340	FUN_00420340	1192	1192	0	0	0	0	250808	tick3	217	c4_unbound	C4	100.0				gameplay	re/match/s05/00420340.c
+0x00420290	FUN_00420290	1192	1192	0	0	0	0	250809	tick3	168	source_not_c4	C2	86.7			raceframe,bulk	gameplay	re/match/s05/00420290.c
+0x00426de0	FUN_00426de0	1192	1192	0	0	0	0	250810	tick3	7	bound	C4	100.0		bulk:reuse		frontend	re/match/s06/00426de0.c
+0x00426df0	FUN_00426df0	1192	1192	0	0	0	0	250811	tick3	7	bound	C4	100.0		bulk:reuse		frontend	re/match/s06/00426df0.c
+0x0041f360	GatedSwitch636ad0	84632	84632	0	0	0	0	250813	tick3	44	bound	C4	100.0		raceload:bind		gameplay	re/match/s04/0041f360.c
+0x00540160	FUN_00540160	16688	16688	0	0	0	0	250818	tick3	97	bound	C4	100.0		raceframe:bind		third-party-library[renderware]	re/match/rwl03/00540160.c
+0x00540100	FUN_00540100	56	56	0	0	0	0	250819	tick3	95	bound	C4	100.0		raceframe:bind		third-party-library[renderware]	re/match/rwl03/00540100.c
+0x0040d8f0	FUN_0040d8f0	1192	1192	0	0	0	0	250983	tick3	337	bound	C4	100.0		raceframe:bind		gameplay	re/match/racepath/0040d8f0.c
+0x0046d2e0	WheelGet46d2e0	1192	1192	0	0	0	0	250987	tick3	50	bound	C4	100.0		raceframe:reuse,audio:bind		gameplay	re/match/s11/0046d2e0.c
+0x00426080	GlobalDat00656ed8Get	1192	1192	0	0	0	0	250990	tick3	6	bound	C4	100.0		raceframe:reuse		frontend	re/match/s06/00426080.c
+0x00408610	FUN_00408610	1192	1192	0	0	0	0	250991	tick3	1066	bound	C4	95.8		raceframe:bind		gameplay	re/match/s01/00408610.c
+0x00407a90		378	378	0	0	0	0	251002	tick3	106	no_row		-			raceframe		
+0x00407b00	FUN_00407b00	1192	1192	0	0	0	0	251005	tick3	99	bound	C4	100.0		raceframe:bind		gameplay	re/match/s01/00407b00.c
+0x00407b70	FUN_00407b70	1192	1192	0	0	0	0	251007	tick3	98	bound	C4	100.0		raceframe:bind		gameplay	re/match/s01/00407b70.c
+0x00407e20	FUN_00407e20	1192	1192	0	0	0	0	251009	tick3	1895	source_not_c4	C2	76.6			raceframe	gameplay	re/match/s01/00407e20.c
+0x00407be0	FUN_00407be0	1328	1328	0	0	0	0	251012	tick3	225	c4_unbound	C4	67.6				gameplay	re/match/s01/00407be0.c
+0x00407d70	RangeTableCountGroup	2384	2384	0	0	0	0	251018	tick3	60	c4_unbound	C4	100.0				gameplay	re/match/s01/00407d70.c
+0x00407cd0	FUN_00407cd0	4360	4360	0	0	0	0	251020	tick3	157	c4_unbound	C4	100.0				gameplay	re/match/s01/00407cd0.c
+0x00407db0	RangeTableGroupOffset	1192	1192	0	0	0	0	251043	tick3	111	c4_unbound	C4	100.0				gameplay	re/match/s01/00407db0.c
+0x00408590	FUN_00408590	1192	1192	0	0	0	0	251046	tick3	121	bound	C4	94.9		raceframe:bind		gameplay	re/match/s01/00408590.c
+0x0041eeb0	Flag0041eeb0	1192	1192	0	0	0	0	251051	tick3	172	bound	C4	100.0		raceframe:bind		gameplay	re/match/s04/0041eeb0.c
+0x00426dc0	FrontendRaycastForward	298	298	0	0	0	0	252429	tick3	29	bound	C4	100.0		raceframe:bind		frontend	re/match/s06/00426dc0.c
+0x00479100	FUN_00479100	298	298	0	0	0	0	252430	tick3	551	source_not_c4	C2	69.1	y		raceframe	render	re/match/s12/00479100.c
+0x004b4cd0	Bezier::QueryWrapper	298	298	0	0	0	0	252431	tick3	57	bound	C4	100.0		raceload:bind		util	re/match/s18/004b4cd0.c
+0x004b4c80	FUN_004b4c80	298	298	0	0	0	0	252432	tick3	72	bound	C4	100.0		raceload:bind		render	re/match/s18/004b4c80.c
+0x004b4bb0		298	298	0	0	0	0	252436	tick3	196	no_row		-			raceload		
+0x00559040	FUN_00559040	298	298	0	0	0	0	252437	tick3	675	source_not_c4	C3	11.4				third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/00559040.c
+0x00426ab0	sub_00426ab0	298	298	0	0	0	0	254364	tick3	132	bound	C4	100.0		raceframe:bind		render	re/match/s06/00426ab0.c
+0x0047c160	sub_0047c160	298	298	0	0	0	0	254367	tick3	133	bound	C4	86.3		raceframe:bind		camera	re/match/s13/0047c160.c
+0x0047bb10	FUN_0047bb10	464	464	0	0	0	0	254371	tick3	370	source_not_c4	C2	79.8			raceframe	gameplay	re/match/s13/0047bb10.c
+0x0047ba20	FUN_0047ba20	8352	8352	0	0	0	0	254372	tick3	230	source_not_c4	C2	60.8				gameplay	re/match/s13/0047ba20.c
+0x00477e60	FUN_00477e60	2188	3362	1174	0	0	0	254382	tick3	154	bound	C4	98.3		renderframe:bind		render	re/match/s12/00477e60.c
+0x00477f00	FUN_00477f00	464	464	0	0	0	0	254416	tick3	70	c4_unbound	C4	96.4				render	re/match/s12/00477f00.c
+0x0040b090	sub_0040b090	298	298	0	0	0	0	254470	tick3	236	bound	C4	100.0		raceframe:bind		render	re/match/s02/0040b090.c
+0x0040aef0	FUN_0040aef0	1192	1192	0	0	0	0	254472	tick3	409	source_not_c4	C2	97.6			raceframe	gameplay	re/match/racepath/0040aef0.c
+0x0046d320	Idx2Wheel881790Get	5868	5868	0	0	0	0	254473	tick3	50	bound	C4	100.0		raceframe:bind		gameplay	re/match/s11/0046d320.c
+0x0046d360	Idx2Wheel881738Get	4768	4768	0	0	0	0	254474	tick3	50	bound	C4	100.0		raceframe:bind		gameplay	re/match/s11/0046d360.c
+0x0041e9e0	TrackNodeFnPtrGet18	298	298	0	0	0	0	254509	tick3	9	bound	C4	100.0		raceframe:bind		render	re/match/s04/0041e9e0.c
+0x0041e8c0	TrackNodeDispatch18	298	298	0	0	0	0	254510	tick3	9	bound	C4	100.0		raceframe:bind		render	re/match/s04/0041e8c0.c
+0x004513b0		298	298	0	0	0	0	254511	tick3	164	no_row		-					
+0x00487e20	thunk_FUN_00535700	1788	1788	0	0	0	0	254514	tick3	5	bound	C4	100.0		bulk:bind		render	re/match/s14/00487e20.c
+0x00487e30	thunk_FUN_00535910	596	596	0	0	0	0	254524	tick3	5	c4_unbound	C4	100.0				render	re/match/s14/00487e30.c
+0x00474fb0	FUN_00474fb0	596	596	0	0	0	0	254526	tick3	28	bound	C4	100.0		raceload:bind,raceframe:reuse		render	re/match/s12/00474fb0.c
+0x00474f90	FUN_00474f90	596	596	0	0	0	0	254528	tick3	32	bound	C4	100.0		raceload:bind		render	re/match/tlr/00474f90.c
+0x004e89a0	FUN_004e89a0	596	596	0	0	0	0	254529	tick3	62	bound	C4	100.0	y	raceload:bind,raceframe:reuse		third-party-library[renderware]	re/match/rwl02/004e89a0.c
+0x004e8090	FUN_004e8090	308	308	0	0	0	0	254530	tick3	39	bound	C4	100.0		raceload:reuse		third-party-library[renderware]	re/match/rwl02/004e8090.c
+0x004c5a60	FUN_004c5a60	308	308	0	0	0	0	254531	tick3	121	bound	C4	100.0		raceframe:reuse,bulk:reuse		third-party-library[renderware]	re/match/rwl01/004c5a60.c
+0x00442420	CameraSlotFloatGet	894	894	0	0	0	0	254533	tick3	17	c4_unbound	C4	100.0				camera	re/match/s08/00442420.c
+0x00442410	CameraSlotFieldPtrGet	894	894	0	0	0	0	254538	tick3	16	c4_unbound	C4	100.0				camera	re/match/s08/00442410.c
+0x0048a130	FUN_0048a130	298	298	0	0	0	0	254561	tick3	656	source_not_c4	C2	93.0				particle	re/match/s14/0048a130.c
+0x00426780	FUN_00426780	298	298	0	0	0	0	254570	tick3	133	bound	C4	100.0		raceframe:bind		render	re/match/s06/00426780.c
+0x00475010	FUN_00475010	298	298	0	0	0	0	254571	tick3	45	bound	C4	100.0		raceframe:bind		render	re/match/s12/00475010.c
+0x00474f50		298	298	0	0	0	0	254576	tick3	52	no_row		-			raceframe		
+0x00552020	FUN_00552020	298	298	0	0	0	0	254577	tick3	39	bound	C4	100.0		raceload:bind		third-party-library[renderware]	re/match/rwl04/00552020.c
+0x00551fe0	FUN_00551fe0	298	298	0	0	0	0	254578	tick3	55	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl04/00551fe0.c
+0x0052e0e0	FUN_0052e0e0	298	298	0	0	0	0	254579	tick3	471	source_not_c4	C2	36.6				third-party-library[renderware]	re/match/rwl03/0052e0e0.c
+0x00551d40	FUN_00551d40	298	298	0	0	0	0	254580	tick3	649	source_not_c4	C2	41.5				third-party-library[renderware]	re/match/rwl04/00551d40.c
+0x005402d0	FUN_005402d0	298	298	0	0	0	0	254589	tick3	100	c4_unbound	C4	100.0				third-party-library[renderware]	re/match/rwl03/005402d0.c
+0x00426700	FUN_00426700	298	298	0	0	0	0	254590	tick3	118	bound	C4	86.0		raceframe:bind		render	re/match/s06/00426700.c
+0x00491490	FUN_00491490	298	298	0	0	0	0	254593	tick3	19	bound	C4	100.0		raceframe:bind		render	re/match/s15/00491490.c
+0x00491340	FUN_00491340	298	298	0	0	0	0	254594	tick3	323	source_not_c4	C2	98.1			raceframe	render	re/match/s15/00491340.c
+0x00426810	sub_00426810	298	298	0	0	0	0	254603	tick3	672	source_not_c4	C2	97.9			raceframe	render	re/match/s06/00426810.c
+0x00471ec0	sub_00471ec0	298	298	0	0	0	0	254604	tick3	634	source_not_c4	C2	44.4			raceframe	camera	re/match/s11/00471ec0.c
+0x00407a40	Table8a9640Get	1354	1354	0	0	0	0	254682	tick3	17	c4_unbound	C4	100.0			raceframe	ai	re/match/s01/raw/00407a40.c
+0x00412f30	FUN_00412f30	298	298	0	0	0	0	254686	tick3	2762	c4_unbound	C4	83.9			raceframe	util	
+0x0041f090	GetPlayerStateBits	1192	1192	0	0	0	0	254701	tick3	54	c4_unbound	C4	100.0				util	re/match/s04/0041f090.c
+0x0041f0d0	MaskGet41f0d0	1192	1192	0	0	0	0	254702	tick3	33	c4_unbound	C4	100.0				gameplay	re/match/s04/0041f0d0.c
+0x00488e70	FUN_00488e70	298	298	0	0	0	0	254762	tick3	888	source_not_c4	C2	99.6			raceframe	util	re/match/racepath/00488e70.c
+0x004883b0	FUN_004883b0	1	1	0	0	0	0	254770	tick3	2738	no_source	C2	-				sky	
+0x0040ce00	FUN_0040ce00	298	298	0	0	0	0	254776	tick3	126	bound	C4	100.0		raceframe:bind		util	re/match/s02/0040ce00.c
+0x0040c5b0	FUN_0040c5b0	298	298	0	0	0	0	254778	tick3	209	bound	C4	100.0		raceframe:bind		gameplay	re/match/s02/0040c5b0.c
+0x0048ab70	FUN_0048ab70	298	298	0	0	0	0	254779	tick3	435	bound	C4	91.2		raceframe:bind		particle	re/match/racepath/0048ab70.c
+0x0048e5f0	FUN_0048e5f0	298	298	0	0	0	0	254780	tick3	373	bound	C4	100.0		raceframe:bind		particle	re/match/s15/0048e5f0.c
+0x0040ca00	FUN_0040ca00	298	298	0	0	0	0	254783	tick3	905	bound	C4	99.3		raceframe:bind		gameplay	re/match/racepath/0040ca00.c
+0x0041f290	FUN_0041f290	2292	2292	0	0	0	0	254786	tick3	36	bound	C4	100.0		raceframe:bind,renderframe:reuse		gameplay	re/match/s04/0041f290.c
+0x0045dd50	Table8aa300Get	1192	1192	0	0	0	0	254790	tick3	12	bound	C4	100.0		raceframe:bind		gameplay	re/match/s10/0045dd50.c
+0x0041efe0	BitExtract63dc74	1192	1192	0	0	0	0	254791	tick3	24	bound	C4	100.0		raceframe:bind		gameplay	re/match/s04/0041efe0.c
+0x0040cd90	thunk_FUN_00425ef0	298	298	0	0	0	0	254816	tick3	5	c4_unbound	C4	100.0				gameplay	re/match/s02/0040cd90.c
+0x00485ef0	FUN_00485ef0	298	298	0	0	0	0	254818	tick3	800	bound	C4	19.8		raceframe:bind		particle	re/match/s14/00485ef0.c
+0x00489890	FUN_00489890	2384	2384	0	0	0	0	254826	tick3	55	bound	C4	100.0		raceframe:bind		gameplay	re/match/s14/00489890.c
+0x00486830	FUN_00486830	298	298	0	0	0	0	254851	tick3	1809	bound	C4	46.7		raceframe:bind		particle	re/match/racepath/00486830.c
+0x00466100	FUN_00466100	1192	1192	0	0	0	0	254857	tick3	149	bound	C4	100.0		raceframe:bind		audio	re/match/s10/00466100.c
+0x0048f8a0	FUN_0048f8a0	298	298	0	0	0	0	254861	tick3	332	bound	C4	100.0		raceframe:bind		particle	re/match/s15/0048f8a0.c
+0x0048fb10	FUN_0048fb10	298	298	0	0	0	0	254863	tick3	456	bound	C4	100.0		raceframe:bind		particle	re/match/s15/0048fb10.c
+0x0048f9f0	FUN_0048f9f0	298	298	0	0	0	0	254865	tick3	275	bound	C4	100.0		raceframe:bind		particle	re/match/s15/0048f9f0.c
+0x00490500	FUN_00490500	596	596	0	0	0	0	254867	tick3	2353	bound	C4	56.0		raceframe:bind		render	re/match/s15/00490500.c
+0x00490380	FUN_00490380	596	596	0	0	0	0	254874	tick3	272	bound	C4	100.0		raceframe:bind		util	re/match/s15/00490380.c
+0x00475c10	FUN_00475c10	596	596	0	0	0	0	254875	tick3	274	bound	C4	100.0		raceframe:bind		util	re/match/s12/00475c10.c
+0x00476440	FUN_00476440	596	596	0	0	0	0	254878	tick3	147	bound	C4	100.0		raceframe:bind		util	re/match/s12/00476440.c
+0x004777d0	FUN_004777d0	596	596	0	0	0	0	254884	tick3	59	bound	C4	100.0		raceframe:bind		util	re/match/s12/004777d0.c
+0x0048b960	FUN_0048b960	298	298	0	0	0	0	254885	tick3	387	bound	C4	100.0		raceframe:bind		particle	re/match/s14/0048b960.c
+0x0048b440	FUN_0048b440	298	298	0	0	0	0	254886	tick3	483	bound	C4	96.8		raceframe:bind		particle	
+0x0048b7c0	FUN_0048b7c0	298	298	0	0	0	0	254888	tick3	407	bound	C4	46.4		raceframe:bind		particle	re/match/s14/0048b7c0.c
+0x00413cb0	FUN_00413cb0	298	298	0	0	0	0	254890	tick3	612	c4_unbound	C4	89.3			raceframe	hud	
+0x004212b0	FUN_004212b0	298	298	0	0	0	0	254894	tick3	685	bound	C4	69.5		raceframe:bind		render	re/match/s05/004212b0.c
+0x0048a780	FUN_0048a780	298	298	0	0	0	0	254916	tick3	164	source_not_c4	C2	49.1			raceframe	particle	re/match/s14/0048a780.c
+0x00481a30	FUN_00481a30	298	298	0	0	0	0	254917	tick3	855	bound	C4	63.3	y	raceframe:bind		vehicle	re/match/s13/00481a30.c
+0x004818d0	FUN_004818d0	260	260	0	0	0	0	254933	tick3	339	bound	C4	98.9		raceframe:bind		vehicle	re/match/s13/004818d0.c
+0x00547230	FUN_00547230	9	9	0	0	0	0	254939	tick3	529	source_not_c4	C2	28.4			raceload,raceframe	third-party-library[renderware]	re/match/rwl04/00547230.c
+0x00487d00	Particle3rdEmitterSubmit	519	519	0	0	0	0	254981	tick3	83	c4_unbound	C4	100.0			raceframe	particle	re/match/s14/00487d00.c
+0x00487d60	FUN_00487d60	298	298	0	0	0	0	255407	tick3	12	c4_unbound	C4	100.0			raceframe	particle	re/match/s14/00487d60.c
+0x00412620	FUN_00412620	298	298	0	0	0	0	255412	tick3	606	source_not_c4	C2	49.4			raceframe	render	re/match/racepath/00412620.c
+0x0041f300	Table63dc6cGet	298	298	0	0	0	0	255413	tick3	17	c4_unbound	C4	100.0				gameplay	re/match/s04/0041f300.c
+0x00425d50	FUN_00425d50	298	298	0	0	0	0	255416	tick3	236	bound	C4	100.0		raceframe:bind		util	re/match/s05/00425d50.c
+0x004752f0	FUN_004752f0	1192	1192	0	0	0	0	255417	tick3	997	source_not_c4	C2	95.0			raceframe	render	re/match/s12/004752f0.c
+0x00546e70	FUN_00546e70	1192	1192	0	0	0	0	255418	tick3	949	source_not_c4	C2	87.0				vehicle	re/match/s24/00546e70.c
+0x00482ae0	SplineCubicBlend3	1192	1192	0	0	0	0	255420	tick3	301	bound	C4	99.0		renderframe:reuse		vehicle	re/match/s13/00482ae0.c
+0x00425ca0	FUN_00425ca0	2384	2384	0	0	0	0	255424	tick3	175	bound	C4	86.5		raceframe:bind		frontend	re/match/s05/00425ca0.c
+0x0045bba0	FUN_0045bba0	298	298	0	0	0	0	255523	tick3	856	bound	C4	100.0		raceframe:reuse		util	
+0x0041f060	FUN_0041f060	2384	2384	0	0	0	0	255525	tick3	46	c4_unbound	C4	100.0				gameplay	re/match/s04/0041f060.c
+0x004568d0	FUN_004568d0	298	298	0	0	0	0	255541	tick3	856	c4_unbound	C4	76.1				gameplay	re/match/s09/004568d0.c
+0x00474d80	ByteFlag474d80	7748	7748	0	0	0	0	255542	tick3	34	bound	C4	100.0		raceframe:bind		render	re/match/s11/00474d80.c
+0x00454820	FUN_00454820	298	298	0	0	0	0	255555	tick3	118	c4_unbound	C4	100.0				gameplay	re/match/s09/00454820.c
+0x00454350	FUN_00454350	2384	2384	0	0	0	0	255556	tick3	994	source_not_c4	C2	98.2				gameplay	re/match/s09/00454350.c
+0x00458080	FUN_00458080	9536	9536	0	0	0	0	255574	tick3	615	c4_unbound	C4	100.0				gameplay	
+0x0045ae80	FUN_0045ae80	298	298	0	0	0	0	255607	tick3	886	source_not_c4	C2	80.7				gameplay	re/match/s09/0045ae80.c
+0x004671d0	FUN_004671d0	17480	17480	0	0	0	0	255612	tick3	54	bound	C4	100.0		raceframe:bind		render	re/match/s11/004671d0.c
+0x0045ac40	FUN_0045ac40	5960	5960	0	0	0	0	255614	tick3	295	source_not_c4	C2	61.5				gameplay	re/match/s09/0045ac40.c
+0x00454c60	FUN_00454c60	1192	1192	0	0	0	0	255676	tick3	109	c4_unbound	C4	100.0				render	re/match/s09/00454c60.c
+0x00454cd0	FUN_00454cd0	1192	1192	0	0	0	0	255680	tick3	222	c4_unbound	C4	100.0				render	re/match/s09/00454cd0.c
+0x00457100	FUN_00457100	298	298	0	0	0	0	255685	tick3	1285	source_not_c4	C2	97.7				gameplay	re/match/s09/00457100.c
+0x0045a190	FUN_0045a190	298	298	0	0	0	0	255697	tick3	515	c4_unbound	C4	93.0				gameplay	re/match/s09/0045a190.c
+0x00459000	FUN_00459000	298	298	0	0	0	0	255699	tick3	655	c4_unbound	C4	92.7				gameplay	re/match/s09/00459000.c
+0x00458a40	FUN_00458a40	1342	1342	0	0	0	0	255700	tick3	207	c4_unbound	C4	87.8				gameplay	re/match/s09/00458a40.c
+0x004584e0	FUN_004584e0	1342	1342	0	0	0	0	255708	tick3	138	c4_unbound	C4	87.8				gameplay	re/match/s09/004584e0.c
+0x004769a0	ParticleEmitter_SetPosition	29669	29669	0	0	0	0	255710	tick3	39	bound	C4	100.0		raceload:reuse,raceframe:reuse		render	re/match/s12/004769a0.c
+0x004769d0	ParticleEmitter_SetVelocity	29669	29669	0	0	0	0	255711	tick3	31	bound	C4	100.0		raceframe:reuse		render	re/match/s12/004769d0.c
+0x00476a30	ParticleEmitter_SetScalar	29669	29669	0	0	0	0	255712	tick3	10	bound	C4	100.0		raceload:reuse,raceframe:reuse		render	re/match/s12/00476a30.c
+0x00477920	FUN_00477920	298	298	0	0	0	0	255791	tick3	228	bound	C4	96.0		raceframe:bind		util	re/match/s12/00477920.c
+0x004189a0	FUN_004189a0	298	298	0	0	0	0	255792	tick3	25	c4_unbound	C4	100.0			raceframe	util	
+0x004215a0	FUN_004215a0	298	298	0	0	0	0	255794	tick3	24	bound	C4	100.0		raceframe:bind		util	
+0x00420e00	FUN_00420e00	1192	1192	0	0	0	0	255795	tick3	594	c4_unbound	C4	100.0				gameplay	re/match/s05/00420e00.c
+0x0046be50	FUN_0046be50	2384	2384	0	0	0	0	255797	tick3	219	bound	C4	100.0		raceframe:bind		gameplay	re/match/s11/0046be50.c
+0x004222d0	FUN_004222d0	298	298	0	0	0	0	255823	tick3	29	bound	C4	100.0		raceframe:bind		util	re/match/s05/004222d0.c
+0x00422290	FUN_00422290	1192	1192	0	0	0	0	255824	tick3	33	c4_unbound	C4	100.0				render	
+0x00422160	FUN_00422160	2384	2384	0	0	0	0	255825	tick3	289	c4_unbound	C4	100.0				render	
+0x00420da0	TblRetPtrout63e4b8_0	1192	1192	0	0	0	0	255826	tick3	30	bound	C4	100.0		raceframe:bind		gameplay	re/match/s05/00420da0.c
+0x00420dc0	TblRetPtrout63e4b8_4	1192	1192	0	0	0	0	255828	tick3	31	bound	C4	100.0		raceframe:bind		gameplay	re/match/s05/00420dc0.c
+0x00429310	TimeTrial::Tick	298	298	0	0	0	0	255852	tick3	644	bound	C4	98.3		raceframe:bind		util	re/match/s06/00429310.c
+0x0040dc70	FUN_0040dc70	298	298	0	0	0	0	255853	tick3	6	bound	C4	100.0		raceframe:bind		gameplay	re/match/s02/0040dc70.c
+0x00485070	FUN_00485070	298	298	0	0	0	0	255855	tick3	52	bound	C4	100.0		raceframe:bind		util	re/match/s14/00485070.c
+0x00484f70	FUN_00484f70	298	298	0	0	0	0	255856	tick3	254	bound	C4	68.1		raceframe:bind		world-objects	re/match/s14/00484f70.c
+0x0040dba0	FUN_0040dba0	298	298	0	0	0	0	255857	tick3	41	bound	C4	100.0		raceframe:bind		util	re/match/s02/0040dba0.c
+0x0041d930	HudSlideBillboardTick	298	298	0	0	0	0	255859	tick3	336	bound	C4	97.0		raceframe:bind		hud	re/match/s04/0041d930.c
+0x004c13e0	FUN_004c13e0	10624	10624	0	0	0	0	255863	tick3	146	bound	C4	100.0		raceload:reuse,raceframe:reuse,renderframe:reuse		render	re/match/s19/004c13e0.c
+0x0041b540	FUN_0041b540	298	298	0	0	0	0	255868	tick3	230	c4_unbound	C4	100.0			raceframe	hud	re/match/s04/0041b540.c
+0x0040b930	PlayerScoreThresholdMask	596	596	0	0	0	0	255869	tick3	51	bound	C4	100.0		raceframe:bind		gameplay	re/match/s02/0040b930.c
+0x0040b8e0	FUN_0040b8e0	2384	2384	0	0	0	0	255870	tick3	66	bound	C4	100.0		raceframe:bind		gameplay	re/match/s02/0040b8e0.c
+0x0040b9a0	MaxScoreFlags40b9a0	596	596	0	0	0	0	255882	tick3	92	bound	C4	91.9		raceframe:bind		gameplay	re/match/s02/0040b9a0.c
+0x0040ba00	BoolMinOut8a94e0	596	596	0	0	0	0	255887	tick3	91	bound	C4	100.0		raceframe:bind		gameplay	re/match/s02/0040ba00.c
+0x0040b970	Bool0Out8a94e0	596	596	0	0	0	0	255888	tick3	41	bound	C4	100.0		raceframe:bind		gameplay	re/match/s02/0040b970.c
+0x0040ba60	Active4Slots40ba60	298	298	0	0	0	0	255889	tick3	46	c4_unbound	C4	73.7				gameplay	re/match/s02/0040ba60.c
+0x0041af50	FUN_0041af50	1192	1192	0	0	0	0	255894	tick3	998	c4_unbound	C4	96.3				render	
+0x0041ae60	FUN_0041ae60	1192	1192	0	0	0	0	255906	tick3	145	c4_unbound	C4	100.0				render	
+0x0041cc50	HudSlotUpdateCc50	298	298	0	0	0	0	255954	tick3	101	bound	C4	100.0		raceframe:bind		hud	
+0x0040b540	PlayerScoreRankOrder	298	298	0	0	0	0	255971	tick3	221	bound	C4	100.0		raceframe:bind		gameplay	re/match/s02/0040b540.c
+0x0041c410	HudStandingsRowUpdate	1192	1192	0	0	0	0	255972	tick3	1294	c4_unbound	C4	99.4	y			hud	re/match/s04/0041c410.c
+0x0040b420	IndexedTableLookup	1192	1192	0	0	0	0	255973	tick3	12	bound	C4	100.0		raceframe:bind		gameplay	re/match/s02/0040b420.c
+0x004e5fc0	FUN_004e5fc0	0	4	4	0	0	0	257614	after_tick3	318	bound	C4	77.3		raceload:reuse,bulk:reuse		third-party-library[renderware]	re/match/rwl02/004e5fc0.c
+0x0047c230	FUN_0047c230	0	4190	4190	0	0	0	257778	after_tick3	54	c4_unbound	C4	100.0				camera	
+0x004780c0	FUN_004780c0	0	4190	4190	0	0	0	257779	after_tick3	80	bound	C4	100.0		renderframe:bind		render	re/match/s12/004780c0.c
+0x00477f50	FUN_00477f50	0	15360	15360	0	0	0	257780	after_tick3	213	bound	C4	91.7		renderframe:bind		render	re/match/s12/00477f50.c
+0x0047c1f0	FUN_0047c1f0	0	4190	4190	0	0	0	257787	after_tick3	53	c4_unbound	C4	100.0				camera	
+0x00478030	FUN_00478030	0	4555	4555	0	0	0	257788	after_tick3	130	bound	C4	100.0		renderframe:bind		render	re/match/s12/00478030.c
+0x004b4ad0	FUN_004b4ad0	0	158	158	0	0	0	261349	after_tick3	71	bound	C4	100.0		renderframe:bind		render	re/match/s18/004b4ad0.c
+0x004b4a80	FUN_004b4a80	148	306	158	0	0	0	261350	after_tick3	72	bound	C4	100.0		raceframe:bind,renderframe:reuse		render	re/match/s18/004b4a80.c
+0x004b49b0		0	1497	1497	0	0	0	261356	after_tick3	206	no_row		-			raceframe		
+0x00472500	CondGet691500	0	7315	7315	0	0	0	261387	after_tick3	31	bound	C4	100.0		renderframe:bind		gameplay	re/match/s11/00472500.c
+0x004cd070	RwRenderPrimitiveSubmit	0	1188	1188	0	0	0	262442	after_tick3	196	bound	C4	100.0		renderframe:reuse		render	re/match/s20/004cd070.c
+0x004cd2d0	RwRenderIndexedSubmit	0	1188	1188	0	0	0	262444	after_tick3	319	bound	C4	100.0		renderframe:bind		render	re/match/s20/004cd2d0.c
+0x004d40c0	GetPipelinePtr	0	1188	1188	0	0	0	262445	after_tick3	6	bound	C4	100.0		renderframe:reuse		render	re/match/s20/004d40c0.c
+0x004cd140	RwRenderCommandBufferReset	0	1188	1188	0	0	0	262463	after_tick3	47	bound	C4	100.0		renderframe:reuse		render	re/match/s20/004cd140.c
+0x00551050	FUN_00551050	0	24	24	0	0	0	267043	after_tick3	62	bound	C4	100.0		audio:bind		util	re/match/s24/00551050.c
+0x005ab980	FUN_005ab980	0	24	24	0	0	0	267046	after_tick3	78	c4_unbound	C4	100.0				audio	re/match/s25/005ab980.c
+0x005ab190	FUN_005ab190	0	8	8	0	0	0	267055	after_tick3	42	c4_unbound	C4	100.0				audio	re/match/s25/005ab190.c
+0x005b1240		0	4	4	0	0	0	267060	after_tick3	13	no_row		-					
+0x005a9280	FUN_005a9280	0	3414	3414	0	0	0	267426	after_tick3	1036	source_not_c4	C2	38.0			audio	audio	re/match/s25/005a9280.c
+0x005aed20	AudioVectorLengthFast	0	6828	6828	0	0	0	267427	after_tick3	119	c4_unbound	C4	100.0				audio	re/match/s26/005aed20.c
+0x005c6b40	FUN_005c6b40	0	36	36	0	0	0	267434	after_tick3	21	bound	C4	100.0		audio:reuse,bulk:bind		boot	re/match/s28/005c6b40.c
+0x0040dbd0	SubStateEnter4	1	1	0	0	0	0	268309	tick4	123	bound	C4	100.0		raceframe:bind		util	re/match/s02/0040dbd0.c
+0x0041d910	Clear63d584Pair	1	1	0	0	0	0	268310	tick4	21	bound	C4	100.0		raceframe:reuse		render	re/match/s04/0041d910.c
+0x0041b520	FUN_0041b520	1	1	0	0	0	0	268313	tick4	22	bound	C4	100.0		raceframe:reuse		render	
+0x0041ae20	FUN_0041ae20	4	4	0	0	0	0	268314	tick4	52	c4_unbound	C4	100.0				render	
+0x00413fe0	FUN_00413fe0	672	672	0	0	0	0	268363	tick4	73	c4_unbound	C4	100.0				ai	
+0x0040e4a0	ElapsedTimeGet	672	672	0	0	0	0	268364	tick4	6	bound	C4	100.0		renderframe:bind,gates:reuse		ai	re/match/s02/0040e4a0.c
+0x00564040	FUN_00564040	1188	1188	0	0	0	0	268743	tick4	187	source_not_c4	C3	19.4				third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/00564040.c
+0x0055b4a0	FUN_0055b4a0	4	4	0	0	0	0	268754	tick4	425	source_not_c4	C3	50.8				third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055b4a0.c
+0x005655a0	FUN_005655a0	8	8	0	0	0	0	268756	tick4	468	source_not_c4	C3	14.8				third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/005655a0.c
+0x00546c50	FUN_00546c50	1632	1632	0	0	0	0	268759	tick4	93	bound	C4	100.0		raceload:bind		third-party-library[renderware]	re/match/rwl04/00546c50.c
+0x0056ba30	FUN_0056ba30	1188	1188	0	0	0	0	268799	tick4	244	c4_unbound	C4	100.0				third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/0056ba30.c
+0x0056b7a0	FUN_0056b7a0	1188	1188	0	0	0	0	268800	tick4	546	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0055ae50	FUN_0055ae50	1188	1188	0	0	0	0	268802	tick4	27	c4_unbound	C4	71.4				third-party-library[RenderWare-Physics-3.7]	re/match/rwl05/0055ae50.c
+0x00565550	FUN_00565550	1188	1188	0	0	0	0	268803	tick4	22	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x00560260	FUN_00560260	297	297	0	0	0	0	268839	tick4	3537	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x00567c00	FUN_00567c00	297	297	0	0	0	0	268841	tick4	49	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056ef30	FUN_0056ef30	297	297	0	0	0	0	268842	tick4	133	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056efc0	FUN_0056efc0	1188	1188	0	0	0	0	268844	tick4	83	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056f020	FUN_0056f020	1188	1188	0	0	0	0	268846	tick4	113	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056e680	FUN_0056e680	297	297	0	0	0	0	268857	tick4	1756	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056ed60	FUN_0056ed60	2376	2376	0	0	0	0	268858	tick4	463	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x005675d0	FUN_005675d0	297	297	0	0	0	0	268866	tick4	91	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056dd40	FUN_0056dd40	297	297	0	0	0	0	268867	tick4	2357	source_not_c4	C3					third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/0056dd40.c
+0x0056d070	FUN_0056d070	297	297	0	0	0	0	268868	tick4	724	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056a450	FUN_0056a450	297	297	0	0	0	0	268869	tick4	836	source_not_c4	C3	3.3			raceload	third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/0056a450.c
+0x0056b310	FUN_0056b310	594	594	0	0	0	0	268870	tick4	1157	no_source	C1	-			raceload	third-party-library[RenderWare-Physics-3.7]	
+0x0056adb0	FUN_0056adb0	2376	2376	0	0	0	0	268871	tick4	1370	source_not_c4	C2	10.6			raceload	third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/0056adb0.c
+0x0056ac40	FUN_0056ac40	2376	2376	0	0	0	0	268872	tick4	357	source_not_c4	C2	4.1				third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/0056ac40.c
+0x005601f0	FUN_005601f0	297	297	0	0	0	0	268879	tick4	109	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056caa0	FUN_0056caa0	297	297	0	0	0	0	268889	tick4	1262	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056c580	FUN_0056c580	297	297	0	0	0	0	268890	tick4	861	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056c310	FUN_0056c310	297	297	0	0	0	0	268891	tick4	614	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056bce0	FUN_0056bce0	2376	2376	0	0	0	0	268892	tick4	260	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0056bdf0	FUN_0056bdf0	297	297	0	0	0	0	268900	tick4	135	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0057c2b0	FUN_0057c2b0	1188	1188	0	0	0	0	268923	tick4	37	c4_unbound	C4	100.0				third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/0057c2b0.c
+0x0057c440	FUN_0057c440	1188	1188	0	0	0	0	268924	tick4	103	c4_unbound	C4	100.0				third-party-library[RenderWare-Physics-3.7]	re/match/rwl06/0057c440.c
+0x0055e050	FUN_0055e050	1188	1188	0	0	0	0	268928	tick4	44	c4_unbound	C4	-				third-party-library[RenderWare-Physics-3.7]	
+0x0041b630	HudSlotLoopB630	0	296	296	0	0	0	285578	after_tick4	33	c4_unbound	C4	100.0			renderframe	hud	re/match/s04/0041b630.c
+0x0041b340	FUN_0041b340	0	1184	1184	0	0	0	285579	after_tick4	246	c4_unbound	C4	100.0				hud	
+0x0041db80	Sub0041db80_HudThresholdDispatch	0	296	296	0	0	0	286456	after_tick4	10	c4_unbound	C4	100.0			renderframe	hud	re/match/s04/0041db80.c
+0x0041da90	DeltaTimeOutGet	112	224	112	0	0	0	287478	after_tick4	17	bound	C4	100.0		raceframe:reuse,audio:reuse,gates:reuse		ai	re/match/s04/0041da90.c
+0x004103a0	SubStateHeldCountdown5	112	112	0	0	0	0	287937	tick5	360	bound	C4	100.0		raceframe:reuse,gates:bind		util	re/match/s02/004103a0.c
+0x00429860	RaceStateFlagGet	112	112	0	0	0	0	287938	tick5	6	bound	C4	100.0		raceframe:bind,gates:reuse		ai	re/match/s06/00429860.c
+0x00426c90	FUN_00426c90	112	112	0	0	0	0	287939	tick5	23	bound	C4	100.0		raceframe:bind,gates:reuse		ai	re/match/s06/00426c90.c
+0x0041ea80	GlobalField63d7e4_40	112	112	0	0	0	0	287940	tick5	9	bound	C4	100.0		raceframe:bind		ai	re/match/s04/0041ea80.c
+0x0046d7f0	LaunchRevChargeTick	448	448	0	0	0	0	288006	tick5	144	bound	C4	100.0		raceframe:reuse,gates:reuse		ai	re/match/s11/0046d7f0.c
+0x0055b800	RwpBodyMatrixRefresh	1628	1628	0	0	0	0	288405	tick5	93	c4_unbound	C4	-			raceload	third-party-library[RenderWare-Physics-3.7]	
+0x005b8200	FUN_005b8200	0	4	4	0	0	0	306133	after_tick5	877	no_source	C2	-				audio	
+0x005acaa0	FUN_005acaa0	0	4	4	0	0	0	306654	after_tick5	610	bound	C2	60.4	y	audio:bind		audio	re/match/s26/005acaa0.c
+0x005ae0c0	AudioWaveFmtCopy	0	4	4	0	0	0	306655	after_tick5	166	bound	C4	100.0		audio:bind		audio	re/match/s26/005ae0c0.c
+0x005acd60	AudioFmtGlobalScan	0	4	4	0	0	0	306656	after_tick5	50	bound	C4	100.0		audio:bind		audio	re/match/s26/005acd60.c
+0x005aca80	AudioFmtSizeCalc	0	4	4	0	0	0	306666	after_tick5	32	bound	C4	100.0		audio:reuse		audio	re/match/s26/005aca80.c
+0x005ab370	FUN_005ab370	0	4	4	0	0	0	306674	after_tick5	8	c4_unbound	C4	100.0				audio	re/match/s25/005ab370.c
+0x005ab1c0	FUN_005ab1c0	0	8	8	0	0	0	306675	after_tick5	56	source_not_c4	C2	88.9				audio	re/match/s25/005ab1c0.c
+0x005509b0	FUN_005509b0	0	8	8	0	0	0	306676	after_tick5	101	bound	C4	100.0		raceload:reuse,bulk:reuse		audio	re/match/s24/005509b0.c
+0x005ab340	FUN_005ab340	0	4	4	0	0	0	326023	after_tick6	48	c4_unbound	C4	100.0				audio	re/match/s25/005ab340.c
+0x005aea10	AudioAlignedAlloc	0	8	8	0	0	0	365272	after_tick8	43	bound	C4	100.0		audio:bind		audio	re/match/s26/005aea10.c
+0x005b3020	FUN_005b3020	0	4	4	0	0	0	365288	after_tick8	177	c4_unbound	C4	53.5				audio	re/match/s27/005b3020.c
+0x005aeda0	AudioShiftAddMul64	0	12	12	0	0	0	365289	after_tick8	128	source_not_c4	C3	90.0				audio	re/match/s26/005aeda0.c
+0x005b30e0	FUN_005b30e0	0	4	4	0	0	0	365290	after_tick8	540	source_not_c4	C2	16.7				audio	re/match/s27/005b30e0.c
+0x005b8090	FUN_005b8090	0	4	4	0	0	0	365293	after_tick8	159	c4_unbound	C4	100.0				audio	re/match/s27/005b8090.c
+0x005b2080	FUN_005b2080	0	4	4	0	0	0	365294	after_tick8	266	source_not_c4	C2	82.6				audio	re/match/s27/005b2080.c
+0x005b8130	FUN_005b8130	0	4	4	0	0	0	365295	after_tick8	147	c4_unbound	C4	100.0				audio	re/match/s27/005b8130.c
+0x005b2190	FUN_005b2190	0	4	4	0	0	0	365296	after_tick8	139	source_not_c4	C2	61.0				audio	re/match/s27/005b2190.c
+0x005b0e70	FUN_005b0e70	0	8	8	0	0	0	365301	after_tick8	71	c4_unbound	C4	100.0				audio	re/match/s26/005b0e70.c
+0x005af140		0	8	8	0	0	0	365302	after_tick8	48	no_row		-			audio		
+0x005afcf0	FUN_005afcf0	0	4	4	0	0	0	366403	after_tick8	1635	source_not_c4	C2	31.4				audio	re/match/s26/005afcf0.c
+0x005b0360	FUN_005b0360	0	4	4	0	0	0	367345	after_tick8	121	c4_unbound	C4	100.0				audio	re/match/s26/005b0360.c
+0x005b03e0	FUN_005b03e0	0	4	4	0	0	0	367346	after_tick8	199	c4_unbound	C4	85.9				audio	re/match/s26/005b03e0.c
+0x005b0a90	FUN_005b0a90	0	4	4	0	0	0	367352	after_tick8	115	c4_unbound	C4	100.0				audio	re/match/s26/005b0a90.c
+0x005b04b0	FUN_005b04b0	0	4	4	0	0	0	367360	after_tick8	584	source_not_c4	C2	30.6				audio	re/match/s26/005b04b0.c
+0x005b0b60	FUN_005b0b60	0	8	8	0	0	0	367370	after_tick8	37	c4_unbound	C4	100.0				audio	re/match/s26/005b0b60.c
+0x005c8eb0	FUN_005c8eb0	0	4	4	0	0	0	367372	after_tick8	62	bound	C4	100.0		audio:bind		audio	re/match/s28/005c8eb0.c
+0x005b0970	FUN_005b0970	0	4	4	0	0	0	367374	after_tick8	77	c4_unbound	C4	100.0				audio	re/match/s26/005b0970.c
+0x005ae650	AudioPoolConstruct	0	1	1	0	0	0	367650	after_tick8	292	bound	C3	74.1	y	audio:bind		audio	re/match/s26/005ae650.c
+0x005c83a0		0	4	4	0	0	0	367662	after_tick8	1050	no_row		-			audio		
+0x005ac980	AudioFmtDescCopy	0	16	16	0	0	0	367814	after_tick8	93	bound	C4	100.0		audio:reuse		audio	re/match/s25/005ac980.c
+0x005acda0	FUN_005acda0	0	8	8	0	0	0	367815	after_tick8	202	bound	C4	44.3	y	audio:bind		audio	re/match/s26/005acda0.c
+0x005ace70	FUN_005ace70	0	8	8	0	0	0	367816	after_tick8	374	bound	C4	89.7		audio:bind		audio	re/match/s26/005ace70.c
+0x005ac650	FUN_005ac650	0	8	8	0	0	0	367824	after_tick8	240	bound	C4	100.0		audio:bind		audio	re/match/s25/005ac650.c
+0x005bb820	FUN_005bb820	0	4	4	0	0	0	367851	after_tick8	39	c4_unbound	C4	100.0				audio	re/match/s27/005bb820.c
+0x005aba20	FUN_005aba20	0	8	8	0	0	0	367852	after_tick8	642	bound	C2	81.9	y	audio:bind,bulk:reuse		audio	re/match/s25/005aba20.c
+0x005acd10	AudioFmtTableSearch	0	8	8	0	0	0	367853	after_tick8	74	bound	C4	78.0		audio:bind		audio	re/match/s26/005acd10.c
+0x005ac9e0	AudioFmtEntryMatch	0	228	228	0	0	0	367854	after_tick8	89	bound	C4	100.0		audio:bind		audio	re/match/s26/005ac9e0.c
+0x005ac5f0	AudioFmtDescEqual	0	16	16	0	0	0	367856	after_tick8	91	bound	C4	100.0		audio:bind		audio	re/match/s25/005ac5f0.c
+0x005b3b60	FUN_005b3b60	0	8	8	0	0	0	367858	after_tick8	28	bound	C4	100.0		audio:bind		audio	re/match/s27/005b3b60.c
+0x005b3a00	FUN_005b3a00	0	8	8	0	0	0	367859	after_tick8	291	bound	C2	84.7	y	audio:bind		audio	re/match/s27/005b3a00.c
+0x005b36f0	FUN_005b36f0	0	8	8	0	0	0	367862	after_tick8	102	bound	C4	100.0		audio:bind		audio	re/match/s27/005b36f0.c
+0x005b3760	FUN_005b3760	0	4	4	0	0	0	367928	after_tick8	668	bound	C2	57.1	y	audio:bind		audio	re/match/s27/005b3760.c
+0x005bb910	FUN_005bb910	0	4	4	0	0	0	367934	after_tick8	279	bound	C1	-	y	audio:bind		audio	re/match/s27/005bb910.c
+0x005c91f0	FUN_005c91f0	0	4	4	0	0	0	367935	after_tick8	39	bound	C4	100.0		audio:reuse,bulk:bind		audio	re/match/s28/005c91f0.c
+0x005c92c0	FUN_005c92c0	0	4	4	0	0	0	367948	after_tick8	45	bound	C4	-		audio:bind		audio	re/match/s28/005c92c0.c
+0x005aea50	FUN_005aea50	0	4	4	0	0	0	367949	after_tick8	11	bound	C4	100.0		audio:bind		audio	re/match/s26/005aea50.c
+0x005a7b50	Global7dcabcGet	0	8	8	0	0	0	367954	after_tick8	6	bound	C4	100.0		audio:bind		audio	re/match/s25/005a7b50.c
+0x005a7b00	FUN_005a7b00	0	8	8	0	0	0	367955	after_tick8	51	bound	C4	100.0		audio:bind		audio	re/match/s25/005a7b00.c
+0x005a7a40	FUN_005a7a40	0	8	8	0	0	0	367956	after_tick8	31	bound	C4	100.0		audio:bind		audio	re/match/s25/005a7a40.c
+0x005ade60	AudioListIndexOfKey	0	8	8	0	0	0	367957	after_tick8	36	bound	C4	100.0		audio:reuse		audio	re/match/s26/005ade60.c
+0x005a7e70	FUN_005a7e70	0	4	4	0	0	0	367960	after_tick8	46	bound	C4	100.0		audio:bind		audio	re/match/s25/005a7e70.c
+0x005ade10	AudioListRemoveByValue	0	12	12	0	0	0	367961	after_tick8	66	bound	C4	100.0		audio:bind		audio	re/match/s26/005ade10.c
+0x005aa060	FUN_005aa060	0	12	12	0	0	0	367971	after_tick8	82	bound	C4	100.0		audio:bind		audio	re/match/s25/005aa060.c
+0x005aa1e0	FUN_005aa1e0	0	120	120	0	0	0	367973	after_tick8	26	bound	C4	100.0		audio:bind		audio	re/match/s25/005aa1e0.c
+0x005aa8a0	FUN_005aa8a0	0	4	4	0	0	0	368001	after_tick8	42	c4_unbound	C4	100.0				audio	re/match/s25/005aa8a0.c
+0x005aaac0	FUN_005aaac0	0	4	4	0	0	0	368002	after_tick8	53	bound	C4	77.3		audio:bind		audio	re/match/s25/005aaac0.c
+0x005aa8d0		0	1090	1090	0	0	0	368003	after_tick8	37	no_row		-					
+0x005b8570	FUN_005b8570	0	4	4	0	0	0	368271	after_tick8	39	bound	C4	100.0		audio:bind		audio	re/match/s27/005b8570.c
+0x005b92d0	FUN_005b92d0	0	4	4	0	0	0	368274	after_tick8	15	bound	C4	-		audio:bind		audio	re/match/s27/005b92d0.c
+0x005b8910	FUN_005b8910	0	4	4	0	0	0	368577	after_tick8	715	bound	C1	-	y	audio:bind		audio	re/match/s27/005b8910.c
+0x005c6bb0	FUN_005c6bb0	0	4	4	0	0	0	368578	after_tick8	36	bound	C4	100.0		audio:bind		boot	re/match/s28/005c6bb0.c
+0x005c6f50	FUN_005c6f50	0	4	4	0	0	0	368886	after_tick8	278	bound	C1	-	y	audio:bind		audio	re/match/s28/005c6f50.c
+0x005aeb90	FUN_005aeb90	0	4	4	0	0	0	368893	after_tick8	98	bound	C4	43.3		audio:bind		audio	re/match/s26/005aeb90.c
+0x005b1140	FUN_005b1140	0	8	8	0	0	0	368899	after_tick8	29	bound	C4	100.0		audio:bind		audio	re/match/s26/005b1140.c
+0x005b10a0	AudioTableDispatchAt4	0	12	12	0	0	0	368900	after_tick8	38	bound	C4	42.9		audio:bind		audio	re/match/s26/005b10a0.c
+0x005b0f90	FUN_005b0f90	0	4	4	0	0	0	368901	after_tick8	104	source_not_c4	C3	71.8				audio	re/match/s26/005b0f90.c
+0x005b1030	FUN_005b1030	0	4	4	0	0	0	368906	after_tick8	65	c4_unbound	C4	100.0				audio	re/match/s26/005b1030.c
+0x005b10d0	thunk_FUN_005b10a0	0	4	4	0	0	0	368908	after_tick8	5	bound	C4	100.0		audio:bind		audio	re/match/s26/005b10d0.c
+0x005b0b10	FUN_005b0b10	0	4	4	0	0	0	368910	after_tick8	34	c4_unbound	C4	100.0				audio	re/match/s26/005b0b10.c
+0x005b0b40	FUN_005b0b40	0	4	4	0	0	0	368920	after_tick8	31	c4_unbound	C4	100.0				audio	re/match/s26/005b0b40.c
+0x005b0bb0	FUN_005b0bb0	0	4	4	0	0	0	368921	after_tick8	190	source_not_c4	C3	58.8				audio	re/match/s26/005b0bb0.c
+0x005b09c0	FUN_005b09c0	0	4	4	0	0	0	368922	after_tick8	161	c4_unbound	C4	79.7				audio	re/match/s26/005b09c0.c
+0x005a8640		0	8	8	0	0	0	368941	after_tick8	57	no_row		-			audio		
+0x005af200	AudioChainWalk	0	4	4	0	0	0	368942	after_tick8	35	bound	C4	100.0		audio:reuse		audio	re/match/s26/005af200.c
+0x005b7980	FUN_005b7980	0	4	4	0	0	18776	368945	after_tick8	264	source_not_c4	C2	62.5			audio	audio	re/match/s27/005b7980.c
+0x005c8980	FUN_005c8980	0	4	4	0	0	0	368946	after_tick8	20	bound	C4	100.0		audio:bind		audio	re/match/s28/005c8980.c
+0x005c89a0		0	4	4	0	0	0	368949	after_tick8	1284	no_row		-			audio		
+0x005b0ec0	FUN_005b0ec0	0	4	4	0	0	0	368951	after_tick8	71	c4_unbound	C4	100.0				audio	re/match/s26/005b0ec0.c
+0x005b0a70		0	4	4	0	0	0	368952	after_tick8	31	no_row		-					
+0x005a89a0	FUN_005a89a0	0	1143	1143	0	0	0	431037	after_tick11	11	bound	C4	100.0		audio:reuse		audio	re/match/s25/005a89a0.c
+0x0046d780	LaunchRevRelease	4	4	0	0	0	0	2583570	tick116	109	bound	C4	100.0		raceframe:bind,gates:reuse		ai	re/match/s11/0046d780.c
+0x00422b50	VehicleDamageAccum	4	4	0	0	0	0	2583571	tick116	75	bound	C4	100.0		raceframe:bind		ai	re/match/s05/00422b50.c
+0x0046c750	Table882194Get	4	4	0	0	0	0	2583573	tick116	25	bound	C4	100.0		raceframe:reuse,gates:reuse		ai	re/match/s11/0046c750.c
+0x0046c730	Table882198Get	4	4	0	0	0	0	2583574	tick116	25	bound	C4	100.0		raceframe:reuse,audio:reuse,gates:reuse		ai	re/match/s11/0046c730.c
+0x00414030	AiSplineBankTimerReset	1	1	0	0	0	0	2583651	tick116	48	c4_unbound	C4	100.0				ai	
+0x00414300	FUN_00414300	208	208	0	0	0	0	2583958	tick116	398	c4_unbound	C4	97.8				ai	
+0x00442cc0	AiVehicleFloat4Get	681	681	0	0	0	0	2583964	tick116	24	c4_unbound	C4	100.0				ai	re/match/s08/00442cc0.c
+0x004148b0	FUN_004148b0	242	242	0	0	0	0	2583974	tick116	441	c4_unbound	C4	100.0				ai	
+0x00415020	AiLastPlaceFrustration	242	242	0	0	0	0	2583977	tick116	183	c4_unbound	C4	100.0				ai	
+0x0046d570	FUN_0046d570	632	632	0	0	0	0	2590769	tick116	228	bound	C4	100.0		raceframe:bind		ai	re/match/s11/0046d570.c
+0x0040c690	FUN_0040c690	1100	1100	0	0	0	0	2590786	tick116	874	bound	C4	80.5		raceframe:bind		gameplay	re/match/racepath/0040c690.c
+0x0041f100	FloatTable63dc64Get	1100	1100	0	0	0	0	2590789	tick116	17	bound	C4	100.0		raceframe:bind		gameplay	re/match/s04/0041f100.c
+0x00485e50	FUN_00485e50	778	778	0	0	0	0	2590835	tick116	158	bound	C4	100.0		raceframe:bind		particle	re/match/s14/00485e50.c
+0x00485c20	FUN_00485c20	836	836	0	0	0	0	2590836	tick116	353	c4_unbound	C4	100.0				smplfzx	re/match/s14/00485c20.c
+0x0041f1e0	FUN_0041f1e0	4356	4356	0	0	0	0	2590837	tick116	51	bound	C4	100.0		raceframe:bind		util	re/match/s04/0041f1e0.c
+0x00474de0	FUN_00474de0	3840	3840	0	0	0	0	2590883	tick116	119	bound	C4	94.7		raceload:reuse,raceframe:bind		render	re/match/s11/00474de0.c
+0x004893d0	FUN_004893d0	3840	3840	0	0	0	0	2590890	tick116	119	bound	C4	100.0		raceframe:bind		frontend	re/match/s14/004893d0.c
+0x00489450	ContRecSet450	3840	3840	0	0	0	0	2590891	tick116	35	bound	C4	100.0		raceframe:bind		gameplay	re/match/s14/00489450.c
+0x00489480	ContRecSet480	3840	3840	0	0	0	0	2590892	tick116	24	bound	C4	100.0		raceframe:bind		gameplay	re/match/s14/00489480.c
+0x004894a0	ContRecSet4a0	3840	3840	0	0	0	0	2590893	tick116	65	bound	C4	100.0		raceframe:bind		gameplay	re/match/s14/004894a0.c
+0x004893b0	FUN_004893b0	768	768	0	0	0	0	2590946	tick116	31	bound	C4	100.0		raceframe:bind		gameplay	re/match/s14/004893b0.c
+0x00489500	FUN_00489500	384	384	0	0	0	0	2591014	tick116	907	source_not_c4	C2	48.8			raceframe	gameplay	re/match/racepath/00489500.c
+0x00476a40	ParticleEmitter_SetRGBA	24576	24576	0	0	0	0	2591017	tick116	49	bound	C4	100.0		raceframe:reuse		render	re/match/s12/00476a40.c
+0x0042fe50	RaceEndAltFlagIfEndMode	185	369	184	0	0	0	2593998	tick116	21	bound	C4	100.0		raceload:bind		frontend	re/match/s07/0042fe50.c
+0x00411170	TimeTrialRecordPlayback	184	184	0	0	0	0	2607189	tick117	70	bound	C4	100.0		raceframe:bind		vehicle	re/match/s02/00411170.c
+0x00411600	ReplayRecordFrame	184	184	0	0	0	0	2607190	tick117	334	bound	C4	100.0		raceframe:bind		vehicle	re/match/s02/00411600.c
+0x00411ae0	Ghost::PlaybackTick	184	184	0	0	0	0	2607192	tick117	497	bound	C4	97.2		raceframe:bind,gates:reuse		vehicle	re/match/racepath/00411ae0.c
+0x00410d10	FUN_00410d10	184	184	0	0	0	0	2607194	tick117	1075	bound	C4	94.9		raceframe:bind		vehicle	re/match/s02/00410d10.c
+0x00442df0	RaceFloat898980Get	184	184	0	0	0	0	2607196	tick117	7	bound	C4	100.0		raceframe:bind		vehicle	re/match/s08/00442df0.c
+0x00416060	FUN_00416060	232	232	0	0	0	0	2608059	tick117	381	c4_unbound	C4	63.6				ai	
+0x0048cf90	FUN_0048cf90	95	95	0	0	0	0	2661512	tick119	337	bound	C4	100.0		raceframe:bind		particle	re/match/s15/0048cf90.c
+0x0048d540	FUN_0048d540	181	181	0	0	0	0	2684908	tick120	434	bound	C4	90.6		raceframe:bind		particle	re/match/s15/0048d540.c
+0x0048d0f0	FUN_0048d0f0	3750	3750	0	0	0	0	2684909	tick120	80	c4_unbound	C4	100.0				particle	re/match/s15/0048d0f0.c
+0x00458920	FUN_00458920	1	1	0	0	0	0	3445226	tick152	276	c4_unbound	C4	100.0				gameplay	re/match/s09/00458920.c
+0x0045c330	PredNot45c330	1	1	0	0	0	0	3445228	tick152	19	c4_unbound	C4	100.0				gameplay	re/match/s10/0045c330.c
+0x0045bff0	Pred45bff0	1	1	0	0	0	0	3445229	tick152	26	c4_unbound	C4	100.0				gameplay	re/match/s10/0045bff0.c
+0x004588c0	FUN_004588c0	1	1	0	0	0	0	3445230	tick152	82	c4_unbound	C4	100.0				gameplay	re/match/s09/004588c0.c
+0x00458630	FUN_00458630	10	10	0	0	0	0	3445231	tick152	274	bound	C4	100.0		raceload:bind		frontend	re/match/s09/00458630.c
+0x004c5c00	FUN_004c5c00	10	10	0	0	0	0	3445232	tick152	115	bound	C4	100.0		raceload:reuse,bulk:reuse		frontend	re/match/s19/004c5c00.c
+0x00490020	FUN_00490020	10	10	0	0	0	0	3445233	tick152	864	source_not_c4	C2	90.9			raceframe	render	re/match/s15/00490020.c
+0x00472690	FUN_00472690	10	10	0	0	0	0	3445238	tick152	32	bound	C4	100.0		raceload:bind,raceframe:reuse		util	re/match/s11/00472690.c
+0x0045c010	PowerupPickupWrapper	1	1	0	0	0	0	3445598	tick152	25	c4_unbound	C4	100.0				powerups	re/match/s10/0045c010.c
+0x0045bfa0	PowerupSlotActivate	1	1	0	0	0	0	3445600	tick152	35	c4_unbound	C4	100.0				powerups	re/match/s10/0045bfa0.c
+0x0045baa0	PowerupTypeLookup	1	1	0	0	0	0	3445602	tick152	32	c4_unbound	C4	100.0				powerups	
+0x0045bfd0	thunk_FUN_00426060	1	1	0	0	0	0	3445604	tick152	5	bound	C4	100.0		bulk:bind		gameplay	re/match/s10/0045bfd0.c
+0x004e4450	RwFrameAddChild	1	1	0	0	0	0	3445606	tick152	143	bound	C4	100.0		raceload:reuse		third-party-library[renderware]	re/match/rwl02/004e4450.c
+0x004e44e0	FUN_004e44e0	1	1	0	0	0	0	3445608	tick152	52	c4_unbound	C4	-	y			third-party-library[renderware]	re/match/g2sh/004e44e0.c
+0x004e6760	RpClumpForAllLights	1	1	0	0	0	0	3445610	tick152	67	bound	C4	87.1		raceload:reuse		third-party-library[renderware]	re/match/rwl02/004e6760.c
+0x004e6710	FUN_004e6710	1	1	0	0	0	0	3445611	tick152	67	c4_unbound	C4	87.1				third-party-library[renderware]	re/match/rwl02/004e6710.c
+0x004c4360	MatrixIdentityResidual4c4360	1	1	0	0	0	0	3445615	tick152	200	c4_unbound	C4	65.2	y			render	re/match/s19/004c4360.c
+0x00465ca0	FUN_00465ca0	1	1	0	0	0	0	3445617	tick152	252	bound	C4	100.0		raceframe:bind		audio	re/match/s10/00465ca0.c
+0x00415220	FUN_00415220	148	148	0	0	0	0	3460671	tick153	1547	c4_unbound	C4	79.4				ai	
+0x0045bfe0	Bezier::GetLocate	148	148	0	0	0	0	3470321	tick153	6	bound	C4	100.0		raceload:reuse,raceframe:bind		util	re/match/s10/0045bfe0.c
+0x004b4b60	FUN_004b4b60	148	148	0	0	0	0	3470322	tick153	68	bound	C4	100.0		raceframe:bind		render	re/match/s18/004b4b60.c
+0x00469df0	VehicleVehicleCollisionImpulse	241	241	0	0	0	0	4122583	tick180	5060	source_not_c4	C2	63.1	y			vehicle	re/match/s11/00469df0.c
+0x0049ccd0	FUN_0049ccd0	0	0	0	0	0	1	4583253	after_tick200:other_thread	159	c4_unbound	C4	-				third-party-library[directshow-baseclasses]	
+0x0049e580	FUN_0049e580	0	0	0	0	0	1	4583258	after_tick200:other_thread	52	c4_unbound	C4	-				third-party-library[directshow-baseclasses]	
+0x0049ca60	FUN_0049ca60	0	0	0	0	0	1	4583266	after_tick200:other_thread	156	c4_unbound	C4	-				third-party-library[directshow-baseclasses]	
+0x004a2340	FUN_004a2340	0	0	0	0	0	1	4583269	after_tick200:other_thread	87	c4_unbound	C4	-				third-party-library[directshow-baseclasses]	
+0x004a1dc0	FUN_004a1dc0	0	0	0	0	0	1	4583272	after_tick200:other_thread	47	c4_unbound	C4	-				third-party-library[directshow-baseclasses]	
+0x004a1ac0	FUN_004a1ac0	0	0	0	0	0	1	4583274	after_tick200:other_thread	90	c4_unbound	C4	-				third-party-library[directshow-baseclasses]	
+0x0049f870	CBasePin::ConnectedTo	0	0	0	0	0	1	4583277	after_tick200:other_thread	48	c4_unbound	C4	-				third-party-library[directshow-baseclasses]	
+0x0049f030	FUN_0049f030	0	0	0	0	0	1	4583280	after_tick200:other_thread	67	c4_unbound	C4	-				third-party-library[directshow-baseclasses]	
+0x0049de70	FUN_0049de70	0	0	0	0	0	1	4583283	after_tick200:other_thread	16	no_source	C2	-				third-party-library[directshow-baseclasses]	
+0x004a1100	FUN_004a1100	0	0	0	0	0	1	4583286	after_tick200:other_thread	31	c4_unbound	C4	-				third-party-library[directshow-baseclasses]	
+0x0049fa40	FUN_0049fa40	0	0	0	0	0	1	4583288	after_tick200:other_thread	5	no_source	C3	-				third-party-library[directshow-baseclasses]	
+0x005a7460	FUN_005a7460	0	99	99	0	0	0	4605814	after_tick201	185	bound	C4	100.0		audio:bind		audio	re/match/s25/005a7460.c
+0x0041f1c0	GetEventFlag	3520	3520	0	0	0	0	4844345	tick213	24	bound	C4	100.0		raceframe:reuse		util	re/match/s04/0041f1c0.c
+0x00412cf0	FUN_00412cf0	3520	3520	0	0	0	0	4844348	tick213	313	c4_unbound	C4	100.0				hud	
+0x004128f0	FUN_004128f0	0	696	696	0	0	0	4855712	after_tick213	1015	no_source	C2	-			raceload	hud	
+0x004d6b90	D3d9State_SetStage0Filter	0	87	87	0	0	0	4855740	after_tick213	176	bound	C4	100.0		bulk:reuse		render	re/match/s21/004d6b90.c
+0x004cb2c0	FUN_004cb2c0	0	87	87	0	0	0	4855771	after_tick213	36	c4_unbound	C4	100.0				render	re/match/s20/004cb2c0.c
+0x0052de60	FUN_0052de60	1	1	0	0	0	0	5481266	tick243	189	bound	C4	100.0		raceload:reuse,bulk:bind		util	re/match/s23/0052de60.c
