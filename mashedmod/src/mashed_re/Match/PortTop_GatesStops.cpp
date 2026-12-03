@@ -30,10 +30,6 @@ unsigned PortTop_GT_StopHits(void) { return g_rlStopHits; }
 int PortTop_GTStop_00408b00(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00408b00u, "0x00448220", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00408b00u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00418860: declared void by 0x004103a0; outside the gate roots (RVA ownership, BIND-GATES-ALLKNOBS binds only its roots), source re/match/s03/h3_00418860.c
-int PortTop_GTStop_00418860(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x00418860u, "0x004103a0", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00418860u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00434360: declared void by 0x00448220; no matched or admitted source
 int PortTop_GTStop_00434360(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00434360u, "0x00448220", n, _ReturnAddress(), ex);

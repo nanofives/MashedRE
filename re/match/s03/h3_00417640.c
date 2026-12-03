@@ -16,11 +16,26 @@
    [eax+0x30] / fsubr [esi]. Spot 2: d[2] computed in double and cast back (`(float)(pos[2] - (double)...)`)
    hoists the fld a above add esp,0x1c. */
 typedef struct Rec74 { int f0; char pad[0x70]; } Rec74;
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0089a52c (*(Rec74 (*)[1])0x0089a52cu)
+#else
 extern Rec74 DAT_0089a52c[];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005cc72c (*(float *)0x005cc72cu)
+#else
 extern float DAT_005cc72c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005cc568 (*(float *)0x005cc568u)
+#else
 extern float DAT_005cc568;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005ccad0 (*(float *)0x005ccad0u)
+#else
 extern float DAT_005ccad0;
+#endif
 int    FUN_00426c00(void);
 float *FUN_00452160(void);
 int    FUN_00452ea0(int p0);
@@ -29,7 +44,6 @@ void   FUN_0046d4a0(int *p0, int p1);
 void   FUN_0046d570(float *p0, int p1);
 void   FUN_0046d6d0(float *p0, int p1);
 float  FUN_004c3ac0(float *p0);
-#endif
 
 void FUN_00417640(int idx, unsigned char *out)
 {

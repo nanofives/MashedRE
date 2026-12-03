@@ -42,16 +42,42 @@ typedef struct {
   char pad1[0x14c];
   CatchUp car[4];
 } AiCatchUpBlock;
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0089a360 (*(AiCatchUpBlock *)0x0089a360u)
+#else
 extern AiCatchUpBlock DAT_0089a360;
-extern SlotRec DAT_00801ca0[4][3];
-extern int DAT_008032d4[4][5];
-extern int DAT_007f1008;
-extern int DAT_007f0ff8;
-extern int DAT_0063bd90;
-extern float DAT_005cc32c;
-float FUN_00472650(float lo, float hi);
 #endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_00801ca0 (*(SlotRec (*)[4][3])0x00801ca0u)
+#else
+extern SlotRec DAT_00801ca0[4][3];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_008032d4 (*(int (*)[4][5])0x008032d4u)
+#else
+extern int DAT_008032d4[4][5];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_007f1008 (*(int *)0x007f1008u)
+#else
+extern int DAT_007f1008;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_007f0ff8 (*(int *)0x007f0ff8u)
+#else
+extern int DAT_007f0ff8;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063bd90 (*(int *)0x0063bd90u)
+#else
+extern int DAT_0063bd90;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005cc32c (*(float *)0x005cc32cu)
+#else
+extern float DAT_005cc32c;
+#endif
+float FUN_00472650(float lo, float hi);
 /* stand-in for 0x00414030 (48 B, not scored): defined here so cl knows it leaves ECX/EDX alone */
 void FUN_00414030(int i)
 {

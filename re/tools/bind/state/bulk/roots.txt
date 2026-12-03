@@ -529,3 +529,8 @@
 005bb820
 005c90a0
 005c9120
+# RACE-TICK-BULK-BIND-62-B cpB1 (run 62): census order (verify/census_tick1_20261203 tick1_ordered.tsv, then ticks1_300_set.tsv), C4 rows in no plan that the dry-run plan binds
+0045b360
+004102f0
+0045c4e0
+0045c510

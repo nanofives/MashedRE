@@ -32,7 +32,11 @@ typedef long double unkbyte10; typedef unsigned int uintptr_t; typedef unsigned 
 #define SEXT24(a) ((int)(short)(a))
 #define SEXT48(a) ((longlong)(int)(a))
 
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0063cab0 (*(undefined4 *)0x0063cab0u)
+#else
 extern undefined4 DAT_0063cab0;
+#endif
 // MATCH: 0x0041b510 FUN_0041b510
 void FUN_0041b510(void)
 
