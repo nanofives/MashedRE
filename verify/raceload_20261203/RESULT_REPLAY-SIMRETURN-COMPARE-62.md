@@ -1,12 +1,12 @@
 # RESULT REPLAY-SIMRETURN-COMPARE-62 (run 62, claude3, Opus 5.5 medium, 2026-12-03)
 
 <!-- run63-state -->
-**state (run 63, 2026-12-03 13:04 local, before the token-leak reboot):** worktree .worktrees\REPLAY-SIMRETURN-COMPARE-62
+**state (run 63, 2026-12-03 13:16 local, before the token-leak reboot):** worktree .worktrees\REPLAY-SIMRETURN-COMPARE-62
 re-created and locked. 1bd70d44b merged (48de576f9; one conflict in re/frida/detorig.py: --simret and RACE-TICK-CENSUS --census-sites
 blocks, both kept, py_compile and node --check OK). Stack verify/savelink_20261023/stacks/RFWADSR.txt = @RFWAD +
 MASHED_REPLAY_TRACE_SIMRET=1 (46f4c8da6). Original-side script verify/raceload_20261203/simret63/run_orig.py = ref_arms.py @ 79059c515
 recipe (RAW_NEW, root D:\MashedWT\RO-REF-FIXED-LOAD_root) + extra args, data D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/orig63.
-One VS2022 build of the merged branch queued (test-slot, CPU wait), killed if not done by 13:40. NOT done yet (all after the reboot):
+VS2022 build of 232e2cf8d (merge 48de576f9 + stack + script) 13:07-13:15: Build OK, rva-lint NEW=0 (log D:/MashedWT/simret63_build_vs.log; worktree build, incremental, not evidence). NOT done yet (all after the reboot):
 (1) merge orch/RACE-BIND-63 only at the sha L0 forwards as built; (2) clean object build of that head (simret62/clean_build.py);
 (3) port arm RO_RFWADSR-* trap 1 on it (simret62/arm_report.py); (4) original capture `run_orig.py s63a --simret 0x004111c0` in the
 same boot as REF-REFRESH's new refs; (5) simret_compare.py both sides, prov_compare with re/frida/oracle_allowed_set.tsv from
