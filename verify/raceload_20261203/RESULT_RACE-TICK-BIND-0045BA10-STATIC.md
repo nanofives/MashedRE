@@ -1,9 +1,9 @@
-not met, stop moved from 0x0045ba10 to the audio timer call of original 0x005aa180 (no hooks.csv row, no re/match source) after the first race frame and render frame (RO_RFWAD-t1, 0x0040d110 executed, 0x005a75b0 and 0x005afa00 bound PROVISIONAL and passed); race ticks completed 0 (clean build of 0376fbbbd); placeholders on path 41 (RFWAD) / 42 (RFWA), census on 7320290be (endrun/ENDRUN.md)
+not met, stop moved from 0x0045ba10 to the audio timer call of original 0x005b1260 (C2, re/match/s27/005b1260.c 63.0%, no PROVISIONAL row) after the first race frame and render frame (RO_RFWAD-u1, 0x0040d110 executed, 0x005a75b0 / 0x005afa00 bound PROVISIONAL and 0x005aa180 bound as a byte match, all passed); race ticks completed 0 (clean build of 3c41d1181); placeholders on path 41 (RFWAD) / 42 (RFWA), census on 7320290be and 0376fbbbd (endrun/ENDRUN.md)
 
 > **Hand-off to the run 63 stack worker (2026-12-03, run 62 end)**
-> 1. Branch orch/RACE-BIND-62 @ b5ebf63b9 (queued, drain 9), code = 0376fbbbd on head 3d7f08ea6. Clean builds only (rule 45): `py -3.12 verify/raceload_20261203/bind62/clean_build.py <sha>` (object exe to D:/MashedWT/RACE-BIND-62_data/exes/ddk_clean_<sha>.exe).
+> 1. Branch orch/RACE-BIND-62 @ 3c41d1181 + text commits (code = 3c41d1181 on head 0daacf6e2; b5ebf63b9 merged by drain 9). Clean builds only (rule 45): `py -3.12 verify/raceload_20261203/bind62/clean_build.py <sha>` (object exe to D:/MashedWT/RACE-BIND-62_data/exes/ddk_clean_<sha>.exe).
 > 2. Scored arm: RFWAD (RFWA + MASHED_OT_RL_D110=1), `run_arms.py RO_RFWAD-<rep>` under test-slot + mashed_lock; RFWA is the side arm. Records: `bind62/arm_report.py <label> ddk_clean_<sha>.exe <arm dir> no "clean build"` (4th argument = own-image executable, measured no; I passed yes by mistake once, section 0i).
-> 3. RFWAD-t1: anchor reached, 0x0040d110 executed, race frame and render frame entered, 0 race ticks; the stop is the OT_TIMER path where the bound C4 0x005a9ff0 calls 0x005aa180 (no hooks.csv row, no re/match source; bulk race-load stop). Source worker starts it in run 63.
+> 3. RFWAD-u1: anchor reached, 0x0040d110 executed, race frame and render frame entered, 0 race ticks; the stop is the OT_TIMER call of original 0x005b1260 (C2, re/match/s27/005b1260.c 63.0%, no PROVISIONAL row, return address exe 0x000840F9). 0x005aa180 is bound (byte match, bulk root, section 0j).
 > 4. RFWA-t1 still AVs at exe+0x6B560 (read 0x80, RW core, log 651) since p1: not investigated, RFWAD does not reach it.
 > 5. Bound PROVISIONAL this run (P4, log/orch/DECISIONS.md): 0x0053dba0, 0x0053dea0, 0x004b42c0, 0x004228f0, 0x0045efe0, 0x005a75b0, 0x005afa00. A new timer bind goes in state/audio/rules.tsv (prov_bind), then write / sync / externs --apply / `bindings --profile audio --rva <rva>` (a run without --rva retags 62 stop rows) / codeptr_inventory.py --write.
 > 6. Bulk state: L0-approved rules in state/bulk (callee_override 00496530 00495fe0 PortTop_Replay_00495fe0, alias 004957a0, alias 00421930). After any bind that gives a bulk keep-ref a bound caller, run `porttop_bind.py refs --profile raceload` (Match/PortTop_BulkRefs.cpp), else selftest --applied fails; it did after 0x005afa00 (0x005a9ff0 / 0x005ae170).
@@ -19,6 +19,32 @@ Worker claude-opus-5-5 high on claude3. Worktree `.worktrees\RACE-BIND-62` (from
 (builds\, exes\, arms\), clean-build trees `D:\MashedWT\RACE-BIND-62_clean\<sha>`.
 UNCERTAIN_REGISTER / VERDICTS hits (L-189): 0x004a842d 1 register line (CRT, no action); 0x0045ba10, 0x00418990, 0x0041b450,
 0x0041eaa0, 0x004721e0, 0x004075a0, 0x00404320, 0x0041ebb0, 0x00476df0: none.
+
+## 0j. 3c41d1181 (on 0daacf6e2; L0 last bind of run 62): 0x005aa180 bound, RO_RFWAD-u1 stops at the timer call of 0x005b1260
+
+Since 0i: merge of orch/RACE-TICK-SRC-005AA180 @ ab69997dc (re/match/s26/005aa180.c, 82 B, byte-identical under ddk and rw9044,
+relocheck OK, C1 hooks.csv row + re/promotions/RACE-TICK-SRC-005AA180.tsv for the train; ref1 calls it 96 times, all after the
+anchor) and of the head 0daacf6e2 (drain 9; only INTEGRATION_LOG.md differs). 0x005aa180 binds from its source as a bulk root
+(state/bulk/roots.txt; its caller 0x005a9ff0 is a bulk bind): Match/PortTop_005aa180.cpp, the PortTop_BulkStops entry gone,
+3 more reuses (0x005ad320, 0x005addd0, 0x005ade90), moved.tsv names the 4 moved lines and the totals,
+`porttop_bind.py refs --profile raceload` adds its keep include. selftest --applied PASS (bind62/binder_selftest_applied_18.txt,
+the train's form, 005aa180 promoted to C4 by the match route). No class P4 line: a byte match is not a provisional body.
+
+Clean build of 3c41d1181: object exe sha256 8e3d7882d84bf4c62e128c55bd17c034d22f9ce9623d191a81c97b5233fa53d0, VS2022 a1948fbf...;
+IDENTICAL 2777/2957 (+1, 0x005aa180), DIFFERENT 127, refusals 19, units linked 2789/3118; rva-lint NEW 0. PROVISIONAL.tsv
+duplicate rvas: none. Menu walk not run (L0: OT_TIMER-path-only bind; s11 on 0376fbbbd was 8 of 8 = head).
+
+| item | RO_RFWAD-u1 (scored arm) | RO_RFWA-u1 |
+|---|---|---|
+| race ticks completed | 0 (no tick record after the anchor) | 0 |
+| anchor | reached (tick 300) | reached (tick 300) |
+| anchor-aligned compare | 0 of 0 (exe records after the anchor 0) | 0 of 0 |
+| full-run compare | IDENTICAL-FOR-N 16 of 300, first NEW block 0x67e800 at record 16 | 16 of 300 |
+| _rand by the anchor | 202 | 202 |
+| end-of-load path | 0x0040d110 executed | not executed |
+| placeholders on path | 41 | 42 |
+| honest stop | OT_TIMER STOP, log 686: the timer called original 0x005b1260 (C2, re/match/s27/005b1260.c 63.0%, no PROVISIONAL row, no replay), return address exe 0x000840F9 | AV exe+0x6B560 read 0x80, log 651 |
+| own-image data pages executable | no | no |
 
 ## 0i. 0376fbbbd (on 3d7f08ea6; hand-off #12, run end): 0x005afa00 bound, RO_RFWAD-t1 stops at the timer call of 0x005aa180
 
