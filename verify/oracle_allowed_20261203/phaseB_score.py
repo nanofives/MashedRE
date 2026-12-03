@@ -81,7 +81,7 @@ def calls(run):
 
 REFW = display_words(a.ref1)
 assert REFW == display_words(a.ref2), "the two refs disagree on the display words"
-allruns = sorted(d for d in D.iterdir() if (d / "meta.json").exists() and not d.name.startswith(("w", "MISMATCH")))
+allruns = sorted(d for d in D.iterdir() if (d / "meta.json").exists() and not d.name.startswith(("w", "MISMATCH", "CRASH")))
 mism = [d for d in allruns if display_words(d) != REFW]
 runs = [d for d in allruns if d not in mism]
 for d in mism:

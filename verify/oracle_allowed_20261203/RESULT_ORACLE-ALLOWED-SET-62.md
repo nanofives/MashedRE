@@ -1,4 +1,4 @@
-not met: phase A (allowed set as data, writers, compare tool, offline repeat and plant tests) is done; phase B (at least 3 controls per verdict on the new refs, re-judge of the run-62 replay PROVISIONAL binds) waits for REF-REFRESH-ON-NEW-BOARD's new ref1 / ref2.
+met: allowed set as data (re/frida/oracle_allowed_set.tsv, read by prov_compare), every range justified, neighbour plants caught on both paths, 4 controls per verdict on the new refs, both columns reported. Re-judge of 32 binds: 29 kept, 3 demoted (0x00407be0, 0x00538d60 DIVERGED; 0x00539ec0 crashes the original at the race anchor). 0x00911f80 readers: case A.
 
 Parent conditions (L0 relay, 2026-12-03 after the 12:41 reboot); no verdict uses the set until all three hold:
 - Condition 1 (every range justified by measured control-vs-control variance or a named per-boot / per-path writer): MET, section 0.
@@ -7,15 +7,14 @@ Parent conditions (L0 relay, 2026-12-03 after the 12:41 reboot); no verdict uses
   DIVERGED in their block, entry words IDENTICAL. Raw path (RAW_NEW, base p4 vs p5): plant_raw.txt, 26 of 26 neighbours DIVERGED,
   5 of 5 entries IDENTICAL. IOBUF-7DCE08 made inactive (commented in the file): its neighbours 0x007dce04 / 0x007dd400 lie inside
   MASK:audio (warp_normalize.tsv:36), so no plant can catch them through this set; it changed no verdict.
-- Condition 3 (re-judge against the new refs and the old refs, both columns): NOT MET yet, the new refs have not landed. Section 6.
+- Condition 3 (re-judge against the new refs and the old refs, both columns): MET, section 6. NEW and OLD columns agree on all 32
+  verdicts; the OLD column is boot-class flagged on every run, the NEW column decides.
 
-state: (2026-12-03 13:00 local, claude3, Opus 5.5 high, boot of 12:41) branch orch/ORACLE-ALLOWED-SET-62, worktree
-D:\MashedWT\ORACLE-ALLOWED-SET-62 (locked). Row root D:\MashedWT\ORACLE-ALLOWED-SET-62_root (robocopy of the refs' root
-RO-REF-FIXED-LOAD_root, MASHED.exe sha256 equal); data D:\MashedWT\ORACLE-ALLOWED-SET-62_data. Arm script
-verify/oracle_allowed_20261203/run_orig.py (ref1 recipe, RAW_NEW). In flight: watch run wa (0x00911f80, 0x00912b34, from install,
-stack 16); bodies_phaseB.json (33 bodies) being linked. Next: watch run wb (0x00912bb4, 0x0068bcec), 3 controls + 33 body runs on this
-boot, the 0x005ab090 write-log run, then both columns once L0 forwards the new ref paths. frida-* folders before the first harness
-run: 78 (D:/MashedWT/ORACLE-ALLOWED-SET-62_data/frida_before.txt).
+state: (2026-12-03 19:40 local, claude3, Opus 5.5 high, boot of 12:41) branch orch/ORACLE-ALLOWED-SET-62, worktree
+D:\MashedWT\ORACLE-ALLOWED-SET-62 (locked until the merge). Row root D:\MashedWT\ORACLE-ALLOWED-SET-62_root; data
+D:\MashedWT\ORACLE-ALLOWED-SET-62_data. Phase B done (section 6). frida-<hash> folders: 78 before the first harness run
+(frida_before.txt); this row created 40 (creation time inside one of its run windows under the machine game lock,
+frida_mine.txt) and deleted those 40; 2 others left in place.
 
 ## 0. Justification per active range (parent condition 1)
 
@@ -198,26 +197,74 @@ its root / instrumentation dependence. The register line is closed with this (L0
   b_005a75b0 started 13:28:10 on DISPLAY1 before the gate was saved; its game (pid 19520, this row's) was stopped; set aside.
 - Batch paused at 13:29 (every launch refused: DISPLAY1 primary). Runs kept: k1, k2, k3 (each IDENTICAL-FOR-600 vs the new refs).
 
-## 6. Phase B
+## 6. Phase B: re-judge on the new refs, both columns (condition 3)
 
 Update (L0, 2026-12-03): 0x005ab090 is a byte match (orch/RACE-TICK-SRC-005AB090 @ 799b1821e), bound c4=match by the stack with its
-PROVISIONAL row dropped: removed from this list (32 binds now), and its write-log run is not run.
+PROVISIONAL row dropped: removed from this list (32 binds), its write-log run not run.
 
+Runs: D:/MashedWT/ORACLE-ALLOWED-SET-62_data/orig, row root, RAW_NEW, rule 56a gate at every launch (primary \\.\DISPLAY5 1920x1080,
+the only attached screen). Controls k1, k2, k3 before the bodies and k4 after them (drift check), 32 body runs
+(`--prov bodies_phaseB.json --prov-rvas R --prov-count R`). Display words read from ckpt201 of every scored run: 0x00911f80=0x12,
+0x00911f8c=0x3c, 0x00616028=0x400, 0x007d40b0=0x780, equal to both new refs; no run set aside for a mismatch in this batch (the two
+earlier mismatched runs are MISMATCH_* and not scored, section 5e).
 
-Waits for: new ref1 / ref2 paths from L0 (REF-REFRESH-ON-NEW-BOARD), recorded after the reboot, with the RAW list of section 5.
-Plan: at least 3 no-body controls on the new refs (same root, same boot, same RAW), scored with this branch's prov_compare; then for
-each replay-based PROVISIONAL bind of run 62 (re/match/PROVISIONAL.tsv rows whose evidence is a ref1 replay: 0x0045efe0, 0x004b42c0,
-0x004228f0, 0x004cca80, 0x0053dba0, 0x0053dea0 and the 17 replay binds of BULK cp1) a body run against the new refs and the 3
-controls: IDENTICAL-FOR-N per bind, kept / demoted, demotion list for the stack worker. R49: equiv_dyn never decides.
+Scorer: phaseB_score.py -> phaseB_verdicts.tsv, phaseB_summary.txt (console D:/MashedWT/ORACLE-ALLOWED-SET-62_data/phaseB_score.console.txt).
+NEW column = run vs new ref1+ref2 (D:/MashedWT/RO-REF-NEWBOARD_data) and vs each control alone. OLD column = the same run projected onto
+the old refs' raw layout, vs old ref1+ref2 (D:/MashedWT/RO-REF-NAME_data). Allowed set sha256 57229b79b9c1c688bab54dfbe3829c9fd41499f291040f53cab07b9786f7655d.
+Kept = body executed (calls > 0) AND IDENTICAL-FOR-600 vs the new refs AND IDENTICAL vs at least 3 controls AND every control IDENTICAL
+vs the new refs AND no BOOT-CLASS mismatch against the new refs. R49: equiv_dyn decided nothing.
 
-Added by L0 (2026-12-03, after phase A): **0x005ab090**, the stack's next named stop under 0x005b1260 (orch/RACE-BIND-63 @ 420079325),
-source re/match/s25/005ab090.c at 85.7%. Grep: VERDICTS.tsv (verify/provinsitu_ref1_20261121/VERDICTS.tsv:252) has an old-board in-situ
-ref1 replay IDENTICAL-FOR-600 (run b1_023950_014_6, 4 calls, write-set column "not-covered"); no UNCERTAIN_REGISTER hit, no PROVISIONAL.tsv
-row on 1bd70d44b. Its stores are all through its pointer arguments (disassembly 0x005ab09f..0x005ab0eb: [esi], [esi+4], [esi+8] and
-[eax+0x00..0x48], with eax+0x38 = 0x005ab100 and the read-completion callback 0x005ab710 pushed for the call 0x00550670 at 0x005ab0ee).
-FUN_005ab710 is the function that owns the IOBUF buffer of section 1. Phase B check for this bind besides IDENTICAL-FOR-N with 3 controls:
-the write-set (store addresses of the body run) must fall outside every MASK row. If they land in MASK:audio (0x007dc948 + 5816 B), the
-replay does not compare them and "kept" cannot rest on the replay alone; it is then reported as such.
+Controls: k1..k4 IDENTICAL-FOR-600 vs the new refs and 3 of 3 vs each other (k4 after the 32 bodies: no drift). OLD column: IDENTICAL-FOR-600
+vs the old refs too, flagged BOOT-CLASS-MISMATCH (0x00773d60, the old refs predate the 12:41 boot).
+
+| bind | calls | NEW vs refs | NEW vs controls | OLD vs old refs | verdict |
+|---|---|---|---|---|---|
+| 0x00407be0 | 10823 | DIVERGED 302/600, first block 0x00896400 | 0 of 4 | DIVERGED 302/600, 0x00896400 (boot-class) | **demoted** |
+| 0x00538d60 | 14878 | DIVERGED 301/600, first blocks 0x00881c00, 0x00882800, 0x00882c00, 0x00883800 | 0 of 4 | DIVERGED 301/600, same blocks (boot-class) | **demoted** |
+| 0x00539ec0 | n/a | game AV (rc 0xC0000005) at the race anchor, 2 of 2 runs (18:16 and 19:23, prov install 2 sites, 0 failed) | n/a | n/a | **demoted** (crash) |
+| 0x0040b290 | 10 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x00415880 | 5804 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x00416250 | 6052 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x004228f0 | 10135 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x00441b30 | 7 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x00442440 | 1084 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x00455f50 | 2725 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x004568d0 | 2719 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x00459000 | 2719 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x0045a190 | 2719 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x0045c550 | 9314 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x0045efe0 | 2724 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x00467350 | 2719 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x0046b1c0 | 20 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x0046cc40 | 21823 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x0046da80 | 363 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x00477f00 | 4126 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x004809e0 | 10427 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x00480b70 | 363 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x00481e00 | 4 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x00487280 | 276 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x004b42c0 | 10635 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x004cca80 | 62751 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x0053dba0 | 16 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x0053dea0 | 16 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x00559ee0 | 96 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x00564310 | 48983 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x005a75b0 | 55932 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+| 0x005afa00 | 4 | IDENTICAL-FOR-600 | 4 of 4 | IDENTICAL-FOR-600 (boot-class) | kept |
+
+Totals: 29 kept, 3 demoted. NEW and OLD columns agree on every verdict; the OLD column carries BOOT-CLASS-MISMATCH on every run (old refs
+from an earlier boot), so the NEW column is the deciding one.
+
+**Demotion list for the stack worker** (the tracker change goes through re-classify, not this row):
+- 0x00407be0 (hooks.csv C4, gameplay): body run DIVERGED at tick 302 (first block 0x00896400) against both ref pairs and all 4 controls.
+- 0x00538d60 (C2, RenderWare): body run DIVERGED at tick 301 (blocks 0x00881c00, 0x00882800, 0x00882c00, 0x00883800), both columns, 0 of 4 controls.
+- 0x00539ec0 (C2, RenderWare): the original with this body installed AVs (0xC0000005) at the race anchor (N=3631..3633, just after the
+  tick-300 warp) in 2 of 2 runs; runs kept as CRASH1_b_00539ec0 and CRASH2_b_00539ec0. Not a U-9677 piz collision: that fault is at
+  load, and both runs stop at the same point after load. Fault address not captured [UNCERTAIN]: test = one run with
+  re/frida/poll_attach_catch_crash.py on b_00539ec0's argv.
+
+Divergence cause for 0x00407be0 / 0x00538d60 is not traced here (the row's job is the verdict); the first-diverging tick and blocks above
+are the entry points.
 
 ## Checks run
 
@@ -228,13 +275,14 @@ replay does not compare them and "kept" cannot rest on the replay alone; it is t
 | offline repeat matrix OLD vs NEW | section 3 | repeat_allowed.tsv(.summary.txt), repeat_allowed.log |
 | plant test | PASS | plant_allowed.txt |
 | prov_ticks_all.py compatibility | runs | section 4 |
-| builds, game arms, Frida harness | none (reboot pending, static work only) | |
+| game arms (Frida harness, original side) | wa, wb, wr, k1..k4, 32 body runs, 2 crash re-runs of 0x00539ec0; rule 56a gate at every launch | orig/*.ctx.json, phaseB_batch.console.txt |
+| phase B scorer | 29 kept, 3 demoted, controls 4 of 4 IDENTICAL vs new refs | phaseB_verdicts.tsv, phaseB_summary.txt |
 
-frida-<hash> folders: this row ran no harness; %LOCALAPPDATA%\Temp held 76 frida-* folders at 12:31, none created by this row, none
-deleted.
+frida-<hash> folders: 40 created by this row, 40 deleted (state paragraph).
 
 ## Open
 
-- Phase B (section 6).
+- Demotions for the stack worker (section 6): 0x00407be0, 0x00538d60, 0x00539ec0, via re-classify.
+- 0x00539ec0 fault address [UNCERTAIN] (register).
 - The five [UNCERTAIN] lines (register), each settled by one --watch-write or ReadFile-hook run after the reboot. None of them
   changes what the compare drops.
