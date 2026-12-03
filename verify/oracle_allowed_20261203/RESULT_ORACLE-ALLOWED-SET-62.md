@@ -1,0 +1,135 @@
+not met: phase A (allowed set as data, writers, compare tool, offline repeat and plant tests) is done; phase B (at least 3 controls per verdict on the new refs, re-judge of the run-62 replay PROVISIONAL binds) waits for REF-REFRESH-ON-NEW-BOARD's new ref1 / ref2.
+
+state: (2026-12-03 12:35 local, claude3, Opus 5.5 high) branch orch/ORACLE-ALLOWED-SET-62, worktree D:\MashedWT\ORACLE-ALLOWED-SET-62
+(locked). Phase A committed and pushed. No game run, no build, no Frida harness in this row so far (reboot pending, rule 55). Next
+step after the reboot: when L0 forwards the new ref paths, (1) the --watch-write runs listed under "Open" (optional, they settle the
+[UNCERTAIN] lines, not the compare), (2) phase B as in section 6. Resume from this file and section 6.
+
+# ORACLE-ALLOWED-SET-62 (run 63)
+
+Row: define the replay oracle's allowed set from measured run variance (ORACLE_REPEATABILITY.md @ 731a7ab36), each entry with its
+writer or [UNCERTAIN], encode it as a committed data file the compare tool reads, raise controls per verdict to at least 3, re-judge
+run 62's replay-based PROVISIONAL binds. Kind: replay-oracle tooling + evidence. Account check: CLAUDE_CONFIG_DIR =
+C:\Users\maria\.claude-account3.
+
+## 1. The allowed set: re/frida/oracle_allowed_set.tsv
+
+One row per (entry, 1 KiB tick-hash block). prov_compare.py reads it at import (load_allowed_set) and reports the file's sha256 in
+every verdict JSON (`allowed_set`). Nothing in prov_compare hard-codes an address of the set any more. The three pre-run-63 constants
+(BOOT_WORDS, PAD_WORDS) are rows of the file with the same rule.
+
+| entry | block | words | rule | writer (address) | status |
+|---|---|---|---|---|---|
+| BOOT-EXEPATH | 0x00773c00 | 0x00773c40..0x00773d43 | VARIANT | 0x004abeb0 `call [0x005cc1e4]` GetModuleFileNameA, buffer esi = 0x00773c40 set at 0x004abea9 | WRITER |
+| BOOT-K32PTR | 0x00773c00 | 0x00773d60 | VARIANT | 0x004ae2d8 `mov [0x00773d60], eax` (FUN_004ae29f), fallback 0x004ae2e6; reader 0x004ae2ab | WRITER |
+| BOARD-MODECOUNT | 0x00911c00 | 0x00911f80 | VARIANT, ptr_eq | FUN_004c7a70 (_rwDeviceSystemFn): 0x004c7eb4 = 0 then 0x004c7ee5 += (loop 0x004c7ebf..0x004c7eeb), or 0x004c8070 = 0 then 0x004c80a1 += (loop 0x004c807b..0x004c80a7); each += is the eax of `call [edx+0x18]` on [0x007d4108] for one format dword of 0x005d8b80..0x005d8b8b. Readers 0x004c90a9, 0x004c9237 (FUN_004c90a0, the mode-list builder) | UNCERTAIN (which path; the slot's identity) |
+| PAD-68BC | 0x0068bc00 | 0x0068bc0c, 0x0068bc1c, 0x0068bcec, 0x0068bcfc | VARIANT, ptr_eq | 0x0045a736 rep movsd in FUN_0045a6b0 (ecx = 0x10 at 0x0045a72c): the LTM of FUN_004c0ed0 into the 0x68-byte records of 0x0068bb60 at +0x28. 0x0068bcec / 0x0068bcfc = record 3 (0x0068bc98) +0x54 / +0x64; the store of 0 by pc 0x0045a736 was measured (w1, x2) | UNCERTAIN (who writes 4 into the source LTM pad) |
+| FONTPAD-912B | 0x00912800 | 0x00912b34, b44, b54 | VARIANT, ptr_eq | 0x00552f60 rep movsd in FUN_00552e40 (FontCtx_FlushMatrix; ecx = 0x10 at 0x00552f4c, edi = 0x00912b18 at 0x00552f55) from the stack local [esp+0x44]: pads +0x1c/+0x2c/+0x3c of RwMatrix 0x00912b18 | UNCERTAIN (stack residue, root-dependent) |
+| FONTPAD-912B | 0x00912800 | 0x00912bb4, bc4, bd4 | VARIANT, ptr_eq | FUN_004c4600 (RwMatrixMultiply) called at 0x00552f90, dest 0x00912b98: pads of RwMatrix 0x00912b98 (identity path rep movsd 0x004c4636 or the general multiply) | UNCERTAIN (which path) |
+| IOBUF-7DCE08 | 0x007dcc00, 0x007dd000 | 0x007dce08..0x007dd3ff | IOBUF:1 | static 0x800-byte read buffer 0x007dce08..0x007dd607: target set by FUN_005ab710 at 0x005ab914 (`mov [esi+0x30], 0x7dce08`), read issued at 0x005ab943 (call 0x00550950: 0x800 x 1 into [esi+0x30], file [esi+0x1c]; 0x00550950 calls the RtFS slot [[file+0x38]+0x30] at 0x0055096d); copied out at 0x005ab9b1 (FUN_005ab980, lea at 0x005ab9a8) | UNCERTAIN (OS read) |
+
+How each writer was found: `absrange_scan.py` (capstone over original\MASHED.exe.unpatched, every absolute operand in a VA range) ->
+scan_9119_912b.tsv, scan_7dcc_7dd0.tsv; each cited site disassembled (instructions quoted in the file's writer column). The census
+note verify/census_tick1_20261203/fd_ref1_c4.md:21 says "static writers: none (abs)" for 0x00911f80; the scan finds four absolute
+stores (0x004c7eb4, 0x004c7ee5, 0x004c8070, 0x004c80a1), so that column of the census tool missed them.
+
+Rules (prov_compare.py):
+- VARIANT: hash-only block decided by the checkpoint dumps outside the entry's words plus "the hash moves at the same ticks"
+  (the RO-BOOT-BLOCK-MASK rule, now table-driven); a raw-covered block is decided per dword with the words dropped.
+- IOBUF:k (new): words dropped where raw; a hash-only block allowed at record i only when a raw word of the entry differs at i and
+  the block hash is equal again within k records. It is applied after the MASK test, so today it is dormant: the MASK:audio row
+  0x007dc948 + 5816 B (warp_normalize.tsv:36) already drops blocks 0x007dcc00 / 0x007dd000 in prov_compare (unchanged from 1bd70d44b,
+  plant row below). The row names the buffer's writer and takes over if that MASK row is ever narrowed.
+- Not listed: block 0x007dd400 (the buffer's last 0x208 bytes): no measured difference.
+
+Changes to prov_compare.py besides the table: ptr_eq per row (the tick hash already counts heap pointers as 0, detorig.is_ptr), and the
+checkpoint index parse: `int(f.name[4:6])` read ckpt200..ckpt206 (the race-tick dumps) all as 20, so only ckpt206 of them was compared.
+It reads the whole number now (22 checkpoints per run instead of 16).
+
+## 2. Register and VERDICTS grep (rule 16 / L-189)
+
+- re/orchestrator/UNCERTAIN_REGISTER.md before this row: one hit, PROV-INSITU-REF1-WS2 (0x00912b34..bd4 read 0 under --prov-wlog 0,
+  cause unknown). No hit for 0x00773c4c..0x00773c80, 0x00773d60, 0x00911f80, 0x007dcc00, 0x007dd000, 0x0068bcec.
+- VERDICTS tables (verify/provinsitu_ref1_20261121/VERDICTS.tsv, verify/replayfb8_20261121/VERDICTS_fb8.tsv + VERDICTS_nosrc.tsv,
+  verify/provinsitu_20261111/PROV_VERDICTS.tsv, verify/provfix9_20261112/REPLAY_VERDICTS.tsv, verify/provcrash_20261112/CRASH_VERDICTS.tsv,
+  re/orchestrator/gate_verdicts_manual.tsv, verify/equivadmitrw_20261113/verdicts.tsv): one hit, PROV_VERDICTS.tsv:194, 0x00442e00
+  DIVERGED@1132 "first 0x898000, 0x912800 (confirmed in 2 runs)". That is block 0x00912800 at tick 1132 on a run-56 recipe; which
+  words is not recorded there, so it is not re-judged by this row.
+- Added: five lines ORACLE-ALLOWED-SET-62 (BOARD-MODECOUNT, PAD-68BC value source, FONTPAD-912B residue, FONTPAD-912B multiply path,
+  IOBUF-7DCE08 writer), each with its test.
+
+## 3. Offline repeat matrix (no game run): repeat_allowed.py -> repeat_allowed.tsv, repeat_allowed.tsv.summary.txt
+
+The ORACLE_REPEATABILITY runs (ref1, ref2 = D:/MashedWT/RO-REF-NAME_data; s0 = REPLAY-SIMRETURN-COMPARE-62_data/orig/s0; c0, c1,
+d1..d6, x1 = RACE-TICK-SRC-0053DEA0_data/orig) scored by prov_compare at 1bd70d44b (OLD) and on this branch (NEW). "strict" =
+verdict(a, b, b): no reference-pair allowed blocks, only the mask files and the allowed set. "refpair" = the oracle's use, (ref1, ref2).
+
+| pairs | n | OLD IDENTICAL-FOR-600 | NEW IDENTICAL-FOR-600 |
+|---|---|---|---|
+| ref1 vs ref2 | 1 | 1 | 1 |
+| control vs control | 45 | 28 | 45 |
+| control vs ref1 | 10 | 0 | 10 |
+| control vs ref2 | 10 | 0 | 10 |
+| control vs (ref1, ref2) | 10 | 0 | 10 |
+
+Every NEW verdict against ref1 / ref2 still carries the existing BOOT-CLASS note (0x00773d60 74b3e8c0 vs 75d8e8c0: "verdict not body
+evidence"). That guard keys on the kernel32 pointer, which changes at every reboot, so phase B runs must be on the same boot as the
+new refs (or L0 drops 0x00773d60 from BOOT_CLASS, a separate question; not changed here).
+
+## 4. Plant test: plant_allowed.py -> plant_allowed.txt: PLANT TEST PASS
+
+Base c0 vs c1 IDENTICAL-FOR-600. For each VARIANT block (copies of c0 under D:/MashedWT/ORACLE-ALLOWED-SET-62_data/plant/):
+
+| block | entry words xored (in) | one outside word xored (out) | in + hash moved at record 300 alone (timing) |
+|---|---|---|---|
+| 0x0068bc00 | IDENTICAL-FOR-600 | DIVERGED 0 (ckpt00 0x0068bc00) | DIVERGED 300 |
+| 0x00773c00 | IDENTICAL-FOR-600 | DIVERGED 0 (ckpt00 0x00773c00) | DIVERGED 300 |
+| 0x00911c00 | IDENTICAL-FOR-600 | DIVERGED 0 (ckpt00 0x00911c00) | DIVERGED 300 |
+| 0x00912800 | IDENTICAL-FOR-600 | DIVERGED 0 (ckpt00 0x00912800) | DIVERGED 301 (the block moves at 300 in both runs; caught at the next record) |
+
+0x007dcc00 hash changed at record 303 alone: IDENTICAL-FOR-600 (MASK:audio drops the block, as at 1bd70d44b). iobuf_ok unit checks
+4 of 4 (blip with raw diff and equal next record allowed; blip without raw diff, two-record difference at k = 1, difference at the last
+record refused).
+
+prov_ticks_all.py (execs verdict's source) still runs: d2 vs c1 0 diverging ticks; the 0x00912800 "out" plant 562 diverging ticks.
+
+## 5. Input from REF-REFRESH (L0 message 2026-12-03) and the pick for its item 2
+
+- 0x00773c40 and 0x00773d60 are also MASK:os rows (replay_masks.tsv:395-396), and the strict scorers (repeatability.py,
+  detorig_firstdiv) still count block 0x00773c00 because it is hash-only. Pick: add raw ranges for the four hash-only VARIANT blocks
+  (0x00773c00-0x00774000, 0x00911c00-0x00912000, 0x00912800-0x00912c00, 0x0068bc00-0x0068c000) to the ref1-recipe --tick-raw list
+  for the new refs and every phase B run. Reason: the alternative, "drop a hash-only block whose only differing words are MASK", needs
+  the words, and a hash-only block has words only at checkpoint ticks, which is the VARIANT checkpoint rule above. With the raw ranges
+  prov_compare decides those blocks per dword at every tick, and the checkpoint rule stays as the fallback for runs without them.
+  prov_compare asserts equal recw, so refs, controls and body runs must share one RAW list. Sent to L0 at about 12:25.
+- FONTPAD-912B: REF-REFRESH measured 4 / 0x1b / 0x3e in p1..p3 (the old refs' root) and in the old refs, 0 in the run-62 controls
+  from another root, 4 in x1 from that root. The entry stays (no absolute reader of the six words, scan_9119_912b.tsv), marked
+  root-dependent [UNCERTAIN]. Phase B runs all from one root.
+
+## 6. Phase B (not started)
+
+Waits for: new ref1 / ref2 paths from L0 (REF-REFRESH-ON-NEW-BOARD), recorded after the reboot, with the RAW list of section 5.
+Plan: at least 3 no-body controls on the new refs (same root, same boot, same RAW), scored with this branch's prov_compare; then for
+each replay-based PROVISIONAL bind of run 62 (re/match/PROVISIONAL.tsv rows whose evidence is a ref1 replay: 0x0045efe0, 0x004b42c0,
+0x004228f0, 0x004cca80, 0x0053dba0, 0x0053dea0 and the 17 replay binds of BULK cp1) a body run against the new refs and the 3
+controls: IDENTICAL-FOR-N per bind, kept / demoted, demotion list for the stack worker. R49: equiv_dyn never decides.
+
+## Checks run
+
+| check | result | file |
+|---|---|---|
+| static writer scan (capstone) | 765 refs in 0x00911ac0..0x00912000 / 0x00912800..0x00912c00, 821 in 0x007dc800..0x007dd800 | scan_9119_912b.tsv, scan_7dcc_7dd0.tsv |
+| allowed set loads, every word inside its block (assert) | 6 entries, 8 rows, sha256 in plant_allowed.txt | re/frida/oracle_allowed_set.tsv |
+| offline repeat matrix OLD vs NEW | section 3 | repeat_allowed.tsv(.summary.txt), repeat_allowed.log |
+| plant test | PASS | plant_allowed.txt |
+| prov_ticks_all.py compatibility | runs | section 4 |
+| builds, game arms, Frida harness | none (reboot pending, static work only) | |
+
+frida-<hash> folders: this row ran no harness; %LOCALAPPDATA%\Temp held 76 frida-* folders at 12:31, none created by this row, none
+deleted.
+
+## Open
+
+- Phase B (section 6).
+- The five [UNCERTAIN] lines (register), each settled by one --watch-write or ReadFile-hook run after the reboot. None of them
+  changes what the compare drops.
