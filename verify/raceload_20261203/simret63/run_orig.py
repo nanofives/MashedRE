@@ -30,6 +30,27 @@ def boot_time():
     return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() - k.GetTickCount64() / 1000.0))
 
 
+# display_state: verbatim from verify/refrefresh_20261203/ref_arms.py @ 86b6a187b (0x00911f80, FUN_004c7a70, follows the display
+# attached at boot, ORACLE-ALLOWED-SET-62)
+DISPLAY_PS = (
+    "Add-Type -AssemblyName System.Windows.Forms; "
+    "$s = [System.Windows.Forms.Screen]::AllScreens | ForEach-Object { \"$($_.DeviceName) primary=$($_.Primary) "
+    "$($_.Bounds.Width)x$($_.Bounds.Height)@$($_.Bounds.X),$($_.Bounds.Y) bpp=$($_.BitsPerPixel)\" }; "
+    "$m = Get-CimInstance Win32_DesktopMonitor | ForEach-Object { \"$($_.Name) | $($_.PNPDeviceID) | $($_.Status)\" }; "
+    "$v = Get-CimInstance Win32_VideoController | ForEach-Object { \"$($_.Name) | $($_.CurrentHorizontalResolution)x"
+    "$($_.CurrentVerticalResolution)@$($_.CurrentRefreshRate)Hz bpp=$($_.CurrentBitsPerPixel) | $($_.Status)\" }; "
+    "$p = Get-PnpDevice -Class Monitor -PresentOnly -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.FriendlyName) | $($_.InstanceId) | $($_.Status)\" }; "
+    "@{screens=@($s); desktop_monitors=@($m); video=@($v); pnp_monitors=@($p)} | ConvertTo-Json -Depth 3")
+
+
+def display_state():
+    r = subprocess.run(["pwsh", "-NoProfile", "-Command", DISPLAY_PS], capture_output=True, text=True)
+    try:
+        return json.loads(r.stdout)
+    except ValueError:
+        return {"error": (r.stdout + r.stderr)[-400:]}
+
+
 def lock_status():
     return subprocess.run(["py", "-3.12", LOCK, "status"], capture_output=True, text=True).stdout.strip().splitlines()[:4]
 
@@ -48,7 +69,7 @@ cmd = ["py", "-3.12", LOCK, "run", "--label", "REPLAY-SIMRETURN-COMPARE-62", "--
        "--ckpt-ticks", "0,1,17,18,299,301,600", *extra]
 ctx = {"label": L, "out": out.as_posix(), "root": ROOT, "harness_head": head, "boot_time": boot_time(),
        "start": time.strftime("%Y-%m-%d %H:%M:%S"), "lock_before": lock_status(), "root_hashes_before": hashes(),
-       "argv": " ".join(cmd[cmd.index("re/frida/detorig.py") - 2:])}
+       "display": display_state(), "argv": " ".join(cmd[cmd.index("re/frida/detorig.py") - 2:])}
 with open(D / f"{L}.log", "w") as f:
     rc = subprocess.call(cmd, cwd=WT, env=dict(os.environ, MASHED_ROOT=ROOT), stdout=f, stderr=subprocess.STDOUT)
 ctx.update(end=time.strftime("%Y-%m-%d %H:%M:%S"), rc=rc, root_hashes_after=hashes())
