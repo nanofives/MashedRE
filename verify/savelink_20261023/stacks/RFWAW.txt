@@ -1,0 +1,4 @@
+# RACE-BIND-62 (run 62, L0): DIAGNOSTIC ARM, not a score: RFWA with exe-side write watchpoints on the four record pointers
+# 0x0063dc48 + i*0x2ac (i = 0..3) that 0x0041efc0 reads (RO_RFWA-l1 / m1 AV, the pointer is 0). Hits: <arm>/watch.jsonl.
+@RFWA
+MASHED_REPLAY_TRACE_WATCH=0x0063dc48,0x0063def4,0x0063e1a0,0x0063e44c

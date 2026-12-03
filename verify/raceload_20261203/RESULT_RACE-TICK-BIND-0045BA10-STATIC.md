@@ -56,9 +56,12 @@ selftest --applied PASS (binder_selftest_applied_10.txt). Menu walk s6_vs / s6_d
 | honest stop | AV in 0x0041efc0 (`*(*(0x0063dc48 + i*0x2ac) + 0x80)`, the record pointer is 0) under 0x00463640 (ADMITTED) <- 0x00462dd0 <- 0x00466b50 <- 0x005a6e10 <- 0x005a6f30 <- 0x004926c0 (the main loop's audio tick, after the first race frame and the render frame returned), log 651 | 0x0053dba0 race-load stop (caller 0x0053d460) inside 0x0040d110, log 632-633 | 0x00430250 race-load stop (caller 0x0047b280), log 344-345 |
 | own-image data pages executable | no | no | no |
 
-[UNCERTAIN] the writer of 0x0063dc48: no re/match source names it (only the reader 0x0041efc0); it lies inside 0x0063c800..0x00644000,
-which REPLAY-SIMRETURN-COMPARE-62 found left at 0 because the end-of-load subtree under 0x0040d110 does not run on RFWA. Test: an RFWAD
-arm that passes 0x0053dba0 and a write watch on 0x0063dc48.
+Writer of 0x0063dc48 (was [UNCERTAIN], resolved): 0x0063dc48 = PSlot record 0x0063d9e0 + 0x268 (`ent`, stride 0x2ac), written by
+the C4 0x00420420 at re/match/s05/00420420.c:199-202 (`s = &DAT_0063d9e0[param_1]; ... s->ent = ent;`), a callee of 0x0040d110. The
+diagnostic watch arm RO_RFWAW-w1 (clean build of cf2be3c04, exe-side write watch on 0x0063dc48 + i*0x2ac, i = 0..3, from tick 0,
+bind62/watch_RO_RFWAW-w1.md) saw 0 writes through the boot, the race load, the anchor and the first race frame, with 0x0040d110 on its
+PORT-OT-RACE stand-in; it ends at the same AV in 0x0041efc0. So the RFWA fault is the missing end-of-load path: it moves only when
+RFWAD runs 0x00420420 (now blocked at 0x0053dea0).
 Open source walls: 0x0053dba0 (679 B, C2, re/match/rwl03/0053dba0.c 75.6% rw9044; 16 ref1 calls to the anchor, class L),
 0x00430250 (53 B, C3, re/match/s07/00430250.c 71.4%; 39 ref1 calls before the warp).
 
