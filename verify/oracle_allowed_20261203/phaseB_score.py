@@ -59,6 +59,18 @@ def v(run, r1, r2):
     return r["verdict"], r["identical_for"], r["ticks"], ",".join(b[0] for b in f.get("blocks", [])[:4]), cls
 
 
+DISPLAY_WORDS = (0x00911f80, 0x00911f8c, 0x00616028, 0x007d40b0)   # rule 56: set at game start from the primary display
+
+
+def display_words(run):
+    import struct
+    f = Path(run) / "ckpt201.data.bin"
+    if not f.exists():
+        return None
+    b = f.read_bytes()
+    return tuple(struct.unpack_from("<I", b, v - pc.DATA_LO)[0] for v in DISPLAY_WORDS)
+
+
 def calls(run):
     p = run / "prov.json"
     if not p.exists():
@@ -67,7 +79,13 @@ def calls(run):
     return str(max((x.get("calls_total", 0) for x in rows), default=0))
 
 
-runs = sorted(d for d in D.iterdir() if (d / "meta.json").exists() and not d.name.startswith("w"))
+REFW = display_words(a.ref1)
+assert REFW == display_words(a.ref2), "the two refs disagree on the display words"
+allruns = sorted(d for d in D.iterdir() if (d / "meta.json").exists() and not d.name.startswith(("w", "MISMATCH")))
+mism = [d for d in allruns if display_words(d) != REFW]
+runs = [d for d in allruns if d not in mism]
+for d in mism:
+    print(f"{d.name}: DISPLAY MISMATCH {[hex(x) for x in display_words(d) or ()]} vs refs {[hex(x) for x in REFW]}: re-run, not scored")
 ctl = [d for d in runs if d.name.startswith("k")]
 rows = [["run", "kind", "calls", "col", "vs", "verdict", "identical_for", "ticks", "first_blocks", "class"]]
 for r in runs:
@@ -106,6 +124,7 @@ for name, xs in by.items():
     summ.append(f"{name}\t{xs[0][2]}\t{newref[5]} {newref[6]}/{newref[7]} {newref[8]} {newref[9]}\t{nk} of {len(vsk)}"
                 f"\t{oldref[5]} {oldref[6]}/{oldref[7]} {oldref[8]} {oldref[9]}\t{verdict}")
 summ.append(f"controls IDENTICAL vs new refs: {ctl_ok} ({[k.name for k in ctl]}); new refs {a.ref1} {a.ref2}; old refs {OLD1} {OLD2}")
+summ.append(f"display words {[hex(x) for x in REFW]} (refs); mismatched runs not scored: {[d.name for d in mism]}")
 summ.append(f"allowed set sha256 {pc.ALLOWED['sha256']}")
 (HERE / "phaseB_summary.txt").write_text("\n".join(summ) + "\n", encoding="utf-8")
 print("\n".join(summ))

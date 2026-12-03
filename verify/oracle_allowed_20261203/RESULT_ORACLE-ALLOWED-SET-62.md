@@ -179,6 +179,25 @@ no builder in the chain computes the pads: they hold what the slot or a copied s
 rw-matrix-rotate-pads-are-stack-garbage (there for RwMatrixRotate 0x004c4d20). That is the justification of FONTPAD-912B and explains
 its root / instrumentation dependence. The register line is closed with this (L0: no further hunt).
 
+## 5e. Rule 56 (display at game start), 13:27 onward
+
+- L0 (13:27): the game reads the PRIMARY display's mode at game start; at 13:27 the primary was DISPLAY1 1536x864 (NVIDIA, PHL monitor,
+  the TV) and DISPLAY5 secondary. Case A above stands for COMPARED state (9 of 9 cross-display pairs IDENTICAL-FOR-600 outside
+  0x00911f80 / 0x00911f8c), but resolution-class words in masked blocks follow the display too, so this row runs only on DISPLAY5
+  (rule 56) and scores no run whose display words differ from the refs'.
+- Display words at the tick-1 dump (ckpt201.data.bin, offset = va - 0x005ea000; 0x00616028 is offset 0x2c028):
+  | run | 0x00616028 / 2c | 0x007d40b0 / b4 | 0x00911f80 / 8c |
+  |---|---|---|---|
+  | new ref1, ref2, k1..k3, wa, wb, wr | 0x400 / 0x300 (1024 x 768) | 0x780 / 0x438 (1920 x 1080) | 0x12 / 0x3c |
+  | MISMATCH_wl_5ab090 (launched 13:23:30, DISPLAY5 primary at launch) | 0x280 / 0x1e0 (640 x 480) | 0xf00 / 0x870 (3840 x 2160) | 0x302 / 0x78 |
+  | old ref1 (2026-11-16) | 0x280 / 0x1e0 | 0xf00 / 0x870 | 0x2b4 / - |
+  The original-side refs hold 0x400 at 0x00616028; 0x280 is the TV class (and the value the stack reads on its own runs).
+- Gate: run_orig.py refuses (rc 3) unless the primary is DISPLAY5 1920x1080 at launch; phaseB_batch.py stops at the first refusal;
+  phaseB_score.py scores only runs whose four display words equal the refs' (a mismatch is set aside as MISMATCH_*, re-run, never a
+  finding). wl_5ab090 passed a launch check but read the TV class (the primary changed during its start), so the post-check is required.
+  b_005a75b0 started 13:28:10 on DISPLAY1 before the gate was saved; its game (pid 19520, this row's) was stopped; set aside.
+- Batch paused at 13:29 (every launch refused: DISPLAY1 primary). Runs kept: k1, k2, k3 (each IDENTICAL-FOR-600 vs the new refs).
+
 ## 6. Phase B (not started)
 
 Waits for: new ref1 / ref2 paths from L0 (REF-REFRESH-ON-NEW-BOARD), recorded after the reboot, with the RAW list of section 5.

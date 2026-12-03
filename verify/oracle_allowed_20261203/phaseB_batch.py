@@ -30,3 +30,6 @@ for label, args in JOBS:
     t0 = time.time()
     rc = subprocess.call(["py", "-3.12", str(HERE / "run_orig.py"), label, *args], cwd=WT)
     print(f"[{label}] rc {rc} in {time.time() - t0:.0f} s", flush=True)
+    if rc == 3:   # run_orig.py refused: the primary display is not DISPLAY5 1920x1080 (rule 56). Pause: stop the batch here.
+        print("[batch] paused: primary display is not DISPLAY5 (rule 56); re-launch the batch once it is", flush=True)
+        break

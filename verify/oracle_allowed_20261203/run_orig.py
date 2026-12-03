@@ -50,6 +50,13 @@ def displays():
 
 
 ctx["display"] = displays()
+# Rule 56 (L0, 2026-12-03 13:27): the game reads the PRIMARY display's mode at game start (0x00911f80, 0x00911f8c, 0x00616028,
+# 0x007d40b0 follow it). Launch only when the primary is \\.\DISPLAY5 1920x1080 (the refs' display); otherwise refuse (rc 3).
+_prim = [a for a in ctx["display"]["attached"] if a["primary"]]
+if not (_prim and _prim[0]["device"] == r"\\.\DISPLAY5" and ctx["display"]["screen"] == [1920, 1080]):
+    print(f"[{L}] REFUSED: primary display is {_prim[0]['device'] if _prim else '?'} {ctx['display']['screen']}, "
+          f"not \\\\.\\DISPLAY5 [1920, 1080] (rule 56)", flush=True)
+    sys.exit(3)
 cmd = ["py", "-3.12", LOCK, "run", "--label", "ORACLE-ALLOWED-SET-62", "--",
        "py", "-3.12", "re/frida/detorig.py", "--label", L, "--out", out.as_posix(), "--clock", "tick", "--boot",
        "--q0", "0x40000000", "--tick-raw", RAW, "--timeout", os.environ.get("TMO", "600"), "--tick-cap", "600",
