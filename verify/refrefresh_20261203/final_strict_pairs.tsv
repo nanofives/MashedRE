@@ -1,0 +1,11 @@
+a	b	records	verdict	first_record	first_tick	blocks	raw_words
+ref1	ref2	600	IDENTICAL-FOR-600				
+ref1	c1	600	IDENTICAL-FOR-600				
+ref1	c4	600	IDENTICAL-FOR-600				
+ref1	c5	600	IDENTICAL-FOR-600				
+ref2	c1	600	IDENTICAL-FOR-600				
+ref2	c4	600	IDENTICAL-FOR-600				
+ref2	c5	600	IDENTICAL-FOR-600				
+c1	c4	600	IDENTICAL-FOR-600				
+c1	c5	600	IDENTICAL-FOR-600				
+c4	c5	600	IDENTICAL-FOR-600				
