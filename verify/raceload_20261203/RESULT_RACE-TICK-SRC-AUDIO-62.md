@@ -1,4 +1,4 @@
-not met (in progress): 4 of 6 functions sourced and listed (0x00463640 and 0x005af8f0 admitted, EQUIV; 0x0045efe0 and 0x005c7330 PROVISIONAL on the ref1 replay). Left: 0x005b7750, 0x005b7a90 (no hooks.csv row, no source), then the 0x0045efe0 byte match.
+not met (in progress): 6 of 6 functions sourced and listed (0x005b7750 and 0x005b7a90 BYTE-IDENTICAL with promotion rows; 0x00463640 and 0x005af8f0 admitted, EQUIV; 0x0045efe0 and 0x005c7330 PROVISIONAL on the ref1 replay). Left: byte-match attempts on 0x0045efe0 and 0x005c7330.
 
 # RESULT RACE-TICK-SRC-AUDIO-62 (run 62, 2026-12-03)
 
@@ -152,3 +152,27 @@ local's first 15 dwords copied to param_2+0x1c..+0x54 (+0x4c is not written: no 
 
 C4 count of this row so far: 1 by match (`c4=match`), 0 by replay. Rule 20: this promotion TSV merges with the binder row
 that regenerates the plans (the stack branch), not alone.
+
+## 5. 0x005b7750 (no row before; caller 0x005b74c0, 4 calls): BYTE-IDENTICAL under rw9044, promotion row
+
+New source `re/match/s27/005b7750.c` (flags `/O2 /Ob1 /G5`, `// TOOLCHAIN rw9044`), from the listing (same
+`decomp_pc.py --create` run; extent 0x005b7750..0x005b7871 from `re/console/pc_funcs.csv`). 0x005b74c0 stores it in
+slot +0x28 (`mov [esi+0x28],0x5b7750` at 0x005b76f0). Body: copies the 15 dwords at param_3+0x1c..+0x54 into a 0x44-byte
+local with param_1 at +0x40 and the callback 0x005b78c0 at +0x3c (0x005b77c9 / 0x005b77cd); `FUN_005b1160(param_1 +
+0x7e, 0, 0)`; unlinks param_1 from its list (+0x14 / +0x18); `FUN_005b0df0` with 5 arguments pushed (0x005b7814..
+0x005b7818); `FUN_005b1260(param_1 + 0x17, &local)`; stores `FUN_005ad0b0(FUN_005ad6a0(&DAT_005e6cf0), *param_1,
+param_3[5], param_3[6])` at +0x58 (the arities of the matched sources of 0x005ad6a0 and 0x005ad0b0); returns param_1,
+or the zero result of either call.
+
+| step | result |
+|---|---|
+| first source, ddk, offset order | 68.7% |
+| ddk, permuter (1495 compiles, moves) | 89.9%: c2 13.00 threads both `return 0` paths into one `xor eax,eax` epilogue. Return-type casts (void *, char *, function pointer, unsigned, short), a result variable, two variables: no change |
+| rw9044 (VC6 SP5 + Processor Pack c2 9044, L-131, the RW audio range) | 96.0%, 4 bytes: c2 9044 keeps the original's two inline epilogues (0x005b7825, 0x005b7840) |
+| rw9044, statements 0x28 / 0x50 swapped | **100.0%, 99/99, 290 B, 0 differing unmasked bytes, BYTE-IDENTICAL** |
+| relocheck.py | OK checked=7 unchecked=0 |
+| VS2022 C++ compile (MATCH_PORT) | OK |
+| hooks.csv | C1 row added with `re/tools/c1_add.py` in `d4e10dea5` |
+| c4_reclass.py batch --tsv re/promotions/RACE-TICK-SRC-AUDIO-62.tsv (dry run) | `0x005b7a90 match PASS byte-identical 145 B, relocheck OK (2/0)`, `0x005b7750 match PASS byte-identical 290 B, relocheck OK (7/0)`: 2 pass, 0 refused |
+
+C4 count of this row: 2 by match (`c4=match`), 0 by replay, 2 admitted (not C4), 2 provisional (not C4).
