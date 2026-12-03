@@ -27,3 +27,5 @@ alias	0041b4d0	PortTop_Bound_0041b4d0	Match/PortTop_0041b4d0.c
 unclean_reuse	00418990
 # RACE-BIND-62 (run 62): 0x004c3d90 (class-A tick window, RACE-TICK-MAP-62 classA_tickmap.tsv) reuses the one exe body raceload binds (alias of RACE-LOAD-004E99B0); the run-53 race_owned.txt reason no longer blocks (rule 8)
 alias	004c3d90	RwCoreLift_004c3d90	RwCore/RwCore_Lifted_00.cpp
+# RACE-BIND-62 (L0 hand-off #8): 0x00544bf0 (rw9044 byte match) has one exe body, raceload's wrapper; reuse it
+alias	00544bf0	PortTop_Bound_00544bf0	Match/PortTop_00544bf0.cpp
