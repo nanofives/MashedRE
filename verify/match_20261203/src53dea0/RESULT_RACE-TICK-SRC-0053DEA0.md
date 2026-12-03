@@ -1,5 +1,7 @@
 # RESULT RACE-TICK-SRC-0053DEA0 (run 62, claude3, Opus 5.5 medium, 2026-12-03)
 
+**Update (ORACLE-REPEATABILITY-62, ORACLE_REPEATABILITY.md section 6): the [UNCERTAIN] below is closed. Both the 0x0068bc00 tick-1 words and the 0x007dcc00 / 0x007dd000 single-record blips occur between no-body controls (d2, s0), so they are run variance, not the body.**
+
 **Not matched: 0x0053dea0 stays at 88.8% under rw9044 /O2 /Ob1 /G5 (source unchanged). PROVISIONAL line added with an in-situ ref1
 replay: 2 of 5 body runs IDENTICAL-FOR-N 600 of 600 against no-body controls; the other 3 stop at tick 0, before the body is
 live, in one block (details below). ref1 call count: 672 calls of 0x0053dea0, all between the warp and the race anchor (race load),
