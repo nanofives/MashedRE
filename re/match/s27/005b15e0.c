@@ -76,15 +76,14 @@ void FUN_005b15e0(int param_1,int param_2,uint param_3,undefined4 param_4,int *p
     }
     while (param_2) {
       iVar3 = param_5[0x52];
-      if ((*(volatile byte *)(iVar3 + 0x10 + 0x14 * param_5[0x54]) & 0x10) != 0) {
+      if (!((*(volatile byte *)(iVar3 + 0x10 + 0x14 * param_5[0x54]) & 0x10) != 0)) {
+        *(volatile int *)(0x10 + iVar3 + param_5[0x54] * 0x14) = 2;
+      } else {
         *(volatile int *)(0x10 + iVar3 + param_5[0x54] * 0x14) = 0x12;
         if ((0 != param_5[0x5a]) && (param_5[0x3b] != -1)) {
           puVar1 = (uint *)(0x10 + param_5[0x52] + 0x14 * param_5[0x54]);
           *(volatile uint *)puVar1 = *(volatile uint *)puVar1 | 4;
         }
-      }
-      else {
-        *(volatile int *)(0x10 + iVar3 + param_5[0x54] * 0x14) = 2;
       }
       iVar3 = 1 + param_5[0x54];
       if (iVar3 == param_5[0x59]) {
@@ -314,8 +313,8 @@ LAB_005b1ceb:
               iVar3 = 0;
               do {
                 *(int *)(iVar3 + param_5[0x66]) = 0;
-                *(int *)(0x10 + iVar3 + param_5[0x52]) = 1;
                 *(int *)(0xc + iVar3 + param_5[0x52]) = 0;
+                *(int *)(0x10 + iVar3 + param_5[0x52]) = 1;
                 iVar3 = 0x14 + iVar3;
                 iVar9 = iVar9 + -1;
               } while (0 != iVar9);
