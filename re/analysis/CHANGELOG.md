@@ -26,6 +26,7 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-03  0x005b0f70  FUN_005b0f70  (none)->C1  added (RACE-TICK-SRC-005B0F70): table-slot target of 0x005b10e0 via the 0x005ad0b0 runtime table (static records 0x006348f0 / 0x006357e0 / 0x00636160, fn word +0x14); Ghidra-missed, extent by transient create (17 B); evidence: verify/match_20261203/src5b0f70/RESULT_RACE-TICK-SRC-005B0F70.md
 2026-12-03  0x005ab100  FUN_005ab100  (none)->C1  added (RACE-TICK-SRC-005AB710): Ghidra entry 0x005ab100 (pc_funcs.csv FUN_005ab100); absolute 0x005ab100 stored as a callback at 0x005ab0df (FUN_005ab090, param_2+0x38) and pushed at 0x005ab24d, 0x005ab30a, 0x005ab354 (arg 4 of 0x005ab560); body 0x005ab100..0x005ab12c switches on param_5+0x40 (1: jmp 0x005ab130, 2: jmp 0x005ab200, 3: jmp [param_5+0x44] with arg5 = param_5+0x48); audio by its RW audio neighbours 0x005ab090 / 0x005ab710; evidence: verify/match_20261203/src5ab710/RESULT_RACE-TICK-SRC-005AB710.md
 2026-12-03  0x005aa180  FUN_005aa180  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s26/005aa180.c; evidence: verify/match_20261203/src5aa180/RESULT_RACE-TICK-SRC-005AA180.md
 2026-12-03  0x005aa180  FUN_005aa180  (none)->C1  added (RACE-TICK-SRC-005AA180): 82 B, callees FUN_005ad320, FUN_005addd0, FUN_005ade90; source BYTE-IDENTICAL (ddk and rw9044), relocheck OK; evidence: verify/match_20261203/src5aa180/RESULT_RACE-TICK-SRC-005AA180.md
