@@ -1,4 +1,4 @@
-met: allowed set as data (re/frida/oracle_allowed_set.tsv, read by prov_compare), every range justified, neighbour plants caught on both paths, 4 controls per verdict on the new refs, both columns reported. Re-judge of 32 binds: 29 kept, 3 demoted (0x00407be0, 0x00538d60 DIVERGED; 0x00539ec0 crashes the original at the race anchor). 0x00911f80 readers: case A.
+met: allowed set as data (re/frida/oracle_allowed_set.tsv, read by prov_compare), every range justified, neighbour plants caught on both paths, 4 controls per verdict on the new refs, both columns reported. Re-judge of 32 binds: 29 kept, 3 demoted (0x00407be0, 0x00538d60 DIVERGED; 0x00539ec0 crashes the original at the race anchor). 0x00911f80 readers: case A (only 0x00911f80); the display words 0x00616028/2c, 0x00616114, 0x007d40b0/b4/b8, 0x007d4128 are hidden by warp_normalize block masks, not the set, so rule 56a (DISPLAY5 only) is required (section 5f).
 
 Parent conditions (L0 relay, 2026-12-03 after the 12:41 reboot); no verdict uses the set until all three hold:
 - Condition 1 (every range justified by measured control-vs-control variance or a named per-boot / per-path writer): MET, section 0.
@@ -164,9 +164,12 @@ of 0, by 0x0045a736 (this run is in the 0 class, so the store of 4 is still not 
 - 0x00911f8c is new in the set (BOARD-MODECOUNT row): the RefreshRate field (+8) of the D3DDISPLAYMODE at 0x00911f84 that call
   [vtbl+0x20] on [0x007d4108] fills (push 0x911f84 at 0x004c7ef8 / 0x004c80b4); its only absolute reader is 0x004c7f4c in
   FUN_004c7a70. Plants for its neighbours 0x00911f88 / 0x00911f90 are caught on both paths (plant_allowed.txt, plant_raw.txt PASS).
-- Verdict: case A. The display reaches no compared state outside these two words, and no game reader of 0x00911f80 runs after game
-  start. Runs on different displays compare under the set. Recommended all the same (not required): keep refs, controls and scored arms
-  on DISPLAY5, which this row's records name (ctx.json "display").
+- Verdict: case A for 0x00911f80 only (no game reader after game start). CORRECTED 2026-12-03 ~19:55 (L0 ask, section 5f): the 9 of 9
+  cross-display pairs included TV-attached runs (p4..p6: 0x00616028=0x280, 0x007d40b0=0xf00), and they compared IDENTICAL only because
+  the blocks 0x00616000 and 0x007d4000 are dropped wholesale by warp_normalize.tsv rows (MASK:crt-cookie 0x00616038, RULE:FILEPTR
+  0x00616110, RULE:HWND 0x007d4104), not because the display reaches no game state. The resolution words feed the game, so a fixed
+  display IS required: rule 56a (DISPLAY5 the only screen) for every ref, control and scored arm. Runs on different displays are not
+  comparable, whatever the compare tool says.
 
 ## 5d. FONTPAD source, closed (L0 hint)
 
@@ -196,6 +199,32 @@ its root / instrumentation dependence. The register line is closed with this (L0
   finding). wl_5ab090 passed a launch check but read the TV class (the primary changed during its start), so the post-check is required.
   b_005a75b0 started 13:28:10 on DISPLAY1 before the gate was saved; its game (pid 19520, this row's) was stopped; set aside.
 - Batch paused at 13:29 (every launch refused: DISPLAY1 primary). Runs kept: k1, k2, k3 (each IDENTICAL-FOR-600 vs the new refs).
+
+## 5f. Display-derived words: what the allowed set masks (L0 ask, 2026-12-03 ~19:50)
+
+(a) Per word, rows of re/frida/oracle_allowed_set.tsv:
+| word | in the allowed set | compared by prov_compare? |
+|---|---|---|
+| 0x00911f80 | yes, BOARD-MODECOUNT (VARIANT, block 0x00911c00) | masked by that row |
+| 0x00911f8c | yes, BOARD-MODECOUNT | masked by that row |
+| 0x00616028 / 0x0061602c | no row | no: block 0x00616000 is hash-only and dropped wholesale by MASK:crt-cookie 0x00616038 and RULE:FILEPTR 0x00616110 (warp_normalize.tsv:26-27) |
+| 0x00616114 | no row | no: same block 0x00616000 |
+| 0x007d40b0 / b4 / b8 | no row | no: block 0x007d4000 dropped wholesale by RULE:HWND 0x007d4104 (warp_normalize.tsv:31) |
+| 0x007d4128 | no row | no: same block 0x007d4000 |
+The set masks no display word other than 0x00911f80 / 0x00911f8c, so nothing was removed from it. The other resolution words are hidden
+by block granularity of pre-existing warp_normalize rows. A word-level compare of both blocks is not possible as a rule: outside the
+masked words they hold heap pointers that differ between ref1 and ref2 (display_blocks_check.txt: 0x00616118, 0x007d4014/18/20/40/44
+differ in every run including ref2).
+
+(b) Yes. cross_display.tsv paired k1 / new ref1 / ref2 (DISPLAY5) with REF-REFRESH p4..p6, whose display words are the TV class
+(0x00616028=0x280, 0x0061602c=0x1e0, 0x00616114=0xf02, 0x007d40b0=0xf00, 0x007d40b4=0x870, 0x007d40b8=0x78, 0x007d4128=0x4f). They came out
+IDENTICAL for the reason in (a). Section 5c is corrected accordingly.
+
+Offline re-score with the resolution words checked directly (display_words_check.py -> display_words_check.txt): the 9 words at all 7
+checkpoints (ticks 0, 1, 17, 18, 299, 301, 600) of k1..k4, all 32 b_* runs and new ref2, against new ref1: 36 of 36 SAME. Only p4 (TV)
+differs (00911f80 12/302, 00616028 400/280, ...). So the 4 controls and the 29 kept binds hold with these words compared; the 3 demotions
+are unchanged. Rule 56a stays: every ref, control and scored arm runs with DISPLAY5 as the only screen, and phaseB_score.py sets aside any
+run whose display words differ from the refs'.
 
 ## 6. Phase B: re-judge on the new refs, both columns (condition 3)
 
