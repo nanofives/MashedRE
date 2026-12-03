@@ -122,6 +122,20 @@ re/tools/bind/state/_shared/rules.tsv, and they link the VS2022 /Ox /fp:precise 
   of any profile (raceload, raceframe, renderframe, audio, bulk, gates) lists one as a callee. Whether any exe caller reaches
   them on the race load or tick path is a census fact (after the merge and the reboot).
 
+## 5. Post-reboot builds, census, baseline, 0x005ab090, head merge (13:00-14:00)
+
+- Clean build ad4d8c56c: ddk f4c86ea0..., IDENTICAL 2777/2957, DIFFERENT 127, refusals 19, rva-lint NEW 0.
+- Census y1 + PLACEHOLDERS_RFWA.tsv / PLACEHOLDERS_RFWAD.tsv (a8c9e6566): RFWAD 43, RFWA 44; vs run 62 x4 only printf 0x004a2cbd and
+  acos 0x004a3384 added. RO_RFWAD-v2 (stop at the OT_TIMER call of 0x005b1260) and RO_RFWAD-w1 (a5789a87f, stop moved to the OT_TIMER
+  call of 0x005ab090) are display-mismatch runs (DISPLAY_CHECK_rule56.md, rule 56 / 56a): re-run pending, not findings.
+- 0x005ab090: 85.7% candidate (6c2a61596) replaced by the byte match of orch/RACE-TICK-SRC-005AB090 @ 799b1821e (a1a6f72af): bound
+  c4=match, PROVISIONAL.tsv row dropped (prov_drop.py --only 0x005ab090 --no-rwc --apply), prov_bind line removed, match.py 106 B
+  BYTE-IDENTICAL, relocheck OK 3/0, promotion dry run PASS; new named stops under it 0x005ab100, 0x005ab710.
+- Merge of orch/integration 758210f95 (drain 1) as fad7bd2d9 (no conflict); selftest --applied PASS (binder_selftest_applied_7.txt).
+- Clean build 074ae978a: ddk a375ee6c..., VS2022 2f5db403..., IDENTICAL 2789/2968 (head 758210f95: 2787/2966; +2 = 0x005b1260,
+  0x005ab090, both IDENTICAL in BYTECHECK), DIFFERENT 127 (= head), refusals 20 (= head), rva-lint NEW 0. No unit newly refused
+  (rule 40). PROVISIONAL.tsv duplicate rvas: none.
+
 ## Checks run
 
 | check | result |
