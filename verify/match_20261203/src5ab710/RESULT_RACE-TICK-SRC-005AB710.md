@@ -102,6 +102,51 @@ hooks.csv: C1 row added by `re/tools/c1_add.py --rva 0x005ab100 --subsystem audi
 Match-only row: no VS2022 build, no object build, no ddkobj check, no binder selftest, no arm, no replay. No frida harness, so no
 frida-<hash> folders came from this row. The Ghidra pool slot (Mashed_pool10) was acquired and released by the script (read-only).
 
+## Next stops after 0x005ab100 (L0 follow-up, 2026-12-03)
+
+State at 758210f95 (hooks.csv, grep of re/match and the Match / RwCore TUs):
+
+| rva | hooks.csv | exe body | outcome |
+|---|---|---|---|
+| 0x005ab560 | C4, c4=match (re/match/s25/005ab560.c, 185 B) | mashedmod/src/mashed_re/Match/PortTop_005ab560.cpp (bulk-bound on the stack) | C4 already: skipped |
+| 0x00550bc0 | C4, c4=match (re/match/s24/00550bc0.c) | RwCore/RwCore_00550bc0.cpp | C4 already: skipped |
+| 0x005509b0 | C4, c4=match (re/match/s24/005509b0.c) | RwCore/RwCore_005509b0.cpp | C4 already: skipped |
+| context+0x44 callback | see below | stack: named stop PortTop_AStop_005b15e0 (orch/RACE-BIND-63, PortTop_AudioStops.cpp:47) | 0x005b15e0 left at 23.2% (no row, no committed match source); stopped on L0's instruction |
+
+Static reading of context+0x44 (ctx44_writers.py / ctx44_writers.txt: every rel32 call of the five functions that store +0x44,
+with the argument recovered from the push sequence, add-esp skips counted). The writers are 0x005ab090 (+0x44 = arg 6, store at
+0x005ab0d5), 0x005ab190 (arg 4, 0x005ab1a0), 0x005ab1c0 (arg 3, 0x005ab1ce), 0x005ab2f0 (arg 5, 0x005ab30f) and 0x005ab340 (arg 3,
+0x005ab34d). Of their 15 call sites, 12 pass the constant 0x005b15e0 and 3 pass 0x005b2e70 (0x005b2e5d in FUN_005b2de0, 0x005b2ee3 and
+0x005b2fb5 in FUN_005b2e70). The site 0x005b184d takes its arg 4 from the pushes at 0x005b17fb / 0x005b1801 before the branch at
+0x005b1806 (0x005b15e0). The stack's path calls 0x005ab090 from 0x005b1260 at 0x005b14e5 with `push 0x5b15e0` at 0x005b14d3 (arg 6).
+So the callback reached through 0x005ab100 / 0x005ab130 / 0x005ab200 is 0x005b15e0 while the context was last written by the
+0x005b1260 / 0x005b15e0 / 0x005b2190 paths, and 0x005b2e70 after a 0x005b2de0 / 0x005b2e70 write. [UNCERTAIN] which one runs on the ref1
+race path (register line; an arm resolves it, as L0 says).
+
+0x005b15e0 (FUN_005b15e0, pc_funcs.csv `0x005b15e0,0x005b1f50,2417`, contiguous; no hooks.csv row; 0x005b2e70 also has no row):
+- Source from Ghidra's decompilation (decomp_005b15e0_005b2e70_ghidra.txt), rw9044 /O2 /Ob1 /G5: 23.8% (666/711 insns, 2171 B).
+  Flag tests as Ghidra's byte reads: 21.7%. Volatile byte reads: 21.9%. 0x20000 branch flipped: 23.2% (wip_005b15e0/005b15e0_wip_23.2.c,
+  sha256 dab6977d41d036ca42965daf7456cee5669e3a378e0a855aaf2902807de5e239). Whole pointer volatile: 27.1% (regs 30.8%).
+  Flag sweep (rw9044 and ddk x 10 flag sets): /O2 /G5 family best; no other set closer.
+- Bounded permute (match_permute.py --rounds 8 --walk 200 --time 1200, two starts): 23.2 -> 32.8 -> 36.0% and 27.1 -> 32.3% after
+  1-2 rounds. Both runs were stopped by me on L0's instruction (PIDs 23516 / 21352 and their launchers), before the tool wrote its best
+  variant, so the 36.0% variant is not kept; permute_logs.txt has the rounds.
+- Residue classes, from the 23.2% listing against the original (orig listing 0x005b15e0..0x005b1f50):
+  1. Register plan: ours keeps param_3 in ebx and a zero register in ebp (`xor ebp,ebp` at +0x20, `cmp x,ebp` throughout); the
+     original keeps param_3 in ebp (0x005b15e2) and no zero register, with 0x12 / 2 held in ebx / ebp across the 0x150 ring loop
+     (0x005b1656 / 0x005b165b).
+  2. Flag word +0x188: the original tests memory directly (`test byte ptr [esi+0x188], imm` at 0x005b15fa, 0x005b170e, 0x005b1727,
+     0x005b17b8, 0x005b1d54; `test dword ptr [esi+0x188], 0x20000` at 0x005b16e4) and reloads it for each clear or set; ours loads it
+     into a register once.
+  3. Ring entry +0x10: the original recomputes `idx*5` after the byte test (0x005b1674) and sets bit 2 by load / or / store
+     (0x005b16a9..0x005b16ae); ours keeps the address in eax and emits `or dword ptr [eax], 4`.
+  4. Block layout: the original places the 0x20000 / FUN_00550bc0 part of LAB_005b16e4 inline after the semaphore block (0x005b16e4..
+     0x005b170d) and the FUN_005b8130 / FUN_005b2190 tail last (0x005b1f37..0x005b1f50); ours moves the whole label block out of line
+     (c2 gives the same layout for every source structure tried).
+  Length: ours 2171-2213 B against 2417 B.
+
+Not done on 0x005b15e0: hooks.csv row (only the source's committed state would justify one), promotion, bind. 0x005b2e70 (337 B) not started.
+
 ## Greps (rule 16 / L-189)
 
 - re/orchestrator/UNCERTAIN_REGISTER.md: 0 hits for 005ab710 and 005ab100 before this row; this row adds one line (0x005ab100's

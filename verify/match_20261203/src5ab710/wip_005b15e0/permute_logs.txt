@@ -1,0 +1,5 @@
+start 23.2% (regs-renamed 24.0%, in place 1.3%)
+round 1: 32.8% (regs-renamed 34.2%, in place 1.8%) via swap (455 variants)
+round 2: 36.0% (regs-renamed 37.1%, in place 5.5%) via move (455 variants)
+start 27.1% (regs-renamed 27.6%, in place 6.0%)
+round 1: 32.3% (regs-renamed 33.0%, in place 8.2%) via move (462 variants)
