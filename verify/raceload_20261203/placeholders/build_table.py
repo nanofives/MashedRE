@@ -154,6 +154,29 @@ ROWS += [
     (["PortTop_HandPollKeyboard"], "0x004967e0", "hand", "0x00492d20 (PortTop_StandIn_004967e0)", "MASHED_REPLAY (returns at once)",
      "mashedmod/src/mashed_re/Match/PortTop_00492370.cpp:278", "hand keyboard poll (reached when the replay raw poll reports a device)"),
 ]
+# ---- CRT hand stand-ins (RACE-TICK-STACK-63, L0 2026-12-03): exe bodies that do other work than the original's CRT function.
+# Target rows from verify/racetick_20261203/stack63/targets_crt.py (all MashedCrt_* / PortTop_Crt_* symbols of the map).
+ROWS += [
+    (["PortTop_Crt_004a2cbd"], "0x004a2cbd", "hand", "0x00408a70, 0x00410860, 0x004111c0, 0x00411d90, 0x0045d460, 0x00462950, 0x00479330 and 0x00493710",
+     "none (no exe route runs the original printf)", "mashedmod/src/mashed_re/Match/PortTop_00493710.cpp:95",
+     "printf: vsnprintf into a 0x200-byte stack buffer and PortTop93_Log to mashed_re.log; the original writes through the stdout "
+     "FILE (0x004a5f4a / 0x004a5fbf / 0x004a6047 / 0x004a2d18 under it, verify/racetick_20261203/stack63/tick1_bodies_1bd70d44b.tsv)"),
+    (["MashedCrt_acos_004a3384"], "0x004a3384", "hand", "0x004093b0, 0x004252c0, 0x0046c7d0, 0x0046d570, 0x00481a30, 0x00487280 and 0x004783f0",
+     "none", "mashedmod/src/mashed_re/Match/PortTop_CrtMath.cpp:21",
+     "acos: hand x87 body for |x| < 1 (fsqrt / fpatan under cw 0x027f), std::acos otherwise; does not run the original's "
+     "0x004a713b -> 0x004a7047 -> 0x004ae17b (__87except) -> 0x004a842d (_set_errno) path, which ref1 tick 1 enters 24 of 24 calls "
+     "(verify/census_tick1_20261203/tick1_ordered.tsv); [UNCERTAIN] its effect, re/orchestrator/UNCERTAIN_REGISTER.md:122 (CRT-MATH-FINAL-FORM)"),
+]
+# ---- VS2022-compiled library bodies (parent ruling, run 63, on LIB-ROUTE-166): a binder `lib` rule of qhull-2002.1 links the
+# VS2022 /Ox /fp:precise build of the vendored library in both builds, not the original's code (L-125). Class vs2022-lib, one row
+# per rule, from the tree's re/tools/bind/state/*/rules.tsv (targets: verify/racetick_20261203/stack63/targets_crt.py).
+for _rf in sorted((W / "re/tools/bind/state").glob("*/rules.tsv")):
+    for _i, _ln in enumerate(_rf.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        _f = _ln.split("\t")
+        if len(_f) >= 4 and _f[0] == "lib" and _f[2] == "qhull-2002.1" and re.match(r"^[0-9a-f]{8}$", _f[1]):
+            ROWS.append(([_f[3]], "0x" + _f[1], "vs2022-lib", "bound callers (lib route)", "none (HB-DDK-QHULL-LIB)",
+                         f"{_rf.relative_to(W).as_posix()}:{_i}",
+                         f"{_f[3]}: qhull-2002.1 compiled by VS2022 (/Ox /fp:precise, LIB-ROUTE-166 RESULT section 3), not the original's code"))
 # librw routes: MashedRw_<name>_<rva> runs librw when neither RwCore_FrameRoute nor RwCore_Enabled holds (ROLOAD); on RFWA every
 # entered route goes to the RW core (census RO_RFWA-c2; LibRw/RwApiBind.cpp, RwCore_FrameRoute / RwCore_Enabled first statement)
 _seen = {x for r in ROWS for x in r[0]}

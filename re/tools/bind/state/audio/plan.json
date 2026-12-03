@@ -4721,7 +4721,24 @@
 "Audio/RingHeaderInit.cpp"
 ],
 "005b1260": [
-"stop"
+"bind",
+"re/match/s27/005b1260.c",
+"match",
+[
+"005ab090",
+"005adfe0",
+"005ae010",
+"005ae0b0",
+"005aea10",
+"005aeea0",
+"005b1240",
+"005b1250",
+"005b1500",
+"005b15e0",
+"005b73b0",
+"005b8040"
+],
+[]
 ],
 "005b78c0": [
 "stop"
@@ -5245,6 +5262,36 @@
 ],
 []
 ],
+"005ab090": [
+"bind",
+"re/match/s25/005ab090.c",
+"match",
+[
+"00550670",
+"005ab100",
+"005ab710"
+],
+[]
+],
+"005b1240": [
+"stop"
+],
+"005b1250": [
+"stop"
+],
+"005b15e0": [
+"stop"
+],
+"005b73b0": [
+"reuse",
+"AudioFindExtension",
+"Audio/AudioLeaves_ab3.cpp"
+],
+"005b8040": [
+"reuse",
+"PortTop_Bound_005b8040",
+"Match/PortTop_005b8040.cpp"
+],
 "005ab150": [
 "bind",
 "re/match/s25/005ab150.c",
@@ -5263,12 +5310,6 @@
 []
 ],
 "005b3300": [
-"stop"
-],
-"005b1240": [
-"stop"
-],
-"005b1250": [
 "stop"
 ],
 "005b3a00": [
@@ -5528,6 +5569,37 @@
 ],
 []
 ],
+"00550670": [
+"reuse",
+"PortTop_Bound_00550670",
+"Match/PortTop_00550670.cpp"
+],
+"005ab100": [
+"bind",
+"re/match/s25/005ab100.c",
+"match",
+[
+"005509b0",
+"00550bc0",
+"005ab560"
+],
+[
+"005ab130",
+"005ab200"
+]
+],
+"005ab710": [
+"bind",
+"re/match/s25/005ab710.c",
+"match",
+[
+"00550950",
+"005509b0",
+"00550bc0",
+"005ab980"
+],
+[]
+],
 "00550910": [
 "reuse",
 "RwCore_00550910",
@@ -5624,6 +5696,31 @@
 "005b0bb0": [
 "stop"
 ],
+"005509b0": [
+"reuse",
+"RwCore_005509b0",
+"RwCore/RwCore_005509b0.cpp"
+],
+"00550bc0": [
+"reuse",
+"RwCore_00550bc0",
+"RwCore/RwCore_00550bc0.cpp"
+],
+"005ab560": [
+"reuse",
+"PortTop_Bound_005ab560",
+"Match/PortTop_005ab560.cpp"
+],
+"00550950": [
+"reuse",
+"RwCore_00550950",
+"RwCore/RwCore_00550950.cpp"
+],
+"005ab980": [
+"reuse",
+"PortTop_Bound_005ab980",
+"Match/PortTop_005ab980.cpp"
+],
 "005ab620": [
 "stop"
 ],
@@ -5643,10 +5740,5 @@
 "reuse",
 "PortTop_Bound_005ae170",
 "Match/PortTop_005ae170.cpp"
-],
-"005b73b0": [
-"reuse",
-"AudioFindExtension",
-"Audio/AudioLeaves_ab3.cpp"
 ]
 }

@@ -1,0 +1,4 @@
+0x005ab090 _FUN_005ab090: 100.0% (regs 100.0%, ops 100.0%)  35/35 ins  flags=/O2 /Ob1 /G5 tc=rw9044
+   bytes: 106 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x005ab090	OK	checked=3	unchecked=0	005ab090.c	
+[1/1] 0x005ab090 match PASS byte-identical 106 B, relocheck OK (3/0)

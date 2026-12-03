@@ -2646,7 +2646,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x005b11f0	FUN_005b11f0	matched	PortTop_Bound_005b11f0	PORT-TOP-AUDIOTICK-STOPS: re/match/s27/005b11f0.c (c4=match), Match/PortTop_005b11f0.cpp	3	
 0x005b1240	FUN_005b1240	missing	PortTop_AStop_005b1240	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
 0x005b1250	FUN_005b1250	missing	PortTop_AStop_005b1250	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
-0x005b1260	FUN_005b1260	missing	PortTop_AStop_005b1260	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
+0x005b1260	FUN_005b1260	matched	PortTop_Bound_005b1260	RACE-TICK-STACK-63: re/match/s27/005b1260.c (c4=match), Match/PortTop_005b1260.cpp	3	
 0x005b78c0	FUN_005b78c0	missing	PortTop_AStop_005b78c0	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
 0x00405540	FUN_00405540	missing	PortTop_BulkStop_00405540	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	3	0x00442600
 0x00407be0	FUN_00407be0	matched	PortTop_Bound_00407be0	RACE-BIND-C4-BULK: re/match/s01/00407be0.c (L-126 admitted, re/match/ADMITTED.tsv, not a byte match), Match/PortTop_00407be0.cpp	1	
@@ -2818,12 +2818,12 @@ rva	name	kind	exe_symbol	note	level	caller
 0x005aa180	FUN_005aa180	matched	PortTop_Bound_005aa180	RACE-BIND-62: re/match/s26/005aa180.c (c4=match), Match/PortTop_005aa180.cpp	2	0x005a9ff0
 0x005aa8a0	FUN_005aa8a0	matched	PortTop_Bound_005aa8a0	RACE-BIND-C4-BULK: re/match/s25/005aa8a0.c (c4=match), Match/PortTop_005aa8a0.cpp	1	
 0x005aa8d0	FUN_005aa8d0	missing	PortTop_BulkStop_005aa8d0	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x005aa8a0
-0x005ab100	FUN_005ab100	missing	PortTop_BulkStop_005ab100	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x005ab2f0
+0x005ab100	FUN_005ab100	matched	PortTop_Bound_005ab100	RACE-TICK-STACK-63: re/match/s25/005ab100.c (c4=match), Match/PortTop_005ab100.cpp	2	0x005ab2f0
 0x005ab190	FUN_005ab190	matched	PortTop_Bound_005ab190	RACE-BIND-C4-BULK: re/match/s25/005ab190.c (c4=match), Match/PortTop_005ab190.cpp	1	
 0x005ab2f0	FUN_005ab2f0	matched	PortTop_Bound_005ab2f0	RACE-BIND-C4-BULK: re/match/s25/005ab2f0.c (c4=match), Match/PortTop_005ab2f0.cpp	1	
 0x005ab340	FUN_005ab340	matched	PortTop_Bound_005ab340	RACE-BIND-C4-BULK: re/match/s25/005ab340.c (c4=match), Match/PortTop_005ab340.cpp	1	
 0x005ab560	FUN_005ab560	matched	PortTop_Bound_005ab560	RACE-BIND-C4-BULK: re/match/s25/005ab560.c (c4=match), Match/PortTop_005ab560.cpp	2	0x005ab190
-0x005ab710	FUN_005ab710	missing	PortTop_BulkStop_005ab710	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	3	0x005ab560
+0x005ab710	FUN_005ab710	matched	PortTop_Bound_005ab710	RACE-TICK-STACK-63: re/match/s25/005ab710.c (c4=match), Match/PortTop_005ab710.cpp	3	0x005ab560
 0x005ab980	FUN_005ab980	matched	PortTop_Bound_005ab980	RACE-BIND-C4-BULK: re/match/s25/005ab980.c (c4=match), Match/PortTop_005ab980.cpp	1	
 0x005ae170	FUN_005ae170	near-match	PortTop_Bound_005ae170	RACE-BIND-C4-BULK: re/match/s26/005ae170.c (hooks.csv C4 by c4=frida-replay, NOT a byte match; L-126 provisional, re/match/PROVISIONAL.tsv), Match/PortTop_005ae170.cpp	1	
 0x005aeda0	FUN_005aeda0	missing	PortTop_BulkStop_005aeda0	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x005b3020
@@ -2879,6 +2879,40 @@ rva	name	kind	exe_symbol	note	level	caller
 0x005b73b0	FUN_005b73b0	matched	AudioFindExtension	RACE-BIND-62: existing exe body Audio/AudioLeaves_ab3.cpp	3	
 0x004a3090	FUN_004a3090	library	ddkcrt_floor	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt_floor (ddkcrt:floor_pentium4.obj:_floor, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
 0x004a30d0	FUN_004a30d0	library	ddkcrt__floor_pentium4	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__floor_pentium4 (ddkcrt:floor_pentium4.obj:__floor_pentium4, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x005b15e0	FUN_005b15e0	missing	PortTop_AStop_005b15e0	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
+0x005ab090	FUN_005ab090	matched	PortTop_Bound_005ab090	RACE-TICK-STACK-63: re/match/s25/005ab090.c (c4=match), Match/PortTop_005ab090.cpp	3	
+0x00407580	FUN_00407580	matched	SubsystemARecordKey	RACE-BIND-C4-BULK: existing exe body Gameplay/SubsystemARecordKey.cpp	1	
+0x00407cd0	FUN_00407cd0	matched	PP_407cd0	RACE-BIND-C4-BULK: existing exe body Match/MatchS01_00407cd0.cpp	1	
+0x00407d70	FUN_00407d70	matched	RangeTableCountGroup	RACE-BIND-C4-BULK: existing exe body Match/PortBatch_GAMEPLAY_00407d70.cpp	1	
+0x00407db0	FUN_00407db0	matched	RangeTableGroupOffset	RACE-BIND-C4-BULK: existing exe body Match/PortBatch_GAMEPLAY_00407db0.cpp	1	
+0x00413bc0	FUN_00413bc0	matched	HudUvRect413bc0	RACE-BIND-C4-BULK: existing exe body HUD/ScenarioLeaves_sa1.cpp	1	
+0x00418a30	FUN_00418a30	matched	PortTop_Local_004194f0_00418a30	RACE-BIND-C4-BULK: existing exe body Match/PortTop_004194f0.c	1	
+0x0041ae20	FUN_0041ae20	matched	Copy41ae20	RACE-BIND-C4-BULK: existing exe body Race/SubStateCallees.cpp	1	
+0x0041c410	FUN_0041c410	matched	PortTop_Local_0041cc50_0041c410	RACE-BIND-C4-BULK: existing exe body Match/PortTop_0041cc50.cpp	1	
+0x0041c9a0	FUN_0041c9a0	matched	FUN_0041c9a0	RACE-BIND-C4-BULK: existing exe body Match/MatchS04_0041c9a0.cpp	1	
+0x0041f090	FUN_0041f090	matched	GetPlayerStateBits	RACE-BIND-C4-BULK: existing exe body Match/MatchS04_0041f090.cpp	1	
+0x0041f710	FUN_0041f710	matched	CR_41f710Body	RACE-BIND-C4-BULK: existing exe body Match/MatchS05_0041f710.cpp	1	
+0x00420de0	FUN_00420de0	matched	PortTop_Local_004215c0_00420de0	RACE-BIND-C4-BULK: existing exe body Match/PortTop_004215c0.cpp	1	
+0x00420e00	FUN_00420e00	matched	PortTop_Local_004215a0_00420e00	RACE-BIND-C4-BULK: existing exe body Match/PortTop_004215a0.cpp	1	
+0x00421100	FUN_00421100	matched	PortTop_Local_00421160_00421100	RACE-BIND-C4-BULK: existing exe body Match/PortTop_00421160.cpp	1	
+0x004216b0	FUN_004216b0	matched	PortTop_Local_004219c0_004216b0	RACE-BIND-C4-BULK: existing exe body Match/PortTop_004219c0.cpp	1	
+0x00426cb0	FUN_00426cb0	matched	SlotIndexToPtr	RACE-BIND-C4-BULK: existing exe body Match/MatchS06_00426cb0.cpp	1	
+0x00427680	FUN_00427680	matched	RwCore_00427680	RACE-BIND-C4-BULK: existing exe body RwCore/RwCore_00427680.cpp	1	
+0x00442c80	FUN_00442c80	matched	RubberBandGateMatched	RACE-BIND-C4-BULK: existing exe body Match/MatchS08_00442c80.cpp	1	
+0x00442ce0	FUN_00442ce0	matched	RubberBandGripMatched	RACE-BIND-C4-BULK: existing exe body Match/MatchS08_00442ce0.cpp	1	
+0x00443300	FUN_00443300	matched	AiSplineEval_x87_match	RACE-BIND-C4-BULK: existing exe body Match/MatchS08_00443300.cpp	1	
+0x0045c330	FUN_0045c330	matched	PredNot45c330	RACE-BIND-C4-BULK: existing exe body Match/MatchS10_0045c330.cpp	1	
+0x0046c570	FUN_0046c570	matched	VehicleDampVec3	RACE-BIND-C4-BULK: existing exe body Match/MatchS11_0046c570.cpp	1	
+0x0046c5f0	FUN_0046c5f0	matched	FUN_0046c5f0	RACE-BIND-C4-BULK: existing exe body Match/MatchPilot_0046c5f0.cpp	3	
+0x0046d700	FUN_0046d700	matched	VehicleVec3At9C8Get	RACE-BIND-C4-BULK: existing exe body Match/MatchS11_0046d700.cpp	1	
+0x0047ea40	FUN_0047ea40	matched	RwpSceneStepWrapper	RACE-BIND-C4-BULK: existing exe body Match/MatchS13_0047ea40.cpp	1	
+0x00482140	FUN_00482140	missing	PortTop_BulkStop_00482140	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
+0x004826d0	FUN_004826d0	matched	PhysicsCollisionBodyCreate	RACE-BIND-C4-BULK: existing exe body Match/MatchS13_004826d0.cpp	1	
+0x004844a0	FUN_004844a0	matched	PortTop_Local_00484580_004844a0	RACE-BIND-C4-BULK: existing exe body Match/PortTop_00484580.cpp	1	
+0x00484c70	FUN_00484c70	matched	WorldObjectsBaseGet	RACE-BIND-C4-BULK: existing exe body Match/MatchS14_00484c70.cpp	1	
+0x00485c20	FUN_00485c20	matched	PortTop_Local_00485e50_00485c20	RACE-BIND-C4-BULK: existing exe body Match/PortTop_00485e50.cpp	1	
+0x0048aff0	FUN_0048aff0	matched	PortTop_Local_0048b440_0048aff0	RACE-BIND-C4-BULK: existing exe body Match/PortTop_0048b440.cpp	1	
+0x00496900	FUN_00496900	matched	SlotActiveThunk	RACE-BIND-C4-BULK: existing exe body Match/MatchGFFU_00497450.cpp	1	
 0x004a7047	FUN_004a7047	library	ddkcrt__startOneArgErrorHandling	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__startOneArgErrorHandling (ddkcrt:genexcep.obj:__startOneArgErrorHandling, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
 0x004a70a5	FUN_004a70a5	library	ddkcrt__load_CW	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__load_CW (ddkcrt:common.obj:__load_CW, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
 0x004a70d5	FUN_004a70d5	library	ddkcrt__fload_withFB	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__fload_withFB (ddkcrt:common.obj:__fload_withFB, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
@@ -2942,38 +2976,6 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0059ce60	FUN_0059ce60	library	qh_removevertex	RACE-BIND-C4-BULK: vendored library symbol qh_removevertex (lib:qhull-2002.1:src/poly.c:1090)	1	
 0x005c1a40	FUN_005c1a40	library	ddkcrt__hypothlp	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__hypothlp (ddkcrt:hypot.obj:__hypothlp, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
 0x005c29cb	FUN_005c29cb	library	ddkcrt_clock	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt_clock (ddkcrt:clock.obj:_clock, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
-0x00407580	FUN_00407580	matched	SubsystemARecordKey	RACE-BIND-C4-BULK: existing exe body Gameplay/SubsystemARecordKey.cpp	1	
-0x00407cd0	FUN_00407cd0	matched	PP_407cd0	RACE-BIND-C4-BULK: existing exe body Match/MatchS01_00407cd0.cpp	1	
-0x00407d70	FUN_00407d70	matched	RangeTableCountGroup	RACE-BIND-C4-BULK: existing exe body Match/PortBatch_GAMEPLAY_00407d70.cpp	1	
-0x00407db0	FUN_00407db0	matched	RangeTableGroupOffset	RACE-BIND-C4-BULK: existing exe body Match/PortBatch_GAMEPLAY_00407db0.cpp	1	
-0x00413bc0	FUN_00413bc0	matched	HudUvRect413bc0	RACE-BIND-C4-BULK: existing exe body HUD/ScenarioLeaves_sa1.cpp	1	
-0x00418a30	FUN_00418a30	matched	PortTop_Local_004194f0_00418a30	RACE-BIND-C4-BULK: existing exe body Match/PortTop_004194f0.c	1	
-0x0041ae20	FUN_0041ae20	matched	Copy41ae20	RACE-BIND-C4-BULK: existing exe body Race/SubStateCallees.cpp	1	
-0x0041c410	FUN_0041c410	matched	PortTop_Local_0041cc50_0041c410	RACE-BIND-C4-BULK: existing exe body Match/PortTop_0041cc50.cpp	1	
-0x0041c9a0	FUN_0041c9a0	matched	FUN_0041c9a0	RACE-BIND-C4-BULK: existing exe body Match/MatchS04_0041c9a0.cpp	1	
-0x0041f090	FUN_0041f090	matched	GetPlayerStateBits	RACE-BIND-C4-BULK: existing exe body Match/MatchS04_0041f090.cpp	1	
-0x0041f710	FUN_0041f710	matched	CR_41f710Body	RACE-BIND-C4-BULK: existing exe body Match/MatchS05_0041f710.cpp	1	
-0x00420de0	FUN_00420de0	matched	PortTop_Local_004215c0_00420de0	RACE-BIND-C4-BULK: existing exe body Match/PortTop_004215c0.cpp	1	
-0x00420e00	FUN_00420e00	matched	PortTop_Local_004215a0_00420e00	RACE-BIND-C4-BULK: existing exe body Match/PortTop_004215a0.cpp	1	
-0x00421100	FUN_00421100	matched	PortTop_Local_00421160_00421100	RACE-BIND-C4-BULK: existing exe body Match/PortTop_00421160.cpp	1	
-0x004216b0	FUN_004216b0	matched	PortTop_Local_004219c0_004216b0	RACE-BIND-C4-BULK: existing exe body Match/PortTop_004219c0.cpp	1	
-0x00426cb0	FUN_00426cb0	matched	SlotIndexToPtr	RACE-BIND-C4-BULK: existing exe body Match/MatchS06_00426cb0.cpp	1	
-0x00427680	FUN_00427680	matched	RwCore_00427680	RACE-BIND-C4-BULK: existing exe body RwCore/RwCore_00427680.cpp	1	
-0x00442c80	FUN_00442c80	matched	RubberBandGateMatched	RACE-BIND-C4-BULK: existing exe body Match/MatchS08_00442c80.cpp	1	
-0x00442ce0	FUN_00442ce0	matched	RubberBandGripMatched	RACE-BIND-C4-BULK: existing exe body Match/MatchS08_00442ce0.cpp	1	
-0x00443300	FUN_00443300	matched	AiSplineEval_x87_match	RACE-BIND-C4-BULK: existing exe body Match/MatchS08_00443300.cpp	1	
-0x0045c330	FUN_0045c330	matched	PredNot45c330	RACE-BIND-C4-BULK: existing exe body Match/MatchS10_0045c330.cpp	1	
-0x0046c570	FUN_0046c570	matched	VehicleDampVec3	RACE-BIND-C4-BULK: existing exe body Match/MatchS11_0046c570.cpp	1	
-0x0046c5f0	FUN_0046c5f0	matched	FUN_0046c5f0	RACE-BIND-C4-BULK: existing exe body Match/MatchPilot_0046c5f0.cpp	3	
-0x0046d700	FUN_0046d700	matched	VehicleVec3At9C8Get	RACE-BIND-C4-BULK: existing exe body Match/MatchS11_0046d700.cpp	1	
-0x0047ea40	FUN_0047ea40	matched	RwpSceneStepWrapper	RACE-BIND-C4-BULK: existing exe body Match/MatchS13_0047ea40.cpp	1	
-0x00482140	FUN_00482140	missing	PortTop_BulkStop_00482140	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
-0x004826d0	FUN_004826d0	matched	PhysicsCollisionBodyCreate	RACE-BIND-C4-BULK: existing exe body Match/MatchS13_004826d0.cpp	1	
-0x004844a0	FUN_004844a0	matched	PortTop_Local_00484580_004844a0	RACE-BIND-C4-BULK: existing exe body Match/PortTop_00484580.cpp	1	
-0x00484c70	FUN_00484c70	matched	WorldObjectsBaseGet	RACE-BIND-C4-BULK: existing exe body Match/MatchS14_00484c70.cpp	1	
-0x00485c20	FUN_00485c20	matched	PortTop_Local_00485e50_00485c20	RACE-BIND-C4-BULK: existing exe body Match/PortTop_00485e50.cpp	1	
-0x0048aff0	FUN_0048aff0	matched	PortTop_Local_0048b440_0048aff0	RACE-BIND-C4-BULK: existing exe body Match/PortTop_0048b440.cpp	1	
-0x00496900	FUN_00496900	matched	SlotActiveThunk	RACE-BIND-C4-BULK: existing exe body Match/MatchGFFU_00497450.cpp	1	
 0x004b64e0	FUN_004b64e0	matched	MemsetInline	RACE-BIND-C4-BULK: existing exe body Input/MemsetInline_ag1.cpp	1	
 0x004c0b70	FUN_004c0b70	matched	RwCore_004c0b70	RACE-BIND-C4-BULK: existing exe body RwCore/RwCore_004c0b70.cpp	1	
 0x004c1740	FUN_004c1740	matched	RwCore_004c1740	RACE-BIND-C4-BULK: existing exe body RwCore/RwCore_004c1740.cpp	1	

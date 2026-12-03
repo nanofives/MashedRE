@@ -1,0 +1,29 @@
+0x005ab100 _FUN_005ab100: 55.6% (regs 55.6%, ops 59.3%)  16/27 ins  flags=/O2 /Ob1 /G5 tc=rw9044
+   = mov ecx, dword ptr [esp + 0x14]              | mov ecx, dword ptr [esp + 0x14]
+   = mov eax, dword ptr [ecx + 0x40]              | mov eax, dword ptr [ecx + 0x40]
+   = dec eax                                      | dec eax
+   = je 0x23                                      | je 0x5ab123
+   = dec eax                                      | dec eax
+   = je 0x1a                                      | je 0x5ab11a
+   = dec eax                                      | dec eax
+   = jne 0x2c                                     | jne 0x5ab12c
+   = mov eax, dword ptr [ecx + 0x48]              | mov eax, dword ptr [ecx + 0x48]
+   = mov dword ptr [esp + 0x14], eax              | mov dword ptr [esp + 0x14], eax
+   = jmp dword ptr [ecx + 0x44]                   | jmp dword ptr [ecx + 0x44]
+   = mov dword ptr [esp + 0x14], ecx              | mov dword ptr [esp + 0x14], ecx
+   = jmp 0x23                                     | jmp 0x5ab200
+   = mov dword ptr [esp + 0x14], ecx              | mov dword ptr [esp + 0x14], ecx
+   ! jmp 0x2c                                     | jmp 0x5ab130
+   = ret                                          | ret 
+   !                                              | nop 
+   !                                              | nop 
+   !                                              | nop 
+   !                                              | mov eax, dword ptr [esp + 0x14]
+   !                                              | mov ecx, dword ptr [esp + 4]
+   !                                              | mov dword ptr [esp + 4], ecx
+   !                                              | mov edx, dword ptr [eax]
+   !                                              | mov dword ptr [edx + 0xc], ecx
+   !                                              | mov edx, dword ptr [eax + 0x48]
+   !                                              | mov dword ptr [esp + 0x14], edx
+   !                                              | jmp dword ptr [eax + 0x44]
+   bytes: 45 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
