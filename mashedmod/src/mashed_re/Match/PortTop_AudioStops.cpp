@@ -37,7 +37,6 @@ void PortTop_AStop_005af670(void) { PortTop_AudioCalleeStop(0x005af670u, 0u, _Re
 void PortTop_AStop_005af690(void) { PortTop_AudioCalleeStop(0x005af690u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005af780(void) { PortTop_AudioCalleeStop(0x005af780u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005af7d0(void) { PortTop_AudioCalleeStop(0x005af7d0u, 0u, _ReturnAddress()); }
-void PortTop_AStop_005afa00(void) { PortTop_AudioCalleeStop(0x005afa00u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005afcf0(void) { PortTop_AudioCalleeStop(0x005afcf0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005b0bb0(void) { PortTop_AudioCalleeStop(0x005b0bb0u, 0u, _ReturnAddress()); }
 void PortTop_AStop_005b0cf0(void) { PortTop_AudioCalleeStop(0x005b0cf0u, 0u, _ReturnAddress()); }

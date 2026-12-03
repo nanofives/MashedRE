@@ -2637,7 +2637,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0045b300	FUN_0045b300	matched	PortTop_Bound_0045b300	PORT-OT-RACE: re/match/racepath/0045b300.c (c4=match), Match/PortTop_0045b300.cpp	1	0x0040d270
 0x0041efc0	FUN_0041efc0	matched	PortTop_Bound_0041efc0	PORT-TOP-AUDIOTICK-STOPS: re/match/s04/0041efc0.c (c4=match), Match/PortTop_0041efc0.cpp	4	0x00463640
 0x00420d80	FUN_00420d80	matched	PortTop_Local_00421160_00420d80	PORT-TOP-AUDIOTICK-STOPS: existing exe body Match/PortTop_00421160.cpp	4	0x00463640
-0x005afa00	FUN_005afa00	missing	PortTop_AStop_005afa00	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
+0x005afa00	FUN_005afa00	near-match	PortTop_Bound_005afa00	RACE-BIND-62: re/match/s26/005afa00.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_005afa00.cpp	3	
 0x005afcf0	FUN_005afcf0	missing	PortTop_AStop_005afcf0	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
 0x005b09c0	FUN_005b09c0	near-match	PortTop_Bound_005b09c0	PORT-TOP-AUDIOTICK-STOPS: re/match/s26/005b09c0.c (hooks.csv C4 by c4=frida-replay, NOT a byte match; L-126 provisional, re/match/PROVISIONAL.tsv), Match/PortTop_005b09c0.cpp	3	
 0x005b0bb0	FUN_005b0bb0	missing	PortTop_AStop_005b0bb0	PORT-TOP-AUDIOTICK-STOPS: named stop (log + exit code = rva, Match/PortTop_AudioStops.cpp). No matched or admitted body	3	
