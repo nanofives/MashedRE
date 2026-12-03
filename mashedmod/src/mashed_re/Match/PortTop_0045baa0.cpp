@@ -7,8 +7,10 @@
 #define MATCH_PORT 1
 #define FUN_0045baa0 PortTop_Bound_0045baa0
 #define FUN_0045bfa0 PortTop_Local_0045baa0_0045bfa0   // file-local in this source
+#define FUN_0045bfa0 PortTop_Bound_0045bfa0   // member of this source, its only exe copy
 extern "C" {
 #include "../../../../re/match/s10/0045bfa0.c"
 }
 extern "C" { void *PortTop_Keep_0045baa0 = (void *)PortTop_Bound_0045baa0; }   // anchor: BulkRefs /include (the source defines it static)
+extern "C" { void *PortTop_Keep_0045bfa0 = (void *)PortTop_Bound_0045bfa0; }   // anchor: BulkRefs /include
 #endif // MASHED_STANDALONE

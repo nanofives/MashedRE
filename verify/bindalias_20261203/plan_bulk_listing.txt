@@ -1,4 +1,4 @@
-Counter({'reuse': 478, 'bind': 254, 'stop': 250}) Counter({'match': 226, 'replay': 28})
+Counter({'reuse': 487, 'bind': 254, 'stop': 241}) Counter({'match': 226, 'replay': 28})
 00401570 reuse PortTop_Bound_00401570 C4 EntryTableScanByKey
 00401da0 reuse PortTop_Bound_00401da0 C4 FUN_00401da0
 00401ee0 reuse EntityTableSelectUpdate C4 EntityTableSelectUpdate
@@ -389,18 +389,18 @@ Counter({'reuse': 478, 'bind': 254, 'stop': 250}) Counter({'match': 226, 'replay
 004a5f9c stop  C4 FUN_004a5f9c
 004a5fbf stop  C4 FUN_004a5fbf
 004a6047 stop  C4 FUN_004a6047
-004a7047 stop  C4 FUN_004a7047
-004a70a5 stop  C4 FUN_004a70a5
-004a70d5 stop  C4 FUN_004a70d5
-004a713b stop  C4 FUN_004a713b
+004a7047 reuse ddkcrt__startOneArgErrorHandling C4 FUN_004a7047
+004a70a5 reuse ddkcrt__load_CW C4 FUN_004a70a5
+004a70d5 reuse ddkcrt__fload_withFB C4 FUN_004a70d5
+004a713b reuse ddkcrt__math_exit C4 FUN_004a713b
 004a77eb bind re/match/s17/004a77eb.c C4 FUN_004a77eb
 004a7800 stop outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s17/004a7800.c C4 FUN_004a7800
 004a787f bind re/match/s17/004a787f.c C4 __lock
-004a820b stop  C4 FUN_004a820b
-004a842d stop  C4 FUN_004a842d
-004a877a stop  C4 FUN_004a877a
-004a879e stop  C4 FUN_004a879e
-004a8828 stop  C4 FUN_004a8828
+004a820b reuse ddkcrt__handle_exc C4 FUN_004a820b
+004a842d reuse ddkcrt__set_errno C4 FUN_004a842d
+004a877a reuse ddkcrt__ctrlfp C4 FUN_004a877a
+004a879e reuse ddkcrt__set_statfp C4 FUN_004a879e
+004a8828 reuse ddkcrt__getptd C4 FUN_004a8828
 004a9410 stop  C2 _strlen
 004aac76 stop  C4 ___sbh_alloc_block
 004aaf72 stop  C4 __callnewh
