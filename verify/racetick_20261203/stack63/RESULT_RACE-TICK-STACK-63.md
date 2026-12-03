@@ -1,11 +1,9 @@
-not met, stop moved from the code trap on original 0x005B0F70 (RO_RFWAD-x2) to the RW core stop of 0x0057C3A0 (RO_RFWAD-x3, clean
-c3ca47deb): the arm completes race tick 1 (record at tick 301, one record after the anchor) and stops in the next frame, so this is a stop
-report (rule 29), not a score; race ticks completed 1 (stop report); anchor-aligned compare: NEW-block IDENTICAL-FOR-N 1 of 1, raw first
-divergent record 0 (tick 1: 229 blocks / 66 raw words differ); full-run IDENTICAL-FOR-N 16 of 301; placeholders on path: 43; own-image
-data pages executable: no
+not met, stop moved back from the RW core stop of 0x0057C3A0 (RO_RFWAD-x3, c3ca47deb) to the race-load stop of 0x00538D60 inside race
+tick 1 (RO_RFWAD-x4, clean e9f0482e7: the three binds ORACLE-ALLOWED-SET-62 demoted are named stops); race ticks completed 0;
+anchor-aligned compare 0 of 0; full-run IDENTICAL-FOR-N 16 of 300; placeholders on path: 42; own-image data pages executable: no
 
-state: (2026-12-03 18:55) stack tip c3ca47deb on orch/integration c917f57da-equivalent content (ec3f95f64 merged by drain 3) + c01c424e4.
-Next wall: 0x0057C3A0 (RwCore_Bodies.tsv: missing, RwCoreMissing_0057c3a0; no hooks.csv row, no re/match source). Worktree locked.
+state: (2026-12-03 19:55) stack tip e9f0482e7 + records; next: fold orch/RACE-TICK-SRC-0057C3A0 @ a7f632144 (L0), row
+EQUIV-ADMIT-407BE0-DIVERGES in progress (verify/equivadmit407_20261203/). Worktree locked.
 
 # RESULT RACE-TICK-STACK-63 (run 63, stack worker, orch/RACE-BIND-63)
 
@@ -184,6 +182,22 @@ No class P4 line: the stop is a code trap on a function with no source (an Opus 
   PLACEHOLDERS_RFWAD_c3ca47deb.tsv, same 44 row keys; qhull entered 0).
 - 0x0057C3A0: verify/rwccorerun_20261111/RwCore_Bodies.tsv missing (RwCoreMissing_0057c3a0); hooks.csv no row; no re/match source;
   UNCERTAIN_REGISTER / VERDICTS / PROVISIONAL: no hit. A no_source wall for an Opus source worker.
+
+## 8. ORACLE demotions: 0x00538d60, 0x00539ec0, 0x00407be0 unbound (e9f0482e7), RO_RFWAD-x4
+
+- 0x00538d60 was bound and executed: raceload plan.json on 2716c648d  (caller 0x00538c80),
+   in the clean c3ca47deb object map; ref1 calls it 36 times inside race tick 1
+  (verify/raceload_20261202/RESULT_RACE-TICK-SIBLINGS-538C80.md:41-45); run 61's stack stopped on it before it was bound
+  (verify/raceload_20261202/RESULT_RACE-TICK-SRC-00538D60.md:1). The census did not list it because it counts placeholder targets only.
+- Route:  +  (citing RESULT_ORACLE-ALLOWED-SET-62.md:222-224) in state/raceload/rules.tsv (0x00538d60,
+  0x00539ec0) and state/bulk/rules.tsv (0x00407be0). A forced stop is the binder's first rule, so it also holds after ORACLE's
+  hooks.csv C3 change lands (0x00407be0 keeps an ADMITTED.tsv row, which would otherwise bind it). No other matched or admitted source
+  exists for the three. The write also drops 0x00547450's wrapper (its only caller was 0x00539ec0). moved.tsv names the bulk move;
+  selftest --applied PASS (binder_selftest_applied_14.txt).
+- Clean build e9f0482e7: ddk 3240fe90..., VS2022 1702404c..., IDENTICAL 2792/2969, DIFFERENT 125, refusals 20, rva-lint NEW 0.
+- RO_RFWAD-x4 (DISPLAY5 only, 0x007d40b0 0x780, 0x00911f80 0x12): anchor tick 300, race frame entered, log 667 race-load stop
+  0x00538D60 call 1 from 0x00538c80 (return 000773E1), log 668 OT_TIMER STOP; 0 race ticks completed; full-run 16 of 300, aligned 0 of 0.
+  Placeholders 42 (census z3: 43 table rows, 0x0040d110 run; acos not reached; qhull 0).
 
 ## Checks run
 
