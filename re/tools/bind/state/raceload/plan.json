@@ -3872,7 +3872,13 @@
 "Match/MatchS09_00458fa0.cpp"
 ],
 "00430250": [
-"stop"
+"bind",
+"re/match/s07/00430250.c",
+"match",
+[
+"0040d430"
+],
+[]
 ],
 "004b7140": [
 "reuse",
@@ -4170,7 +4176,19 @@
 "RwCore/RwCore_004c4dc0.cpp"
 ],
 "0053dba0": [
-"stop"
+"bind",
+"re/match/rwl03/0053dba0.c",
+"provisional",
+[
+"004c1800",
+"004c1840",
+"0053d5a0",
+"0053de50",
+"0053dea0",
+"0053e790",
+"0053e7f0"
+],
+[]
 ],
 "004b0068": [
 "stop"
@@ -5433,6 +5451,13 @@
 "RwCore_004c15c0",
 "RwCore/RwCore_004c15c0.cpp"
 ],
+"0040d430": [
+"bind",
+"re/match/s02/0040d430.c",
+"match",
+[],
+[]
+],
 "004c52f0": [
 "bind",
 "re/match/s19/004c52f0.c",
@@ -5447,6 +5472,34 @@
 "reuse",
 "RwCore_004c4d20",
 "RwCore/RwCore_004c4d20.cpp"
+],
+"004c1800": [
+"reuse",
+"Orig_004c1800",
+"Match/PortTop_004c1800.cpp"
+],
+"0053d5a0": [
+"reuse",
+"RwCore_0053d5a0",
+"RwCore/RwCore_0053d5a0.cpp"
+],
+"0053de50": [
+"reuse",
+"PortTop_Bound_0053de50",
+"Match/PortTop_0053de50.cpp"
+],
+"0053dea0": [
+"stop"
+],
+"0053e790": [
+"reuse",
+"PortTop_Bound_0053e790",
+"Match/PortTop_0053e790.cpp"
+],
+"0053e7f0": [
+"reuse",
+"PortTop_Bound_0053e7f0",
+"Match/PortTop_0053e7f0.cpp"
 ],
 "00489da0": [
 "reuse",
@@ -5863,11 +5916,6 @@
 "00451730": [
 "stop",
 "cpp-unclean: C2664 'float *RwCore_004c1740(float *,float *,int)': el argumento 1 no puede convertirse de 'undefined4' a 'float *'"
-],
-"004c1800": [
-"reuse",
-"Orig_004c1800",
-"Match/PortTop_004c1800.cpp"
 ],
 "004b3f20": [
 "reuse",

@@ -6,7 +6,7 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_0047b280 PortTop_Bound_0047b280
-#define FUN_00430250 PortTop_RLStop_00430250   // named stop
+#define FUN_00430250 PortTop_Bound_00430250
 #define FUN_004b6fc0 lua_gettop   // exe body (lib:lua-4.0:src/lapi.c:68)
 #define FUN_004b7090 lua_tonumber   // exe body (lib:lua-4.0:src/lapi.c:157)
 extern "C" {
