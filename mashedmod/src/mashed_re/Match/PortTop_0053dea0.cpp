@@ -16,7 +16,7 @@
 #define FUN_0053e6f0 PortTop_Bound_0053e6f0   // exe body (Match/PortTop_0053e6f0.cpp)
 #define FUN_0053e730 PortTop_Bound_0053e730   // exe body (Match/PortTop_0053e730.cpp)
 #define FUN_0053e760 PortTop_Bound_0053e760   // exe body (Match/PortTop_0053e760.cpp)
-#define FUN_005c24e0 PortTop_RLStop_005c24e0   // named stop
+#define FUN_005c24e0 ddkcrt_qsort   // exe body (ddkcrt:qsort.obj:_qsort)
 extern "C" {
 #include "../../../../re/match/rwl03/0053dea0.c"
 }

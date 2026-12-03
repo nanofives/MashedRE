@@ -373,3 +373,5 @@ not_local	00427ad0	004277a0
 prov_bind	0053dba0
 # RACE-BIND-62 (L0 hand-off #10, orch/RACE-TICK-SRC-0053DEA0 @ 554fb87ba, verify/match_20261203/src53dea0/RESULT_RACE-TICK-SRC-0053DEA0.md): 0x0053dea0, the RFWAD stop under 0x0053dba0 inside 0x0040d110, PROVISIONAL 88.8% rw9044; [UNCERTAIN] replay evidence: 2 of 5 in-situ runs IDENTICAL-FOR-N 600 of 600, 3 differ at tick 1 before the body is installed (0x0068bcec / 0x0068bcfc), 2 of those also at records 301 / 311 (0x007dcc00 / 0x007dd000); class P4 (L0 decision)
 prov_bind	0053dea0
+# RACE-BIND-62 (run 62): 0x005c24e0, the RFWAD stop under 0x0053dea0 (RO_RFWAD-n1) inside 0x0040d110: libcmt qsort.obj _qsort (hooks.csv libid identical, @comp.id 28/9178); bound by the ddkcrt route like 0x005c229b
+ddkcrt	005c24e0	qsort.obj	_qsort

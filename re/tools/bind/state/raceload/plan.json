@@ -6154,7 +6154,9 @@
 "Match/PortTop_0053e760.cpp"
 ],
 "005c24e0": [
-"stop"
+"reuse",
+"ddkcrt_qsort",
+"ddkcrt:qsort.obj:_qsort"
 ],
 "00427780": [
 "reuse",
