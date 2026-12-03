@@ -94,3 +94,14 @@ Raw files (D:/MashedWT/EQUIV-ADMIT-407BE0_data/orig): eb1, ek1, eb2, ek2 (meta.j
   0x008815a0 (car record 0). 0x00538d60 is not on that chain. The value is a stack leftover (0x001af89c is a stack address).
   [UNCERTAIN] the 6 unwatched dwords (cars 1..3, same offsets) follow the same writer: watch covered car 0 only (2 hardware slots).
 - So for 0x00538d60 too, the replay difference at record 301 is a pad word filled from leftover stack, not one of its own writes.
+
+## 5. ORACLE follow-up (orch/ORACLE-ALLOWED-SET-62 @ 96dc06c21, RESULT_ORACLE-ALLOWED-SET-62.md section 7)
+
+- Section 2's [UNCERTAIN] matrix base is resolved there: base 0x0089650c confirmed, 0x00896548 = +0x3c (m[15]); single-address rw watch
+  hits only after the `rep movsd` at 0x004c4c1a / 0x004c4cf1 (16 dwords); no reader inside MASHED.exe in 600 ticks; rows
+  RWPAD-896528/38/48 added to the allowed set; 0x00407be0 IDENTICAL-FOR-600 against 7 controls and the new refs, reinstated in ADMITTED.tsv.
+- Section 4 corrected there: FUN_0046d4d0 copies one matrix to car record +0x928 (A, rep 0x0046d4f5) and +0x968 (B, 0x0046d504), so
+  0x00881f34 is B +0x2c (m[11] of the +0x968 copy), not "+0x978 + 0x1c". Pad writers (14 words, cars 0..3): 0x004c4cf1/f3, 0x004c5445/47
+  (RwMatrixCombine 0x004c52f0), 0x0046d4f5 / 0x0046d504/06; readers 0x004dc370 / 0x004dc410 (shufps 0xa4 drops lane 3), not whole-matrix
+  copies, so these words stay out of the set. With them allowed in a trial, 0x00538d60 still diverges at record 302 in block 0x0063d800
+  (dword not identified, [UNCERTAIN] in the register there): 0x00538d60 stays refused.
