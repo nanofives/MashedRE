@@ -1,23 +1,127 @@
 # RESULT REPLAY-SIMRETURN-COMPARE-62 (run 62, claude3, Opus 5.5 medium, 2026-12-03)
 
 <!-- run63-state -->
-**state (run 63, 2026-12-03 13:31 local; reboot at 12:41:25 done):** worktree .worktrees\REPLAY-SIMRETURN-COMPARE-62 locked.
-1bd70d44b merged (48de576f9; detorig.py conflict: --simret and --census-sites blocks, both kept, py_compile / node --check OK).
-Stack verify/savelink_20261023/stacks/RFWADSR.txt = @RFWAD + MASHED_REPLAY_TRACE_SIMRET=1 (46f4c8da6).
-Builds: VS2022 worktree build 13:07-13:15 OK (incremental, not evidence). Clean object build of 8691b82b7 (git archive):
-build rc 0, ddkobj IDENTICAL 2777/2957, DIFFERENT 127, not-in-map 53, refusals 19, dual body 39, rva-lint NEW=0 = the head numbers;
-object exe D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/exes/ddk_clean_8691b82b7.exe sha256
-5b305c7a78ffec2baeb158118d29d211eb11d0cd8d9d1434659e275fabf780bf (log D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/builds/clean_8691b82b7.log).
-Original side (simret63/run_orig.py = ref_arms.py @ 86b6a187b recipe, RAW_NEW, root RO-REF-FIXED-LOAD_root, boot 12:41:25):
-s63a (13:17-13:20) `--simret 0x004111c0`: simret tick 300 N 3632 ret 0x00492d8a arg 50; prov_compare (allowed set 74bae96b2,
-sha256 8b1b60c9...0b321a73) vs new ref1/ref2: IDENTICAL-FOR-N 600 of 600 (allowed blocks 12) (simret63/pc_s63a.json).
-Display words s63a = ref1: 0x00911f80 0x12, 0x00911f8c 0x3c, 0x00616028 0x400, 0x007d40b0 0x780.
-s63b (13:20-13:25): DIVERGED at tick 0 on those words (0x302 / 0x78 / 0x280 / 0xf00) = display mismatch, not a finding (L0, rule 56).
-Port arm NOT run: at 13:30 the primary screen is \\.\DISPLAY1 1536x864 (DISPLAY5 secondary), rule 56 forbids the launch.
-Next: when DISPLAY5 1920x1080 is primary again, `A4_EXE=.../ddk_clean_<sha>.exe A4_OUT=D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/arms
-A4_ROOT=D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_root run_arms.py RO_RFWADSR-h1` under test-slot + mashed_lock, on 8691b82b7 (head) and then
-on the RACE-BIND-63 sha L0 forwards as built; arm_report, the four display words on the port dumps, simret_compare s63a vs the port,
-first divergent block and writer, frida folder count (83 before).
+## Run 63 (claude3, Opus 5.5 medium, 2026-12-03): re-run on RFWAD, merged head, new-board refs
+
+**Run 63 result: DIVERGENT at the sim return, same first block as run 62. First divergent block 0x0060cc00..0x0060d000,
+dword 0x0060cce8 (original 0x00000000, exe 0x00450000; 0x00ba0000 in the watch repeat), writer 0x0045de80 on both sides
+(original pc 0x0045def5, exe `_PortTop_Bound_0045de80+0xb4`).** The port arm is a stop report, not a score (rule 29): it
+writes the sim-return record, then stops at the known OT_TIMER call of 0x005b1260. This row moves no stop.
+
+state (18:25): done. Nothing is running. The worktree stays locked until the merge.
+
+### R63.1 Builds (rule 45)
+
+- Branch = 1bd70d44b merged (48de576f9). One conflict, in re/frida/detorig.py: the --simret and --census-sites blocks were
+  both additions, so both are kept; py_compile and node --check OK.
+- Stack verify/savelink_20261023/stacks/RFWADSR.txt = @RFWAD + MASHED_REPLAY_TRACE_SIMRET=1 (46f4c8da6).
+- VS2022 worktree build of 232e2cf8d: Build OK, rva-lint NEW=0 (incremental, not evidence).
+- Clean object build of 8691b82b7 (git archive, simret62/clean_build.py): rc 0. ddkobj IDENTICAL 2777/2957, DIFFERENT 127,
+  not-in-map 53, units linked 2789/3118, refusals 19, dual body 39, fn-addr refs ok 66 bad 0. These equal the head
+  numbers (preamble), so there is no newly DIFFERENT unit. rva-lint NEW=0.
+- Object exe D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/exes/ddk_clean_8691b82b7.exe, sha256
+  5b305c7a78ffec2baeb158118d29d211eb11d0cd8d9d1434659e275fabf780bf.
+- Log: D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/builds/clean_8691b82b7.log.
+- RACE-BIND-63 is not merged: L0 has not forwarded it as built. The arm ran on the head plus this row's knob.
+
+### R63.2 Original side
+
+Script simret63/run_orig.py runs the ref_arms.py @ 86b6a187b recipe: RAW_NEW (11 ranges), root D:\MashedWT\RO-REF-FIXED-LOAD_root,
+Windows boot 2026-12-03 12:41:25 (the new refs' boot). Display state is recorded in <label>.ctx.json.
+
+| run | args | screens at launch | 0x00911f80 / 0x00911f8c / 0x00616028 / 0x007d40b0 | prov_compare vs new ref1+ref2 (allowed set 74bae96b2) |
+|---|---|---|---|---|
+| s63a 13:17 | --simret 0x004111c0 | DISPLAY5 only | 0x12 / 0x3c / 0x400 / 0x780 (= ref1) | IDENTICAL-FOR-N 600 of 600, allowed blocks 12 (pc_s63a.json) |
+| s63b 13:20 | --simret 0x004111c0 | DISPLAY5 + DISPLAY1 primary at game boot (L0) | 0x302 / 0x78 / 0x280 / 0xf00 | DIVERGED at tick 0 on 0x00911c00 / 0x00773400: display mismatch, not a finding (rule 56) |
+| s63w 18:15 | --simret 0x004111c0 --watch 0x0060cce0,0x0060cce8 --watch-from install | DISPLAY5 only | 0x12 / - / 0x400 / 0x780 | watch run, not scored |
+
+- Allowed set: orch/ORACLE-ALLOWED-SET-62 @ 74bae96b2, re/frida/oracle_allowed_set.tsv, sha256
+  8b1b60c98def2070a40561e086e161b3e1e4a5f9c185747cf52b248a0b321a73. prov_compare and detorig were run from a git archive of
+  that commit (D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/allowed/tree_74bae96b2).
+- s63a sim return: tick 300, N 3632, return 0x00492d8a (inside 0x00492d30), arg 50, 1 call after the anchor, phase 3.
+
+### R63.3 Port arm (trap 1, ROAUDINIT knobs via @RFWAD, clean build)
+
+| arm | record | result |
+|---|---|---|
+| RO_RFWADSR-h1 18:11 | simret63/arm_RO_RFWADSR-h1.md, RO_RFWADSR-h1.ctx.json | STOP REPORT |
+| RO_RFWADSR-hw1 18:15 | arm_RO_RFWADSR-hw1.md (watch on 0x0060cce0/e8/ec from tick 299) | STOP REPORT |
+
+**RO_RFWADSR-h1**
+- Arm checks: code_trap mode 1 armed, trap self-test PASS, trace self-test 22196 checks 0 fails, own-image data pages
+  executable: no.
+- Race anchor at tick 300 (dn_warp 3). First call of the bound race frame 0x004111c0 has arg 50.
+- Sim-return record: tick 300, N 3335, wrapper return 0x15a7a = _Orig_00492d30+0x5a.
+- After the record: `[OT_TIMER] STOP: ... called original 0x005B1260`, exit code 0x5B1260. This is the head's known stop
+  (preamble). Placeholders on path: not counted (stop report, not a score).
+
+**Display gate (rule 56a):**
+- One screen at launch and after the run on both arms: \\.\DISPLAY5 1920x1080 at 0,0.
+- 0x007d40b0 = 0x780, so the gate passes.
+- 0x00911f80 = 0x12 on every port dump (L0 expected 0x9, RO-PORT-BOARDWORD-911F80). Recorded, not gated.
+- 0x00911f8c = 0x3c.
+- 0x00616028 = 0x280 on the port against 0x400 on the original, as L0 expected.
+
+### R63.4 Block compare s63a vs RO_RFWADSR-h1
+
+Files: simret63/simret_compare_s63a_h1.md; json on D:, sha256 in RAW_SHA256_orig63.txt.
+
+Tool: simret63/simret_compare.py, the simret62 tool changed only so the raw words of the two record layouts can differ. The
+original carries RAW_NEW (11 ranges), the exe its 7-range list. Blocks are compared in full (same 3245 x 1 KiB layout);
+raw words only on the 2304 VAs both lists hold.
+
+Record and dump checks:
+- Both dumps re-hash to their own record (0 blocks differ).
+- Tick 300 on both sides.
+- 3051 of 3245 blocks are equal at the tick-300 record.
+- Blocks the call moved: original 566, exe 378.
+
+Divergence:
+- 363 block hashes differ, 234 not fully masked, 212 with VALUE dwords.
+- Of those 212, 166 are new at the sim return and 46 already differed at the tick-300 record.
+- Raw words: 84 differ (VALUE 63, PTR 6, IMGPTR 8, MASK 7).
+- **First divergent block (lowest address with a VALUE dword, also the lowest new one): 0x0060cc00.** 0x0060cce8 original
+  0x00000000 / exe 0x00450000, 0x0060ccec likewise. Twin 0x0068ec00 (0x0068ecd0) has the same pair.
+- 0x00616000 (0x00616028 0x400 / 0x280) is the second divergent block. It already differs at the tick-300 record, before
+  the sim call, so it is not the first.
+
+Against run 62 (RFWA, 231 VALUE / 173 new):
+- RFWAD has 212 VALUE / 166 new.
+- 0x0063c800, 0x0063fc00, and 0x00640000..0x00644000 are gone from the new list (group A, the 0x0040d110 subtree that
+  MASHED_OT_RL_D110 now runs).
+- 0x0063dc00, 0x0063e000, 0x0063e400, 0x0065d400 and 0x00663400..0x00663c00 remain.
+
+**Writer of 0x0060cce8 (this build, this boot):**
+- Original s63w (watch_orig_s63w.jsonl): 8 byte stores, all at pc 0x0045def5 in 0x0045de80, tick 300 rec 300, N 3590,
+  before the 0x004111c0 call (N 3632). 0x0060cce0 ends at 0x69617274 ("trai"). 0x0060cce8 stays 0.
+- Exe RO_RFWADSR-hw1 (watch_exe_RO_RFWADSR-hw1.jsonl): dword stores at `_PortTop_Bound_0045de80+0xb4` (pc 0x259aa4,
+  mashed_re_ddk.map of 8691b82b7), tick 300 rec 300. 0x0060cce0 = 0x69617274, 0x0060cce8 = 0x00ba0000,
+  0x0060ccec = 0x0fc28248 (h1 had 0x00450000: the value changes run to run).
+- So the writer is the same as run 62 section 9: 0x0045de80 copies 16 bytes of 0x00462950's stack `char name[16]`. The
+  bytes after the NUL of "training" are 0 on the original and stack residue on the exe.
+- Bodies: 0x0045de80 is PROVISIONAL (PROVISIONAL.tsv:1003, 43.0%, NOT-PROVEN). 0x00462950 is PROVISIONAL
+  (PROVISIONAL.tsv:938, 88.8%, NOT-PROVEN).
+
+### R63.5 Checks run (run 63)
+
+| check | result |
+|---|---|
+| merge 1bd70d44b | 1 conflict resolved (both kept), py_compile / node --check OK |
+| VS2022 build 232e2cf8d | OK, rva-lint NEW=0 (incremental) |
+| clean object build 8691b82b7 | rc 0, ddkobj = head numbers, rva-lint NEW=0 |
+| original s63a vs new ref1/ref2, prov_compare + allowed set 74bae96b2 | IDENTICAL-FOR-N 600 of 600 |
+| original run-to-run s63a vs s63b at the sim return | ctl_simret_s63a_s63b.md: only display-mode blocks (s63b display mismatch) |
+| port arm display gate (rule 56a) | single screen before and after, 0x007d40b0 = 0x780 |
+| port trace self-test | 22196 checks 0 fails |
+| sim-return block compare | DIVERGENT, first block 0x0060cc00 |
+| write watch both sides | writer 0x0045de80 on both |
+| frida-<hash> folders | 83 at the start; 13 new during 18:06-18:25 while other rows ran original captures (REF c4). Mine are s63a, s63b, s63w; not attributable by name, none deleted (L0) |
+
+Not done:
+- Merge of orch/RACE-BIND-63 and a re-run on its built sha (not forwarded).
+- A full-run ref1 compare of the port arm. The exe record carries the 7-range raw list and the new refs the 11-range one,
+  and prov_compare asserts equal record width.
+- G-CTRL / B (race-path harness row with a default-off knob).
 <!-- run63-state -->
 
 **DIVERGENT: the first sim-return compare of race state (original vs exe) differs in 231 non-masked blocks with VALUE dwords

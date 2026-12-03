@@ -1,0 +1,504 @@
+# Sim-return record compare: D:\MashedWT\REPLAY-SIMRETURN-COMPARE-62_data\orig63\s63a\simret (original) vs D:\MashedWT\REPLAY-SIMRETURN-COMPARE-62_data\arms\RO_RFWADSR-h1\simret (exe)
+
+- original simret: tick 300 N 3632; call site return 0x492d8a (inside 0x00492d30), arg0 50, calls entered after the anchor 1, phase byte 0x00771968 = 3
+- exe simret: tick 300 N 3335; exe:PortTop_RaceFrame_004111c0 after PortTop_Bound_004111c0, wrapper return 0x15a7a = _Orig_00492d30+0x5a, arg0 50, phase 3
+- N differs by scope (exe N = the knob's wrapped clock reads, detorig N = every main-thread clock call): compare with --n-ok
+- code_trap (exe): {'mode': 1, 'armed': True, 'off': False}
+- blocks: 3245 x 1024 B; fully masked (left out) 163; hash differs 363; differs and not fully masked 234
+- raw words: 2304; differing 84 {'VALUE': 63, 'PTR': 6, 'IMGPTR': 8, 'MASK': 7}
+- original dump ckpt200.data.bin re-hashed against its record: 0 block(s) differ
+- exe dump ckpt00.data.bin re-hashed against its record: 0 block(s) differ
+- divergent blocks explained (only MASK / PTR / IMGPTR dwords): 22; with VALUE dwords: 212
+- record at the same tick: original index 299 (tick 300), exe index 299 (tick 300); blocks equal at that record on both sides 3051 of 3245
+- blocks the sim call moved (record at that tick -> sim return): original 566, exe 378
+- VALUE blocks **new at the sim return** (equal at the tick record, different at the return): 166; already different at the tick record: 46
+- **first VALUE block new at the sim return: 0x0060cc00..0x0060d000**, first VALUE dword 0x0060cce8 original 0x00000000 exe 0x00450000 (moved by the call: original True, exe True)
+- **verdict: DIVERGENT**, first divergent block with a VALUE dword 0x0060cc00..0x0060d000, first VALUE dword 0x0060cce8 original 0x00000000 exe 0x00450000
+
+## Divergent blocks with VALUE dwords
+
+| block | state at the tick record | moved by the call (orig / exe) | VALUE | PTR | IMGPTR | MASK | first VALUE dword (orig / exe) |
+|---|---|---|---|---|---|---|---|
+| 0x0060cc00 | new | True / True | 2 | 0 | 0 | 0 | 0x0060cce8: 0x00000000 / 0x00450000 |
+| 0x00616000 | already | True / False | 14 | 0 | 0 | 2 | 0x00616028: 0x00000400 / 0x00000280 |
+| 0x00616400 | already | False / False | 16 | 0 | 1 | 1 | 0x00616408: 0x00773a08 / 0x00000000 |
+| 0x00616800 | already | False / False | 1 | 0 | 0 | 0 | 0x00616b90: 0x00000002 / 0x00000001 |
+| 0x00616c00 | already | False / False | 1 | 0 | 3 | 0 | 0x00616f84: 0x00000001 / 0x00000000 |
+| 0x00618000 | already | True / False | 5 | 6 | 7 | 2 | 0x00618258: 0xbde7ff58 / 0xbe0b32cf |
+| 0x00618400 | already | False / False | 2 | 12 | 16 | 12 | 0x00618744: 0x00000003 / 0x00000002 |
+| 0x00636400 | already | False / False | 60 | 12 | 3 | 0 | 0x006365b8: 0x0fcc9198 / 0x00000000 |
+| 0x00636800 | already | True / True | 74 | 7 | 0 | 0 | 0x00636828: 0x0fd6e6bc / 0x00000000 |
+| 0x0063dc00 | new | True / True | 12 | 132 | 0 | 0 | 0x0063dc10: 0x3e600d1b / 0x7c7cf8d2 |
+| 0x0063e000 | new | True / True | 6 | 99 | 0 | 0 | 0x0063e168: 0x3e600d1b / 0x018000c0 |
+| 0x0063e400 | new | True / True | 6 | 13 | 0 | 0 | 0x0063e414: 0x3e600d1b / 0x1225913c |
+| 0x0065d400 | new | True / True | 4 | 0 | 0 | 0 | 0x0065d4b0: 0x3e6362bf / 0x3e644948 |
+| 0x00663400 | new | True / True | 62 | 0 | 0 | 0 | 0x00663670: 0x401150a0 / 0x00000000 |
+| 0x00663800 | new | True / True | 147 | 0 | 0 | 0 | 0x00663800: 0xc1a7d658 / 0x00000000 |
+| 0x00663c00 | new | True / True | 126 | 0 | 0 | 0 | 0x00663c00: 0xb95ca34b / 0xb95ca34a |
+| 0x0067d800 | already | True / True | 4 | 9 | 0 | 0 | 0x0067d828: 0x00000000 / 0x000000ff |
+| 0x0067e800 | already | True / True | 1 | 0 | 0 | 0 | 0x0067e9f8: 0x00000001 / 0x00000000 |
+| 0x0067ec00 | already | False / False | 14 | 0 | 0 | 0 | 0x0067ed78: 0x005f6900 / 0x00000000 |
+| 0x0067f000 | already | True / True | 1 | 2 | 0 | 0 | 0x0067f1ac: 0x3e99999a / 0x00000000 |
+| 0x0068b800 | already | True / True | 3 | 27 | 0 | 0 | 0x0068bba4: 0x00000000 / 0x8a44448d |
+| 0x0068bc00 | already | False / False | 9 | 4 | 0 | 0 | 0x0068bc0c: 0x00000000 / 0x1f1fa9a9 |
+| 0x0068ec00 | new | True / True | 2 | 0 | 0 | 0 | 0x0068ecd0: 0x00000000 / 0x00450000 |
+| 0x0068f800 | new | True / False | 1 | 128 | 0 | 0 | 0x0068fa94: 0x3f640869 / 0x19ff5618 |
+| 0x0068fc00 | new | True / True | 2 | 43 | 0 | 2 | 0x0068fc8c: 0x3f800000 / 0x00000000 |
+| 0x00690400 | new | True / True | 1 | 4 | 0 | 1 | 0x006904fc: 0x00000000 / 0x00000001 |
+| 0x00692800 | already | False / True | 15 | 0 | 0 | 0 | 0x00692824: 0x0fb827e8 / 0x00000000 |
+| 0x006bfc00 | new | True / True | 56 | 0 | 0 | 0 | 0x006bfd38: 0xc0b78057 / 0x00000000 |
+| 0x006c1000 | new | True / True | 28 | 0 | 0 | 0 | 0x006c12b8: 0xc0b78057 / 0x00000000 |
+| 0x006c1400 | new | True / True | 28 | 0 | 0 | 0 | 0x006c1410: 0x40c6ae3a / 0x00000000 |
+| 0x006c3400 | new | True / True | 55 | 0 | 0 | 0 | 0x006c3670: 0xbf218fdf / 0xbebad302 |
+| 0x006c3800 | new | True / True | 146 | 0 | 0 | 0 | 0x006c3800: 0xbed12997 / 0xbea31c87 |
+| 0x006c3c00 | new | True / True | 18 | 0 | 0 | 0 | 0x006c3c00: 0xbf2be599 / 0xbf8eb608 |
+| 0x006c7400 | new | True / True | 7 | 57 | 0 | 0 | 0x006c754c: 0x3f80005d / 0x3f80005c |
+| 0x006c7800 | new | True / True | 3 | 15 | 0 | 0 | 0x006c7890: 0x3622d100 / 0x3622d101 |
+| 0x006cb400 | new | True / True | 18 | 0 | 0 | 0 | 0x006cb68c: 0x00000000 / 0x2016443a |
+| 0x006cb800 | new | True / True | 18 | 0 | 0 | 0 | 0x006cb80c: 0x00000000 / 0x2016443a |
+| 0x006ce800 | already | False / False | 81 | 0 | 0 | 0 | 0x006ce8c4: 0x00000002 / 0x00000000 |
+| 0x006cec00 | already | False / False | 84 | 0 | 0 | 0 | 0x006cecc4: 0x00613328 / 0x00000000 |
+| 0x00771800 | already | True / True | 2 | 14 | 1 | 0 | 0x007719a0: 0x0001b831 / 0x0001b72a |
+| 0x00771c00 | already | False / False | 1 | 1 | 0 | 0 | 0x00771e58: 0x00911fa0 / 0x00000000 |
+| 0x00772c00 | already | False / False | 1 | 2 | 0 | 1 | 0x00772fbc: 0x00000000 / 0x01823c38 |
+| 0x00773000 | already | False / False | 30 | 1 | 0 | 0 | 0x00773078: 0x09017720 / 0x00429658 |
+| 0x00773400 | already | False / False | 3 | 0 | 0 | 0 | 0x00773408: 0x043c2118 / 0x00000000 |
+| 0x00773800 | already | False / False | 49 | 0 | 0 | 4 | 0x00773988: 0x00000003 / 0x00000000 |
+| 0x00773c00 | already | False / False | 2 | 0 | 0 | 17 | 0x00773d48: 0x00000001 / 0x00000000 |
+| 0x007d4000 | already | True / False | 3 | 18 | 0 | 2 | 0x007d40d0: 0x00000000 / 0xffffffff |
+| 0x007d4400 | already | False / False | 1 | 15 | 2 | 1 | 0x007d45cc: 0x007dc838 / 0x0091213c |
+| 0x007d5000 | already | True / False | 5 | 0 | 0 | 0 | 0x007d5168: 0x00000016 / 0x00000007 |
+| 0x007d5400 | new | True / False | 5 | 0 | 0 | 0 | 0x007d54cc: 0x00000001 / 0x00000000 |
+| 0x007d5800 | new | True / False | 7 | 0 | 0 | 0 | 0x007d5834: 0x00000000 / 0x00000001 |
+| 0x007d6800 | new | True / False | 1 | 1 | 0 | 0 | 0x007d6b18: 0x00000002 / 0x00000001 |
+| 0x007d6c00 | new | True / False | 1 | 3 | 0 | 0 | 0x007d6c14: 0x00000001 / 0x00000003 |
+| 0x007d7000 | already | True / False | 2 | 26 | 0 | 12 | 0x007d709c: 0x000000e8 / 0x00000148 |
+| 0x007dc400 | already | True / False | 6 | 19 | 0 | 26 | 0x007dc798: 0x007dc85c / 0x00000000 |
+| 0x007dc800 | already | True / True | 8 | 3 | 0 | 32 | 0x007dc804: 0x007dc798 / 0x00000000 |
+| 0x007e9400 | already | False / False | 2 | 0 | 1 | 5 | 0x007e95c4: 0x6279654b / 0x00000000 |
+| 0x007f1000 | already | True / True | 9 | 0 | 0 | 0 | 0x007f1010: 0x42e4e0f8 / 0x42e0e2ea |
+| 0x00803000 | already | True / True | 1 | 1 | 0 | 0 | 0x00803344: 0x3f400000 / 0x00000000 |
+| 0x00881400 | new | True / True | 42 | 0 | 0 | 0 | 0x00881630: 0x3e600d1b / 0x7c7cf8d2 |
+| 0x00881800 | new | True / True | 4 | 0 | 0 | 0 | 0x00881a44: 0x3f2d93d1 / 0x5f866666 |
+| 0x00881c00 | new | True / True | 11 | 0 | 0 | 0 | 0x00881c1c: 0x4002f7c0 / 0x60666666 |
+| 0x00882000 | new | True / True | 40 | 0 | 0 | 0 | 0x00882334: 0x3e600d1b / 0x3f800000 |
+| 0x00882400 | new | True / True | 1 | 0 | 0 | 0 | 0x00882748: 0x3f2d93d1 / 0x5c066666 |
+| 0x00882800 | new | True / True | 14 | 0 | 0 | 0 | 0x00882860: 0x3fe8ce63 / 0x40c78841 |
+| 0x00883000 | new | True / True | 42 | 0 | 0 | 0 | 0x00883038: 0x3e600d1b / 0x018000c0 |
+| 0x00883400 | new | True / True | 12 | 0 | 0 | 0 | 0x0088344c: 0x3f2d93d1 / 0x5f866666 |
+| 0x00883800 | new | True / True | 3 | 0 | 0 | 0 | 0x00883824: 0x3ff1c375 / 0x60666666 |
+| 0x00883c00 | new | True / True | 42 | 0 | 0 | 0 | 0x00883d3c: 0x3e600d1b / 0x1225913c |
+| 0x00884000 | new | True / True | 8 | 0 | 0 | 0 | 0x00884150: 0x3f2d93d1 / 0x5f866666 |
+| 0x00884400 | new | True / True | 7 | 0 | 0 | 0 | 0x00884428: 0x4014c7d8 / 0x60666666 |
+| 0x00898800 | already | True / False | 35 | 0 | 0 | 0 | 0x00898a20: 0x43a00000 / 0x42a00000 |
+| 0x00898c00 | already | False / False | 39 | 0 | 0 | 0 | 0x00898c00: 0x43340000 / 0x00000000 |
+| 0x00899000 | already | True / True | 11 | 20 | 0 | 0 | 0x0089900c: 0x00001000 / 0x00000000 |
+| 0x008a9400 | already | True / True | 2 | 0 | 0 | 0 | 0x008a94a8: 0x0d9da9b0 / 0x00000000 |
+| 0x008aa000 | already | True / False | 24 | 2 | 0 | 1 | 0x008aa310: 0x0000001e / 0x00000000 |
+| 0x008aa400 | already | False / False | 61 | 0 | 0 | 2 | 0x008aa400: 0x10101000 / 0x00000000 |
+| 0x008ab400 | already | True / True | 24 | 0 | 0 | 0 | 0x008ab6c0: 0x00000200 / 0x00000000 |
+| 0x008ab800 | already | True / True | 8 | 0 | 0 | 0 | 0x008ab800: 0x00000000 / 0x007a6970 |
+| 0x008ad800 | already | True / True | 14 | 0 | 0 | 148 | 0x008ad864: 0x00000002 / 0x00000000 |
+| 0x008cd800 | already | True / True | 119 | 1 | 0 | 112 | 0x008cda24: 0x474e5089 / 0x13269901 |
+| 0x008cdc00 | new | True / True | 256 | 0 | 0 | 0 | 0x008cdc00: 0x7841587c / 0xbf800000 |
+| 0x008ce000 | new | True / True | 256 | 0 | 0 | 0 | 0x008ce000: 0xc771dc40 / 0xbf800000 |
+| 0x008ce400 | new | True / True | 256 | 0 | 0 | 0 | 0x008ce400: 0x41981d3f / 0xbf800000 |
+| 0x008ce800 | new | True / True | 256 | 0 | 0 | 0 | 0x008ce800: 0x7686251a / 0xbf800000 |
+| 0x008cec00 | new | True / True | 256 | 0 | 0 | 0 | 0x008cec00: 0x3edc126d / 0xbf800000 |
+| 0x008cf000 | new | True / True | 256 | 0 | 0 | 0 | 0x008cf000: 0x3727b642 / 0x00000000 |
+| 0x008cf400 | new | True / True | 256 | 0 | 0 | 0 | 0x008cf400: 0xa59be184 / 0xbf800000 |
+| 0x008cf800 | new | True / True | 256 | 0 | 0 | 0 | 0x008cf800: 0x115878c6 / 0x41700000 |
+| 0x008cfc00 | new | True / True | 256 | 0 | 0 | 0 | 0x008cfc00: 0x3349aeec / 0xbf800000 |
+| 0x008d0000 | new | True / True | 256 | 0 | 0 | 0 | 0x008d0000: 0x8f95d018 / 0xbf800000 |
+| 0x008d0400 | new | True / True | 256 | 0 | 0 | 0 | 0x008d0400: 0x9d7f4803 / 0xbf800000 |
+| 0x008d0800 | new | True / True | 256 | 0 | 0 | 0 | 0x008d0800: 0xe34539da / 0x00000000 |
+| 0x008d0c00 | new | True / True | 256 | 0 | 0 | 0 | 0x008d0c00: 0x35132517 / 0xbf800000 |
+| 0x008d1000 | new | True / True | 256 | 0 | 0 | 0 | 0x008d1000: 0x7fdfd6df / 0xbf800000 |
+| 0x008d1400 | new | False / True | 256 | 0 | 0 | 0 | 0x008d1400: 0x00000000 / 0xbf800000 |
+| 0x008d1800 | new | True / True | 256 | 0 | 0 | 0 | 0x008d1800: 0x00000000 / 0xbf800000 |
+| 0x008d1c00 | new | True / True | 256 | 0 | 0 | 0 | 0x008d1c00: 0x7a3b5579 / 0xbf800000 |
+| 0x008d2000 | new | True / True | 256 | 0 | 0 | 0 | 0x008d2000: 0x12b27216 / 0x00000000 |
+| 0x008d2400 | new | True / True | 256 | 0 | 0 | 0 | 0x008d2400: 0xb6e0a6c7 / 0x40200000 |
+| 0x008d2800 | new | True / True | 256 | 0 | 0 | 0 | 0x008d2800: 0x2f6956be / 0xbf800000 |
+| 0x008d2c00 | new | True / True | 256 | 0 | 0 | 0 | 0x008d2c00: 0x2c53fe45 / 0xbf800000 |
+| 0x008d3000 | new | True / True | 256 | 0 | 0 | 0 | 0x008d3000: 0x47f21061 / 0xbf800000 |
+| 0x008d3400 | new | True / True | 256 | 0 | 0 | 0 | 0x008d3400: 0x07400386 / 0xbf800000 |
+| 0x008d3800 | new | True / True | 256 | 0 | 0 | 0 | 0x008d3800: 0x41f367e3 / 0x00000000 |
+| 0x008d3c00 | new | True / True | 256 | 0 | 0 | 0 | 0x008d3c00: 0xb82890b6 / 0xbf800000 |
+| 0x008d4000 | new | True / True | 256 | 0 | 0 | 0 | 0x008d4000: 0x02403559 / 0xbf800000 |
+| 0x008d4400 | new | True / True | 256 | 0 | 0 | 0 | 0x008d4400: 0x60ea100b / 0xbf800000 |
+| 0x008d4800 | new | True / True | 256 | 0 | 0 | 0 | 0x008d4800: 0xa4ac093f / 0xbf800000 |
+| 0x008d4c00 | new | True / True | 222 | 0 | 0 | 0 | 0x008d4c00: 0xa09a87be / 0xbf800000 |
+| 0x008d5000 | new | True / True | 119 | 0 | 0 | 0 | 0x008d5224: 0x474e5089 / 0x13269901 |
+| 0x008d5400 | new | True / True | 256 | 0 | 0 | 0 | 0x008d5400: 0x7b385274 / 0xbf800000 |
+| 0x008d5800 | new | True / True | 256 | 0 | 0 | 0 | 0x008d5800: 0xd4dcdd74 / 0xbf800000 |
+| 0x008d5c00 | new | True / True | 256 | 0 | 0 | 0 | 0x008d5c00: 0x61300413 / 0xbf800000 |
+| 0x008d6000 | new | True / True | 256 | 0 | 0 | 0 | 0x008d6000: 0x5baee208 / 0xbf800000 |
+| 0x008d6400 | new | True / True | 256 | 0 | 0 | 0 | 0x008d6400: 0x51ef37db / 0xbf800000 |
+| 0x008d6800 | new | True / True | 256 | 0 | 0 | 0 | 0x008d6800: 0x0a3d3d3d / 0x00000000 |
+| 0x008d6c00 | new | True / True | 256 | 0 | 0 | 0 | 0x008d6c00: 0x030302e3 / 0xbf800000 |
+| 0x008d7000 | new | True / True | 256 | 0 | 0 | 0 | 0x008d7000: 0x17181c4e / 0x41700000 |
+| 0x008d7400 | new | True / True | 256 | 0 | 0 | 0 | 0x008d7400: 0xc8ac0696 / 0xbf800000 |
+| 0x008d7800 | new | True / True | 256 | 0 | 0 | 0 | 0x008d7800: 0xda5a5731 / 0xbf800000 |
+| 0x008d7c00 | new | True / True | 229 | 0 | 0 | 0 | 0x008d7c00: 0xe3e3e7b1 / 0xbf800000 |
+| 0x008d8000 | new | True / True | 119 | 0 | 0 | 0 | 0x008d8224: 0x474e5089 / 0x13269901 |
+| 0x008d8400 | new | True / True | 256 | 0 | 0 | 0 | 0x008d8400: 0x74395478 / 0xbf800000 |
+| 0x008d8800 | new | True / True | 256 | 0 | 0 | 0 | 0x008d8800: 0xabc7ba47 / 0xbf800000 |
+| 0x008d8c00 | new | True / True | 256 | 0 | 0 | 0 | 0x008d8c00: 0xd200012f / 0xbf800000 |
+| 0x008d9000 | new | True / True | 256 | 0 | 0 | 0 | 0x008d9000: 0x34e5c000 / 0xbf800000 |
+| 0x008d9400 | new | True / True | 256 | 0 | 0 | 0 | 0x008d9400: 0xe702e6ec / 0xbf800000 |
+| 0x008d9800 | new | True / True | 256 | 0 | 0 | 0 | 0x008d9800: 0x5ed7639b / 0x00000000 |
+| 0x008d9c00 | new | True / True | 256 | 0 | 0 | 0 | 0x008d9c00: 0x61186400 / 0xbf800000 |
+| 0x008da000 | new | True / True | 256 | 0 | 0 | 0 | 0x008da000: 0xddfcd9bd / 0xbf800000 |
+| 0x008da400 | new | True / True | 256 | 0 | 0 | 0 | 0x008da400: 0xf573f028 / 0xbf800000 |
+| 0x008da800 | new | True / True | 256 | 0 | 0 | 0 | 0x008da800: 0x3ddee149 / 0xbf800000 |
+| 0x008dac00 | new | True / True | 256 | 0 | 0 | 0 | 0x008dac00: 0x13dbde22 / 0xbf800000 |
+| 0x008db000 | new | True / True | 256 | 0 | 0 | 0 | 0x008db000: 0x09de000b / 0x00000000 |
+| 0x008db400 | new | True / True | 256 | 0 | 0 | 0 | 0x008db400: 0x0b09cdb1 / 0xbf800000 |
+| 0x008db800 | new | True / True | 256 | 0 | 0 | 0 | 0x008db800: 0x7d02120b / 0x41700000 |
+| 0x008dbc00 | new | True / True | 256 | 0 | 0 | 0 | 0x008dbc00: 0x72365378 / 0xbf800000 |
+| 0x008dc000 | new | True / True | 256 | 0 | 0 | 0 | 0x008dc000: 0x0b9bab7b / 0xbf800000 |
+| 0x008dc400 | new | True / True | 256 | 0 | 0 | 0 | 0x008dc400: 0x29a997d1 / 0xbf800000 |
+| 0x008dc800 | new | True / True | 256 | 0 | 0 | 0 | 0x008dc800: 0x2914bfa0 / 0x00000000 |
+| 0x008dcc00 | new | True / True | 256 | 0 | 0 | 0 | 0x008dcc00: 0xa09f9a2d / 0xbf800000 |
+| 0x008dd000 | new | True / True | 256 | 0 | 0 | 0 | 0x008dd000: 0x611708a4 / 0x41700000 |
+| 0x008dd400 | new | True / True | 256 | 0 | 0 | 0 | 0x008dd400: 0x276bdff3 / 0xbf800000 |
+| 0x008dd800 | new | True / True | 256 | 0 | 0 | 0 | 0x008dd800: 0xdf0edcec / 0xbf800000 |
+| 0x008ddc00 | new | True / True | 256 | 0 | 0 | 0 | 0x008ddc00: 0x1afc48c0 / 0xbf800000 |
+| 0x008de000 | new | True / True | 256 | 0 | 0 | 0 | 0x008de000: 0x28c93828 / 0x00000000 |
+| 0x008de400 | new | True / True | 256 | 0 | 0 | 0 | 0x008de400: 0x80000920 / 0xbf800000 |
+| 0x008de800 | new | True / True | 256 | 0 | 0 | 0 | 0x008de800: 0x87c3e1f4 / 0xbf800000 |
+| 0x008dec00 | new | True / True | 256 | 0 | 0 | 0 | 0x008dec00: 0x8468da32 / 0xbf800000 |
+| 0x008df000 | new | True / True | 256 | 0 | 0 | 0 | 0x008df000: 0x8e0937c2 / 0xbf800000 |
+| 0x008df400 | new | True / True | 256 | 0 | 0 | 0 | 0x008df400: 0x7642587b / 0xbf800000 |
+| 0x008df800 | new | True / True | 256 | 0 | 0 | 0 | 0x008df800: 0x1d4d1d69 / 0x00000000 |
+| 0x008dfc00 | new | True / True | 256 | 0 | 0 | 0 | 0x008dfc00: 0x0e3e86ae / 0xbf800000 |
+| 0x008e0000 | new | True / True | 256 | 0 | 0 | 0 | 0x008e0000: 0xe5b041ba / 0xbf800000 |
+| 0x008e0400 | new | True / True | 256 | 0 | 0 | 0 | 0x008e0400: 0xfcea2294 / 0xbf800000 |
+| 0x008e0800 | new | True / True | 256 | 0 | 0 | 0 | 0x008e0800: 0xda691993 / 0xbf800000 |
+| 0x008e0c00 | new | True / True | 256 | 0 | 0 | 0 | 0x008e0c00: 0x340f3bd2 / 0xbf800000 |
+| 0x008e1000 | new | True / True | 256 | 0 | 0 | 0 | 0x008e1000: 0x1b991fcb / 0x00000000 |
+| 0x008e1400 | new | True / False | 256 | 0 | 0 | 0 | 0x008e1400: 0x1b1a365f / 0x00000000 |
+| 0x008e1800 | new | True / False | 256 | 0 | 0 | 0 | 0x008e1800: 0x45c65b49 / 0x00000000 |
+| 0x008e1c00 | new | True / False | 256 | 0 | 0 | 0 | 0x008e1c00: 0x48f47918 / 0x00000000 |
+| 0x008e2000 | new | True / False | 256 | 0 | 0 | 0 | 0x008e2000: 0x715ebaff / 0x00000000 |
+| 0x008e2400 | new | True / False | 75 | 0 | 0 | 0 | 0x008e2400: 0x67b35a57 / 0x00000000 |
+| 0x008e2800 | new | True / False | 119 | 0 | 0 | 0 | 0x008e2a24: 0x474e5089 / 0x00000000 |
+| 0x008e2c00 | new | True / False | 256 | 0 | 0 | 0 | 0x008e2c00: 0x4b243350 / 0x00000000 |
+| 0x008e3000 | new | True / False | 256 | 0 | 0 | 0 | 0x008e3000: 0xea3d1f0d / 0x00000000 |
+| 0x008e3400 | new | True / False | 256 | 0 | 0 | 0 | 0x008e3400: 0x6d697b5f / 0x00000000 |
+| 0x008e3800 | new | True / False | 256 | 0 | 0 | 0 | 0x008e3800: 0xf4da83eb / 0x00000000 |
+| 0x008e3c00 | new | True / False | 256 | 0 | 0 | 0 | 0x008e3c00: 0xf7eba191 / 0x00000000 |
+| 0x008e4000 | new | True / False | 256 | 0 | 0 | 0 | 0x008e4000: 0xf21ed414 / 0x00000000 |
+| 0x008e4400 | new | True / False | 256 | 0 | 0 | 0 | 0x008e4400: 0x147ec5c5 / 0x00000000 |
+| 0x008e4800 | new | True / False | 256 | 0 | 0 | 0 | 0x008e4800: 0xa5a5a765 / 0x00000000 |
+| 0x008e4c00 | new | True / False | 256 | 0 | 0 | 0 | 0x008e4c00: 0xe8d6d68d / 0x00000000 |
+| 0x008e5000 | new | True / False | 256 | 0 | 0 | 0 | 0x008e5000: 0x762c2c5a / 0x00000000 |
+| 0x008e5400 | new | True / False | 256 | 0 | 0 | 0 | 0x008e5400: 0x40f29d43 / 0x00000000 |
+| 0x008e5800 | new | True / False | 256 | 0 | 0 | 0 | 0x008e5800: 0x73bc75fd / 0x00000000 |
+| 0x008e5c00 | new | True / False | 256 | 0 | 0 | 0 | 0x008e5c00: 0x16acf829 / 0x00000000 |
+| 0x008e6000 | new | True / False | 256 | 0 | 0 | 0 | 0x008e6000: 0x484e4445 / 0x00000000 |
+| 0x008e6400 | new | True / False | 256 | 0 | 0 | 0 | 0x008e6400: 0x13d729a9 / 0x00000000 |
+| 0x008e6800 | new | True / False | 156 | 0 | 0 | 0 | 0x008e6800: 0x2e9cbd86 / 0x00000000 |
+| 0x008e6c00 | new | True / False | 256 | 0 | 0 | 0 | 0x008e6c00: 0x4a27354f / 0x00000000 |
+| 0x008e7000 | new | True / False | 256 | 0 | 0 | 0 | 0x008e7000: 0xff1051d3 / 0x00000000 |
+| 0x008e7400 | new | True / False | 256 | 0 | 0 | 0 | 0x008e7400: 0x9ab1a124 / 0x00000000 |
+| 0x008e7800 | new | True / False | 256 | 0 | 0 | 0 | 0x008e7800: 0x256dcab6 / 0x00000000 |
+| 0x008e7c00 | new | True / False | 256 | 0 | 0 | 0 | 0x008e7c00: 0xded624c2 / 0x00000000 |
+| 0x008e8000 | new | True / False | 256 | 0 | 0 | 0 | 0x008e8000: 0x1c2aad8d / 0x00000000 |
+| 0x008e8400 | new | True / False | 256 | 0 | 0 | 0 | 0x008e8400: 0x1c1e7f3d / 0x00000000 |
+| 0x008e8800 | new | True / False | 256 | 0 | 0 | 0 | 0x008e8800: 0x5e164cec / 0x00000000 |
+| 0x008e8c00 | new | True / False | 256 | 0 | 0 | 0 | 0x008e8c00: 0x79fb8b21 / 0x00000000 |
+| 0x008e9000 | new | True / False | 256 | 0 | 0 | 0 | 0x008e9000: 0x622212c0 / 0x00000000 |
+| 0x008e9400 | new | True / False | 256 | 0 | 0 | 0 | 0x008e9400: 0xe2de1ec9 / 0x00000000 |
+| 0x008e9800 | new | True / False | 256 | 0 | 0 | 0 | 0x008e9800: 0x83c78beb / 0x00000000 |
+| 0x008e9c00 | new | True / False | 256 | 0 | 0 | 0 | 0x008e9c00: 0x2576870b / 0x00000000 |
+| 0x008ea000 | new | True / False | 256 | 0 | 0 | 0 | 0x008ea000: 0xc3659e10 / 0x00000000 |
+| 0x008ea400 | new | True / False | 214 | 0 | 0 | 0 | 0x008ea400: 0x96b5ebe4 / 0x00000000 |
+| 0x008ea800 | new | True / False | 119 | 0 | 0 | 0 | 0x008eaa24: 0x474e5089 / 0x00000000 |
+| 0x008eac00 | new | True / False | 249 | 0 | 0 | 0 | 0x008eac00: 0x522b3a58 / 0x00000000 |
+| 0x008eb000 | new | True / False | 256 | 0 | 0 | 0 | 0x008eb000: 0xfe4dc29e / 0x00000000 |
+| 0x008eb400 | new | True / False | 256 | 0 | 0 | 0 | 0x008eb400: 0x63129e41 / 0x00000000 |
+| 0x008eb800 | new | True / False | 256 | 0 | 0 | 0 | 0x008eb800: 0x0f24c7df / 0x00000000 |
+| 0x008ebc00 | new | True / False | 256 | 0 | 0 | 0 | 0x008ebc00: 0x61f6e309 / 0x00000000 |
+| 0x008ec000 | new | True / False | 256 | 0 | 0 | 0 | 0x008ec000: 0xcfcdf4f8 / 0x00000000 |
+| 0x008ec400 | new | True / False | 256 | 0 | 0 | 0 | 0x008ec400: 0xf0a8222e / 0x00000000 |
+| 0x008ec800 | new | True / False | 256 | 0 | 0 | 0 | 0x008ec800: 0x4d62c2ec / 0x00000000 |
+| 0x008ecc00 | new | True / False | 256 | 0 | 0 | 0 | 0x008ecc00: 0x3ba03ebd / 0x00000000 |
+| 0x008ed000 | new | True / False | 256 | 0 | 0 | 0 | 0x008ed000: 0xf363b000 / 0x00000000 |
+| 0x008ed400 | new | True / False | 256 | 0 | 0 | 0 | 0x008ed400: 0xa147e6cc / 0x00000000 |
+| 0x008ed800 | new | True / False | 137 | 1 | 0 | 0 | 0x008ed800: 0xf57bcdfd / 0x00000000 |
+| 0x00911c00 | already | False / False | 4 | 1 | 0 | 0 | 0x00911f90: 0x00000017 / 0x00000016 |
+| 0x00912000 | already | False / False | 3 | 1 | 24 | 1 | 0x009120e8: 0x00000017 / 0x00000016 |
+| 0x00912800 | already | True / False | 22 | 8 | 0 | 0 | 0x00912b18: 0xbde7ff58 / 0xbe0b32cf |
+
+## Blocks new at the sim return: VALUE dwords
+
+| va | original | exe |
+|---|---|---|
+| 0x0060cce8 | 0x00000000 | 0x00450000 |
+| 0x0060ccec | 0x00000000 | 0x102b4238 |
+| 0x0063dc10 | 0x3e600d1b | 0x7c7cf8d2 |
+| 0x0063dc14 | 0x3e9e00d2 | 0x7cf86672 |
+| 0x0063dc18 | 0x3ee85879 | 0x7e727272 |
+| 0x0063dc1c | 0xbe600d1b | 0xff000000 |
+| 0x0063dc20 | 0x3d1930be | 0xfdfdfdfd |
+| 0x0063dc24 | 0xbf05f6fd | 0xfde0e0e0 |
+| 0x0063debc | 0x3e600d1b | 0x3f800000 |
+| 0x0063dec0 | 0x3e9e00d2 | 0x5c00015d |
+| 0x0063dec4 | 0x3ee85879 | 0x3f800000 |
+| 0x0063dec8 | 0xbe600d1b | 0xbf800000 |
+| 0x0063decc | 0x3d1930be | 0xbf800000 |
+| 0x0063ded0 | 0xbf05f6fd | 0xbf800000 |
+| 0x0063e168 | 0x3e600d1b | 0x018000c0 |
+| 0x0063e16c | 0x3e9e00d2 | 0x121aba48 |
+| 0x0063e170 | 0x3ee85879 | 0x00513dea |
+| 0x0063e174 | 0xbe600d1b | 0x00000000 |
+| 0x0063e178 | 0x3d1930be | 0xe20001e3 |
+| 0x0063e17c | 0xbf05f6fd | 0x00000000 |
+| 0x0063e414 | 0x3e600d1b | 0x1225913c |
+| 0x0063e418 | 0x3e9e00d2 | 0x7900027b |
+| 0x0063e41c | 0x3ee85879 | 0x1225799c |
+| 0x0063e420 | 0xbe600d1b | 0x00000000 |
+| 0x0063e424 | 0x3d1930be | 0xa10001a0 |
+| 0x0063e428 | 0xbf05f6fd | 0x00000000 |
+| 0x0065d4b0 | 0x3e6362bf | 0x3e644948 |
+| 0x0065d4e4 | 0x4360fb6a | 0x4360fb6b |
+| 0x0065d4e8 | 0x4337c52e | 0x4337c532 |
+| 0x0065d4f0 | 0x433033ae | 0x433033a7 |
+| 0x00663670 | 0x401150a0 | 0x00000000 |
+| 0x00663674 | 0x3ed9a36d | 0x00000000 |
+| 0x00663678 | 0xbfff70f8 | 0x00000000 |
+| 0x0066367c | 0x401150a0 | 0x00000000 |
+| 0x00663680 | 0x3ff663f1 | 0x00000000 |
+| 0x00663684 | 0xbfff70f8 | 0x00000000 |
+| 0x00663694 | 0xc00ea2f4 | 0x00000000 |
+| 0x00663698 | 0x3ed9a36d | 0x00000000 |
+| 0x0066369c | 0xc0004633 | 0x00000000 |
+| 0x006636a4 | 0xbb7c211d | 0xbb7c211c |
+| 0x006636a8 | 0xbd0007f5 | 0xbd0007f4 |
+| 0x006636ac | 0xbf7fdf07 | 0xbf7fdf06 |
+| 0x006636bc | 0x3fbffdad | 0x00000000 |
+| 0x006636c0 | 0x3ea47e22 | 0x00000000 |
+| 0x006636c4 | 0xc0bf6f44 | 0x00000000 |
+| 0x006636c8 | 0x3fbff7c3 | 0x00000000 |
+| 0x006636cc | 0x3fe9029a | 0x00000000 |
+| 0x006636d0 | 0xc0c0ef52 | 0x00000000 |
+| 0x006636e0 | 0xbfbff7c4 | 0x00000000 |
+| 0x006636e4 | 0x3ea47e22 | 0x00000000 |
+| 0x006636e8 | 0xc0bf10ae | 0x00000000 |
+| 0x006636f0 | 0x3c5be887 | 0x3c5be886 |
+| 0x006636f4 | 0xbcbf6e4f | 0xbcbf6e4e |
+| 0x006636f8 | 0xbf7fe7bd | 0xbf7fe7bc |
+| 0x00663708 | 0x3fbfeef1 | 0x00000000 |
+| 0x0066370c | 0x3e68d1e1 | 0x00000000 |
+| 0x00663710 | 0xc11f65bf | 0x00000000 |
+| 0x00663714 | 0x3fbffe5d | 0x00000000 |
+| 0x00663718 | 0x3fdd07e6 | 0x00000000 |
+| 0x0066371c | 0xc11ff54b | 0x00000000 |
+| 0x0066372c | 0xbfbffe5e | 0x00000000 |
+| 0x00663730 | 0x3e68d1e1 | 0x00000000 |
+| 0x00663734 | 0xc1200ab5 | 0x00000000 |
+| 0x0066373c | 0xbd4e797c | 0xbd4e797b |
+| 0x00663740 | 0xbcc190f9 | 0xbcc190f8 |
+| 0x00663744 | 0xbf7f99e6 | 0xbf7f99e4 |
+| 0x00663754 | 0x3fbfd9d8 | 0x00000000 |
+| 0x00663758 | 0x3dfc50d9 | 0x00000000 |
+| 0x0066375c | 0xc160ed48 | 0x00000000 |
+| 0x00663760 | 0x3fbf9f4a | 0x00000000 |
+| 0x00663764 | 0x3fcfb26a | 0x00000000 |
+| 0x00663768 | 0xc1617e42 | 0x00000000 |
+| 0x00663778 | 0xbfbf9f4b | 0x00000000 |
+| 0x0066377c | 0x3dfc50d9 | 0x00000000 |
+| 0x00663780 | 0xc15e81be | 0x00000000 |
+| 0x00663788 | 0x3e357a0a | 0x3e357a09 |
+| 0x0066378c | 0xbbf334a3 | 0xbbf334a2 |
+| 0x00663790 | 0xbf7bf050 | 0xbf7bf04f |
+| 0x006637a0 | 0x3fbcd0be | 0x00000000 |
+| 0x006637a4 | 0x3d77dc07 | 0x00000000 |
+| 0x006637a8 | 0xc18dd463 | 0x00000000 |
+| 0x006637ac | 0x3fbd1164 | 0x00000000 |
+| 0x006637b0 | 0x3fc7b89b | 0x00000000 |
+| 0x006637b4 | 0xc18dead3 | 0x00000000 |
+| 0x006637c4 | 0xbfbd1165 | 0x00000000 |
+| 0x006637c8 | 0x3d77dc07 | 0x00000000 |
+| 0x006637cc | 0xc192152d | 0x00000000 |
+| 0x006637ec | 0x40465ae3 | 0x00000000 |
+| 0x006637f0 | 0x3d4d1bf8 | 0x00000000 |
+| 0x006637f4 | 0xc1a7d658 | 0x00000000 |
+| 0x006637f8 | 0x40465ae3 | 0x00000000 |
+| 0x006637fc | 0x3fc663f5 | 0x00000000 |
+| 0x00663800 | 0xc1a7d658 | 0x00000000 |
+| 0x00663810 | 0x3f669473 | 0x00000000 |
+| 0x00663814 | 0x3d4d1bf8 | 0x00000000 |
+| 0x00663818 | 0xc1b829a8 | 0x00000000 |
+| 0x00663820 | 0x3f7fff82 | 0x3f7fff81 |
+| 0x00663838 | 0x40c00000 | 0x00000000 |
+| 0x0066383c | 0x3d4d1c18 | 0x00000000 |
+| 0x00663840 | 0xc1b4004f | 0x00000000 |
+| 0x00663844 | 0x40c00000 | 0x00000000 |
+| 0x00663848 | 0x3fc663f6 | 0x00000000 |
+| 0x0066384c | 0xc1b4004f | 0x00000000 |
+| 0x0066385c | 0x40c00000 | 0x00000000 |
+| 0x00663860 | 0x3d4d1c18 | 0x00000000 |
+| 0x00663864 | 0xc1cbffb1 | 0x00000000 |
+| 0x00663874 | 0x3f3ba9b7 | 0x3f3ba9b6 |
+| 0x00663884 | 0x410e6882 | 0x00000000 |
+| 0x00663888 | 0x3d4d1bf8 | 0x00000000 |
+| 0x0066388c | 0xc1a7d6c2 | 0x00000000 |
+| 0x00663890 | 0x410e6882 | 0x00000000 |
+| 0x00663894 | 0x3fc663f5 | 0x00000000 |
+| 0x00663898 | 0xc1a7d6c2 | 0x00000000 |
+| 0x006638a8 | 0x4131977e | 0x00000000 |
+| 0x006638ac | 0x3d4d1bf8 | 0x00000000 |
+| 0x006638b0 | 0xc1b8293e | 0x00000000 |
+| 0x006638b8 | 0x3e369903 | 0x3e369902 |
+| 0x006638c0 | 0x3f7be52a | 0x3f7be529 |
+| 0x006638d0 | 0x41286314 | 0x00000000 |
+| 0x006638d4 | 0x3d4d1b88 | 0x00000000 |
+| 0x006638d8 | 0xc18ddc42 | 0x00000000 |
+| 0x006638dc | 0x41286314 | 0x00000000 |
+| 0x006638e0 | 0x3fc663f2 | 0x00000000 |
+| 0x006638e4 | 0xc18ddc42 | 0x00000000 |
+| 0x006638f4 | 0x41579cec | 0x00000000 |
+| 0x006638f8 | 0x3d4d1b88 | 0x00000000 |
+| 0x006638fc | 0xc19223be | 0x00000000 |
+| 0x00663904 | 0xbd60d55a | 0xbd60d559 |
+| 0x0066390c | 0x3f7f9cc0 | 0x3f7f9cbf |
+| 0x0066391c | 0x412809e0 | 0x00000000 |
+| 0x00663920 | 0x3d4d1b68 | 0x00000000 |
+| 0x00663924 | 0xc1615138 | 0x00000000 |
+| 0x00663928 | 0x412809e0 | 0x00000000 |
+| 0x0066392c | 0x3fc663f1 | 0x00000000 |
+| 0x00663930 | 0xc1615138 | 0x00000000 |
+| 0x00663940 | 0x4157f620 | 0x00000000 |
+| 0x00663944 | 0x3d4d1b68 | 0x00000000 |
+| 0x00663948 | 0xc15eaec8 | 0x00000000 |
+| 0x00663968 | 0x411c6425 | 0x00000000 |
+| 0x0066396c | 0x3c0fb879 | 0x00000000 |
+| 0x00663970 | 0xc11f4e75 | 0x00000000 |
+| 0x00663974 | 0x411c69e1 | 0x00000000 |
+| 0x00663978 | 0x3fc102b0 | 0x00000000 |
+| 0x0066397c | 0xc11e8f3c | 0x00000000 |
+| 0x0066398c | 0x41815c6c | 0x00000000 |
+| 0x00663990 | 0x3c0fb879 | 0x00000000 |
+| 0x00663994 | 0xc1225fae | 0x00000000 |
+| 0x0066399c | 0xbad19df3 | 0xbad19df2 |
+| 0x006639a4 | 0x3f7dbeab | 0x3f7dbea9 |
+| 0x006639b4 | 0x4127fbe7 | 0x00000000 |
+| 0x006639b8 | 0xbe8c5063 | 0x00000000 |
+| 0x006639bc | 0xc0c33e40 | 0x00000000 |
+| 0x006639c0 | 0x4128055c | 0x00000000 |
+| 0x006639c4 | 0x3f9b365f | 0x00000000 |
+| 0x006639c8 | 0xc0bce3b2 | 0x00000000 |
+| 0x006639d8 | 0x4157faa4 | 0x00000000 |
+| 0x006639dc | 0xbe8efb9f | 0x00000000 |
+| 0x006639e0 | 0xc0c31c4e | 0x00000000 |
+| 0x006639f0 | 0x3f7ef026 | 0x3f7ef025 |
+| 0x00663a00 | 0x4128009d | 0x00000000 |
+| 0x00663a04 | 0xbf5262c2 | 0x00000000 |
+| 0x00663a08 | 0xc0045d06 | 0x00000000 |
+| 0x00663a0c | 0x4128009d | 0x00000000 |
+| 0x00663a10 | 0x3f2bfc5b | 0x00000000 |
+| 0x00663a14 | 0xbff745f4 | 0x00000000 |
+| 0x00663a24 | 0x4157ff63 | 0x00000000 |
+| 0x00663a28 | 0xbf5262c2 | 0x00000000 |
+| 0x00663a2c | 0xc0045d06 | 0x00000000 |
+| 0x00663a34 | 0xbbfa1afc | 0xbbfa1afb |
+| 0x00663a38 | 0xbcd824e9 | 0xbcd824e8 |
+| 0x00663a3c | 0x3f7fe6cb | 0x3f7fe6ca |
+| 0x00663a4c | 0x4148016a | 0x00000000 |
+| 0x00663a50 | 0xbf7dc7d7 | 0x00000000 |
+| 0x00663a54 | 0x3ffc0065 | 0x00000000 |
+| 0x00663a58 | 0x4148002d | 0x00000000 |
+| 0x00663a5c | 0x3f020c1b | 0x00000000 |
+| 0x00663a60 | 0x4000888d | 0x00000000 |
+| 0x00663a70 | 0x4177ffd3 | 0x00000000 |
+| 0x00663a74 | 0xbf7dc7d7 | 0x00000000 |
+| 0x00663a78 | 0x3ffeeee7 | 0x00000000 |
+| 0x00663a84 | 0xbc05add8 | 0xbc05add7 |
+| 0x00663a88 | 0x3f7ffd59 | 0x3f7ffd58 |
+| 0x00663a98 | 0x4168009d | 0x00000000 |
+| 0x00663a9c | 0xbf90597f | 0x00000000 |
+| 0x00663aa0 | 0x40bfcde0 | 0x00000000 |
+| 0x00663aa4 | 0x4168009d | 0x00000000 |
+| 0x00663aa8 | 0x3ebe7fcd | 0x00000000 |
+| 0x00663aac | 0x40c03220 | 0x00000000 |
+| 0x00663abc | 0x418bffb1 | 0x00000000 |
+| 0x00663ac0 | 0xbf90597f | 0x00000000 |
+| 0x00663ac4 | 0x40bfcde0 | 0x00000000 |
+| 0x00663ad0 | 0x3dc315f8 | 0x3dc315f7 |
+| 0x00663ad4 | 0x3f7ed583 | 0x3f7ed582 |
+| 0x00663ae4 | 0x4168009d | 0x00000000 |
+| 0x00663ae8 | 0xbf724ecb | 0x00000000 |
+| 0x00663aec | 0x4121249a | 0x00000000 |
+| 0x00663af0 | 0x4168009d | 0x00000000 |
+| 0x00663af4 | 0x3f0be865 | 0x00000000 |
+| 0x00663af8 | 0x411edb66 | 0x00000000 |
+| 0x00663b08 | 0x418bffb1 | 0x00000000 |
+
+## Raw-word differences (VALUE only)
+
+- 0x00618258 original 0xbde7ff58 exe 0xbe0b32cf
+- 0x0061826c original 0x3de7ff58 exe 0x3e0b32cf
+- 0x00618288 original 0xbd323e20 exe 0xffffffff
+- 0x0061828c original 0xbefb2267 exe 0xffffffff
+- 0x00618290 original 0x00000000 exe 0xffffffff
+- 0x00773988 original 0x00000003 exe 0x00000000
+- 0x0077399c original 0x00000002 exe 0x00000000
+- 0x007739a0 original 0x000023f0 exe 0x00000000
+- 0x007739a4 original 0x00000602 exe 0x00000000
+- 0x007739a8 original 0x00000006 exe 0x00000000
+- 0x007739ac original 0x00000002 exe 0x00000000
+- 0x007739bc original 0x043c23f0 exe 0x00000000
+- 0x00773a08 original 0xffffffff exe 0x00000000
+- 0x00773a0c original 0xffffffff exe 0x00000000
+- 0x00773a1c original 0x00000fa0 exe 0x00000000
+- 0x00773a20 original 0xffffffff exe 0x00000000
+- 0x00773a24 original 0xffffffff exe 0x00000000
+- 0x00773a34 original 0x00000fa0 exe 0x00000000
+- 0x00773a38 original 0xffffffff exe 0x00000000
+- 0x00773a3c original 0xffffffff exe 0x00000000
+- 0x00773a4c original 0x00000fa0 exe 0x00000000
+- 0x00773a50 original 0xffffffff exe 0x00000000
+- 0x00773a54 original 0xffffffff exe 0x00000000
+- 0x00773a64 original 0x00000fa0 exe 0x00000000
+- 0x00773a68 original 0xffffffff exe 0x00000000
+- 0x00773a6c original 0xffffffff exe 0x00000000
+- 0x00773a7c original 0x00000fa0 exe 0x00000000
+- 0x00773a80 original 0xffffffff exe 0x00000000
+- 0x00773a84 original 0xffffffff exe 0x00000000
+- 0x00773a94 original 0x00000fa0 exe 0x00000000
+- 0x00773a98 original 0xffffffff exe 0x00000000
+- 0x00773a9c original 0xffffffff exe 0x00000000
+- 0x00773aac original 0x00000fa0 exe 0x00000000
+- 0x00773ab0 original 0xffffffff exe 0x00000000
+- 0x00773ab4 original 0xffffffff exe 0x00000000
+- 0x00773ac4 original 0x00000fa0 exe 0x00000000
+- 0x00773ac8 original 0xffffffff exe 0x00000000
+- 0x00773acc original 0xffffffff exe 0x00000000
+- 0x00773adc original 0x00000fa0 exe 0x00000000
+- 0x00773ae0 original 0xffffffff exe 0x00000000
+- 0x00773ae4 original 0xffffffff exe 0x00000000
+- 0x00773af4 original 0x00000fa0 exe 0x00000000
+- 0x00773af8 original 0xffffffff exe 0x00000000
+- 0x00773afc original 0xffffffff exe 0x00000000
+- 0x00773b0c original 0x00000fa0 exe 0x00000000
+- 0x00773b10 original 0xffffffff exe 0x00000000
+- 0x00773b14 original 0xffffffff exe 0x00000000
+- 0x00773b24 original 0x00000fa0 exe 0x00000000
+- 0x00773b28 original 0xffffffff exe 0x00000000
+- 0x00773b2c original 0xffffffff exe 0x00000000
+- 0x00773b3c original 0x00000fa0 exe 0x00000000
+- 0x00773b40 original 0xffffffff exe 0x00000000
+- 0x00773b44 original 0xffffffff exe 0x00000000
+- 0x00773b54 original 0x00000fa0 exe 0x00000000
+- 0x007f1010 original 0x42e4e0f8 exe 0x42e0e2ea
+- 0x007f1030 original 0x142741d5 exe 0x141b3da9
+- 0x007f10a8 original 0x00000001 exe 0x00000000
+- 0x007f10f4 original 0x00000001 exe 0x00000000
+- 0x007f1140 original 0x00000001 exe 0x00000000
+- 0x007f118c original 0x00000001 exe 0x00000000
+- 0x007f11d8 original 0x00000001 exe 0x00000000
+- 0x007f1224 original 0x00000001 exe 0x00000000
+- 0x007f1270 original 0x00000001 exe 0x00000000
