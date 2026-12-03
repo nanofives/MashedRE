@@ -45,3 +45,4 @@ are not findings until re-run with DISPLAY5 primary.
 Port 0x00911f80 under DISPLAY5-only: 0x9 in v3 and x2, 0x12 in x1 (two consecutive launches of the same exe, same layout), so the port value is not stable run to run: [UNCERTAIN] the cause sits in the port enumeration path (RO-PORT-BOARDWORD-911F80); the original (REF c4, 18:04) reads 0x12. 0x00616028 = 0x280 on every port run: port value (original 0x400 on DISPLAY5).
 | RO_RFWAD-x3 (stack c3ca47deb) | ddk_clean_c3ca47deb | 18:49:17 | DISPLAY5 only / DISPLAY5 only | 0x12 | 0x3c | 0x280 | 0x780 | pass |
 | RO_RFWAD-x4 (stack e9f0482e7, 3 demoted binds unbound) | ddk_clean_e9f0482e7 | 19:44:55 | DISPLAY5 only / DISPLAY5 only | 0x12 | 0x3c | 0x280 | 0x780 | pass |
+| RO_RFWAD-x5 (stack b3c397cc6) | ddk_clean_b3c397cc6 | 20:17:28 | DISPLAY5 only / DISPLAY5 only | 0x12 | 0x3c | 0x280 | 0x780 | pass |

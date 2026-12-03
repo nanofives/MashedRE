@@ -1,9 +1,10 @@
-not met, stop moved back from the RW core stop of 0x0057C3A0 (RO_RFWAD-x3, c3ca47deb) to the race-load stop of 0x00538D60 inside race
-tick 1 (RO_RFWAD-x4, clean e9f0482e7: the three binds ORACLE-ALLOWED-SET-62 demoted are named stops); race ticks completed 0;
-anchor-aligned compare 0 of 0; full-run IDENTICAL-FOR-N 16 of 300; placeholders on path: 42; own-image data pages executable: no
+not met, stop at the race-load stop of 0x00538D60 inside race tick 1 (RO_RFWAD-x5, clean b3c397cc6; unchanged from x4: the folds of
+0x0057c3a0 / 0x0057c3f0 / 0x0055b080 add bodies beyond it); race ticks completed 0; anchor-aligned compare 0 of 0; full-run
+IDENTICAL-FOR-N 16 of 300; placeholders on path: 42; demoted binds bound in this exe: none (0x00407be0, 0x00538d60, 0x00539ec0 are
+named stops); own-image data pages executable: no
 
-state: (2026-12-03 19:55) stack tip e9f0482e7 + records; next: fold orch/RACE-TICK-SRC-0057C3A0 @ a7f632144 (L0), row
-EQUIV-ADMIT-407BE0-DIVERGES in progress (verify/equivadmit407_20261203/). Worktree locked.
+state: (2026-12-03 20:25) stack tip b3c397cc6 + records. The 0x00538d60 question is with ORACLE (re-judge; its record-301 dwords are
+RwMatrix pads, verify/equivadmit407_20261203/RESULT_EQUIV-ADMIT-407BE0-DIVERGES.md section 4). Worktree locked.
 
 # RESULT RACE-TICK-STACK-63 (run 63, stack worker, orch/RACE-BIND-63)
 
@@ -198,6 +199,23 @@ No class P4 line: the stop is a code trap on a function with no source (an Opus 
 - RO_RFWAD-x4 (DISPLAY5 only, 0x007d40b0 0x780, 0x00911f80 0x12): anchor tick 300, race frame entered, log 667 race-load stop
   0x00538D60 call 1 from 0x00538c80 (return 000773E1), log 668 OT_TIMER STOP; 0 race ticks completed; full-run 16 of 300, aligned 0 of 0.
   Placeholders 42 (census z3: 43 table rows, 0x0040d110 run; acos not reached; qhull 0).
+
+## 9. Folds of 0x0057c3a0 / 0x0057c3f0 (a7f632144) and 0x0055b080 (cea17a6c3), RO_RFWAD-x5
+
+- a7f632144 merged (ad84e897a): gen_rwcore_tus.py and every profile write regenerate to the merged files; the only difference is the
+  order of mashedmod/exe_sources.rsp (same 874-line set), kept in HEAD order as the source worker did. selftest --applied PASS
+  (binder_selftest_applied_15.txt). 0x0057c3a0 79 B / 0x0057c3f0 43 B BYTE-IDENTICAL, relocheck OK 2/0 and 1/0, promotion dry run 2 PASS.
+- cea17a6c3 merged (b3c397cc6): moved.tsv conflict (both sides appended) union-resolved plus a totals line; every profile regenerated,
+  0 files changed; selftest --applied PASS (binder_selftest_applied_16.txt); 0x0055b080 1047 B BYTE-IDENTICAL, relocheck OK 8/0.
+  The 0x00546b10 BINDINGS row (missing PortTop_RFStop_00546b10 -> matched PortTop_Bound_00546b10) is kept: 0x00546b10 is bound in
+  raceload (bind re/match/s24/00546b10.c, c4=match) and raceframe's 0x004829d0 wrapper already calls PortTop_Bound_00546b10
+  (Match/PortTop_004829d0.cpp:9), so the old stop row did not describe the RFWAD path.
+- Clean build b3c397cc6: ddk 06e4e50f..., VS2022 4fc35925..., IDENTICAL 2795/2972, DIFFERENT 125, refusals 20, rva-lint NEW 0;
+  0x005b0f70, 0x0057c3a0, 0x0057c3f0, 0x0055b080, 0x00546b10 IDENTICAL in BYTECHECK; no PortTop_Bound_ symbol for 0x00407be0 /
+  0x00538d60 / 0x00539ec0 in the map.
+- RO_RFWAD-x5 (DISPLAY5 only, 0x007d40b0 0x780, 0x00911f80 0x12): anchor tick 300, race frame entered, log 667 race-load stop
+  0x00538D60 call 1 from 0x00538c80 (return 00077461), log 668 OT_TIMER STOP; 0 race ticks; full-run 16 of 300, aligned 0 of 0.
+  Placeholders 42 (census z4, same 43 table rows as x4, qhull 0).
 
 ## Checks run
 
