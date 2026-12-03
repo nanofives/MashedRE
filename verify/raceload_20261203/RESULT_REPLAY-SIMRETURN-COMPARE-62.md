@@ -1,16 +1,23 @@
 # RESULT REPLAY-SIMRETURN-COMPARE-62 (run 62, claude3, Opus 5.5 medium, 2026-12-03)
 
 <!-- run63-state -->
-**state (run 63, 2026-12-03 13:16 local, before the token-leak reboot):** worktree .worktrees\REPLAY-SIMRETURN-COMPARE-62
-re-created and locked. 1bd70d44b merged (48de576f9; one conflict in re/frida/detorig.py: --simret and RACE-TICK-CENSUS --census-sites
-blocks, both kept, py_compile and node --check OK). Stack verify/savelink_20261023/stacks/RFWADSR.txt = @RFWAD +
-MASHED_REPLAY_TRACE_SIMRET=1 (46f4c8da6). Original-side script verify/raceload_20261203/simret63/run_orig.py = ref_arms.py @ 79059c515
-recipe (RAW_NEW, root D:\MashedWT\RO-REF-FIXED-LOAD_root) + extra args, data D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/orig63.
-VS2022 build of 232e2cf8d (merge 48de576f9 + stack + script) 13:07-13:15: Build OK, rva-lint NEW=0 (log D:/MashedWT/simret63_build_vs.log; worktree build, incremental, not evidence). NOT done yet (all after the reboot):
-(1) merge orch/RACE-BIND-63 only at the sha L0 forwards as built; (2) clean object build of that head (simret62/clean_build.py);
-(3) port arm RO_RFWADSR-* trap 1 on it (simret62/arm_report.py); (4) original capture `run_orig.py s63a --simret 0x004111c0` in the
-same boot as REF-REFRESH's new refs; (5) simret_compare.py both sides, prov_compare with re/frida/oracle_allowed_set.tsv from
-orch/ORACLE-ALLOWED-SET-62 (record its sha); (6) first divergent block and its writer; (7) frida temp folder count.
+**state (run 63, 2026-12-03 13:31 local; reboot at 12:41:25 done):** worktree .worktrees\REPLAY-SIMRETURN-COMPARE-62 locked.
+1bd70d44b merged (48de576f9; detorig.py conflict: --simret and --census-sites blocks, both kept, py_compile / node --check OK).
+Stack verify/savelink_20261023/stacks/RFWADSR.txt = @RFWAD + MASHED_REPLAY_TRACE_SIMRET=1 (46f4c8da6).
+Builds: VS2022 worktree build 13:07-13:15 OK (incremental, not evidence). Clean object build of 8691b82b7 (git archive):
+build rc 0, ddkobj IDENTICAL 2777/2957, DIFFERENT 127, not-in-map 53, refusals 19, dual body 39, rva-lint NEW=0 = the head numbers;
+object exe D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/exes/ddk_clean_8691b82b7.exe sha256
+5b305c7a78ffec2baeb158118d29d211eb11d0cd8d9d1434659e275fabf780bf (log D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/builds/clean_8691b82b7.log).
+Original side (simret63/run_orig.py = ref_arms.py @ 86b6a187b recipe, RAW_NEW, root RO-REF-FIXED-LOAD_root, boot 12:41:25):
+s63a (13:17-13:20) `--simret 0x004111c0`: simret tick 300 N 3632 ret 0x00492d8a arg 50; prov_compare (allowed set 74bae96b2,
+sha256 8b1b60c9...0b321a73) vs new ref1/ref2: IDENTICAL-FOR-N 600 of 600 (allowed blocks 12) (simret63/pc_s63a.json).
+Display words s63a = ref1: 0x00911f80 0x12, 0x00911f8c 0x3c, 0x00616028 0x400, 0x007d40b0 0x780.
+s63b (13:20-13:25): DIVERGED at tick 0 on those words (0x302 / 0x78 / 0x280 / 0xf00) = display mismatch, not a finding (L0, rule 56).
+Port arm NOT run: at 13:30 the primary screen is \\.\DISPLAY1 1536x864 (DISPLAY5 secondary), rule 56 forbids the launch.
+Next: when DISPLAY5 1920x1080 is primary again, `A4_EXE=.../ddk_clean_<sha>.exe A4_OUT=D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/arms
+A4_ROOT=D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_root run_arms.py RO_RFWADSR-h1` under test-slot + mashed_lock, on 8691b82b7 (head) and then
+on the RACE-BIND-63 sha L0 forwards as built; arm_report, the four display words on the port dumps, simret_compare s63a vs the port,
+first divergent block and writer, frida folder count (83 before).
 <!-- run63-state -->
 
 **DIVERGENT: the first sim-return compare of race state (original vs exe) differs in 231 non-masked blocks with VALUE dwords
