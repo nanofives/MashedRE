@@ -50,7 +50,7 @@ Disassembly of MASHED.exe.unpatched 0x00462950:
 **F1: byte-match 0x00462950, then link its DDK object.** The DDK compile of the current source already reproduces the frame:
 match.py re/match/s10/00462950.c --bytes = 88.8% (regs 94.7%, ops 97.3%), 339/334 ins, 1138 B, 163 differing bytes, first at
 +0x251; the prologue, the path fill and the name writes (+0x0..+0x250) are byte-identical. The residue is the two count loops over
-DAT_0088e670 / DAT_00690478 (original 0x00462bxx: `mov esi,[0x690478]; mov eax,[0x88e670]` load both before the loop, ours one;
+DAT_0088e670 / DAT_00690478 (original: `mov esi,[0x690478]; mov eax,[0x88e670]` both loaded before the first loop, ours one; loop branches `jae 0x462c63` and `jmp 0x462bf0` in the original listing of `match.py --show`;
 register rotation esi/edx vs ecx/esi; a `jmp` + alignment the original has at the loop head), then a shift. relocheck BAD is that
 shift (UNCERTAIN_REGISTER.md:51). Once 100% + relocheck OK, the PROVISIONAL row goes, ddkobj links the DDK object, and name lands on
 E-0x98..E-0x89 as in the original.
