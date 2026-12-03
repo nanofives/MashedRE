@@ -108,6 +108,20 @@ New stops under 0x005b1260 (callee list of the source's RESULT, verify/match_202
   not called there. UNCERTAIN_REGISTER / VERDICTS: no hit.
 - 0x005b1240 / 0x005b1250 (stored as addresses, :99 / :102) stay named stops as before.
 
+## 4. Placeholder class vs2022-lib: the qhull rows of LIB-ROUTE-166 (parent ruling, run 63)
+
+LIB-ROUTE-166 (orch/LIB-ROUTE-166 @ 2ee4612cd, queued) binds 49 rvas by `lib <rva> qhull-2002.1 <symbol>` rules in
+re/tools/bind/state/_shared/rules.tsv, and they link the VS2022 /Ox /fp:precise qhull in both builds. That is not the original's code
+(L-125), so the census lists them as class vs2022-lib. They are not C4 and not ADMITTED by that bind.
+- targets_crt.py adds a vs2022-lib target per such rule (read from the tree's state/*/rules.tsv, or from a given rules file).
+  Test on 2ee4612cd's shared rules.tsv against the 3c41d1181 map: 49 added, 49 of them in the map (the qhull objects are
+  already linked there). On this tree (rules not merged yet): 0 added, so the committed targets_crt_3c41d1181.tsv is unchanged.
+- build_table.py adds one ROWS entry per qhull `lib` rule (class vs2022-lib, evidence = the rules.tsv line). A row appears only when
+  the census counts entries. Regression: same 113 rows as HEAD's build_table.py on the run 62 x4 inputs.
+- Static check on 2ee4612cd's plans: the 49 qhull rvas are keys of the bulk plan only (bulk roots), and no non-qhull `bind` entry
+  of any profile (raceload, raceframe, renderframe, audio, bulk, gates) lists one as a callee. Whether any exe caller reaches
+  them on the race load or tick path is a census fact (after the merge and the reboot).
+
 ## Checks run
 
 | check | result |

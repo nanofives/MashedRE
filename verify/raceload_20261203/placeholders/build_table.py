@@ -167,6 +167,16 @@ ROWS += [
      "0x004a713b -> 0x004a7047 -> 0x004ae17b (__87except) -> 0x004a842d (_set_errno) path, which ref1 tick 1 enters 24 of 24 calls "
      "(verify/census_tick1_20261203/tick1_ordered.tsv); [UNCERTAIN] its effect, re/orchestrator/UNCERTAIN_REGISTER.md:122 (CRT-MATH-FINAL-FORM)"),
 ]
+# ---- VS2022-compiled library bodies (parent ruling, run 63, on LIB-ROUTE-166): a binder `lib` rule of qhull-2002.1 links the
+# VS2022 /Ox /fp:precise build of the vendored library in both builds, not the original's code (L-125). Class vs2022-lib, one row
+# per rule, from the tree's re/tools/bind/state/*/rules.tsv (targets: verify/racetick_20261203/stack63/targets_crt.py).
+for _rf in sorted((W / "re/tools/bind/state").glob("*/rules.tsv")):
+    for _i, _ln in enumerate(_rf.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        _f = _ln.split("\t")
+        if len(_f) >= 4 and _f[0] == "lib" and _f[2] == "qhull-2002.1" and re.match(r"^[0-9a-f]{8}$", _f[1]):
+            ROWS.append(([_f[3]], "0x" + _f[1], "vs2022-lib", "bound callers (lib route)", "none (HB-DDK-QHULL-LIB)",
+                         f"{_rf.relative_to(W).as_posix()}:{_i}",
+                         f"{_f[3]}: qhull-2002.1 compiled by VS2022 (/Ox /fp:precise, LIB-ROUTE-166 RESULT section 3), not the original's code"))
 # librw routes: MashedRw_<name>_<rva> runs librw when neither RwCore_FrameRoute nor RwCore_Enabled holds (ROLOAD); on RFWA every
 # entered route goes to the RW core (census RO_RFWA-c2; LibRw/RwApiBind.cpp, RwCore_FrameRoute / RwCore_Enabled first statement)
 _seen = {x for r in ROWS for x in r[0]}
