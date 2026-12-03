@@ -1,0 +1,8 @@
+{"kind": "watch", "side": "exe", "tick": 300, "n": 3331, "rec": 300, "slot": 3, "va": "0x881630", "pc": "0x29f744", "value": "0x0", "bt": ""}
+{"kind": "watch", "side": "exe", "tick": 300, "n": 3331, "rec": 300, "slot": 0, "va": "0x881b5c", "pc": "0x575cb", "value": "0x0", "bt": ""}
+{"kind": "watch", "side": "exe", "tick": 300, "n": 3331, "rec": 300, "slot": 1, "va": "0x881c1c", "pc": "0x575cb", "value": "0x0", "bt": ""}
+{"kind": "watch", "side": "exe", "tick": 300, "n": 3331, "rec": 300, "slot": 2, "va": "0x882334", "pc": "0x29f744", "value": "0x0", "bt": ""}
+{"kind": "watch_pc", "side": "exe", "slot": 3, "va": "0x881630", "pc": "0x29f744", "count": 1, "first_tick": 300, "last_tick": 300}
+{"kind": "watch_pc", "side": "exe", "slot": 0, "va": "0x881b5c", "pc": "0x575cb", "count": 1, "first_tick": 300, "last_tick": 300}
+{"kind": "watch_pc", "side": "exe", "slot": 1, "va": "0x881c1c", "pc": "0x575cb", "count": 1, "first_tick": 300, "last_tick": 300}
+{"kind": "watch_pc", "side": "exe", "slot": 2, "va": "0x882334", "pc": "0x29f744", "count": 1, "first_tick": 300, "last_tick": 300}

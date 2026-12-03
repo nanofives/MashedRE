@@ -7,7 +7,8 @@
    int 4th arg at four sites (push 1 / push 0) and a float at one (fld/fstp): the float prototype plus an
    int-typed cast at the int sites (two source prototypes folded into one function); tail as a 2-case
    switch; the bank float `volatile` (only way found to get the original's fld/fstp copy) 85->88.8%.
-   Residual (b): register choice around DAT_0088e670: the original reloads DAT_00690478 into esi for the
+   RACE-TICK-SRC-00462950 (run 63): DAT_00690478 file-static too (C side) -> BYTE-IDENTICAL 1137 B, relocheck OK; the
+   reload of DAT_00690478 into esi before the count loop followed. Former residual (b): register choice around DAT_0088e670: the original reloads DAT_00690478 into esi for the
    count-down sum loop and keeps DAT_0088e670 in eax into the third loop (ours reuses eax for the count and
    reloads the base into ecx), which flips eax/ecx in the third loop. Tried: != 0 vs > 0, a local pointer,
    do/while count-down, local total, another counter, permuter (270 compiles, no gain). */
@@ -50,11 +51,12 @@ MGLOBAL(int, DAT_007dcaa8, 0x007dcaa8);
 MGLOBAL(int, DAT_007dcaac, 0x007dcaac);
 MGLOBAL(int, DAT_0068f62c, 0x0068f62c);
 MGLOBAL(int, DAT_0069049c, 0x0069049c);
-MGLOBAL(unsigned int, DAT_00690478, 0x00690478);
 #ifndef __cplusplus
 static unsigned int DAT_0068fc80;
 static unsigned int DAT_0068fc84;
+static unsigned int DAT_00690478;
 #else
+MGLOBAL(unsigned int, DAT_00690478, 0x00690478);
 MGLOBAL(unsigned int, DAT_0068fc80, 0x0068fc80);
 MGLOBAL(unsigned int, DAT_0068fc84, 0x0068fc84);
 #endif

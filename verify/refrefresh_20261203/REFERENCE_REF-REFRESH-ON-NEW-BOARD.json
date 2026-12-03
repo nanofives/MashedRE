@@ -1,0 +1,55 @@
+{
+  "name": "replay-oracle reference race ref1 (REF-REFRESH-ON-NEW-BOARD, run 63, 2026-12-03), LIVING-PC board since 2026-11-30, layout: DISPLAY5 (usbmmidd virtual monitor) the only screen",
+  "dir_ref": "D:/MashedWT/RO-REF-NEWBOARD_data/ref1",
+  "control": "D:/MashedWT/RO-REF-NEWBOARD_data/ref2 (same recipe, fresh launch, same boot)",
+  "supersedes": {
+    "reference_json": "verify/ro_20261116/REFERENCE_RO-REF-NAME.json",
+    "old_ref1": "D:/MashedWT/RO-REF-NAME_data/ref1 (kept; dated copy D:/MashedWT/RO-REF-NAME_data/ref1_board1_20261116)",
+    "old_ref2": "D:/MashedWT/RO-REF-NAME_data/ref2 (kept; dated copy D:/MashedWT/RO-REF-NAME_data/ref2_board1_20261116)",
+    "reason": "ORACLE-REPEATABILITY-62 (verify/match_20261203/src53dea0/ORACLE_REPEATABILITY.md @ 731a7ab36): control vs old ref1 0 of 10 under the strict scorer, 0x00911f80 = 0x302 on this machine vs 0x2b4 in the old refs"
+  },
+  "use": "py -3.12 re/frida/prov_compare.py <run> D:/MashedWT/RO-REF-NEWBOARD_data/ref1 D:/MashedWT/RO-REF-NEWBOARD_data/ref2   (or detorig_firstdiv.py / detorig_ticks.py with D:/MashedWT/RO-REF-NEWBOARD_data/ref1 as DIR_REF and --masks re/frida/warp_normalize.tsv,re/frida/replay_masks.tsv --ignore 0x00614400-0x00614800,0x00771800-0x00771c00)",
+  "tick_raw": "0x00603400-0x00603800,0x00614400-0x00614800,0x00618000-0x00618400,0x0068bc00-0x0068c000,0x006dcc00-0x006dd400,0x00773800-0x00773c00,0x00773c00-0x00774000,0x007dd000-0x007dd400,0x007f0c00-0x007f1400,0x00911c00-0x00912000,0x00912800-0x00912c00",
+  "tick_raw_note": "RO-REF-NAME list plus the four ORACLE-ALLOWED-SET-62 hash-only blocks (383bcccde). Every run compared with these refs must use this exact list (prov_compare asserts equal recw).",
+  "argv": "py -3.12 verify/refrefresh_20261203/ref_arms.py ref1 ref2  (= re/frida/detorig.py --label <L> --out <dir> --clock tick --boot --q0 0x40000000 --tick-raw <tick_raw> --timeout 600 --tick-cap 600 --warp-tick 300 --warp-clock 300 --normalize re/frida/warp_normalize.tsv --load-sleep-ms 0 --boot-sleep-ms 0 --call-log-boot --call-log --read-wait --read-wait-rtfs --ckpt-ticks 0,1,17,18,299,301,600), under test-slot, mashed_lock label REF-REFRESH-ON-NEW-BOARD",
+  "root": "D:\\MashedWT\\RO-REF-FIXED-LOAD_root (MASHED_ROOT; the old refs' root, original\\ re-filled 2026-12-03 from Mashed\\original). Run every control from this root: the exe path string and the font pad words 0x00912b34.. depend on it.",
+  "exe_sha256": {
+    "original/MASHED.exe": "b9977dab70607720cf58bc7832937c203b1e0b33ff5896da586baf56aa79fe87",
+    "original/MASHED.exe.unpatched": "bdcae093a30fbf226bdd852b9c36798a987aee33b3ae82bf7404b0336efd3c0e",
+    "original/gamesave.bin": "bd18788182b2343e5203eb983fddd8bd947a5f3385e9fcaa46a152a9ec002a70"
+  },
+  "boot": "Windows LastBootUpTime 2026-12-03 12:41:25",
+  "display": "verify/refrefresh_20261203/runs/display_ref1_ref2.json: one active screen \\\\.\\DISPLAY5 1920x1080 (USB Mobile Monitor Virtual Display), RTX 3070 output inactive (TV off). The refs hold for this display configuration only: 0x00911f80 (FUN_004c7a70, set once at boot from the display formats) is a per-boot allowed-set entry of ORACLE-ALLOWED-SET-62, not a ref property.",
+  "records": "verify/refrefresh_20261203/runs/ref1.md, ref2.md, RAW_SHA256_ref1.txt, RAW_SHA256_ref2.txt",
+  "harness_head": "orch/REF-REFRESH-ON-NEW-BOARD (detorig.py as on 1bd70d44b)",
+  "status": "reference (promoted 2026-12-03 18:10 from candidate: c1, c4, c5 IDENTICAL-FOR-N 600 of 600 vs ref1 and ref2 on detorig_ticks, strict repeatability.py and prov_compare 20aba9d30; L0 rule 56a)",
+  "checks": {
+    "ref1": {
+      "race.dn_warp": 108,
+      "bootlen.qpc": 222,
+      "0x00911f80": "0x12"
+    },
+    "ref2": {
+      "race.dn_warp": 108,
+      "bootlen.qpc": 222,
+      "0x00911f80": "0x12"
+    },
+    "ref1_vs_ref2": "detorig_ticks IDENTICAL-FOR-N 600 of 600 (post_refs_ticks.tsv); strict repeatability.py IDENTICAL-FOR-600 (post_refs_strict_pairs.tsv); prov_compare 20aba9d30 600 of 600 both ways, 0 allowed blocks (post_refs_prov.tsv)"
+  },
+  "launch_check": {
+    "rule": "rule 56a: DISPLAY5 (the usbmmidd virtual monitor, 1920x1080 at 0,0) must be the only screen at launch; the run tick-1 checkpoint dump (offset va - 0x005ea000) must hold these words, else it is not comparable to these refs",
+    "words_tick1": {
+      "0x00911f80": "0x12",
+      "0x00911f8c": "0x3c",
+      "0x00616028": "0x400",
+      "0x0061602c": "0x300",
+      "0x00616114": "0xf00",
+      "0x007d40b0": "0x780",
+      "0x007d40b4": "0x438",
+      "0x007d40b8": "0x3c",
+      "0x007d4128": "0x13"
+    },
+    "tv_layout_values_for_contrast": "0x302 / 0x78 / 0x280 / 0x1e0 / 0xf02 / 0xf00 / 0x870 / 0x78 or 0x3c / 0x4f (p4..p6, c2, c3)"
+  },
+  "controls": "c1 (13:15), c4 (18:04), c5 (18:05), D:/MashedWT/REF-REFRESH-ON-NEW-BOARD_data, same boot 12:41:25, all pass the launch check; final_prov.tsv, final_ticks.tsv, final_strict_pairs.tsv"
+}

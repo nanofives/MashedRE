@@ -1,0 +1,42 @@
+{
+ "label": "RO_RFWADSR-hw1",
+ "exe": "D:/MashedWT/REPLAY-SIMRETURN-COMPARE-62_data/exes/ddk_clean_8691b82b7.exe",
+ "start": "2026-12-03 18:12:55",
+ "display": {
+  "screens": [
+   "\\\\.\\DISPLAY5 primary=True 1920x1080@0,0 bpp=32"
+  ],
+  "desktop_monitors": [
+   "Monitor gen\u201arico que no es PnP | DISPLAY\\DEFAULT_MONITOR\\1&28A6823A&0&UID256 | OK",
+   "Monitor PnP gen\u201arico | DISPLAY\\PHL04C3\\5&88E4EAE&0&UID37120 | OK"
+  ],
+  "pnp_monitors": [
+   "Generic Monitor | DISPLAY\\DEFAULT_MONITOR\\1&28A6823A&0&UID256 | OK",
+   "Generic Monitor (Philips FTV) | DISPLAY\\PHL04C3\\5&88E4EAE&0&UID37120 | OK"
+  ],
+  "video": [
+   "USB Mobile Monitor Virtual Display | 1920x1080@60Hz bpp=32 | OK",
+   "NVIDIA GeForce RTX 3070 | 3840x2160@60Hz bpp=32 | OK"
+  ]
+ },
+ "head": "e2c1957a9fb387b0f3a0be55a212bc3fc416b926",
+ "end": "2026-12-03 18:15:33",
+ "rc": 0,
+ "display_after": {
+  "desktop_monitors": [
+   "Monitor gen\u201arico que no es PnP | DISPLAY\\DEFAULT_MONITOR\\1&28A6823A&0&UID256 | OK",
+   "Monitor PnP gen\u201arico | DISPLAY\\PHL04C3\\5&88E4EAE&0&UID37120 | OK"
+  ],
+  "video": [
+   "USB Mobile Monitor Virtual Display | 1920x1080@60Hz bpp=32 | OK",
+   "NVIDIA GeForce RTX 3070 | 3840x2160@60Hz bpp=32 | OK"
+  ],
+  "pnp_monitors": [
+   "Generic Monitor | DISPLAY\\DEFAULT_MONITOR\\1&28A6823A&0&UID256 | OK",
+   "Generic Monitor (Philips FTV) | DISPLAY\\PHL04C3\\5&88E4EAE&0&UID37120 | OK"
+  ],
+  "screens": [
+   "\\\\.\\DISPLAY5 primary=True 1920x1080@0,0 bpp=32"
+  ]
+ }
+}

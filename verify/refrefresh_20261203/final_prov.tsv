@@ -1,0 +1,4 @@
+run	ref_a	ref_b	prov_compare_sha	verdict	detail
+c1	ref1	ref2	20aba9d30	IDENTICAL-FOR-N 600 of 600 (allowed blocks 12, rc 0)	  segments [['menu', 0, 299], ['race', 300, 599]]  identical by segment {'menu': 300, 'race': 300}  run segments match True
+c4	ref1	ref2	20aba9d30	IDENTICAL-FOR-N 600 of 600 (allowed blocks 12, rc 0)	  segments [['menu', 0, 299], ['race', 300, 599]]  identical by segment {'menu': 300, 'race': 300}  run segments match True
+c5	ref1	ref2	20aba9d30	IDENTICAL-FOR-N 600 of 600 (allowed blocks 12, rc 0)	  segments [['menu', 0, 299], ['race', 300, 599]]  identical by segment {'menu': 300, 'race': 300}  run segments match True

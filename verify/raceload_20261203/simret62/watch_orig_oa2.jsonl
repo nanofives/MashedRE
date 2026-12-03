@@ -1,0 +1,4 @@
+{"kind": "watch", "n": 3609, "tick": 300, "rec": 300, "cnt": 1, "mode": "w", "tid": 5976, "pc": "0x4b6506", "bt": "0x63df38|0x4b6506|0x4b6531|0x42045c|0x63df38|0x83000002|0xc5e808c4|0x8bffffee|0xd7e8a1c8|0xf6330063|0x8f89c63b", "values": ["0x0", "0x0"]}
+{"kind": "watch", "n": 3615, "tick": 300, "rec": 300, "cnt": 1, "mode": "w", "tid": 5976, "pc": "0x420608", "bt": "0x33|0x420608", "values": ["0x153434a0", "0x0"]}
+{"kind": "watch", "n": 3623, "tick": 300, "rec": 300, "cnt": 2, "mode": "w", "tid": 5976, "pc": "0x4b6506", "bt": "0x63fb90|0x4b6506|0x4b6531|0x40d33b|0x40d452|0x492a6c", "values": ["0x153434a0", "0x0"]}
+{"kind": "watch", "n": 3623, "tick": 300, "rec": 300, "cnt": 1, "mode": "w", "tid": 5976, "pc": "0x421aa4", "bt": "0x63fb90|0x421aa4", "values": ["0x153434a0", "0x63fb90"]}

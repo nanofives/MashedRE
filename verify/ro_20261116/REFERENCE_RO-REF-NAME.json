@@ -13,5 +13,6 @@
   "argv": "py -3.12 re/frida/detorig.py --label ref1 --out D:/MashedWT/RO-REF-NAME_data/ref1 --clock tick --boot --q0 0x40000000 --tick-raw 0x00603400-0x00603800,0x00614400-0x00614800,0x00618000-0x00618400,0x006dcc00-0x006dd400,0x00773800-0x00773c00,0x007dd000-0x007dd400,0x007f0c00-0x007f1400 --timeout 600 --tick-cap 600 --warp-tick 300 --warp-clock 300 --normalize re/frida/warp_normalize.tsv --load-sleep-ms 0 --boot-sleep-ms 0 --call-log-boot --call-log --read-wait --read-wait-rtfs --ckpt-ticks 0,1,17,18,299,301,600",
   "driver": "py -3.12 verify/ro_20261116/refname_arms.py ref1 ref2 (under test-slot, mashed_lock label RO-REF-NAME)",
   "checks": {"ref1": {"race.dn_warp": 108, "bootlen.qpc": 222}, "ref2": {"race.dn_warp": 108, "bootlen.qpc": 222}},
-  "raw_sha256": "verify/ro_20261116/raw_sha256_RO-REF-NAME.txt"
+  "raw_sha256": "verify/ro_20261116/raw_sha256_RO-REF-NAME.txt",
+  "superseded_by": "verify/refrefresh_20261203/REFERENCE_REF-REFRESH-ON-NEW-BOARD.json (2026-12-03, run 63, CANDIDATE until L0 confirms): new ref1 D:/MashedWT/RO-REF-NEWBOARD_data/ref1, ref2 D:/MashedWT/RO-REF-NEWBOARD_data/ref2. This file old ref1 D:/MashedWT/RO-REF-NAME_data/ref1, ref2 D:/MashedWT/RO-REF-NAME_data/ref2 stay in place (dated copies ref1_board1_20261116, ref2_board1_20261116); they hold for the pre-2026-11-30 board only."
 }

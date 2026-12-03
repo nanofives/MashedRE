@@ -1,0 +1,4 @@
+18:06:34 before RO_RFWAD-a1: \\.\DISPLAY5 1920x1080 primary=True
+18:06:52 after RO_RFWAD-a1: \\.\DISPLAY5 1920x1080 primary=True
+18:06:53 before RO_RFWADSC25-a1: \\.\DISPLAY5 1920x1080 primary=True
+18:07:05 after RO_RFWADSC25-a1: \\.\DISPLAY5 1920x1080 primary=True
