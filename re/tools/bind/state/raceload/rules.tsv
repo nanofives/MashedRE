@@ -363,3 +363,5 @@ not_local	00413a00	004128f0
 prov_bind	00455f50
 # RACE-BIND-62 (run 62, L0 item from RACE-TICK-MAP-62 @ 422fcb67e DIAG_clean_build_crash.md): re/match/s06/0042a6b0.c:53 passes 1 argument, Orig_004b3d80 takes 3; the VS2022 exe left the 2nd / 3rd slots to RwStreamFindChunk as lenOut / verOut
 callee_override	0042a6b0	004b3d80	MatchS06_0042a6b0_Call004b3d80	Match/MatchS06_0042a6b0.cpp: the source passes 1 argument, Orig_004b3d80 takes 3; declared deviation there, 2nd / 3rd passed as 0
+# RACE-BIND-62 (run 62, L0 hand-off #3, orch/RACE-TICK-SRC-FRAME-62 @ 410ad5e9e, verify/raceload_20261203/RESULT_RACE-TICK-SRC-FRAME-62.md): class-A tick-window stop 0x004b42c0, PROVISIONAL 89.0% (order-only residual), relocheck OK, in-situ ref1 replay IDENTICAL-FOR-N 600 of 600 2 of 2, body executed 10635 times; class P4
+prov_bind	004b42c0

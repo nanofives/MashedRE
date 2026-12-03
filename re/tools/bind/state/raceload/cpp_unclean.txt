@@ -103,3 +103,4 @@
 00490490	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
 004914b0	C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
 00476880	C2660 'PortTop_RLStop_00476710': la funci¢n no acepta 5 argumentos
+004075a0	C2632 'char' seguido de 'bool' no es v lido

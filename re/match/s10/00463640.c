@@ -10,9 +10,14 @@
    merges them); rnd() call inline in case 0 with the DAT_008aa300 store after; the gear-step tests as
    `state != 2` first; the third test reads DAT_006904b4[param_1] directly (no CSE of *rpm - old) written
    `x - old < -T`; `old` loaded after `base` so it takes the dead param_1 slot.
-   Residual (b): the case-6 store pair order (2 insns) and, at 0x00463a1f, the state/gear register choice
-   (ours: state in ecx, gear*4 via lea eax; original: gear in ecx via shl, state in eax, fld/fsub scheduled first);
-   the rest is jump-offset fallout. */
+   RACE-TICK-SRC-AUDIO-62 (2026-12-03): 94.3% -> 99.5% (12 differing bytes), equiv.py EQUIV.
+   Case 6 stores DAT_0069055c through a second extern name for the same address (DAT_0069055c_site2), so cl
+   keeps the case-6 block apart from the 2/8/9 block with the stores in the original's order (0x004636ad). The
+   rate-limiter reads DAT_0069052c[param_1] in place in all six spots (no `g` local): cl CSEs it to one
+   `mov ecx,[..]; shl ecx,2` as the original (0x00463a21 / 0x00463a32), not `lea ecx,[eax*4]`.
+   Residual: at 0x00463a1f the original schedules `fld [edi]` before `mov ecx,[esi*4+0x69052c]`; this source
+   puts it one instruction later (2 instructions swap places, 12 bytes). Not moved by 174 statement-order /
+   temp / polarity variants, the g-local mask sweep (126), flags /G7 /Ox /Ob1, or 1948 permuter compiles. */
 /* ---- MATCH-S10 preamble (same text in every re/match/s10 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
 #ifndef MATCH_PREAMBLE
@@ -48,6 +53,7 @@ typedef struct { int idx; char pad4[0xc]; } Rec007f1a14;
 typedef struct { char flag; char pad1[0x4b]; } Rec007f103c;
 MGLOBAL(int, DAT_006130bc, 0x006130bc);
 MGLOBAL(int, DAT_0069055c, 0x0069055c);
+MGLOBAL(int, DAT_0069055c_site2, 0x0069055c); /* same global, second name: case 6 only */
 MGLOBAL(float, DAT_006130c4, 0x006130c4);
 MGLOBAL(float, DAT_006130c0, 0x006130c0);
 MGLOBALA(float, DAT_006904b4, 1, 0x006904b4);
@@ -124,8 +130,8 @@ void FUN_00463640(int param_1)
     DAT_006130c4 = 2000.0f;
     break;
   case 6:
+    DAT_0069055c_site2 = 2;
     DAT_006130c4 = 1500.0f;
-    DAT_0069055c = 2;
     break;
   case 2:
   case 8:
@@ -233,20 +239,19 @@ void FUN_00463640(int param_1)
   if (*rpm < DAT_006130c4) {
     *rpm = DAT_006130c4;
   }
-  g = DAT_0069052c[param_1];
   r = *rpm;
   if (DAT_0069054c[param_1] != 2) {
-    if (*rpm - old > DAT_00613030[g]) {
-      r = (float)param_1 * 10.0f + DAT_00613030[g] + old;
+    if (*rpm - old > DAT_00613030[DAT_0069052c[param_1]]) {
+      r = (float)param_1 * 10.0f + DAT_00613030[DAT_0069052c[param_1]] + old;
     }
   }
   else {
-    if (*rpm - old > DAT_00613058[g]) {
-      r = old + DAT_00613058[g];
+    if (*rpm - old > DAT_00613058[DAT_0069052c[param_1]]) {
+      r = old + DAT_00613058[DAT_0069052c[param_1]];
     }
   }
-  if (DAT_006904b4[param_1] - old < -DAT_00613044[g]) {
-    r = old - DAT_00613044[g];
+  if (DAT_006904b4[param_1] - old < -DAT_00613044[DAT_0069052c[param_1]]) {
+    r = old - DAT_00613044[DAT_0069052c[param_1]];
   }
   *rpm = r;
   x = (float)(sin((r - 1000.0f) * (1.0f / 9000.0f)) * 2.286f - 0.7f);

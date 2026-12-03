@@ -42,7 +42,7 @@
 #define FUN_0045dfc0 PortTop_Bound_0045dfc0
 #define FUN_0045e460 PortTop_Bound_0045e460
 #define FUN_0045e990 PortTop_AStop_0045e990   // named stop
-#define FUN_0045efe0 PortTop_AStop_0045efe0   // named stop
+#define FUN_0045efe0 PortTop_Bound_0045efe0
 #define FUN_0045f5f0 PortTop_Bound_0045f5f0
 #define FUN_0045faa0 PortTop_Bound_0045faa0
 #define FUN_0045ff50 PortTop_Bound_0045ff50
@@ -58,7 +58,7 @@
 #define FUN_00462f50 PortTop_Bound_00462f50
 #define FUN_004631f0 PortTop_Bound_004631f0
 #define FUN_00463590 PortTop_Bound_00463590
-#define FUN_00463640 PortTop_AStop_00463640   // named stop
+#define FUN_00463640 PortTop_Bound_00463640
 #define FUN_00463c80 PortTop_Bound_00463c80
 #define FUN_00463f40 PortTop_Bound_00463f40
 #define FUN_004642f0 PortTop_Bound_004642f0
