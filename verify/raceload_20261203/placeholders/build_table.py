@@ -104,8 +104,11 @@ ROWS = [
      "mashedmod/src/mashed_re/Match/PortTop_00492370.cpp:285", "deterministic frame cap and dev-harness steps; no original counterpart"),
     (["PortTop_StandIn05_0043dfd0", "PortTop_HandFrameMenu"], "0x0043dfd0", "hand", "0x00492d30 (matched)", "none (L-168: raise the match first)",
      "mashedmod/src/mashed_re/Match/PortTop_StandIns05.cpp:154", "frontend machine = hand menu navigation + input globals (HandTop_FrameMenu); on the RW core route also the phase ladder"),
-    (["PortTop_HandFrameInputGlobals"], "0x0043dfd0 (input-globals part)", "hand", "0x00492d30 wrapper", "none",
-     "mashedmod/src/mashed_re/Match/PortTop_00492370.cpp:294", "hand input globals when 0x0043dfd0 did not run this frame; [UNCERTAIN] which original body owns this write"),
+    (["PortTop_HandFrameInputGlobals"], "0x00496530", "hand", "0x00492d30 wrapper (in the original: 0x00492d20 -> 0x004967e0 -> 0x00496530)",
+     "none (selector MatchS15_00492d20.cpp:12 binds 0x004967e0 to PortTop_StandIn_004967e0)",
+     "mashedmod/src/mashed_re/Match/PortTop_00492370.cpp:294",
+     "hand input globals 0x007f1044 / 0x007f1504 (exe_main.cpp:11139-11148); the original writes them in 0x00496530 (input cook, pcs "
+     "0x00496552 / 0x00496568, every tick; ref1-recipe watch pi1, PLACEHOLDERS_followup.md). Corrected from '0x0043dfd0 (input-globals part)'"),
     (["PortTop_HandFrameGameFlow"], "-", "hand", "0x00492d30 wrapper", "none",
      "mashedmod/src/mashed_re/Match/PortTop_00492370.cpp:295", "the hand session (GameFlow_Update, the hand race) after every frame machine call, also in the race frame"),
     (["PortTop_StandIn_004967e0"], "0x004967e0", "nothing", "0x00492d20 (matched)", "none (MASHED_REPLAY makes it return)",
