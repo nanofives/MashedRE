@@ -6,14 +6,14 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_00418560 PortTop_Bound_00418560
-#define FUN_00407a40 PortTop_RFStop_00407a40   // named stop
+#define FUN_00407a40 PortTop_Bound_00407a40
 #define FUN_0040e350 GetRenderSubMode   // exe body (Match/MatchS02_0040e350.cpp)
 #define FUN_0040e4a0 PortTop_Bound_0040e4a0   // exe body (Match/PortTop_0040e4a0.cpp)
-#define FUN_00413fe0 PortTop_BulkStop_00413fe0   // named stop
+#define FUN_00413fe0 PortTop_Bound_00413fe0
 #define FUN_00416250 PortTop_Bound_00416250
 #define FUN_00416a30 PortTop_BulkStop_00416a30   // named stop
-#define FUN_00417180 PortTop_BulkStop_00417180   // named stop
-#define FUN_00417640 PortTop_BulkStop_00417640   // named stop
+#define FUN_00417180 PortTop_Bound_00417180   // exe body (Match/PortTop_00414030.cpp)
+#define FUN_00417640 PortTop_Bound_00417640
 #define FUN_00417da0 PortTop_BulkStop_00417da0   // named stop
 #define FUN_00426c00 GameStateFlagGet   // exe body (Match/MatchS06_00426c00.cpp)
 extern "C" {

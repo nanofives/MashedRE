@@ -9,18 +9,18 @@
 #define FUN_00408af0 AiVehicleFieldPtrGet   // exe body (Ai/AiVehicleFieldGetters.cpp)
 #define FUN_0040e350 GetRenderSubMode   // exe body (Match/MatchS02_0040e350.cpp)
 #define FUN_00414570 PortTop_BulkStop_00414570   // named stop
-#define FUN_004148b0 PortTop_BulkStop_004148b0   // named stop
-#define FUN_00414a70 PortTop_BulkStop_00414a70   // named stop
+#define FUN_004148b0 PortTop_Bound_004148b0
+#define FUN_00414a70 PortTop_Bound_00414a70
 #define FUN_00414c30 PortTop_BulkStop_00414c30   // named stop
 #define FUN_00414f00 PortTop_BulkStop_00414f00   // named stop
 #define FUN_00415020 PortTop_BulkStop_00415020   // named stop
-#define FUN_004150e0 PortTop_BulkStop_004150e0   // named stop
+#define FUN_004150e0 PortTop_Bound_004150e0
 #define FUN_00415220 PortTop_BulkStop_00415220   // named stop
 #define FUN_00415880 PortTop_Bound_00415880
 #define FUN_00415d00 PortTop_BulkStop_00415d00   // named stop
-#define FUN_00415e20 PortTop_BulkStop_00415e20   // named stop
+#define FUN_00415e20 PortTop_Bound_00415e20
 #define FUN_00416060 PortTop_BulkStop_00416060   // named stop
-#define FUN_004161e0 PortTop_BulkStop_004161e0   // named stop
+#define FUN_004161e0 PortTop_Bound_004161e0
 #define FUN_00426c00 GameStateFlagGet   // exe body (Match/MatchS06_00426c00.cpp)
 #define FUN_00443080 PortTop_Bound_00443080   // exe body (Match/PortTop_00443080.cpp)
 #define FUN_00443440 PortTop_BulkStop_00443440   // named stop

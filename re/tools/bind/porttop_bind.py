@@ -845,6 +845,12 @@ class Binder:
         for c in sorted(set(x.lower() for x in re.findall(r'FUN_([0-9a-fA-F]{8})', st)) - done):
             if re.search(fundef % c, st, re.I | re.M):
                 L.append('#define FUN_%s PortTop_Local_%s_%s   // defined in this source, not a bound rva' % (c, rva, c))
+        if P['thunk_names']:
+            # HB-BIND-BULK-THUNKNAMES (run 62): as wrapper_text, a Ghidra `thunk_FUN_<x>` callee name (a thunk that jumps
+            # to x, not defined in this source) binds to x's exe body
+            for c in cs:
+                if re.search(r'\bthunk_FUN_%s\b' % c, st) and not re.search(r'^[A-Za-z_][^;=(\n]*\bthunk_FUN_%s\s*\([^;{]*\)\s*\{' % c, st, re.M):
+                    L.append('#define thunk_FUN_%s %s   // Ghidra thunk name of the jump to 0x%s: the port calls its exe body' % (c, self.sym(c), c))
         if 'FID_conflict__wprintf' in st:
             L.append('#define FID_conflict__wprintf PortTop_Printf04G   // printf -> log (Match/PortTop_0040bbb0.cpp)')
         L += self.extra_pre.get(rva, [])

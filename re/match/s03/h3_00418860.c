@@ -2,9 +2,16 @@
 // MATCH: 0x00418860 FUN_00418860
 /* 0x00418860 (280 B). 100.0% byte-identical (--bytes, relocations masked). Converter was 97.9%: Ghidra gave
    FUN_00418560 one arg, the caller pushes two (add esp, 8). Fixing the prototype matched. Class: none left. */
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_00801ca0 (*(int *)0x00801ca0u)
+#else
 extern int DAT_00801ca0;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_007f0fd0 (*(int *)0x007f0fd0u)
+#else
 extern int DAT_007f0fd0;
+#endif
 int  FUN_0040e470(int p0);
 void FUN_0040e480(int p0, int p1);
 void FUN_004177b0(void);
@@ -12,7 +19,6 @@ void FUN_00418560(int p0, int p1);
 int  FUN_0042f6a0(void);
 int  FUN_00443080(void);
 int  FUN_0046c7b0(int p0);
-#endif
 
 void FUN_00418860(void)
 {

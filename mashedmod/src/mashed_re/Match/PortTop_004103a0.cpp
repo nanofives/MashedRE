@@ -9,7 +9,7 @@
 #define FUN_0040e560 PortTop_Bound_0040e560   // exe body (Match/PortTop_0040e560.cpp)
 #define FUN_00411ae0 PortTop_Bound_00411ae0   // exe body (Match/PortTop_00411ae0.cpp)
 #define FUN_00411d60 PortTop_Bound_00411d60   // exe body (Match/PortTop_00411d60.cpp)
-#define FUN_00418860 PortTop_GTStop_00418860   // named stop
+#define FUN_00418860 PortTop_Bound_00418860   // exe body (Match/PortTop_00418860.c)
 #define FUN_0041da90 DeltaTimeOutGet   // exe body (Match/MatchS04_0041da90.cpp)
 #define FUN_00426c90 PortTop_Bound_00426c90   // exe body (Match/PortTop_00426c90.cpp)
 #define FUN_00429840 RaceStateLatchSet   // exe body (Match/MatchS06_00429840.cpp)

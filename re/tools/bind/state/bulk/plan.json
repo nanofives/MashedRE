@@ -2111,12 +2111,18 @@
 ]
 ],
 "00406370": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+"bind",
+"re/match/s01/raw/00406370.c",
+"match",
+[],
+[]
 ],
 "00407a40": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+"bind",
+"re/match/s01/raw/00407a40.c",
+"match",
+[],
+[]
 ],
 "00407be0": [
 "bind",
@@ -2152,8 +2158,11 @@
 []
 ],
 "004098a0": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+"bind",
+"re/match/s01/raw/004098a0.c",
+"match",
+[],
+[]
 ],
 "0040b290": [
 "bind",
@@ -2186,44 +2195,107 @@
 []
 ],
 "00412880": [
-"stop",
-"cpp-unclean: C3861 'PortTop_Bound_00412190': no se encontr\u00a2 el identificador"
+"bind",
+"re/match/s03/h1_00412880.c",
+"match",
+[
+"00412190"
+],
+[]
 ],
 "00412cf0": [
-"stop",
-"cpp-unclean: C3861 'RwCore_004c3ac0': no se encontr\u00a2 el identificador"
+"bind",
+"re/match/s03/h2_00412cf0.c",
+"match",
+[
+"004726f0",
+"004c3ac0"
+],
+[]
 ],
 "00413fe0": [
-"stop",
-"cpp-unclean: C2065 'DAT_0089a36c': identificador no declarado"
+"bind",
+"re/match/s03/h2_00413fe0.c",
+"match",
+[],
+[]
 ],
 "00414030": [
-"stop",
-"cpp-unclean: C2065 'DAT_008032d4': identificador no declarado"
+"bind",
+"re/match/s03/h4_00417180.c",
+"match",
+[
+"00472650"
+],
+[
+"00417180"
+]
 ],
 "00414490": [
-"stop",
-"cpp-unclean: C3861 'GetRenderSubMode': no se encontr\u00a2 el identificador"
+"bind",
+"re/match/s03/h2_00414490.c",
+"match",
+[
+"0040e350",
+"0046d510",
+"004c39b0"
+],
+[]
 ],
 "004148b0": [
-"stop",
-"cpp-unclean: C2065 'DAT_0089a368': identificador no declarado"
+"bind",
+"re/match/s03/h4_004148b0.c",
+"match",
+[
+"0040e470",
+"00442cc0",
+"0046d4a0",
+"004a2c48"
+],
+[]
 ],
 "00414a70": [
-"stop",
-"cpp-unclean: C2065 'DAT_005d757c': identificador no declarado"
+"bind",
+"re/match/s03/h4_00414300.c",
+"match",
+[
+"00408a50",
+"0040e370",
+"0040e470",
+"00426bb0",
+"0046d4a0",
+"0046d510",
+"0046d6d0",
+"004c3ac0",
+"004c3b30"
+],
+[
+"00414300"
+]
 ],
 "004150e0": [
-"stop",
-"cpp-unclean: C2065 'DAT_007f1a9c': identificador no declarado"
+"bind",
+"re/match/s03/h2_004150e0.c",
+"match",
+[],
+[]
 ],
 "00415190": [
-"stop",
-"cpp-unclean: C3861 'AiVehicleFloat4Get': no se encontr\u00a2 el identificador"
+"bind",
+"re/match/s03/h2_00415190.c",
+"match",
+[
+"0040e470",
+"00442cc0"
+],
+[]
 ],
 "00415860": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+"bind",
+"re/match/s03/raw_00415860.c",
+"match",
+[],
+[]
 ],
 "00415880": [
 "bind",
@@ -2246,16 +2318,33 @@
 []
 ],
 "00415e20": [
-"stop",
-"cpp-unclean: C3861 'PtrCompute881ec8': no se encontr\u00a2 el identificador"
+"bind",
+"re/match/s03/h2_00415e20.c",
+"match",
+[
+"0046d4a0",
+"0046d510",
+"004a3384",
+"004c39b0"
+],
+[]
 ],
 "004161e0": [
-"stop",
-"cpp-unclean: C3861 'PtrCompute881ec8': no se encontr\u00a2 el identificador"
+"bind",
+"re/match/s03/h3_004161e0.c",
+"match",
+[
+"00443dc0",
+"0046d4a0"
+],
+[]
 ],
 "00416230": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+"bind",
+"re/match/s03/raw_00416230.c",
+"match",
+[],
+[]
 ],
 "00416250": [
 "bind",
@@ -2288,12 +2377,31 @@
 []
 ],
 "00417370": [
-"stop",
-"cpp-unclean: C2065 'DAT_0089a4fc': identificador no declarado"
+"bind",
+"re/match/s03/m_00417370.c",
+"match",
+[
+"004a2c48"
+],
+[
+"004173b0"
+]
 ],
 "00417640": [
-"stop",
-"cpp-unclean: C3861 'GameStateFlagGet': no se encontr\u00a2 el identificador"
+"bind",
+"re/match/s03/h3_00417640.c",
+"match",
+[
+"00426c00",
+"00452160",
+"00452ea0",
+"00452eb0",
+"0046d4a0",
+"0046d570",
+"0046d6d0",
+"004c3ac0"
+],
+[]
 ],
 "004177b0": [
 "bind",
@@ -2332,20 +2440,46 @@
 []
 ],
 "00418860": [
-"stop",
-"cpp-unclean: C2065 'DAT_00801ca0': identificador no declarado"
+"bind",
+"re/match/s03/h3_00418860.c",
+"match",
+[
+"0040e470",
+"0040e480",
+"004177b0",
+"00418560",
+"0042f6a0",
+"00443080",
+"0046c7b0"
+],
+[]
 ],
 "004189a0": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+"bind",
+"re/match/s03/raw_004189a0.c",
+"match",
+[
+"0040e350",
+"0041a180",
+"0042fe50"
+],
+[]
 ],
 "004189f0": [
-"stop",
-"cpp-unclean: C3861 'PortTop_RFStop_00419760': no se encontr\u00a2 el identificador"
+"bind",
+"re/match/s03/h1_004189f0.c",
+"match",
+[
+"00419760"
+],
+[]
 ],
 "0041b510": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+"bind",
+"re/match/s03/raw_0041b510.c",
+"match",
+[],
+[]
 ],
 "0041b540": [
 "stop",
@@ -2741,8 +2875,14 @@
 ]
 ],
 "0045b9d0": [
-"stop",
-"cpp-unclean: C2440 '=': no se puede realizar la conversi\u00a2n de 'void **' a 'undefined **'"
+"bind",
+"re/match/s10/0045b9d0.c",
+"match",
+[
+"00456c70",
+"0045b350"
+],
+[]
 ],
 "0045baa0": [
 "bind",
@@ -2900,8 +3040,13 @@
 []
 ],
 "0047cd50": [
-"stop",
-"cpp-unclean: C2664 'void PortTop_Bound_00486460(undefined4 *,undefined4)': el argumento 1 no puede convertirse de 'int' a 'undefi"
+"bind",
+"re/match/s13/0047cd50.c",
+"match",
+[
+"00486460"
+],
+[]
 ],
 "0047d240": [
 "bind",
@@ -3017,12 +3162,18 @@
 ]
 ],
 "00487d60": [
-"stop",
-"cpp-unclean: C2664 'void PortTop_Bound_00476df0(int)': el argumento 1 no puede convertirse de 'undefined1 *' a 'int'"
+"bind",
+"re/match/s14/00487d60.c",
+"match",
+[
+"00476df0"
+],
+[]
 ],
 "00417180": [
-"stop",
-"cpp-unclean: C2065 'DAT_008032d4': identificador no declarado"
+"reuse",
+"PortTop_Bound_00417180",
+"Match/PortTop_00414030.cpp"
 ],
 "00487e30": [
 "bind",
@@ -3078,12 +3229,21 @@
 []
 ],
 "004c2b80": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+"bind",
+"re/match/rwta/004c2b80.c",
+"match",
+[],
+[]
 ],
 "004c2bb0": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+"bind",
+"re/match/rwta/004c2bb0.c",
+"match",
+[
+"0045b350",
+"004d80d0"
+],
+[]
 ],
 "004c3c60": [
 "bind",
@@ -3096,8 +3256,13 @@
 []
 ],
 "004e44e0": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+"bind",
+"re/match/g2sh/004e44e0.c",
+"match",
+[
+"004c0e50"
+],
+[]
 ],
 "004e8910": [
 "bind",
@@ -3107,8 +3272,11 @@
 []
 ],
 "00535690": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+"bind",
+"re/match/g2sh/00535690.c",
+"match",
+[],
+[]
 ],
 "005402d0": [
 "bind",
@@ -3118,12 +3286,32 @@
 []
 ],
 "00543500": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+"bind",
+"re/match/rwtb/00543500.c",
+"match",
+[
+"004cb190",
+"004d5480",
+"004d54d0",
+"004d54f0",
+"004d55b0",
+"004d6e70",
+"004d7100",
+"004ec130",
+"00540340",
+"00540510",
+"005405c0",
+"005412d0",
+"00541d40"
+],
+[]
 ],
 "005440e0": [
-"stop",
-"cpp-unclean: C2632 'char' seguido de 'bool' no es v\u00a0lido"
+"bind",
+"re/match/g2sh/005440e0.c",
+"match",
+[],
+[]
 ],
 "00547bf0": [
 "bind",
@@ -3561,6 +3749,33 @@
 "match",
 [],
 []
+],
+"0045b360": [
+"bind",
+"re/match/s09/0045b360.c",
+"match",
+[
+"004e45b0",
+"004e4800"
+],
+[
+"0045b810"
+]
+],
+"004102f0": [
+"reuse",
+"PortTop_Local_004111c0_004102f0",
+"Match/PortTop_004111c0.cpp"
+],
+"0045c4e0": [
+"reuse",
+"PortTop_Local_0045cb20_0045c4e0",
+"Match/PortTop_0045cb20.cpp"
+],
+"0045c510": [
+"reuse",
+"PortTop_Local_0045cb20_0045c510",
+"Match/PortTop_0045cb20.cpp"
 ],
 "00550950": [
 "reuse",
@@ -4230,25 +4445,70 @@
 "ActiveSlotCount",
 "Match/MatchS05_00425ef0.cpp"
 ],
-"00408a50": [
+"00412190": [
 "reuse",
-"PerCarRaceProgressGet",
-"Match/MatchS01.cpp"
+"PortTop_Bound_00412190",
+"Match/PortTop_00412190.cpp"
 ],
-"00408af0": [
+"004726f0": [
 "reuse",
-"AiVehicleFieldPtrGet",
-"Ai/AiVehicleFieldGetters.cpp"
+"PortTop_Bound_004726f0",
+"Match/PortTop_004726f0.cpp"
+],
+"00472650": [
+"reuse",
+"PortTop_Bound_00472650",
+"Match/PortTop_00472650.cpp"
+],
+"0046d510": [
+"reuse",
+"PortTop_Bound_0046d510",
+"Match/PortTop_0046d510.cpp"
 ],
 "0040e470": [
 "reuse",
 "CarSlotStateGet",
 "Match/MatchS02_0040e470.cpp"
 ],
+"00442cc0": [
+"reuse",
+"AiVehicleFloat4Get",
+"Match/MatchS08_00442cc0.cpp"
+],
+"0046d4a0": [
+"reuse",
+"PtrCompute881ec8",
+"Vehicle/VehicleRecordPtr.cpp"
+],
+"004a2c48": [
+"reuse",
+"MashedCrt_ftol2_004a2c48",
+"Match/PortTop_CrtHelpers.cpp"
+],
+"00408a50": [
+"reuse",
+"PerCarRaceProgressGet",
+"Match/MatchS01.cpp"
+],
 "00426bb0": [
 "reuse",
 "Global66d6d8Get",
 "Match/MatchS06_00426bb0.cpp"
+],
+"0046d6d0": [
+"reuse",
+"PortTop_Bound_0046d6d0",
+"Match/PortTop_0046d6d0.cpp"
+],
+"004c3b30": [
+"reuse",
+"RwCore_004c3b30",
+"RwCore/RwCore_004c3b30.cpp"
+],
+"00408af0": [
+"reuse",
+"AiVehicleFieldPtrGet",
+"Ai/AiVehicleFieldGetters.cpp"
 ],
 "0046cbb0": [
 "reuse",
@@ -4260,20 +4520,8 @@
 "VehicleFloatFieldAsInt",
 "Match/MatchS11_0046cc10.cpp"
 ],
-"0046d4a0": [
-"reuse",
-"PtrCompute881ec8",
-"Vehicle/VehicleRecordPtr.cpp"
-],
-"0046d510": [
-"reuse",
-"PortTop_Bound_0046d510",
-"Match/PortTop_0046d510.cpp"
-],
-"0046d6d0": [
-"reuse",
-"PortTop_Bound_0046d6d0",
-"Match/PortTop_0046d6d0.cpp"
+"00443dc0": [
+"stop"
 ],
 "00414570": [
 "stop"
@@ -4312,6 +4560,24 @@
 "PortTop_Bound_0046d6a0",
 "Match/PortTop_0046d6a0.cpp"
 ],
+"00452160": [
+"reuse",
+"PortTop_Bound_00452160",
+"Match/PortTop_00452160.cpp"
+],
+"00452ea0": [
+"stop",
+"outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s09/00452ea0.c"
+],
+"00452eb0": [
+"stop",
+"outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s09/00452eb0.c"
+],
+"0046d570": [
+"reuse",
+"PortTop_Bound_0046d570",
+"Match/PortTop_0046d570.cpp"
+],
 "00407a20": [
 "reuse",
 "GetAiLapCounter",
@@ -4332,11 +4598,6 @@
 "Float61313cGet",
 "Match/MatchS11_0046dd80.cpp"
 ],
-"00472650": [
-"reuse",
-"PortTop_Bound_00472650",
-"Match/PortTop_00472650.cpp"
-],
 "0040e4a0": [
 "reuse",
 "PortTop_Bound_0040e4a0",
@@ -4348,13 +4609,31 @@
 "00417da0": [
 "stop"
 ],
+"0040e480": [
+"reuse",
+"CarSlotStateSet",
+"Match/MatchS02_0040e480.cpp"
+],
+"0041a180": [
+"stop",
+"outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s03/h1_00418a30.c"
+],
+"0042fe50": [
+"reuse",
+"PortTop_Bound_0042fe50",
+"Match/PortTop_0042fe50.cpp"
+],
+"00419760": [
+"stop",
+"outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s03/h1_00418a30.c"
+],
 "004215e0": [
 "stop",
 "outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s05/00420de0.c"
 ],
 "004c3d90": [
 "stop",
-"cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada"
+"outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s19/004c3d90.c"
 ],
 "004c4dc0": [
 "reuse",
@@ -4385,11 +4664,6 @@
 "reuse",
 "RwV3dTransformPoints",
 "Match/MatchS19_004c3df0.cpp"
-],
-"004a2c48": [
-"reuse",
-"MashedCrt_ftol2_004a2c48",
-"Match/PortTop_CrtHelpers.cpp"
 ],
 "004c51a0": [
 "reuse",
@@ -4450,11 +4724,6 @@
 "reuse",
 "PortTop_Bound_004b4cd0",
 "Match/PortTop_004b4cd0.cpp"
-],
-"004c3b30": [
-"reuse",
-"RwCore_004c3b30",
-"RwCore/RwCore_004c3b30.cpp"
 ],
 "004c1480": [
 "reuse",
@@ -4625,6 +4894,11 @@
 "004b5080": [
 "stop"
 ],
+"00486460": [
+"reuse",
+"PortTop_Bound_00486460",
+"Match/PortTop_00486460.cpp"
+],
 "0055ab30": [
 "reuse",
 "PortTop_Bound_0055ab30",
@@ -4724,6 +4998,11 @@
 "stop",
 "outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s17/004a2bb8.c"
 ],
+"004d80d0": [
+"reuse",
+"RwCore_004d80d0",
+"RwCore/RwCore_004d80d0.cpp"
+],
 "004d7ff0": [
 "reuse",
 "Orig_004d7ff0",
@@ -4733,6 +5012,37 @@
 "reuse",
 "RwCore_004d8480",
 "RwCore/RwCore_004d8480.cpp"
+],
+"004d55b0": [
+"reuse",
+"RwCore_004d55b0",
+"RwCore/RwCore_004d55b0.cpp"
+],
+"004ec130": [
+"reuse",
+"RwCore_004ec130",
+"RwCore/RwCore_004ec130.cpp"
+],
+"00540340": [
+"reuse",
+"RwCore_00540340",
+"RwCore/RwCore_00540340.cpp"
+],
+"00540510": [
+"reuse",
+"RwCore_00540510",
+"RwCore/RwCore_00540510.cpp"
+],
+"005405c0": [
+"stop"
+],
+"005412d0": [
+"reuse",
+"RwCore_005412d0",
+"RwCore/RwCore_005412d0.cpp"
+],
+"00541d40": [
+"stop"
 ],
 "0052e0e0": [
 "stop"

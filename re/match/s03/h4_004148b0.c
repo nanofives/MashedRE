@@ -11,23 +11,69 @@ typedef struct {
   int timer;
   char pad[0x6c];
 } CatchUp;
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0089a368 (*(int *)0x0089a368u)
+#else
 extern int DAT_0089a368;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0089a360 (*(float *)0x0089a360u)
+#else
 extern float DAT_0089a360;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0089a364 (*(int *)0x0089a364u)
+#else
 extern int DAT_0089a364;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0089a374 (*(int *)0x0089a374u)
+#else
 extern int DAT_0089a374;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005d757c (*(float *)0x005d757cu)
+#else
 extern float DAT_005d757c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005cd0a8 (*(float *)0x005cd0a8u)
+#else
 extern float DAT_005cd0a8;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005cd0a4 (*(float *)0x005cd0a4u)
+#else
 extern float DAT_005cd0a4;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005cd0a0 (*(float *)0x005cd0a0u)
+#else
 extern float DAT_005cd0a0;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005cc35c (*(float *)0x005cc35cu)
+#else
 extern float DAT_005cc35c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_007f1008 (*(int *)0x007f1008u)
+#else
 extern int DAT_007f1008;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005f2dd8 (*(int (*)[1][5])0x005f2dd8u)
+#else
 extern int DAT_005f2dd8[][5];
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_0089a4c4 (*(CatchUp (*)[1])0x0089a4c4u)
+#else
 extern CatchUp DAT_0089a4c4[];
+#endif
 int FUN_0040e470(int p0);
 float FUN_00442cc0(int p0);
 int FUN_0046d4a0(int *p0, int p1);
-#endif
 int FUN_004148b0(int unused1, float *unused2, int *out, int car)
 {
   int n;

@@ -1,0 +1,11 @@
+identical 2763 -> 2764
+different 126 -> 126
+not_in_map 54 -> 54
+functions 2943 -> 2944
+units 3099 -> 3100
+units_linked 2775 -> 2776
+refusals {'fail:externalized-static-register-convention': 14, 'fail:static-global-unmapped': 1, 'fail:wrapper-redefines-globals': 4} -> {'fail:externalized-static-register-convention': 14, 'fail:static-global-unmapped': 1, 'fail:wrapper-redefines-globals': 4}
+newly DIFFERENT: 0
+no longer DIFFERENT: 0
+newly not-in-map: 0
+no longer not-in-map: 0

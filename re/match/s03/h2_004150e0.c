@@ -5,7 +5,10 @@
    (int)(f > 0 ? f + 0.5f : f - 0.5f). Key: 0x005cc35c (4.0f), 0x005cc32c (0.5f), 0x005d757c (0.0f) are
    compiler float literals (__real@ pool), NOT extern globals: with externs cl loads the constant first
    (fld K / fmul [pos]) and 78%; with literals it is fld [pos] / fmul K -> exact. Class: none (exact). */
-#ifndef MATCH_PORT
+#ifdef MATCH_PORT   /* RACE-TICK-BULK-BIND-62-B: the port reads them at their original addresses (C unit, bulk c_emit) */
+#define DAT_007f1a9c ((short *)0x007f1a9cu)
+#define DAT_007f9a9c ((unsigned char (*)[8][8])0x007f9a9cu)
+#else
 extern short DAT_007f1a9c[];
 extern unsigned char DAT_007f9a9c[][8][8];
 #endif

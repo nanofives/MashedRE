@@ -30,58 +30,18 @@ unsigned PortTop_Bulk_StopHits(void) { return g_bulkStopHits; }
 int PortTop_BulkStop_00405540(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00405540u, "0x00442600", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00405540u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00406370: declared (none found) by ; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
-int PortTop_BulkStop_00406370(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00406370u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00406370u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00407a40: declared int by 0x00418560; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
-int PortTop_BulkStop_00407a40(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00407a40u, "0x00418560", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00407a40u, 0u, _ReturnAddress()); return 0; }
 // stop rva 004096a0: declared int by 0x00409790; outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s01/raw/004096a0.c
 int PortTop_BulkStop_004096a0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x004096a0u, "0x00409790", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004096a0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004098a0: declared V3_00441820 * by 0x00441820; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
-int PortTop_BulkStop_004098a0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x004098a0u, "0x00441820", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x004098a0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 0040e180: declared void by 0x00441c80 0x00442a60 0x00446520; no matched or admitted source
 int PortTop_BulkStop_0040e180(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x0040e180u, "0x00441c80 0x00442a60 0x00446520", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x0040e180u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00412880: declared (none found) by ; cpp-unclean: C3861 'PortTop_Bound_00412190': no se encontr¢ el identificador
-int PortTop_BulkStop_00412880(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00412880u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00412880u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00412cf0: declared (none found) by ; cpp-unclean: C3861 'RwCore_004c3ac0': no se encontr¢ el identificador
-int PortTop_BulkStop_00412cf0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00412cf0u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00412cf0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00413fe0: declared void by 0x00418560; cpp-unclean: C2065 'DAT_0089a36c': identificador no declarado
-int PortTop_BulkStop_00413fe0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00413fe0u, "0x00418560", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00413fe0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00414030: declared (none found) by ; cpp-unclean: C2065 'DAT_008032d4': identificador no declarado
-int PortTop_BulkStop_00414030(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00414030u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00414030u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00414490: declared (none found) by ; cpp-unclean: C3861 'GetRenderSubMode': no se encontr¢ el identificador
-int PortTop_BulkStop_00414490(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00414490u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00414490u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00414570: declared int by 0x00416250; no matched or admitted source
 int PortTop_BulkStop_00414570(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00414570u, "0x00416250", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00414570u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004148b0: declared int by 0x00416250; cpp-unclean: C2065 'DAT_0089a368': identificador no declarado
-int PortTop_BulkStop_004148b0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x004148b0u, "0x00416250", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x004148b0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00414a70: declared int by 0x00416250; cpp-unclean: C2065 'DAT_005d757c': identificador no declarado
-int PortTop_BulkStop_00414a70(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00414a70u, "0x00416250", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00414a70u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00414c30: declared int by 0x00416250; no matched or admitted source
 int PortTop_BulkStop_00414c30(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00414c30u, "0x00416250", n, _ReturnAddress(), ex);
@@ -94,76 +54,34 @@ int PortTop_BulkStop_00414f00(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
 int PortTop_BulkStop_00415020(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00415020u, "0x00416250", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00415020u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004150e0: declared int by 0x00416250; cpp-unclean: C2065 'DAT_007f1a9c': identificador no declarado
-int PortTop_BulkStop_004150e0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x004150e0u, "0x00416250", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x004150e0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00415190: declared (none found) by ; cpp-unclean: C3861 'AiVehicleFloat4Get': no se encontr¢ el identificador
-int PortTop_BulkStop_00415190(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00415190u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00415190u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00415220: declared int by 0x00416250; no matched or admitted source
 int PortTop_BulkStop_00415220(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00415220u, "0x00416250", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00415220u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00415860: declared (none found) by ; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
-int PortTop_BulkStop_00415860(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00415860u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00415860u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00415d00: declared int by 0x00416250; outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s03/h2_00415d00.c
 int PortTop_BulkStop_00415d00(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00415d00u, "0x00416250", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00415d00u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00415e20: declared float by 0x00416250; cpp-unclean: C3861 'PtrCompute881ec8': no se encontr¢ el identificador
-int PortTop_BulkStop_00415e20(void) { BulkStopLog(0x00415e20u, "0x00416250", 1u, _ReturnAddress(), 1); PortTop_AudioCalleeStop(0x00415e20u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00416060: declared int by 0x00416250; no matched or admitted source
 int PortTop_BulkStop_00416060(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00416060u, "0x00416250", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00416060u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004161e0: declared void by 0x00416250; cpp-unclean: C3861 'PtrCompute881ec8': no se encontr¢ el identificador
-int PortTop_BulkStop_004161e0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x004161e0u, "0x00416250", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x004161e0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00416230: declared (none found) by ; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
-int PortTop_BulkStop_00416230(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00416230u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00416230u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00416a30: declared void by 0x00418560; no matched or admitted source
 int PortTop_BulkStop_00416a30(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00416a30u, "0x00418560", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00416a30u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00417180: declared void by 0x00418560; cpp-unclean: C2065 'DAT_008032d4': identificador no declarado
-int PortTop_BulkStop_00417180(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00417180u, "0x00418560", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00417180u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00417370: declared (none found) by ; cpp-unclean: C2065 'DAT_0089a4fc': identificador no declarado
-int PortTop_BulkStop_00417370(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00417370u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00417370u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00417640: declared void by 0x00418560; cpp-unclean: C3861 'GameStateFlagGet': no se encontr¢ el identificador
-int PortTop_BulkStop_00417640(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00417640u, "0x00418560", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00417640u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00417da0: declared void by 0x00418560; no matched or admitted source
 int PortTop_BulkStop_00417da0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00417da0u, "0x00418560", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00417da0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00418860: declared (none found) by ; cpp-unclean: C2065 'DAT_00801ca0': identificador no declarado
-int PortTop_BulkStop_00418860(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00418860u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00418860u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004189a0: declared (none found) by ; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
-int PortTop_BulkStop_004189a0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x004189a0u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x004189a0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004189f0: declared (none found) by ; cpp-unclean: C3861 'PortTop_RFStop_00419760': no se encontr¢ el identificador
-int PortTop_BulkStop_004189f0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x004189f0u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x004189f0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 0041b510: declared (none found) by ; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
-int PortTop_BulkStop_0041b510(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x0041b510u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x0041b510u, 0u, _ReturnAddress()); return 0; }
+// stop rva 00419760: declared void by 0x004189f0; outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s03/h1_00418a30.c
+int PortTop_BulkStop_00419760(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
+    if (n == 1 || ex) BulkStopLog(0x00419760u, "0x004189f0", n, _ReturnAddress(), ex);
+    if (ex) PortTop_AudioCalleeStop(0x00419760u, 0u, _ReturnAddress()); return 0; }
+// stop rva 0041a180: declared void by 0x004189a0; outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s03/h1_00418a30.c
+int PortTop_BulkStop_0041a180(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
+    if (n == 1 || ex) BulkStopLog(0x0041a180u, "0x004189a0", n, _ReturnAddress(), ex);
+    if (ex) PortTop_AudioCalleeStop(0x0041a180u, 0u, _ReturnAddress()); return 0; }
 // stop rva 0041b540: declared (none found) by ; link-unclean: LNK2019 _FUN_0041af50_body unresolved
 int PortTop_BulkStop_0041b540(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x0041b540u, "", n, _ReturnAddress(), ex);
@@ -186,13 +104,23 @@ int PortTop_BulkStop_004427c0(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
     if (ex) PortTop_AudioCalleeStop(0x004427c0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00443440: declared float by 0x00416250; no matched or admitted source
 int PortTop_BulkStop_00443440(void) { BulkStopLog(0x00443440u, "0x00416250", 1u, _ReturnAddress(), 1); PortTop_AudioCalleeStop(0x00443440u, 0u, _ReturnAddress()); return 0; }
+// stop rva 00443dc0: declared void by 0x004161e0; no matched or admitted source
+int PortTop_BulkStop_00443dc0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
+    if (n == 1 || ex) BulkStopLog(0x00443dc0u, "0x004161e0", n, _ReturnAddress(), ex);
+    if (ex) PortTop_AudioCalleeStop(0x00443dc0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 004464c0: declared void by 0x00446520; no matched or admitted source
 int PortTop_BulkStop_004464c0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x004464c0u, "0x00446520", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004464c0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00456c70: declared void by 0x00456c90; link-unclean: LNK2019 _PortTop_Bound_00455fe0 unresolved
+// stop rva 00452ea0: declared int by 0x00417640; outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s09/00452ea0.c
+int PortTop_BulkStop_00452ea0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
+    if (n == 1 || ex) BulkStopLog(0x00452ea0u, "0x00417640", n, _ReturnAddress(), ex);
+    if (ex) PortTop_AudioCalleeStop(0x00452ea0u, 0u, _ReturnAddress()); return 0; }
+// stop rva 00452eb0: declared float by 0x00417640; outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s09/00452eb0.c
+int PortTop_BulkStop_00452eb0(void) { BulkStopLog(0x00452eb0u, "0x00417640", 1u, _ReturnAddress(), 1); PortTop_AudioCalleeStop(0x00452eb0u, 0u, _ReturnAddress()); return 0; }
+// stop rva 00456c70: declared void by 0x00456c90 0x0045b9d0; link-unclean: LNK2019 _PortTop_Bound_00455fe0 unresolved
 int PortTop_BulkStop_00456c70(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00456c70u, "0x00456c90", n, _ReturnAddress(), ex);
+    if (n == 1 || ex) BulkStopLog(0x00456c70u, "0x00456c90 0x0045b9d0", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00456c70u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00458920: declared void by 0x00459000; outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s09/00458920.c
 int PortTop_BulkStop_00458920(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
@@ -214,10 +142,6 @@ int PortTop_BulkStop_0045a0f0(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
 int PortTop_BulkStop_0045a110(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x0045a110u, "0x004568d0", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x0045a110u, 0u, _ReturnAddress()); return 0; }
-// stop rva 0045b9d0: declared (none found) by ; cpp-unclean: C2440 '=': no se puede realizar la conversi¢n de 'void **' a 'undefined **'
-int PortTop_BulkStop_0045b9d0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x0045b9d0u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x0045b9d0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 0045bfa0: declared void by 0x0045c010; outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s10/0045bfa0.c
 int PortTop_BulkStop_0045bfa0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x0045bfa0u, "0x0045c010", n, _ReturnAddress(), ex);
@@ -232,10 +156,6 @@ int PortTop_BulkStop_00470670(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
     if (ex) PortTop_AudioCalleeStop(0x00470670u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00474e70: declared float by 0x0045a190; outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s12/00474e70.c
 int PortTop_BulkStop_00474e70(void) { BulkStopLog(0x00474e70u, "0x0045a190", 1u, _ReturnAddress(), 1); PortTop_AudioCalleeStop(0x00474e70u, 0u, _ReturnAddress()); return 0; }
-// stop rva 0047cd50: declared (none found) by ; cpp-unclean: C2664 'void PortTop_Bound_00486460(undefined4 *,undefined4)': el argumento 1 no puede convertirse de 'int' a 'undefi
-int PortTop_BulkStop_0047cd50(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x0047cd50u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x0047cd50u, 0u, _ReturnAddress()); return 0; }
 // stop rva 0047d640: declared void by 0x0047e9c0; no matched or admitted source
 int PortTop_BulkStop_0047d640(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x0047d640u, "0x0047e9c0", n, _ReturnAddress(), ex);
@@ -272,10 +192,6 @@ int PortTop_BulkStop_00483a30(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
 int PortTop_BulkStop_00483d10(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00483d10u, "0x00411d90", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00483d10u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00487d60: declared (none found) by ; cpp-unclean: C2664 'void PortTop_Bound_00476df0(int)': el argumento 1 no puede convertirse de 'undefined1 *' a 'int'
-int PortTop_BulkStop_00487d60(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00487d60u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00487d60u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00490020: declared void by 0x004588c0; no matched or admitted source
 int PortTop_BulkStop_00490020(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00490020u, "0x004588c0", n, _ReturnAddress(), ex);
@@ -700,22 +616,10 @@ int PortTop_BulkStop_004bfa60(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
 int PortTop_BulkStop_004c06c0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x004c06c0u, "", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004c06c0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004c2b80: declared (none found) by ; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
-int PortTop_BulkStop_004c2b80(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x004c2b80u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x004c2b80u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004c2bb0: declared (none found) by ; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
-int PortTop_BulkStop_004c2bb0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x004c2bb0u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x004c2bb0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004c3d90: declared V3_004568d0 * / void by 0x00421630 0x004568d0 0x0046da80; cpp-unclean: C2197 'code (__cdecl *)': hay demasiados argumentos para la llamada
+// stop rva 004c3d90: declared V3_004568d0 * / void by 0x00421630 0x004568d0 0x0046da80; outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s19/004c3d90.c
 int PortTop_BulkStop_004c3d90(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x004c3d90u, "0x00421630 0x004568d0 0x0046da80", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004c3d90u, 0u, _ReturnAddress()); return 0; }
-// stop rva 004e44e0: declared (none found) by ; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
-int PortTop_BulkStop_004e44e0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x004e44e0u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x004e44e0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00515680: declared int by 0x00517da0; no matched or admitted source
 int PortTop_BulkStop_00515680(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00515680u, "0x00517da0", n, _ReturnAddress(), ex);
@@ -952,18 +856,14 @@ int PortTop_BulkStop_0052c660(void) { static unsigned n = 0; ++n; ++g_bulkStopHi
 int PortTop_BulkStop_0052e0e0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x0052e0e0u, "0x00551fe0", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x0052e0e0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00535690: declared (none found) by ; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
-int PortTop_BulkStop_00535690(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00535690u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00535690u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00543500: declared (none found) by ; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
-int PortTop_BulkStop_00543500(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00543500u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00543500u, 0u, _ReturnAddress()); return 0; }
-// stop rva 005440e0: declared (none found) by ; cpp-unclean: C2632 'char' seguido de 'bool' no es v lido
-int PortTop_BulkStop_005440e0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x005440e0u, "", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x005440e0u, 0u, _ReturnAddress()); return 0; }
+// stop rva 005405c0: declared void by 0x00543500; no matched or admitted source
+int PortTop_BulkStop_005405c0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
+    if (n == 1 || ex) BulkStopLog(0x005405c0u, "0x00543500", n, _ReturnAddress(), ex);
+    if (ex) PortTop_AudioCalleeStop(0x005405c0u, 0u, _ReturnAddress()); return 0; }
+// stop rva 00541d40: declared void by 0x00543500; no matched or admitted source
+int PortTop_BulkStop_00541d40(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
+    if (n == 1 || ex) BulkStopLog(0x00541d40u, "0x00543500", n, _ReturnAddress(), ex);
+    if (ex) PortTop_AudioCalleeStop(0x00541d40u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00550670: declared (none found) by ; link-unclean: LNK2019 __strncpy unresolved
 int PortTop_BulkStop_00550670(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x00550670u, "", n, _ReturnAddress(), ex);

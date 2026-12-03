@@ -1,0 +1,5 @@
+[1/4] sumorder_932 float PASS (got DIFFERS, want DIFFERS; same=58 inc=0 diff=6) differs: events: [(4350128, (), ()), (4984528, (2730474313,), (('ecx', 3569307006), ('edx', 1555012589))), (5000640, (('stk', None, None, | [(4350128, (), ()), 
+[2/4] sumorder_932 seeded (the old miss, recorded) PASS (got SAME, want SAME; same=32 inc=0 diff=0) 
+[3/4] sumorder_936 float PASS (got SAME, want SAME; same=64 inc=0 diff=0) 
+[4/4] sumorder_936 seeded PASS (got SAME, want SAME; same=32 inc=0 diff=0) 
+selftest OK
