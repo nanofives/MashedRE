@@ -1091,11 +1091,22 @@ def main_build(a):
     deflink = [l.strip().strip('"') for l in (DEF_OBJ / "link.rsp").read_text().splitlines() if l.strip()]
     swap = {str((DEF_OBJ / (pathlib.Path(w).stem + ".obj"))).lower(): r["edited_obj"]
             for w, r in report["wrappers"].items() if "error" not in r}
+    # PAD-FIRST-LINK-LAYOUT (run 63): the B17 pad leaves exe_main.obj's .bss for its own section placed after .text
+    pf = padfirst_objs(out)
+    report["padfirst"] = pf
+    if pf.get("error"):
+        print(f"[ddkobj] FATAL pad-first: {pf['error']} (DDKOBJ_PADFIRST=0 links the old layout)")
+        (out / "ddkobj_build.json").write_text(json.dumps(report, indent=1, default=str))
+        return 3
+    if pf.get("on"):
+        swap[str(DEF_OBJ / "exe_main.obj").lower()] = pf["exe_main_obj"]
     lines = []
     for l in deflink:
         lines.append(swap.get(str(pathlib.Path(l)).lower(), l))
     ddk_objs = [str(u["obj"]) for u in units if "obj" in u]
     lines += ddk_objs + [str(absobj), str(thunkobj), str(copyobj)]
+    if pf.get("on"):
+        lines.append(pf["pad_obj"])
     report["ddkcrt"] = {"members": ddkcrt_members, "renamed_definitions": len(ddkcrt_defs),
                         "externals_left": sorted(ddkcrt_left), "objs": [str(p) for p in ddkcrt_objs],
                         "seh_unmarked": ddkcrt_seh, "referenced_by_ddk_objects": dict(ddkcrt_used),
@@ -1514,6 +1525,87 @@ def lua_stdio_lib(out: pathlib.Path) -> tuple[pathlib.Path, list[str]]:
     return lib, renamed
 
 
+# ------------------------------------------------------------------ pad-first layout (PAD-FIRST-LINK-LAYOUT, run 63)
+# The B17 pad (exe_main.cpp g_b17_low_arena_pad, 10 MB of .bss) must cover the original's code range from 0x00401000 so
+# the code trap (Compat/CodeTrap.cpp) traps all of it. In the default layout it is the tail of .data/.bss, after .text,
+# .rdata and .data: in run 62 the exe below it reached 0x00441FFF, an untrapped head that grows with every bind
+# (T2-STUDY-PADFIRST, re/orchestrator/UNCERTAIN_REGISTER.md). The object build now links the pad in its own
+# uninitialized section (.b17pad), which link.exe places right after the code sections and before .rdata/.data, and
+# drops it from a copy of exe_main.obj (symbol made undefined, .bss shrunk). The default VS2022 build is not touched.
+# DDKOBJ_PADFIRST=0 links the old layout (A/B). After the link the layout is read back from the exe's section table and
+# the link fails (rc 5) when the pad starts above 0x00401000 (the code sections alone grew past it).
+PAD_SYM = "_g_b17_low_arena_pad"
+PAD_SIZE = 0x00A00000
+PAD_SECTION = ".b17pad"
+ORIG_CODE_LO = 0x00401000
+
+
+def padfirst_objs(out: pathlib.Path) -> dict:
+    if os.environ.get("DDKOBJ_PADFIRST", "1") == "0":
+        return {"on": False, "why": "DDKOBJ_PADFIRST=0"}
+    src = DEF_OBJ / "exe_main.obj"
+    pdir = out / "padfirst"
+    pdir.mkdir(parents=True, exist_ok=True)
+    try:
+        co = CE.Coff.load(src)
+    except Exception as e:   # noqa: BLE001
+        return {"error": f"exe_main.obj not editable: {e}"}
+    defs = [s for s in co.by_name(PAD_SYM) if s.defined]
+    if len(defs) != 1:
+        return {"error": f"{PAD_SYM}: {len(defs)} definitions in exe_main.obj (want 1)"}
+    s = defs[0]
+    sec = co.section(s.sec)
+    if not (sec.flags & 0x80) or sec.rawptr:
+        return {"error": f"{PAD_SYM} is in {sec.name} (flags {sec.flags:#x}), not an uninitialized section"}
+    shrunk = s.value + PAD_SIZE == sec.size
+    info = {"on": True, "bss_section": sec.name, "pad_offset": s.value, "bss_size": sec.size, "bss_shrunk": shrunk}
+    if shrunk:   # the pad is the tail of exe_main.obj's .bss: drop its 10 MB there (SizeOfRawData at header +16)
+        struct.pack_into("<I", co.d, sec.hdr_off + 16, sec.size - PAD_SIZE)
+    s.sec, s.value = 0, 0   # undefined external: exe_main's references now bind to the pad section's symbol
+    s.aux = b""
+    edited = pdir / "exe_main.obj"
+    co.save(edited)
+    padobj = pdir / "b17pad.obj"
+    CE.build_bss_obj(padobj, PAD_SECTION, PAD_SYM, PAD_SIZE)
+    info["exe_main_obj"] = str(edited)
+    info["pad_obj"] = str(padobj)
+    print(f"[ddkobj] pad-first: {PAD_SYM} moved from exe_main.obj {sec.name}+{s.value:#x} to section {PAD_SECTION}"
+          f" ({'.bss shrunk' if shrunk else '.bss kept, pad was not its tail'})")
+    return info
+
+
+def exe_layout(exe: pathlib.Path, map_path: pathlib.Path) -> dict:
+    """Section table of the linked exe and the pad's place in it (from the PE headers and the map)."""
+    d = exe.read_bytes()
+    pe = struct.unpack_from("<I", d, 0x3C)[0]
+    nsec = struct.unpack_from("<H", d, pe + 6)[0]
+    optsz = struct.unpack_from("<H", d, pe + 20)[0]
+    base = struct.unpack_from("<I", d, pe + 24 + 28)[0]
+    secs = []
+    for i in range(nsec):
+        o = pe + 24 + optsz + 40 * i
+        name = d[o:o + 8].rstrip(b"\0").decode("latin-1")
+        vsize, va = struct.unpack_from("<II", d, o + 8)
+        chars = struct.unpack_from("<I", d, o + 36)[0]
+        secs.append({"name": name, "lo": base + va, "hi": base + va + vsize, "chars": chars})
+    syms, _ = read_map(map_path)
+    pad = syms.get(PAD_SYM)
+    lay = {"image_base": base, "sections": [{**s, "lo": f"{s['lo']:#010x}", "hi": f"{s['hi']:#010x}",
+                                              "chars": f"{s['chars']:#010x}"} for s in secs]}
+    if pad is None:
+        lay["error"] = f"{PAD_SYM} not in the map"
+        return lay
+    pad_lo = (pad + 0xFFF) & ~0xFFF
+    lay["pad"] = f"{pad:#010x}..{pad + PAD_SIZE - 1:#010x}"
+    lay["pad_section"] = next((s["name"] for s in secs if s["lo"] <= pad < s["hi"]), "?")
+    lay["below_pad_original_range"] = (f"{ORIG_CODE_LO:#010x}..{pad_lo - 1:#010x}" if pad_lo > ORIG_CODE_LO else "none")
+    lay["below_pad_pages"] = max(0, (pad_lo - ORIG_CODE_LO) >> 12)
+    code_hi = max((s["hi"] for s in secs if s["lo"] < pad), default=base)
+    lay["exe_below_pad_end"] = f"{code_hi:#010x}"
+    lay["headroom_to_0x00401000"] = ORIG_CODE_LO - pad_lo
+    return lay
+
+
 def do_link(out: pathlib.Path):
     exe = out / "mashed_re_ddk.exe"
     mp = out / "mashed_re_ddk.map"
@@ -1543,7 +1635,22 @@ def do_link(out: pathlib.Path):
     (out / "link_ddk.log").write_text(r.stdout + r.stderr)
     print(r.stdout[-6000:] + r.stderr[-2000:])
     print(f"[ddkobj] link rc={r.returncode} -> {exe if r.returncode == 0 else '(failed)'}")
-    return r.returncode
+    if r.returncode != 0:
+        return r.returncode
+    lay = exe_layout(exe, mp)   # PAD-FIRST-LINK-LAYOUT: the pad's place in the linked image
+    lay["padfirst"] = os.environ.get("DDKOBJ_PADFIRST", "1") != "0"
+    (out / "padfirst_layout.json").write_text(json.dumps(lay, indent=1))
+    print(f"[ddkobj] layout: pad {lay.get('pad')} in {lay.get('pad_section')}; exe below the pad ends "
+          f"{lay.get('exe_below_pad_end')}; untrapped original range below the pad: {lay.get('below_pad_original_range')}"
+          f" ({lay.get('below_pad_pages')} pages); headroom to 0x00401000: {lay.get('headroom_to_0x00401000')} bytes")
+    if lay.get("error"):
+        print(f"[ddkobj] FATAL layout: {lay['error']}")
+        return 5
+    if lay["padfirst"] and lay["below_pad_pages"]:
+        print("[ddkobj] FATAL pad-first: the code sections reach past 0x00401000, the pad no longer covers the "
+              "original code range (fail-closed; see PAD-FIRST-LINK-LAYOUT RESULT for the merge-into-pad fallback)")
+        return 5
+    return 0
 
 
 # ------------------------------------------------------------------ post-link byte check
