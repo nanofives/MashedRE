@@ -1,0 +1,180 @@
+[decomp_pc] slot=Mashed_pool10 modes=decomp+callees+create n=3
+// FUN_005ab100 @ 0x005ab100  size=310  (MASHED.exe)
+// undefined FUN_005ab100(void)
+// callees: FUN_005509b0@0x005509b0, FUN_00550bc0@0x00550bc0, FUN_005ab560@0x005ab560
+
+void FUN_005ab100(undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_4,int *param_5)
+
+{
+  int iVar1;
+  
+  iVar1 = param_5[0x10];
+  if (iVar1 == 1) {
+    *(undefined4 *)(*param_5 + 0xc) = param_1;
+                    /* WARNING: Could not recover jumptable at 0x005ab148. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (*(code *)param_5[0x11])();
+    return;
+  }
+  if (iVar1 != 2) {
+    if (iVar1 == 3) {
+                    /* WARNING: Could not recover jumptable at 0x005ab117. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      (*(code *)param_5[0x11])();
+      return;
+    }
+    return;
+  }
+  if (param_3 == 4) {
+    param_5[0x10] = 0;
+    *(undefined4 *)param_5[0x14] = 0;
+    *(undefined4 *)(param_5[0x14] + 4) = 0;
+    *(undefined4 *)(param_5[0x14] + 8) = 0;
+    (*(code *)param_5[0x11])(*(undefined4 *)(*param_5 + 0xc),0,4,param_4,param_5[0x12]);
+    return;
+  }
+  if (param_5[0x15] != 0) {
+    param_5[0x15] = 0;
+    FUN_005ab560(param_5,param_5[0x14],0xc,FUN_005ab100,param_5);
+    return;
+  }
+  if (*(int *)param_5[0x14] == param_5[0x13]) {
+    param_5[0x10] = 0;
+    (*(code *)param_5[0x11])(*(undefined4 *)(*param_5 + 0xc),0xc,param_3,param_4,param_5[0x12]);
+    return;
+  }
+  param_5[0x15] = 1;
+  iVar1 = FUN_00550bc0(*(undefined4 *)(*param_5 + 0xc));
+  if (iVar1 < 0) {
+    *(undefined4 *)param_5[0x14] = 0;
+    *(undefined4 *)(param_5[0x14] + 4) = 0;
+    *(undefined4 *)(param_5[0x14] + 8) = 0;
+    (*(code *)param_5[0x11])(*(undefined4 *)(*param_5 + 0xc),0,4,param_4,param_5[0x12]);
+    return;
+  }
+  FUN_005509b0(*(undefined4 *)(*param_5 + 0xc),*(int *)(param_5[0x14] + 4) + iVar1,0);
+  return;
+}
+
+
+
+// FUN_005ab100 @ 0x005ab100  size=310  (MASHED.exe)
+// NOTE: 0x005ab130 is not a function entry; showing containing function
+// undefined FUN_005ab100(void)
+// callees: FUN_005509b0@0x005509b0, FUN_00550bc0@0x00550bc0, FUN_005ab560@0x005ab560
+
+void FUN_005ab100(undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_4,int *param_5)
+
+{
+  int iVar1;
+  
+  iVar1 = param_5[0x10];
+  if (iVar1 == 1) {
+    *(undefined4 *)(*param_5 + 0xc) = param_1;
+                    /* WARNING: Could not recover jumptable at 0x005ab148. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (*(code *)param_5[0x11])();
+    return;
+  }
+  if (iVar1 != 2) {
+    if (iVar1 == 3) {
+                    /* WARNING: Could not recover jumptable at 0x005ab117. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      (*(code *)param_5[0x11])();
+      return;
+    }
+    return;
+  }
+  if (param_3 == 4) {
+    param_5[0x10] = 0;
+    *(undefined4 *)param_5[0x14] = 0;
+    *(undefined4 *)(param_5[0x14] + 4) = 0;
+    *(undefined4 *)(param_5[0x14] + 8) = 0;
+    (*(code *)param_5[0x11])(*(undefined4 *)(*param_5 + 0xc),0,4,param_4,param_5[0x12]);
+    return;
+  }
+  if (param_5[0x15] != 0) {
+    param_5[0x15] = 0;
+    FUN_005ab560(param_5,param_5[0x14],0xc,FUN_005ab100,param_5);
+    return;
+  }
+  if (*(int *)param_5[0x14] == param_5[0x13]) {
+    param_5[0x10] = 0;
+    (*(code *)param_5[0x11])(*(undefined4 *)(*param_5 + 0xc),0xc,param_3,param_4,param_5[0x12]);
+    return;
+  }
+  param_5[0x15] = 1;
+  iVar1 = FUN_00550bc0(*(undefined4 *)(*param_5 + 0xc));
+  if (iVar1 < 0) {
+    *(undefined4 *)param_5[0x14] = 0;
+    *(undefined4 *)(param_5[0x14] + 4) = 0;
+    *(undefined4 *)(param_5[0x14] + 8) = 0;
+    (*(code *)param_5[0x11])(*(undefined4 *)(*param_5 + 0xc),0,4,param_4,param_5[0x12]);
+    return;
+  }
+  FUN_005509b0(*(undefined4 *)(*param_5 + 0xc),*(int *)(param_5[0x14] + 4) + iVar1,0);
+  return;
+}
+
+
+
+// FUN_005ab100 @ 0x005ab100  size=310  (MASHED.exe)
+// NOTE: 0x005ab200 is not a function entry; showing containing function
+// undefined FUN_005ab100(void)
+// callees: FUN_005509b0@0x005509b0, FUN_00550bc0@0x00550bc0, FUN_005ab560@0x005ab560
+
+void FUN_005ab100(undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_4,int *param_5)
+
+{
+  int iVar1;
+  
+  iVar1 = param_5[0x10];
+  if (iVar1 == 1) {
+    *(undefined4 *)(*param_5 + 0xc) = param_1;
+                    /* WARNING: Could not recover jumptable at 0x005ab148. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (*(code *)param_5[0x11])();
+    return;
+  }
+  if (iVar1 != 2) {
+    if (iVar1 == 3) {
+                    /* WARNING: Could not recover jumptable at 0x005ab117. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      (*(code *)param_5[0x11])();
+      return;
+    }
+    return;
+  }
+  if (param_3 == 4) {
+    param_5[0x10] = 0;
+    *(undefined4 *)param_5[0x14] = 0;
+    *(undefined4 *)(param_5[0x14] + 4) = 0;
+    *(undefined4 *)(param_5[0x14] + 8) = 0;
+    (*(code *)param_5[0x11])(*(undefined4 *)(*param_5 + 0xc),0,4,param_4,param_5[0x12]);
+    return;
+  }
+  if (param_5[0x15] != 0) {
+    param_5[0x15] = 0;
+    FUN_005ab560(param_5,param_5[0x14],0xc,FUN_005ab100,param_5);
+    return;
+  }
+  if (*(int *)param_5[0x14] == param_5[0x13]) {
+    param_5[0x10] = 0;
+    (*(code *)param_5[0x11])(*(undefined4 *)(*param_5 + 0xc),0xc,param_3,param_4,param_5[0x12]);
+    return;
+  }
+  param_5[0x15] = 1;
+  iVar1 = FUN_00550bc0(*(undefined4 *)(*param_5 + 0xc));
+  if (iVar1 < 0) {
+    *(undefined4 *)param_5[0x14] = 0;
+    *(undefined4 *)(param_5[0x14] + 4) = 0;
+    *(undefined4 *)(param_5[0x14] + 8) = 0;
+    (*(code *)param_5[0x11])(*(undefined4 *)(*param_5 + 0xc),0,4,param_4,param_5[0x12]);
+    return;
+  }
+  FUN_005509b0(*(undefined4 *)(*param_5 + 0xc),*(int *)(param_5[0x14] + 4) + iVar1,0);
+  return;
+}
+
+
+

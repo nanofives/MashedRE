@@ -1,0 +1,637 @@
+function FUN_005ab100 entry 005ab100
+body_min 005ab100 body_max 005ab2ed num_addresses 310 num_ranges 3
+range 005ab100 005ab12c len 45
+range 005ab130 005ab14a len 27
+range 005ab200 005ab2ed len 238
+insn 005ab100 8b4c2414 MOV ECX,dword ptr [ESP + 0x14]
+insn 005ab104 8b4140 MOV EAX,dword ptr [ECX + 0x40]
+insn 005ab107 48 DEC EAX
+insn 005ab108 7419 JZ 0x005ab123
+insn 005ab10a 48 DEC EAX
+insn 005ab10b 740d JZ 0x005ab11a
+insn 005ab10d 48 DEC EAX
+insn 005ab10e 751c JNZ 0x005ab12c
+insn 005ab110 8b4148 MOV EAX,dword ptr [ECX + 0x48]
+insn 005ab113 89442414 MOV dword ptr [ESP + 0x14],EAX
+insn 005ab117 ff6144 JMP dword ptr [ECX + 0x44]
+insn 005ab11a 894c2414 MOV dword ptr [ESP + 0x14],ECX
+insn 005ab11e e9dd000000 JMP 0x005ab200
+insn 005ab123 894c2414 MOV dword ptr [ESP + 0x14],ECX
+insn 005ab127 e904000000 JMP 0x005ab130
+insn 005ab12c c3 RET
+insn 005ab130 8b442414 MOV EAX,dword ptr [ESP + 0x14]
+insn 005ab134 8b4c2404 MOV ECX,dword ptr [ESP + 0x4]
+insn 005ab138 894c2404 MOV dword ptr [ESP + 0x4],ECX
+insn 005ab13c 8b10 MOV EDX,dword ptr [EAX]
+insn 005ab13e 894a0c MOV dword ptr [EDX + 0xc],ECX
+insn 005ab141 8b5048 MOV EDX,dword ptr [EAX + 0x48]
+insn 005ab144 89542414 MOV dword ptr [ESP + 0x14],EDX
+insn 005ab148 ff6044 JMP dword ptr [EAX + 0x44]
+insn 005ab200 8b44240c MOV EAX,dword ptr [ESP + 0xc]
+insn 005ab204 56 PUSH ESI
+insn 005ab205 57 PUSH EDI
+insn 005ab206 33ff XOR EDI,EDI
+insn 005ab208 83f804 CMP EAX,0x4
+insn 005ab20b 7533 JNZ 0x005ab240
+insn 005ab20d 8b44241c MOV EAX,dword ptr [ESP + 0x1c]
+insn 005ab211 8b4850 MOV ECX,dword ptr [EAX + 0x50]
+insn 005ab214 897840 MOV dword ptr [EAX + 0x40],EDI
+insn 005ab217 8939 MOV dword ptr [ECX],EDI
+insn 005ab219 8b5050 MOV EDX,dword ptr [EAX + 0x50]
+insn 005ab21c 897a04 MOV dword ptr [EDX + 0x4],EDI
+insn 005ab21f 8b4850 MOV ECX,dword ptr [EAX + 0x50]
+insn 005ab222 897908 MOV dword ptr [ECX + 0x8],EDI
+insn 005ab225 8b5048 MOV EDX,dword ptr [EAX + 0x48]
+insn 005ab228 8b4c2418 MOV ECX,dword ptr [ESP + 0x18]
+insn 005ab22c 52 PUSH EDX
+insn 005ab22d 8b10 MOV EDX,dword ptr [EAX]
+insn 005ab22f 51 PUSH ECX
+insn 005ab230 6a04 PUSH 0x4
+insn 005ab232 57 PUSH EDI
+insn 005ab233 8b4a0c MOV ECX,dword ptr [EDX + 0xc]
+insn 005ab236 51 PUSH ECX
+insn 005ab237 ff5044 CALL dword ptr [EAX + 0x44]
+insn 005ab23a 83c414 ADD ESP,0x14
+insn 005ab23d 5f POP EDI
+insn 005ab23e 5e POP ESI
+insn 005ab23f c3 RET
+insn 005ab240 8b74241c MOV ESI,dword ptr [ESP + 0x1c]
+insn 005ab244 397e54 CMP dword ptr [ESI + 0x54],EDI
+insn 005ab247 741b JZ 0x005ab264
+insn 005ab249 8b5650 MOV EDX,dword ptr [ESI + 0x50]
+insn 005ab24c 56 PUSH ESI
+insn 005ab24d 6800b15a00 PUSH 0x5ab100
+insn 005ab252 6a0c PUSH 0xc
+insn 005ab254 52 PUSH EDX
+insn 005ab255 56 PUSH ESI
+insn 005ab256 897e54 MOV dword ptr [ESI + 0x54],EDI
+insn 005ab259 e802030000 CALL 0x005ab560
+insn 005ab25e 83c414 ADD ESP,0x14
+insn 005ab261 5f POP EDI
+insn 005ab262 5e POP ESI
+insn 005ab263 c3 RET
+insn 005ab264 8b4e50 MOV ECX,dword ptr [ESI + 0x50]
+insn 005ab267 8b11 MOV EDX,dword ptr [ECX]
+insn 005ab269 8b4e4c MOV ECX,dword ptr [ESI + 0x4c]
+insn 005ab26c 3bd1 CMP EDX,ECX
+insn 005ab26e 751e JNZ 0x005ab28e
+insn 005ab270 8b4e48 MOV ECX,dword ptr [ESI + 0x48]
+insn 005ab273 8b542418 MOV EDX,dword ptr [ESP + 0x18]
+insn 005ab277 51 PUSH ECX
+insn 005ab278 52 PUSH EDX
+insn 005ab279 50 PUSH EAX
+insn 005ab27a 8b06 MOV EAX,dword ptr [ESI]
+insn 005ab27c 897e40 MOV dword ptr [ESI + 0x40],EDI
+insn 005ab27f 6a0c PUSH 0xc
+insn 005ab281 8b480c MOV ECX,dword ptr [EAX + 0xc]
+insn 005ab284 51 PUSH ECX
+insn 005ab285 ff5644 CALL dword ptr [ESI + 0x44]
+insn 005ab288 83c414 ADD ESP,0x14
+insn 005ab28b 5f POP EDI
+insn 005ab28c 5e POP ESI
+insn 005ab28d c3 RET
+insn 005ab28e 8b16 MOV EDX,dword ptr [ESI]
+insn 005ab290 c7465401000000 MOV dword ptr [ESI + 0x54],0x1
+insn 005ab297 8b420c MOV EAX,dword ptr [EDX + 0xc]
+insn 005ab29a 50 PUSH EAX
+insn 005ab29b e82059faff CALL 0x00550bc0
+insn 005ab2a0 83c404 ADD ESP,0x4
+insn 005ab2a3 3bc7 CMP EAX,EDI
+insn 005ab2a5 7d2c JGE 0x005ab2d3
+insn 005ab2a7 8b4e50 MOV ECX,dword ptr [ESI + 0x50]
+insn 005ab2aa 8939 MOV dword ptr [ECX],EDI
+insn 005ab2ac 8b5650 MOV EDX,dword ptr [ESI + 0x50]
+insn 005ab2af 897a04 MOV dword ptr [EDX + 0x4],EDI
+insn 005ab2b2 8b4650 MOV EAX,dword ptr [ESI + 0x50]
+insn 005ab2b5 8b542418 MOV EDX,dword ptr [ESP + 0x18]
+insn 005ab2b9 897808 MOV dword ptr [EAX + 0x8],EDI
+insn 005ab2bc 8b4e48 MOV ECX,dword ptr [ESI + 0x48]
+insn 005ab2bf 8b06 MOV EAX,dword ptr [ESI]
+insn 005ab2c1 51 PUSH ECX
+insn 005ab2c2 52 PUSH EDX
+insn 005ab2c3 6a04 PUSH 0x4
+insn 005ab2c5 8b480c MOV ECX,dword ptr [EAX + 0xc]
+insn 005ab2c8 57 PUSH EDI
+insn 005ab2c9 51 PUSH ECX
+insn 005ab2ca ff5644 CALL dword ptr [ESI + 0x44]
+insn 005ab2cd 83c414 ADD ESP,0x14
+insn 005ab2d0 5f POP EDI
+insn 005ab2d1 5e POP ESI
+insn 005ab2d2 c3 RET
+insn 005ab2d3 8b5650 MOV EDX,dword ptr [ESI + 0x50]
+insn 005ab2d6 57 PUSH EDI
+insn 005ab2d7 8b4a04 MOV ECX,dword ptr [EDX + 0x4]
+insn 005ab2da 8b16 MOV EDX,dword ptr [ESI]
+insn 005ab2dc 03c8 ADD ECX,EAX
+insn 005ab2de 8b420c MOV EAX,dword ptr [EDX + 0xc]
+insn 005ab2e1 51 PUSH ECX
+insn 005ab2e2 50 PUSH EAX
+insn 005ab2e3 e8c856faff CALL 0x005509b0
+insn 005ab2e8 83c40c ADD ESP,0xc
+insn 005ab2eb 5f POP EDI
+insn 005ab2ec 5e POP ESI
+insn 005ab2ed c3 RET
+func_entry_in_window 005ab100 FUN_005ab100 body 005ab100..005ab2ed n=310
+func_entry_in_window 005ab150 FUN_005ab150 body 005ab150..005ab174 n=37
+func_entry_in_window 005ab180 thunk_FUN_005ab620 body 005ab180..005ab184 n=5
+func_entry_in_window 005ab190 FUN_005ab190 body 005ab190..005ab1b9 n=42
+func_entry_in_window 005ab1c0 FUN_005ab1c0 body 005ab1c0..005ab1f7 n=56
+byte 005ab100 8b insn owner=005ab100
+byte 005ab101 4c insn owner=005ab100
+byte 005ab102 24 insn owner=005ab100
+byte 005ab103 14 insn owner=005ab100
+byte 005ab104 8b insn owner=005ab100
+byte 005ab105 41 insn owner=005ab100
+byte 005ab106 40 insn owner=005ab100
+byte 005ab107 48 insn owner=005ab100
+byte 005ab108 74 insn owner=005ab100
+byte 005ab109 19 insn owner=005ab100
+byte 005ab10a 48 insn owner=005ab100
+byte 005ab10b 74 insn owner=005ab100
+byte 005ab10c 0d insn owner=005ab100
+byte 005ab10d 48 insn owner=005ab100
+byte 005ab10e 75 insn owner=005ab100
+byte 005ab10f 1c insn owner=005ab100
+byte 005ab110 8b insn owner=005ab100
+byte 005ab111 41 insn owner=005ab100
+byte 005ab112 48 insn owner=005ab100
+byte 005ab113 89 insn owner=005ab100
+byte 005ab114 44 insn owner=005ab100
+byte 005ab115 24 insn owner=005ab100
+byte 005ab116 14 insn owner=005ab100
+byte 005ab117 ff insn owner=005ab100
+byte 005ab118 61 insn owner=005ab100
+byte 005ab119 44 insn owner=005ab100
+byte 005ab11a 89 insn owner=005ab100
+byte 005ab11b 4c insn owner=005ab100
+byte 005ab11c 24 insn owner=005ab100
+byte 005ab11d 14 insn owner=005ab100
+byte 005ab11e e9 insn owner=005ab100
+byte 005ab11f dd insn owner=005ab100
+byte 005ab120 00 insn owner=005ab100
+byte 005ab121 00 insn owner=005ab100
+byte 005ab122 00 insn owner=005ab100
+byte 005ab123 89 insn owner=005ab100
+byte 005ab124 4c insn owner=005ab100
+byte 005ab125 24 insn owner=005ab100
+byte 005ab126 14 insn owner=005ab100
+byte 005ab127 e9 insn owner=005ab100
+byte 005ab128 04 insn owner=005ab100
+byte 005ab129 00 insn owner=005ab100
+byte 005ab12a 00 insn owner=005ab100
+byte 005ab12b 00 insn owner=005ab100
+byte 005ab12c c3 insn owner=005ab100
+byte 005ab12d 90 data owner=-
+byte 005ab12e 90 data owner=-
+byte 005ab12f 90 data owner=-
+byte 005ab130 8b insn owner=005ab100
+byte 005ab131 44 insn owner=005ab100
+byte 005ab132 24 insn owner=005ab100
+byte 005ab133 14 insn owner=005ab100
+byte 005ab134 8b insn owner=005ab100
+byte 005ab135 4c insn owner=005ab100
+byte 005ab136 24 insn owner=005ab100
+byte 005ab137 04 insn owner=005ab100
+byte 005ab138 89 insn owner=005ab100
+byte 005ab139 4c insn owner=005ab100
+byte 005ab13a 24 insn owner=005ab100
+byte 005ab13b 04 insn owner=005ab100
+byte 005ab13c 8b insn owner=005ab100
+byte 005ab13d 10 insn owner=005ab100
+byte 005ab13e 89 insn owner=005ab100
+byte 005ab13f 4a insn owner=005ab100
+byte 005ab140 0c insn owner=005ab100
+byte 005ab141 8b insn owner=005ab100
+byte 005ab142 50 insn owner=005ab100
+byte 005ab143 48 insn owner=005ab100
+byte 005ab144 89 insn owner=005ab100
+byte 005ab145 54 insn owner=005ab100
+byte 005ab146 24 insn owner=005ab100
+byte 005ab147 14 insn owner=005ab100
+byte 005ab148 ff insn owner=005ab100
+byte 005ab149 60 insn owner=005ab100
+byte 005ab14a 44 insn owner=005ab100
+byte 005ab14b 90 data owner=-
+byte 005ab14c 90 data owner=-
+byte 005ab14d 90 data owner=-
+byte 005ab14e 90 data owner=-
+byte 005ab14f 90 data owner=-
+byte 005ab150 56 insn owner=005ab150
+byte 005ab151 8b insn owner=005ab150
+byte 005ab152 74 insn owner=005ab150
+byte 005ab153 24 insn owner=005ab150
+byte 005ab154 08 insn owner=005ab150
+byte 005ab155 56 insn owner=005ab150
+byte 005ab156 e8 insn owner=005ab150
+byte 005ab157 25 insn owner=005ab150
+byte 005ab158 00 insn owner=005ab150
+byte 005ab159 00 insn owner=005ab150
+byte 005ab15a 00 insn owner=005ab150
+byte 005ab15b 8b insn owner=005ab150
+byte 005ab15c 06 insn owner=005ab150
+byte 005ab15d 83 insn owner=005ab150
+byte 005ab15e c4 insn owner=005ab150
+byte 005ab15f 04 insn owner=005ab150
+byte 005ab160 8b insn owner=005ab150
+byte 005ab161 08 insn owner=005ab150
+byte 005ab162 5e insn owner=005ab150
+byte 005ab163 83 insn owner=005ab150
+byte 005ab164 f9 insn owner=005ab150
+byte 005ab165 02 insn owner=005ab150
+byte 005ab166 75 insn owner=005ab150
+byte 005ab167 0c insn owner=005ab150
+byte 005ab168 8b insn owner=005ab150
+byte 005ab169 40 insn owner=005ab150
+byte 005ab16a 0c insn owner=005ab150
+byte 005ab16b 89 insn owner=005ab150
+byte 005ab16c 44 insn owner=005ab150
+byte 005ab16d 24 insn owner=005ab150
+byte 005ab16e 04 insn owner=005ab150
+byte 005ab16f e9 insn owner=005ab150
+byte 005ab170 9c insn owner=005ab150
+byte 005ab171 57 insn owner=005ab150
+byte 005ab172 fa insn owner=005ab150
+byte 005ab173 ff insn owner=005ab150
+byte 005ab174 c3 insn owner=005ab150
+byte 005ab175 90 data owner=-
+byte 005ab176 90 data owner=-
+byte 005ab177 90 data owner=-
+byte 005ab178 90 data owner=-
+byte 005ab179 90 data owner=-
+byte 005ab17a 90 data owner=-
+byte 005ab17b 90 data owner=-
+byte 005ab17c 90 data owner=-
+byte 005ab17d 90 data owner=-
+byte 005ab17e 90 data owner=-
+byte 005ab17f 90 data owner=-
+byte 005ab180 e9 insn owner=005ab180
+byte 005ab181 9b insn owner=005ab180
+byte 005ab182 04 insn owner=005ab180
+byte 005ab183 00 insn owner=005ab180
+byte 005ab184 00 insn owner=005ab180
+byte 005ab185 90 data owner=-
+byte 005ab186 90 data owner=-
+byte 005ab187 90 data owner=-
+byte 005ab188 90 data owner=-
+byte 005ab189 90 data owner=-
+byte 005ab18a 90 data owner=-
+byte 005ab18b 90 data owner=-
+byte 005ab18c 90 data owner=-
+byte 005ab18d 90 data owner=-
+byte 005ab18e 90 data owner=-
+byte 005ab18f 90 data owner=-
+byte 005ab190 8b insn owner=005ab190
+byte 005ab191 44 insn owner=005ab190
+byte 005ab192 24 insn owner=005ab190
+byte 005ab193 04 insn owner=005ab190
+byte 005ab194 8b insn owner=005ab190
+byte 005ab195 4c insn owner=005ab190
+byte 005ab196 24 insn owner=005ab190
+byte 005ab197 10 insn owner=005ab190
+byte 005ab198 8b insn owner=005ab190
+byte 005ab199 54 insn owner=005ab190
+byte 005ab19a 24 insn owner=005ab190
+byte 005ab19b 14 insn owner=005ab190
+byte 005ab19c 89 insn owner=005ab190
+byte 005ab19d 4c insn owner=005ab190
+byte 005ab19e 24 insn owner=005ab190
+byte 005ab19f 10 insn owner=005ab190
+byte 005ab1a0 89 insn owner=005ab190
+byte 005ab1a1 48 insn owner=005ab190
+byte 005ab1a2 44 insn owner=005ab190
+byte 005ab1a3 89 insn owner=005ab190
+byte 005ab1a4 50 insn owner=005ab190
+byte 005ab1a5 48 insn owner=005ab190
+byte 005ab1a6 c7 insn owner=005ab190
+byte 005ab1a7 40 insn owner=005ab190
+byte 005ab1a8 40 insn owner=005ab190
+byte 005ab1a9 03 insn owner=005ab190
+byte 005ab1aa 00 insn owner=005ab190
+byte 005ab1ab 00 insn owner=005ab190
+byte 005ab1ac 00 insn owner=005ab190
+byte 005ab1ad 89 insn owner=005ab190
+byte 005ab1ae 54 insn owner=005ab190
+byte 005ab1af 24 insn owner=005ab190
+byte 005ab1b0 14 insn owner=005ab190
+byte 005ab1b1 89 insn owner=005ab190
+byte 005ab1b2 44 insn owner=005ab190
+byte 005ab1b3 24 insn owner=005ab190
+byte 005ab1b4 04 insn owner=005ab190
+byte 005ab1b5 e9 insn owner=005ab190
+byte 005ab1b6 a6 insn owner=005ab190
+byte 005ab1b7 03 insn owner=005ab190
+byte 005ab1b8 00 insn owner=005ab190
+byte 005ab1b9 00 insn owner=005ab190
+byte 005ab1ba 90 data owner=-
+byte 005ab1bb 90 data owner=-
+byte 005ab1bc 90 data owner=-
+byte 005ab1bd 90 data owner=-
+byte 005ab1be 90 data owner=-
+byte 005ab1bf 90 data owner=-
+byte 005ab1c0 8b insn owner=005ab1c0
+byte 005ab1c1 44 insn owner=005ab1c0
+byte 005ab1c2 24 insn owner=005ab1c0
+byte 005ab1c3 04 insn owner=005ab1c0
+byte 005ab1c4 8b insn owner=005ab1c0
+byte 005ab1c5 4c insn owner=005ab1c0
+byte 005ab1c6 24 insn owner=005ab1c0
+byte 005ab1c7 0c insn owner=005ab1c0
+byte 005ab1c8 8b insn owner=005ab1c0
+byte 005ab1c9 54 insn owner=005ab1c0
+byte 005ab1ca 24 insn owner=005ab1c0
+byte 005ab1cb 10 insn owner=005ab1c0
+byte 005ab1cc 6a insn owner=005ab1c0
+byte 005ab1cd 00 insn owner=005ab1c0
+byte 005ab1ce 89 insn owner=005ab1c0
+byte 005ab1cf 48 insn owner=005ab1c0
+byte 005ab1d0 44 insn owner=005ab1c0
+byte 005ab1d1 8b insn owner=005ab1c0
+byte 005ab1d2 4c insn owner=005ab1c0
+byte 005ab1d3 24 insn owner=005ab1c0
+byte 005ab1d4 0c insn owner=005ab1c0
+byte 005ab1d5 89 insn owner=005ab1c0
+byte 005ab1d6 48 insn owner=005ab1c0
+byte 005ab1d7 10 insn owner=005ab1c0
+byte 005ab1d8 89 insn owner=005ab1c0
+byte 005ab1d9 50 insn owner=005ab1c0
+byte 005ab1da 48 insn owner=005ab1c0
+byte 005ab1db c1 insn owner=005ab1c0
+byte 005ab1dc e9 insn owner=005ab1c0
+byte 005ab1dd 0b insn owner=005ab1c0
+byte 005ab1de c7 insn owner=005ab1c0
+byte 005ab1df 40 insn owner=005ab1c0
+byte 005ab1e0 40 insn owner=005ab1c0
+byte 005ab1e1 03 insn owner=005ab1c0
+byte 005ab1e2 00 insn owner=005ab1c0
+byte 005ab1e3 00 insn owner=005ab1c0
+byte 005ab1e4 00 insn owner=005ab1c0
+byte 005ab1e5 8b insn owner=005ab1c0
+byte 005ab1e6 00 insn owner=005ab1c0
+byte 005ab1e7 c1 insn owner=005ab1c0
+byte 005ab1e8 e1 insn owner=005ab1c0
+byte 005ab1e9 0b insn owner=005ab1c0
+byte 005ab1ea 51 insn owner=005ab1c0
+byte 005ab1eb 8b insn owner=005ab1c0
+byte 005ab1ec 48 insn owner=005ab1c0
+byte 005ab1ed 0c insn owner=005ab1c0
+byte 005ab1ee 51 insn owner=005ab1c0
+byte 005ab1ef e8 insn owner=005ab1c0
+byte 005ab1f0 bc insn owner=005ab1c0
+byte 005ab1f1 57 insn owner=005ab1c0
+byte 005ab1f2 fa insn owner=005ab1c0
+byte 005ab1f3 ff insn owner=005ab1c0
+byte 005ab1f4 83 insn owner=005ab1c0
+byte 005ab1f5 c4 insn owner=005ab1c0
+byte 005ab1f6 0c insn owner=005ab1c0
+byte 005ab1f7 c3 insn owner=005ab1c0
+byte 005ab1f8 90 data owner=-
+byte 005ab1f9 90 data owner=-
+byte 005ab1fa 90 data owner=-
+byte 005ab1fb 90 data owner=-
+byte 005ab1fc 90 data owner=-
+byte 005ab1fd 90 data owner=-
+byte 005ab1fe 90 data owner=-
+byte 005ab1ff 90 data owner=-
+byte 005ab200 8b insn owner=005ab100
+byte 005ab201 44 insn owner=005ab100
+byte 005ab202 24 insn owner=005ab100
+byte 005ab203 0c insn owner=005ab100
+byte 005ab204 56 insn owner=005ab100
+byte 005ab205 57 insn owner=005ab100
+byte 005ab206 33 insn owner=005ab100
+byte 005ab207 ff insn owner=005ab100
+byte 005ab208 83 insn owner=005ab100
+byte 005ab209 f8 insn owner=005ab100
+byte 005ab20a 04 insn owner=005ab100
+byte 005ab20b 75 insn owner=005ab100
+byte 005ab20c 33 insn owner=005ab100
+byte 005ab20d 8b insn owner=005ab100
+byte 005ab20e 44 insn owner=005ab100
+byte 005ab20f 24 insn owner=005ab100
+byte 005ab210 1c insn owner=005ab100
+byte 005ab211 8b insn owner=005ab100
+byte 005ab212 48 insn owner=005ab100
+byte 005ab213 50 insn owner=005ab100
+byte 005ab214 89 insn owner=005ab100
+byte 005ab215 78 insn owner=005ab100
+byte 005ab216 40 insn owner=005ab100
+byte 005ab217 89 insn owner=005ab100
+byte 005ab218 39 insn owner=005ab100
+byte 005ab219 8b insn owner=005ab100
+byte 005ab21a 50 insn owner=005ab100
+byte 005ab21b 50 insn owner=005ab100
+byte 005ab21c 89 insn owner=005ab100
+byte 005ab21d 7a insn owner=005ab100
+byte 005ab21e 04 insn owner=005ab100
+byte 005ab21f 8b insn owner=005ab100
+byte 005ab220 48 insn owner=005ab100
+byte 005ab221 50 insn owner=005ab100
+byte 005ab222 89 insn owner=005ab100
+byte 005ab223 79 insn owner=005ab100
+byte 005ab224 08 insn owner=005ab100
+byte 005ab225 8b insn owner=005ab100
+byte 005ab226 50 insn owner=005ab100
+byte 005ab227 48 insn owner=005ab100
+byte 005ab228 8b insn owner=005ab100
+byte 005ab229 4c insn owner=005ab100
+byte 005ab22a 24 insn owner=005ab100
+byte 005ab22b 18 insn owner=005ab100
+byte 005ab22c 52 insn owner=005ab100
+byte 005ab22d 8b insn owner=005ab100
+byte 005ab22e 10 insn owner=005ab100
+byte 005ab22f 51 insn owner=005ab100
+byte 005ab230 6a insn owner=005ab100
+byte 005ab231 04 insn owner=005ab100
+byte 005ab232 57 insn owner=005ab100
+byte 005ab233 8b insn owner=005ab100
+byte 005ab234 4a insn owner=005ab100
+byte 005ab235 0c insn owner=005ab100
+byte 005ab236 51 insn owner=005ab100
+byte 005ab237 ff insn owner=005ab100
+byte 005ab238 50 insn owner=005ab100
+byte 005ab239 44 insn owner=005ab100
+byte 005ab23a 83 insn owner=005ab100
+byte 005ab23b c4 insn owner=005ab100
+byte 005ab23c 14 insn owner=005ab100
+byte 005ab23d 5f insn owner=005ab100
+byte 005ab23e 5e insn owner=005ab100
+byte 005ab23f c3 insn owner=005ab100
+byte 005ab240 8b insn owner=005ab100
+byte 005ab241 74 insn owner=005ab100
+byte 005ab242 24 insn owner=005ab100
+byte 005ab243 1c insn owner=005ab100
+byte 005ab244 39 insn owner=005ab100
+byte 005ab245 7e insn owner=005ab100
+byte 005ab246 54 insn owner=005ab100
+byte 005ab247 74 insn owner=005ab100
+byte 005ab248 1b insn owner=005ab100
+byte 005ab249 8b insn owner=005ab100
+byte 005ab24a 56 insn owner=005ab100
+byte 005ab24b 50 insn owner=005ab100
+byte 005ab24c 56 insn owner=005ab100
+byte 005ab24d 68 insn owner=005ab100
+byte 005ab24e 00 insn owner=005ab100
+byte 005ab24f b1 insn owner=005ab100
+byte 005ab250 5a insn owner=005ab100
+byte 005ab251 00 insn owner=005ab100
+byte 005ab252 6a insn owner=005ab100
+byte 005ab253 0c insn owner=005ab100
+byte 005ab254 52 insn owner=005ab100
+byte 005ab255 56 insn owner=005ab100
+byte 005ab256 89 insn owner=005ab100
+byte 005ab257 7e insn owner=005ab100
+byte 005ab258 54 insn owner=005ab100
+byte 005ab259 e8 insn owner=005ab100
+byte 005ab25a 02 insn owner=005ab100
+byte 005ab25b 03 insn owner=005ab100
+byte 005ab25c 00 insn owner=005ab100
+byte 005ab25d 00 insn owner=005ab100
+byte 005ab25e 83 insn owner=005ab100
+byte 005ab25f c4 insn owner=005ab100
+byte 005ab260 14 insn owner=005ab100
+byte 005ab261 5f insn owner=005ab100
+byte 005ab262 5e insn owner=005ab100
+byte 005ab263 c3 insn owner=005ab100
+byte 005ab264 8b insn owner=005ab100
+byte 005ab265 4e insn owner=005ab100
+byte 005ab266 50 insn owner=005ab100
+byte 005ab267 8b insn owner=005ab100
+byte 005ab268 11 insn owner=005ab100
+byte 005ab269 8b insn owner=005ab100
+byte 005ab26a 4e insn owner=005ab100
+byte 005ab26b 4c insn owner=005ab100
+byte 005ab26c 3b insn owner=005ab100
+byte 005ab26d d1 insn owner=005ab100
+byte 005ab26e 75 insn owner=005ab100
+byte 005ab26f 1e insn owner=005ab100
+byte 005ab270 8b insn owner=005ab100
+byte 005ab271 4e insn owner=005ab100
+byte 005ab272 48 insn owner=005ab100
+byte 005ab273 8b insn owner=005ab100
+byte 005ab274 54 insn owner=005ab100
+byte 005ab275 24 insn owner=005ab100
+byte 005ab276 18 insn owner=005ab100
+byte 005ab277 51 insn owner=005ab100
+byte 005ab278 52 insn owner=005ab100
+byte 005ab279 50 insn owner=005ab100
+byte 005ab27a 8b insn owner=005ab100
+byte 005ab27b 06 insn owner=005ab100
+byte 005ab27c 89 insn owner=005ab100
+byte 005ab27d 7e insn owner=005ab100
+byte 005ab27e 40 insn owner=005ab100
+byte 005ab27f 6a insn owner=005ab100
+byte 005ab280 0c insn owner=005ab100
+byte 005ab281 8b insn owner=005ab100
+byte 005ab282 48 insn owner=005ab100
+byte 005ab283 0c insn owner=005ab100
+byte 005ab284 51 insn owner=005ab100
+byte 005ab285 ff insn owner=005ab100
+byte 005ab286 56 insn owner=005ab100
+byte 005ab287 44 insn owner=005ab100
+byte 005ab288 83 insn owner=005ab100
+byte 005ab289 c4 insn owner=005ab100
+byte 005ab28a 14 insn owner=005ab100
+byte 005ab28b 5f insn owner=005ab100
+byte 005ab28c 5e insn owner=005ab100
+byte 005ab28d c3 insn owner=005ab100
+byte 005ab28e 8b insn owner=005ab100
+byte 005ab28f 16 insn owner=005ab100
+byte 005ab290 c7 insn owner=005ab100
+byte 005ab291 46 insn owner=005ab100
+byte 005ab292 54 insn owner=005ab100
+byte 005ab293 01 insn owner=005ab100
+byte 005ab294 00 insn owner=005ab100
+byte 005ab295 00 insn owner=005ab100
+byte 005ab296 00 insn owner=005ab100
+byte 005ab297 8b insn owner=005ab100
+byte 005ab298 42 insn owner=005ab100
+byte 005ab299 0c insn owner=005ab100
+byte 005ab29a 50 insn owner=005ab100
+byte 005ab29b e8 insn owner=005ab100
+byte 005ab29c 20 insn owner=005ab100
+byte 005ab29d 59 insn owner=005ab100
+byte 005ab29e fa insn owner=005ab100
+byte 005ab29f ff insn owner=005ab100
+byte 005ab2a0 83 insn owner=005ab100
+byte 005ab2a1 c4 insn owner=005ab100
+byte 005ab2a2 04 insn owner=005ab100
+byte 005ab2a3 3b insn owner=005ab100
+byte 005ab2a4 c7 insn owner=005ab100
+byte 005ab2a5 7d insn owner=005ab100
+byte 005ab2a6 2c insn owner=005ab100
+byte 005ab2a7 8b insn owner=005ab100
+byte 005ab2a8 4e insn owner=005ab100
+byte 005ab2a9 50 insn owner=005ab100
+byte 005ab2aa 89 insn owner=005ab100
+byte 005ab2ab 39 insn owner=005ab100
+byte 005ab2ac 8b insn owner=005ab100
+byte 005ab2ad 56 insn owner=005ab100
+byte 005ab2ae 50 insn owner=005ab100
+byte 005ab2af 89 insn owner=005ab100
+byte 005ab2b0 7a insn owner=005ab100
+byte 005ab2b1 04 insn owner=005ab100
+byte 005ab2b2 8b insn owner=005ab100
+byte 005ab2b3 46 insn owner=005ab100
+byte 005ab2b4 50 insn owner=005ab100
+byte 005ab2b5 8b insn owner=005ab100
+byte 005ab2b6 54 insn owner=005ab100
+byte 005ab2b7 24 insn owner=005ab100
+byte 005ab2b8 18 insn owner=005ab100
+byte 005ab2b9 89 insn owner=005ab100
+byte 005ab2ba 78 insn owner=005ab100
+byte 005ab2bb 08 insn owner=005ab100
+byte 005ab2bc 8b insn owner=005ab100
+byte 005ab2bd 4e insn owner=005ab100
+byte 005ab2be 48 insn owner=005ab100
+byte 005ab2bf 8b insn owner=005ab100
+byte 005ab2c0 06 insn owner=005ab100
+byte 005ab2c1 51 insn owner=005ab100
+byte 005ab2c2 52 insn owner=005ab100
+byte 005ab2c3 6a insn owner=005ab100
+byte 005ab2c4 04 insn owner=005ab100
+byte 005ab2c5 8b insn owner=005ab100
+byte 005ab2c6 48 insn owner=005ab100
+byte 005ab2c7 0c insn owner=005ab100
+byte 005ab2c8 57 insn owner=005ab100
+byte 005ab2c9 51 insn owner=005ab100
+byte 005ab2ca ff insn owner=005ab100
+byte 005ab2cb 56 insn owner=005ab100
+byte 005ab2cc 44 insn owner=005ab100
+byte 005ab2cd 83 insn owner=005ab100
+byte 005ab2ce c4 insn owner=005ab100
+byte 005ab2cf 14 insn owner=005ab100
+byte 005ab2d0 5f insn owner=005ab100
+byte 005ab2d1 5e insn owner=005ab100
+byte 005ab2d2 c3 insn owner=005ab100
+byte 005ab2d3 8b insn owner=005ab100
+byte 005ab2d4 56 insn owner=005ab100
+byte 005ab2d5 50 insn owner=005ab100
+byte 005ab2d6 57 insn owner=005ab100
+byte 005ab2d7 8b insn owner=005ab100
+byte 005ab2d8 4a insn owner=005ab100
+byte 005ab2d9 04 insn owner=005ab100
+byte 005ab2da 8b insn owner=005ab100
+byte 005ab2db 16 insn owner=005ab100
+byte 005ab2dc 03 insn owner=005ab100
+byte 005ab2dd c8 insn owner=005ab100
+byte 005ab2de 8b insn owner=005ab100
+byte 005ab2df 42 insn owner=005ab100
+byte 005ab2e0 0c insn owner=005ab100
+byte 005ab2e1 51 insn owner=005ab100
+byte 005ab2e2 50 insn owner=005ab100
+byte 005ab2e3 e8 insn owner=005ab100
+byte 005ab2e4 c8 insn owner=005ab100
+byte 005ab2e5 56 insn owner=005ab100
+byte 005ab2e6 fa insn owner=005ab100
+byte 005ab2e7 ff insn owner=005ab100
+byte 005ab2e8 83 insn owner=005ab100
+byte 005ab2e9 c4 insn owner=005ab100
+byte 005ab2ea 0c insn owner=005ab100
+byte 005ab2eb 5f insn owner=005ab100
+byte 005ab2ec 5e insn owner=005ab100
+byte 005ab2ed c3 insn owner=005ab100
+byte 005ab2ee 90 data owner=-
+byte 005ab2ef 90 data owner=-
+probe 005ab130 function_at=- containing=FUN_005ab100@005ab100
+probe 005ab200 function_at=- containing=FUN_005ab100@005ab100
+probe 005ab150 function_at=FUN_005ab150 containing=FUN_005ab150@005ab150

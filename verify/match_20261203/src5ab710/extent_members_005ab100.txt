@@ -1,0 +1,3 @@
+0x005ab100 _FUN_005ab100 insn 100.0% (16/16) bytes 45 B bad 0
+0x005ab130 _FUN_005ab130 insn 100.0% (8/8) bytes 27 B bad 0
+0x005ab200 _FUN_005ab200 insn 100.0% (104/104) bytes 238 B bad 0
