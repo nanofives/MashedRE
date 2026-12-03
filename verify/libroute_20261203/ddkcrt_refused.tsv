@@ -1,0 +1,18 @@
+rva	member	symbol	reason (verify/libroute_20261203/ddkcrt_linktest.py, VS2022 /MT stub link of the renamed member; scratch output not committed)
+0x004a4554	malloc.obj	__heap_alloc	link: unresolved ___active_heap ___sbh_threshold __crtheap __newmode ___sbh_alloc_block __lock __unlock (DDK heap internals, not in the VS2022 CRT)
+0x004a45cf	malloc.obj	__nh_malloc	link: same member as 0x004a4554
+0x004a4fc1	output.obj	_write_char	file-static in output.obj (not renamed, no external symbol); member also leaves __cfltcvt_tab __flsbuf unresolved
+0x004a4ff4	output.obj	_write_multi_char	file-static in output.obj; same member as 0x004a4fc1
+0x004a5018	output.obj	_write_string	file-static in output.obj (link: _ddkcrt_write_string unresolved); same member as 0x004a4fc1
+0x004a59bf	sehprolg.obj	__SEH_epilog	ddkcrt_lib.py step 5: registers an SEH handler (unmarked SafeSEH)
+0x004a5a0c	cvt.obj	__cropzeros	link: unresolved ___decimal_point __fltout2 __fptostr
+0x004a5aaf	cvt.obj	__shift	file-static in cvt.obj (raceload stop_reason); member link fails as 0x004a5a0c
+0x004a5acc	cvt.obj	__cftoe2	member link fails as 0x004a5a0c
+0x004a5bee	cvt.obj	__cftof2	file-static in cvt.obj (raceload stop_reason); member link fails as 0x004a5a0c
+0x004a5d92	cvt.obj	__cfltcvt	member link fails as 0x004a5a0c
+0x004a5f4a	_file.obj	__lock_file2	link: unresolved __exitflag __lock __unlock
+0x004a5f9c	_file.obj	__unlock_file2	member link fails as 0x004a5f4a
+0x004a5fbf	_sftbuf.obj	__stbuf	link: unresolved __flush
+0x004a6047	_sftbuf.obj	__ftbuf	member link fails as 0x004a5fbf
+0x004a8828	tidtable.obj	__getptd	its bound name ddkcrt__getptd is the exe shim Match/PortTop_DdkCrt.cpp:23 (PROVISIONAL 0x004a8828); a second definition (stub C2040)
+0x004ad0b4	cfout.obj	___dtold	link: unresolved _$I10_OUTPUT

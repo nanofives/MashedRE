@@ -205,6 +205,36 @@ def build_thunk_obj(path, targets: dict[str, int]):
     pathlib.Path(path).write_bytes(hdr + sec + bytes(code) + bytes(symtab) + bytes(strtab))
 
 
+def build_bss_obj(path, section: str, name: str, size: int):
+    """PAD-FIRST-LINK-LAYOUT (run 63): one uninitialized READ | WRITE section `section` (no raw data, page aligned)
+    holding one external symbol `name` of `size` bytes at offset 0. link.exe places a section with only uninitialized
+    data right after the code sections and before .rdata / .data, so the symbol lands directly after .text."""
+    strtab = bytearray(b"\0\0\0\0")
+    symtab = bytearray()
+
+    def sym(sname, value, sec, typ, cls, aux=b""):
+        nonlocal strtab, symtab
+        nb = sname.encode()
+        if len(nb) <= 8:
+            raw = nb.ljust(8, b"\0")
+        else:
+            raw = b"\0\0\0\0" + struct.pack("<I", len(strtab))
+            strtab += nb + b"\0"
+        symtab += raw + struct.pack("<IhHBB", value, sec, typ, cls, len(aux) // 18) + aux
+
+    sym("@feat.00", 1, IMAGE_SYM_ABSOLUTE, 0, IMAGE_SYM_CLASS_STATIC)
+    sym(name, 0, 1, 0, IMAGE_SYM_CLASS_EXTERNAL)
+    struct.pack_into("<I", strtab, 0, len(strtab))
+    symptr = 20 + 40
+    flags = 0x00000080 | 0x00D00000 | 0x40000000 | 0x80000000   # UNINITIALIZED_DATA | ALIGN_4096BYTES | READ | WRITE
+    sb = section.encode()
+    if len(sb) > 8:
+        raise ValueError(f"section name over 8 bytes: {section}")
+    sec = sb.ljust(8, b"\0") + struct.pack("<IIIIIIHHI", 0, 0, size, 0, 0, 0, 0, 0, flags)
+    hdr = struct.pack("<HHIIIHH", 0x14C, 1, 0, symptr, len(symtab) // 18, 0, 0)
+    pathlib.Path(path).write_bytes(hdr + sec + bytes(symtab) + bytes(strtab))
+
+
 def build_data_obj(path, items: dict[str, bytes], writable: bool = False):
     """One read-only .rdata section holding each blob (4-byte aligned), one external symbol per blob.
     writable=True (CRT-MATH-FINAL-FORM): a .data section instead (READ | WRITE)."""

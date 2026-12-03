@@ -1,0 +1,167 @@
+n	rva	size	lib	confidence	verdict	obj	symbol	libsize	flags	evidence	name
+1	0x0049c790	92	directshow-baseclasses	C4	identical-unlisted	renbase.obj	?GetSampleTimes@CBaseRenderer@@UAEJPAUIMediaSample@@PA_J1@Z	92	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdxlibghidrafn_20261108/RESULT_C4R-DXLIB-GHIDRAFN.md	CBaseRenderer::GetSampleTimes
+2	0x0049c800	8	directshow-baseclasses	C4	identical	renbase.obj	?SignalTimerFired@CBaseRenderer@@QAEXXZ	8	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdshowbase_20261107/RESULT_C4R-DSHOW-BASECLASSES.md	FUN_0049c800
+3	0x0049c810	48	directshow-baseclasses	C4	identical	renbase.obj	?CancelNotification@CBaseRenderer@@UAEJXZ	48	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdshowbase_20261107/RESULT_C4R-DSHOW-BASECLASSES.md	FUN_0049c810
+4	0x0049c840	124	directshow-baseclasses	C4	identical	renbase.obj	?ScheduleSample@CBaseRenderer@@UAEHPAUIMediaSample@@@Z	124	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdshowbase_20261107/RESULT_C4R-DSHOW-BASECLASSES.md	FUN_0049c840
+5	0x0049c8c0	63	directshow-baseclasses	C4	identical-unlisted	renbase.obj	?Render@CBaseRenderer@@UAEJPAUIMediaSample@@@Z	63	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdxlibghidrafn_20261108/RESULT_C4R-DXLIB-GHIDRAFN.md	CBaseRenderer::Render
+6	0x0049c990	97	directshow-baseclasses	C4	identical	renbase.obj	?ClearPendingSample@CBaseRenderer@@UAEJXZ	97	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdshowbase_20261107/RESULT_C4R-DSHOW-BASECLASSES.md	FUN_0049c990
+7	0x0049d0a0	23	directshow-baseclasses	C4	identical	renbase.obj	?PreparePerformanceData@CBaseVideoRenderer@@QAEXHH@Z	23	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdshowbase_20261107/RESULT_C4R-DSHOW-BASECLASSES.md	FUN_0049d0a0
+8	0x0049d0c0	268	directshow-baseclasses	C4	identical-unlisted	renbase.obj	?RecordFrameLateness@CBaseVideoRenderer@@UAEXHH@Z	268	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdxlibghidrafn_20261108/RESULT_C4R-DXLIB-GHIDRAFN.md	CBaseVideoRenderer::RecordFrameLateness
+9	0x0049d1d0	44	directshow-baseclasses	C4	identical	renbase.obj	?ThrottleWait@CBaseVideoRenderer@@QAEXXZ	44	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdshowbase_20261107/RESULT_C4R-DSHOW-BASECLASSES.md	FUN_0049d1d0
+10	0x0049d240	43	directshow-baseclasses	C4	identical	renbase.obj	?OnRenderStart@CBaseVideoRenderer@@UAEXPAUIMediaSample@@@Z	43	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdshowbase_20261107/RESULT_C4R-DSHOW-BASECLASSES.md	FUN_0049d240
+11	0x0049d270	85	directshow-baseclasses	C4	identical	renbase.obj	?OnRenderEnd@CBaseVideoRenderer@@UAEXPAUIMediaSample@@@Z	85	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdshowbase_20261107/RESULT_C4R-DSHOW-BASECLASSES.md	FUN_0049d270
+12	0x0049d320	359	directshow-baseclasses	C4	identical-unlisted	renbase.obj	?SendQuality@CBaseVideoRenderer@@UAEJ_J0@Z	359	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdxlibghidrafn_20261108/RESULT_C4R-DXLIB-GHIDRAFN.md	CBaseVideoRenderer::SendQuality
+13	0x0049d490	1105	directshow-baseclasses	C4	identical-unlisted	renbase.obj	?ShouldDrawSampleNow@CBaseVideoRenderer@@UAEJPAUIMediaSample@@PA_J1@Z	1105	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdxlibghidrafn_20261108/RESULT_C4R-DXLIB-GHIDRAFN.md	CBaseVideoRenderer::ShouldDrawSampleNow
+14	0x0049d8f0	38	directshow-baseclasses	C4	identical-unlisted	renbase.obj	?ScheduleSample@CBaseVideoRenderer@@UAEHPAUIMediaSample@@@Z	38	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdxlibghidrafn_20261108/RESULT_C4R-DXLIB-GHIDRAFN.md	CBaseVideoRenderer::ScheduleSample
+15	0x0049e0d0	99	directshow-baseclasses	C4	identical-unlisted	renbase.obj	?WaitForRenderTime@CBaseRenderer@@UAEJXZ	99	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdxlibghidrafn_20261108/RESULT_C4R-DXLIB-GHIDRAFN.md	CBaseRenderer::WaitForRenderTime
+16	0x0049e6c0	386	directshow-baseclasses	C4	identical	renbase.obj	?PrepareReceive@CBaseRenderer@@UAEJPAUIMediaSample@@@Z	386	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdshowbase_20261107/RESULT_C4R-DSHOW-BASECLASSES.md	FUN_0049e6c0
+17	0x0049e850	363	directshow-baseclasses	C4	identical-unlisted	renbase.obj	?Receive@CBaseRenderer@@UAEJPAUIMediaSample@@@Z	363	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdxlibghidrafn_20261108/RESULT_C4R-DXLIB-GHIDRAFN.md	CBaseRenderer::Receive
+18	0x0049e9d0	154	directshow-baseclasses	C4	identical-unlisted	renbase.obj	?SendEndOfStream@CBaseRenderer@@UAEJXZ	154	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdxlibghidrafn_20261108/RESULT_C4R-DXLIB-GHIDRAFN.md	CBaseRenderer::SendEndOfStream
+19	0x0049eae0	213	directshow-baseclasses	C4	identical-unlisted	renbase.obj	?Receive@CRendererInputPin@@UAGJPAUIMediaSample@@@Z	213	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdxlibghidrafn_20261108/RESULT_C4R-DXLIB-GHIDRAFN.md	CRendererInputPin::Receive
+20	0x0049fcc0	331	directshow-baseclasses	C4	identical	amfilter.obj	?Receive@CBaseInputPin@@UAGJPAUIMediaSample@@@Z	331	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdshowbase_20261107/RESULT_C4R-DSHOW-BASECLASSES.md	FUN_0049fcc0
+21	0x0049ffb0	45	directshow-baseclasses	C4	identical-unlisted	amfilter.obj	?CheckStreaming@CBaseInputPin@@UAEJXZ	45	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdxlibghidrafn_20261108/RESULT_C4R-DXLIB-GHIDRAFN.md	CBaseInputPin::CheckStreaming
+22	0x004a21a0	169	directshow-baseclasses	C4	identical	ctlutil.obj	?RegisterMediaTime@CRendererPosPassThru@@QAEJPAUIMediaSample@@@Z	169	DirectShow BaseClasses source (DirectX 9.0b SDK Summer 2003	verify/c4rdshowbase_20261107/RESULT_C4R-DSHOW-BASECLASSES.md	FUN_004a21a0
+23	0x004a3090	498	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\floor_pentium4.obj	_floor	64	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a3090
+24	0x004a30d0	0	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\floor_pentium4.obj	__floor_pentium4	225	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	_floor_pentium4
+25	0x004a3440	61	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\chkstk.obj	__chkstk	61	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	CrtStackProbe
+26	0x004a4170	170	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\lldiv.obj	__alldiv	170	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	__alldiv
+27	0x004a4220	52	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\llmul.obj	__allmul	52	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	__allmul
+28	0x004a4554	111	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\malloc.obj	__heap_alloc	123	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	__heap_alloc
+29	0x004a45cf	44	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\malloc.obj	__nh_malloc	44	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	__nh_malloc
+30	0x004a4da0	149	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\ulldvrm.obj	__aulldvrm	149	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	__aulldvrm
+31	0x004a4fc1	51	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\output.obj	_write_char	51	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	write_char
+32	0x004a4ff4	36	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\output.obj	_write_multi_char	36	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	write_multi_char
+33	0x004a5018	55	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\output.obj	_write_string	55	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	write_string
+34	0x004a59bf	17	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\sehprolg.obj	__SEH_epilog	17	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	CrtSehEpilog
+35	0x004a5a0c	75	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\cvt.obj	__cropzeros	75	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	_cropzeros
+36	0x004a5aaf	29	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\cvt.obj	__shift	29	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a5aaf
+37	0x004a5acc	174	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\cvt.obj	__cftoe2	174	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a5acc
+38	0x004a5bee	156	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\cvt.obj	__cftof2	156	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a5bee
+39	0x004a5d92	81	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\cvt.obj	__cfltcvt	81	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a5d92
+40	0x004a5f4a	35	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\_file.obj	__lock_file2	35	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a5f4a
+41	0x004a5f9c	35	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\_file.obj	__unlock_file2	35	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a5f9c
+42	0x004a5fbf	136	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\_sftbuf.obj	__stbuf	136	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a5fbf
+43	0x004a6047	42	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\_sftbuf.obj	__ftbuf	42	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a6047
+44	0x004a7047	60	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\genexcep.obj	__startOneArgErrorHandling	60	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a7047
+45	0x004a70a5	23	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\common.obj	__load_CW	23	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a70a5
+46	0x004a70d5	67	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\common.obj	__fload_withFB	67	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a70d5
+47	0x004a7118	22	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\common.obj	__checkTOS_withFB	22	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a7118
+48	0x004a713b	42	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\common.obj	__math_exit	42	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a713b
+49	0x004a7940	24	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\atan_pentium4.obj	__CIatan_pentium4	747	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a7940
+50	0x004a7e12	42	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\util.obj	__set_exp	42	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a7e12
+51	0x004a7e3c	21	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\util.obj	__get_exp	21	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a7e3c
+52	0x004a7eac	186	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\util.obj	__decomp	186	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a7eac
+53	0x004a820b	546	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\fpexcept.obj	__handle_exc	546	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a820b
+54	0x004a842d	40	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\fpexcept.obj	__set_errno	40	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a842d
+55	0x004a877a	36	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\fpctrl.obj	__ctrlfp	36	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a877a
+56	0x004a879e	89	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\fpctrl.obj	__set_statfp	89	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a879e
+57	0x004a8828	113	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\tidtable.obj	__getptd	113	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004a8828
+58	0x004ac3ab	42	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\isatty.obj	__isatty	42	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004ac3ab
+59	0x004ad0b4	186	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\cfout.obj	___dtold	186	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004ad0b4
+60	0x004b044b	33	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\mantold.obj	___addl	33	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004b044b
+61	0x004b046c	94	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\mantold.obj	___add_12	94	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004b046c
+62	0x004b04ca	46	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\mantold.obj	___shl_12	46	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004b04ca
+63	0x004b04f8	45	msvc-crt-main	C4	identical	libcmt.lib:obj\i386\mantold.obj	___shr_12	45	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_004b04f8
+64	0x0055a1f0	1957	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbroadws_20261027/RESULT_D4-WSB-C4-BROAD-WS.md	FUN_0055a1f0
+65	0x0055abb0	73	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbroada_20261027/RESULT_D4-WSB-C4-BROAD-A.md	FUN_0055abb0
+66	0x0055b800	93	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES						RwpBodyMatrixRefresh
+67	0x0055c0f0	318	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbroadws_20261027/RESULT_D4-WSB-C4-BROAD-WS.md	FUN_0055c0f0
+68	0x0055e050	44	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbroada_20261027/RESULT_D4-WSB-C4-BROAD-A.md	FUN_0055e050
+69	0x0055e200	11	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/dcmix_20261022/RESULT_dcmix.md	RwpSolverContextSet
+70	0x0055fe50	77	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbvh_20261026/RESULT_D4-WSB-C4-BVH.md	FUN_0055fe50
+71	0x0055fea0	203	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbshadowpriv_20261027/RESULT_D4-WSB-SHADOW-PRIVATE.md	FUN_0055fea0
+72	0x0055ff70	28	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbvh_20261026/RESULT_D4-WSB-C4-BVH.md	FUN_0055ff70
+73	0x0055ff90	603	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbshadowpriv_20261027/RESULT_D4-WSB-SHADOW-PRIVATE.md	FUN_0055ff90
+74	0x005601f0	109	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbvh_20261026/RESULT_D4-WSB-C4-BVH.md	FUN_005601f0
+75	0x00560260	3537	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbvh_20261026/RESULT_D4-WSB-C4-BVH.md	FUN_00560260
+76	0x00561040	566	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbvh_20261027/RESULT_D4-WSB-BVH-WRITESET.md	FUN_00561040
+77	0x00561390	2239	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbsolvws_20261027/RESULT_D4-WSB-C4-SOLV-WS.md	FUN_00561390
+78	0x00561c50	517	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbvh_20261026/RESULT_D4-WSB-C4-BVH.md	FUN_00561c50
+79	0x00561e60	31	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbvh_20261026/RESULT_D4-WSB-C4-BVH.md	FUN_00561e60
+80	0x00561e80	31	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbvh_20261026/RESULT_D4-WSB-C4-BVH.md	FUN_00561e80
+81	0x00565200	94	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbvhfu_20261027/RESULT_D4-WSB-BVH-FU.md	FUN_00565200
+82	0x00565550	22	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbbvh_20261026/RESULT_D4-WSB-C4-BVH.md	FUN_00565550
+83	0x005675d0	91	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk1_20261028/RESULT_D4-WSB-C4-SOLV-TRK1.md	FUN_005675d0
+84	0x00567c00	49	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk1_20261028/RESULT_D4-WSB-C4-SOLV-TRK1.md	FUN_00567c00
+85	0x00567c60	670	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk1_20261028/RESULT_D4-WSB-C4-SOLV-TRK1.md	FUN_00567c60
+86	0x00567f00	1460	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk1_20261028/RESULT_D4-WSB-C4-SOLV-TRK1.md	FUN_00567f00
+87	0x005684c0	149	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk1_20261028/RESULT_D4-WSB-C4-SOLV-TRK1.md	FUN_005684c0
+88	0x00568560	143	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk1_20261028/RESULT_D4-WSB-C4-SOLV-TRK1.md	FUN_00568560
+89	0x00568dd0	505	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbsolvws_20261027/RESULT_D4-WSB-C4-SOLV-WS.md	FUN_00568dd0
+90	0x00568fd0	354	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbsolvws_20261027/RESULT_D4-WSB-C4-SOLV-WS.md	FUN_00568fd0
+91	0x0056b7a0	546	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbstackonly_20261028/RESULT_D4-WSB-STACKONLY-C3.md	FUN_0056b7a0
+92	0x0056bb30	67	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbsolvrgn_20261028/RESULT_D4-WSB-C4-SOLV-RGN.md	FUN_0056bb30
+93	0x0056bce0	260	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbsolvrgn_20261028/RESULT_D4-WSB-C4-SOLV-RGN.md	FUN_0056bce0
+94	0x0056bdf0	135	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk1_20261028/RESULT_D4-WSB-C4-SOLV-TRK1.md	FUN_0056bdf0
+95	0x0056c0a0	618	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk2_20261029/RESULT_D4-WSB-C4-SOLV-TRK2.md	FUN_0056c0a0
+96	0x0056c310	614	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk2_20261029/RESULT_D4-WSB-C4-SOLV-TRK2.md	FUN_0056c310
+97	0x0056c580	861	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk2_20261029/RESULT_D4-WSB-C4-SOLV-TRK2.md	FUN_0056c580
+98	0x0056caa0	1262	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk2_20261029/RESULT_D4-WSB-C4-SOLV-TRK2.md	FUN_0056caa0
+99	0x0056d070	724	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk2_20261029/RESULT_D4-WSB-C4-SOLV-TRK2.md	FUN_0056d070
+100	0x0056e680	1756	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk2_20261029/RESULT_D4-WSB-C4-SOLV-TRK2.md	FUN_0056e680
+101	0x0056ed60	463	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbsolvrgn_20261028/RESULT_D4-WSB-C4-SOLV-RGN.md	FUN_0056ed60
+102	0x0056ef30	133	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk2_20261029/RESULT_D4-WSB-C4-SOLV-TRK2.md	FUN_0056ef30
+103	0x0056efc0	83	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk2_20261029/RESULT_D4-WSB-C4-SOLV-TRK2.md	FUN_0056efc0
+104	0x0056f020	113	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk2_20261029/RESULT_D4-WSB-C4-SOLV-TRK2.md	FUN_0056f020
+105	0x0056f1f0	338	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbc4trk2_20261029/RESULT_D4-WSB-C4-SOLV-TRK2.md	FUN_0056f1f0
+106	0x00576640	563	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbnarrow_20261026/RESULT_D4-WSB-C4-NARROW.md	FUN_00576640
+107	0x00579b50	165	RenderWare-Physics-3.7	C4	NO-IDENTITY-IN-NOTES					verify/wsbnarrow_20261026/RESULT_D4-WSB-C4-NARROW.md	FUN_00579b50
+108	0x00580090	782	qhull-2002.1	C4	identical	poly2.obj	_qh_initialhull	782	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00580090
+109	0x00580ea0	278	qhull-2002.1	C4	identical	poly2.obj	_qh_nearcoplanar	278	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00580ea0
+110	0x00581120	72	qhull-2002.1	C4	identical	poly2.obj	_qh_newhashtable	72	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00581120
+111	0x00581170	108	qhull-2002.1	C4	identical	poly2.obj	_qh_nextridge3d	108	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00581170
+112	0x005815f0	140	qhull-2002.1	C4	identical	poly2.obj	_qh_prependfacet	140	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_005815f0
+113	0x00581930	258	qhull-2002.1	C4	identical	poly2.obj	_qh_resetlists	258	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00581930
+114	0x00582680	74	qhull-2002.1	C4	identical	qset.obj	_qh_setappend	74	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00582680
+115	0x005827f0	76	qhull-2002.1	C4	identical	qset.obj	_qh_setappend2ndlast	76	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_005827f0
+116	0x00582ac0	68	qhull-2002.1	C4	identical	qset.obj	_qh_setdellast	68	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00582ac0
+117	0x00582e10	86	qhull-2002.1	C4	identical	qset.obj	_qh_setequal_skip	86	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00582e10
+118	0x00582e70	96	qhull-2002.1	C4	identical	qset.obj	_qh_setfree	96	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00582e70
+119	0x00582ed0	48	qhull-2002.1	C4	identical	qset.obj	_qh_setfreelong	48	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00582ed0
+120	0x00582f00	44	qhull-2002.1	C4	identical	qset.obj	_qh_setin	44	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00582f00
+121	0x005830a0	163	qhull-2002.1	C4	identical	qset.obj	_qh_setnew	163	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_005830a0
+122	0x00584070	440	qhull-2002.1	C4	identical	merge.obj	_qh_premerge	440	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00584070
+123	0x00584430	680	qhull-2002.1	C4	identical	merge.obj	_qh_all_merges	680	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00584430
+124	0x00586340	755	qhull-2002.1	C4	identical	merge.obj	_qh_merge_degenredundant	755	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00586340
+125	0x00586b90	510	qhull-2002.1	C4	identical	merge.obj	_qh_mergecycle_all	510	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00586b90
+126	0x005888f0	412	qhull-2002.1	C4	identical	merge.obj	_qh_remove_extravertices	412	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_005888f0
+127	0x00589500	330	qhull-2002.1	C4	identical	merge.obj	_qh_tracemerge	330	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00589500
+128	0x00589650	232	qhull-2002.1	C4	identical	merge.obj	_qh_updatetested	232	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00589650
+129	0x00589dc0	88	qhull-2002.1	C4	identical	global.obj	_qh_freeqhull	88	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00589dc0
+130	0x0058d6d0	319	qhull-2002.1	C4	identical	global.obj	_qh_initqhull_buffers	319	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0058d6d0
+131	0x0058f140	26	qhull-2002.1	C4	identical	mem.obj	_qh_meminit	26	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0058f140
+132	0x0058f360	137	qhull-2002.1	C4	identical	mem.obj	_qh_memsize	137	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0058f360
+133	0x0058fae0	601	qhull-2002.1	C4	identical	qhull.obj	_qh_qhull	601	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0058fae0
+134	0x005905d0	815	qhull-2002.1	C4	identical	qhull.obj	_qh_buildtracing	815	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_005905d0
+135	0x00591020	923	qhull-2002.1	C4	identical	qhull.obj	_qh_partitionall	923	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00591020
+136	0x00592690	308	qhull-2002.1-continuation	C4	identical	geom2.obj	_qh_determinant	308	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00592690
+137	0x00594c70	84	qhull-2002.1-continuation	C4	identical	geom2.obj	_qh_rand	84	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00594c70
+138	0x00594cd0	43	qhull-2002.1-continuation	C4	identical	geom2.obj	_qh_srand	43	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00594cd0
+139	0x005964e0	879	qhull-2002.1-continuation	C4	identical	geom.obj	_qh_findbesthorizon	879	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_005964e0
+140	0x005981c0	783	qhull-2002.1-continuation	C4	identical	stat.obj	_qh_allstatA	783	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_005981c0
+141	0x005984d0	1197	qhull-2002.1-continuation	C4	identical	stat.obj	_qh_allstatB	1197	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_005984d0
+142	0x00598980	1298	qhull-2002.1-continuation	C4	identical	stat.obj	_qh_allstatC	1298	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00598980
+143	0x00598ea0	1001	qhull-2002.1-continuation	C4	identical	stat.obj	_qh_allstatD	1001	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00598ea0
+144	0x00599290	515	qhull-2002.1-continuation	C4	identical	stat.obj	_qh_allstatE	515	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00599290
+145	0x005994a0	689	qhull-2002.1-continuation	C4	identical	stat.obj	_qh_allstatE2	689	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_005994a0
+146	0x00599760	1166	qhull-2002.1-continuation	C4	identical	stat.obj	_qh_allstatF	1166	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00599760
+147	0x00599bf0	878	qhull-2002.1-continuation	C4	identical	stat.obj	_qh_allstatG	878	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00599bf0
+148	0x00599f60	1075	qhull-2002.1-continuation	C4	identical	stat.obj	_qh_allstatH	1075	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_00599f60
+149	0x0059a3a0	887	qhull-2002.1-continuation	C4	identical	stat.obj	_qh_allstatI	887	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0059a3a0
+150	0x0059b360	117	qhull-2002.1-continuation	C4	identical	poly.obj	_qh_appendfacet	117	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0059b360
+151	0x0059b3e0	117	qhull-2002.1-continuation	C4	identical	poly.obj	_qh_appendvertex	117	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0059b3e0
+152	0x0059b9a0	263	qhull-2002.1	C4	identical	poly.obj	_qh_deletevisible	263	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0059b9a0
+153	0x0059bab0	365	qhull-2002.1	C4	identical	poly.obj	_qh_facetintersect	365	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0059bab0
+154	0x0059bc20	241	qhull-2002.1	C4	identical	poly.obj	_qh_gethash	268	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0059bc20
+155	0x0059bd30	98	qhull-2002.1	C4	identical	poly.obj	_qh_makenewplanes	98	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0059bd30
+156	0x0059c7f0	775	qhull-2002.1	C4	identical	poly.obj	_qh_matchnewfacets	775	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0059c7f0
+157	0x0059cb00	185	qhull-2002.1	C4	identical	poly.obj	_qh_matchvertices	185	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0059cb00
+158	0x0059cbc0	222	qhull-2002.1	C4	identical	poly.obj	_qh_newfacet	222	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0059cbc0
+159	0x0059cde0	127	qhull-2002.1	C4	identical	poly.obj	_qh_removefacet	127	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0059cde0
+160	0x0059ce60	107	qhull-2002.1	C4	identical	poly.obj	_qh_removevertex	107	qhull 2002.1 /Og /Oi /Ot /Oy /Ob2 /GF /G5; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_0059ce60
+161	0x005c1a40	631	msvc-crt-tail	C4	identical	libcmt.lib:obj\i386\hypot.obj	__hypothlp	631	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_005c1a40
+162	0x005c1cb7	29	msvc-crt-tail	C4	identical	libcmt.lib:obj\i386\hypot.obj	__hypot	29	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_005c1cb7
+163	0x005c1f1c	123	msvc-crt-tail	C4	identical	libcmt.lib:obj\i386\setjmp3.obj	__setjmp3	123	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	__setjmp3
+164	0x005c2470	106	msvc-crt-tail	C4	identical	libcmt.lib:obj\i386\qsort.obj	_shortsort	109	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	shortsort
+165	0x005c24e0	643	msvc-crt-tail	C4	identical	libcmt.lib:obj\i386\qsort.obj	_qsort	643	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	FUN_005c24e0
+166	0x005c29cb	67	msvc-crt-tail	C4	identical	libcmt.lib:obj\i386\clock.obj	_clock	67	DDK libcmt.lib member; XP DDK cl 13.00.9176 / c2 13.00.9178	verify/c4rlibid_20261107/RESULT_C4R-LIBID.md	_clock
