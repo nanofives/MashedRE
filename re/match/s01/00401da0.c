@@ -1,4 +1,9 @@
-// FLAGS: /O2 /GS /Ob1
+// FLAGS: /O2 /Oa /GS /Ob1
+/* RACE-TICK-SRC-00401DA0 (run 62, 2026-12-03): 100% with /Oa (assume no aliasing) added to the flags, source unchanged.
+   The residue (b) below was the scheduler: without /Oa the load of DAT_00636ac0 for the 0x004c51a0 argument stays behind
+   the nine zero stores through m (may alias); with /Oa it moves above them, as in the original (load at 0x00401e58, before the first zero store). /Ow gives
+   the same bytes. [UNCERTAIN] the original TU's flag set: 0x00401000 drops to 89.2% with /Oa, 0x004011f0 / 0x00401340 /
+   0x004013f0 / 0x00401570 / 0x00401f10 stay 100% (verify/raceload_20261203/src_00401da0/RESULT_RACE-TICK-SRC-00401DA0.md). */
 /* a1 0x00401da0 (309 B). Best: 93.5% (start g2s 15.2%). Trophy clump frame: RwMatrixSetIdentity macro
    (chained 1.0 / 0.0 stores, flags |= 0x20003), translate(centre), rotate(&m->right,-30), rotate(&f->modelling.up,
    angle DAT_00636ac4 += 1), scale, translate, FUN_004c1480 frame transform. Fixed: typed RW frame/matrix,
