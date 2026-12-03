@@ -1,0 +1,165 @@
+rva	kind	body	route
+00406370	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido C4 Clear10x3_63a494	match
+00407a40	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido C4 Table8a9640Get	match
+00407be0	bind	re/match/s01/00407be0.c	frida-replay
+004093b0	bind	re/match/s01/004093b0.c	match
+00409790	bind	re/match/s01/00409790.c	match
+004098a0	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido C4 Ret63a5f0	match
+0040b290	bind	re/match/s02/0040b290.c	frida-replay
+0040ba60	bind	re/match/s02/0040ba60.c	match
+0040cd90	bind	re/match/s02/0040cd90.c	match
+00412880	stop	cpp-unclean: C3861 'PortTop_Bound_00412190': no se encontrÂ¢ el identificador C4 thunk_FUN_00412190	match
+00412cf0	stop	cpp-unclean: C3861 'RwCore_004c3ac0': no se encontrÂ¢ el identificador C4 FUN_00412cf0	match
+00413fe0	stop	cpp-unclean: C2065 'DAT_0089a36c': identificador no declarado C4 FUN_00413fe0	match
+00414030	stop	cpp-unclean: C2065 'DAT_008032d4': identificador no declarado C4 AiSplineBankTimerReset	match
+00414490	stop	cpp-unclean: C3861 'GetRenderSubMode': no se encontrÂ¢ el identificador C4 FUN_00414490	match
+004148b0	stop	cpp-unclean: C2065 'DAT_0089a368': identificador no declarado C4 FUN_004148b0	match
+00414a70	stop	cpp-unclean: C2065 'DAT_005d757c': identificador no declarado C4 FUN_00414a70	match
+004150e0	stop	cpp-unclean: C2065 'DAT_007f1a9c': identificador no declarado C4 FUN_004150e0	match
+00415190	stop	cpp-unclean: C3861 'AiVehicleFloat4Get': no se encontrÂ¢ el identificador C4 AiLeaderProgressRangeGate	match
+00415860	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido C4 InteractionCooldownSet	match
+00415880	bind	re/match/racepath/00415880.c	frida-replay
+00415e20	stop	cpp-unclean: C3861 'PtrCompute881ec8': no se encontrÂ¢ el identificador C4 AiSteeringAngleError	match
+004161e0	stop	cpp-unclean: C3861 'PtrCompute881ec8': no se encontrÂ¢ el identificador C4 AiSplineTargetInit	match
+00416230	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido C4 Table89a500Set	match
+00416250	bind	re/match/t01g/00416250.c	frida-replay
+00417370	stop	cpp-unclean: C2065 'DAT_0089a4fc': identificador no declarado C4 FUN_00417370	match
+00417640	stop	cpp-unclean: C3861 'GameStateFlagGet': no se encontrÂ¢ el identificador C4 FUN_00417640	match
+004177b0	bind	re/match/racepath/004177b0.c	match
+00418560	bind	re/match/racepath/00418560.c	match
+00418860	stop	cpp-unclean: C2065 'DAT_00801ca0': identificador no declarado C4 FUN_00418860	match
+004189a0	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido C4 FUN_004189a0	match
+004189f0	stop	cpp-unclean: C3861 'PortTop_RFStop_00419760': no se encontrÂ¢ el identificador C4 thunk_FUN_00419760	match
+0041b510	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido C4 HudCounterReset	match
+0041b540	stop	link-unclean: LNK2019 _FUN_0041af50_body unresolved C4 FUN_0041b540	match
+0041ef60	bind	re/match/s04/0041ef60.c	match
+0041efc0	reuse	PortTop_Bound_0041efc0	match
+0041f060	bind	re/match/s04/0041f060.c	match
+0041f0d0	bind	re/match/s04/0041f0d0.c	match
+0041f220	bind	re/match/s04/0041f220.c	match
+0041f300	bind	re/match/s04/0041f300.c	match
+00421630	bind	re/match/s05/00421630.c	match
+00432080	stop	link-unclean: LNK2019 _DAT_0067ecac unresolved (plain extern data) C4 RaceEndCheckFinish	match
+00441700	bind	re/match/s08/00441700.c	match
+00441760	bind	re/match/s08/00441760.c	match
+00441820	bind	re/match/s08/00441820.c	match
+00441b30	bind	re/match/s08/00441b30.c	frida-replay
+00441c80	bind	re/match/s08/00441c80.c	match
+00442410	bind	re/match/s08/00442410.c	match
+00442420	bind	re/match/s08/00442420.c	match
+00442440	bind	re/match/s08/00442440.c	frida-replay
+00442600	bind	re/match/s08/00442600.c	match
+00442a20	bind	re/match/s08/00442a20.c	match
+00442a60	bind	re/match/s08/00442a60.c	match
+00446520	bind	re/match/s08/00446520.c	match
+00454a30	bind	re/match/s09/00454a30.c	match
+00454c60	bind	re/match/s09/00454c60.c	match
+00454cd0	bind	re/match/s09/00454cd0.c	match
+00455fe0	bind	re/match/s09/00455fe0.c	match
+00456140	bind	re/match/s09/00456140.c	match
+004568d0	bind	re/match/s09/004568d0.c	frida-replay
+00456c70	stop	link-unclean: LNK2019 _PortTop_Bound_00455fe0 unresolved C4 FUN_00456c70	match
+00456c90	bind	re/match/s09/00456c90.c	match
+00456ce0	bind	re/match/s09/00456ce0.c	match
+00456d00	bind	re/match/s09/00456d00.c	match
+004588c0	bind	re/match/s09/004588c0.c	match
+00459000	bind	re/match/s09/00459000.c	frida-replay
+0045a190	bind	re/match/s09/0045a190.c	frida-replay
+0045b9d0	stop	cpp-unclean: C2440 '=': no se puede realizar la conversiÂ¢n de 'void **' a 'undefined **' C4 FUN_0045b9d0	match
+0045baa0	bind	re/match/s10/0045bfa0.c	match
+0045bff0	bind	re/match/s10/0045bff0.c	match
+0045c010	bind	re/match/s10/0045c010.c	match
+0045c550	bind	re/match/s10/0045c550.c	frida-replay
+00467350	bind	re/match/s11/00467350.c	frida-replay
+0046c7d0	bind	re/match/s11/0046c7d0.c	match
+0046cc40	bind	re/match/s11/0046cc40.c	frida-replay
+0046d4d0	bind	re/match/s11/0046d4d0.c	match
+0046d740	bind	re/match/s11/0046d740.c	match
+0046d880	bind	re/match/s11/0046d880.c	match
+0046da80	bind	re/match/s11/0046da80.c	frida-replay
+0046dd90	bind	re/match/s11/0046dd90.c	match
+00470670	stop	link-unclean: LNK2019 _PortTop_Local_00470670_0046ddb0 unresolved C4 VehicleControlUpdate	frida-replay
+004726b0	bind	re/match/s11/004726b0.c	match
+00475210	bind	re/match/s12/00475210.c	match
+00475f30	bind	re/match/s12/00475f30.c	match
+00475f50	bind	re/match/s12/00475f50.c	match
+00477f00	bind	re/match/s12/00477f00.c	frida-replay
+0047cd50	stop	cpp-unclean: C2664 'void PortTop_Bound_00486460(undefined4 *,undefined4)': el argumento 1 no puede convertirse de 'int' a 'undefi C4 FUN_0047cd50	match
+0047d240	bind	re/match/s13/0047d240.c	match
+0047e9c0	bind	re/match/s13/0047e9c0.c	match
+0047f230	bind	re/match/s13/0047f230.c	match
+004809e0	bind	re/match/s13/004809e0.c	frida-replay
+00480b70	bind	re/match/s13/00480b70.c	frida-replay
+00481e00	bind	re/match/s13/00481e00.c	frida-replay
+004820e0	bind	re/match/s13/004820e0.c	match
+00482730	bind	re/match/s13/00482730.c	match
+00484280	bind	re/match/s14/00484280.c	match
+00487d60	stop	cpp-unclean: C2664 'void PortTop_Bound_00476df0(int)': el argumento 1 no puede convertirse de 'undefined1 *' a 'int' C4 FUN_00487d60	match
+00417180	stop	cpp-unclean: C2065 'DAT_008032d4': identificador no declarado C4 FUN_00417180	frida-replay
+00487e30	bind	re/match/s14/00487e30.c	match
+0048a060	bind	re/match/s14/0048a130.c	match
+0048aa50	bind	re/match/s14/0048aa50.c	frida-replay
+0048f780	bind	re/match/s15/0048f780.c	match
+004a2be9	bind	re/match/s17/004a2be9.c	frida-replay
+004c2b80	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido C4 FUN_004c2b80	match
+004c2bb0	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido C4 FUN_004c2bb0	match
+004c3c60	bind	re/match/s19/004c3c60.c	frida-replay
+004e44e0	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido C4 FUN_004e44e0	match
+004e8910	bind	re/match/rwl02/004e8910.c	match
+00535690	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido C4 FUN_00535690	match
+005402d0	bind	re/match/rwl03/005402d0.c	match
+00543500	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido C4 FUN_00543500	match
+005440e0	stop	cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido C4 FUN_005440e0	match
+00547bf0	bind	re/match/s24/00547bf0.c	frida-replay
+00550670	stop	link-unclean: LNK2019 __strncpy unresolved C4 FUN_00550670	match
+00551fe0	bind	re/match/rwl04/00551fe0.c	match
+00559bc0	bind	re/match/rwl05/00559bc0.c	match
+00559be0	bind	re/match/rwl05/00559be0.c	match
+0055ae50	bind	re/match/rwl05/0055ae50.c	match
+0055b030	bind	re/match/rwl05/0055b030.c	match
+0055b060	bind	re/match/rwl05/0055b060.c	match
+0055c230	bind	re/match/rwl05/0055c230.c	frida-replay
+00563810	bind	re/match/rwl05/00563810.c	match
+00565c20	bind	re/match/rwl06/00565c20.c	match
+005663a0	bind	re/match/rwl06/005663a0.c	match
+0056aae0	bind	re/match/rwl06/0056aae0.c	match
+0056ba30	bind	re/match/rwl06/0056ba30.c	match
+0056f0a0	bind	re/match/rwl06/0056f0a0.c	match
+005757d0	bind	re/match/rwl06/005757d0.c	match
+00578b20	bind	re/match/rwl06/00578b20.c	frida-replay
+00578e50	bind	re/match/rwl06/00578e50.c	match
+005a9ff0	bind	re/match/s25/005a9ff0.c	match
+005aa8a0	bind	re/match/s25/005aa8a0.c	match
+005ab190	bind	re/match/s25/005ab190.c	match
+005ab2f0	bind	re/match/s25/005ab2f0.c	match
+005ab340	bind	re/match/s25/005ab340.c	match
+005ab560	bind	re/match/s25/005ab560.c	match
+005ab980	bind	re/match/s25/005ab980.c	match
+005ae170	bind	re/match/s26/005ae170.c	frida-replay
+005aeed0	bind	re/match/s26/005aeed0.c	match
+005b0360	bind	re/match/s26/005b0360.c	match
+005b03e0	bind	re/match/s26/005b03e0.c	frida-replay
+005b0970	bind	re/match/s26/005b0970.c	match
+005b09c0	reuse	PortTop_Bound_005b09c0	frida-replay
+005b0a90	bind	re/match/s26/005b0a90.c	match
+005b0b10	bind	re/match/s26/005b0b10.c	match
+005b0b40	bind	re/match/s26/005b0b40.c	match
+005b0b60	bind	re/match/s26/005b0b60.c	match
+005b0df0	reuse	PortTop_Bound_005b0df0	match
+005b0e70	bind	re/match/s26/005b0e70.c	match
+005b0ec0	bind	re/match/s26/005b0ec0.c	match
+005b1030	stop	link-unclean: LNK2019 _thunk_FUN_005b10a0 unresolved C4 FUN_005b1030	match
+005b1080	bind	re/match/s26/005b1080.c	match
+005b11d0	bind	re/match/s27/005b11d0.c	match
+005b11f0	reuse	PortTop_Bound_005b11f0	match
+005b3020	bind	re/match/s27/005b3020.c	frida-replay
+005b6710	bind	re/match/s27/005b6710.c	frida-replay
+005b6760	bind	re/match/s27/005b6760.c	match
+005b7b30	bind	re/match/s27/005b7b30.c	match
+005b8040	bind	re/match/s27/005b8040.c	match
+005b8090	bind	re/match/s27/005b8090.c	match
+005b8130	bind	re/match/s27/005b8130.c	match
+005b81d0	bind	re/match/s27/005b81d0.c	match
+005bb820	bind	re/match/s27/005bb820.c	match
+005c90a0	bind	re/match/s28/005c90a0.c	match
+005c9120	bind	re/match/s28/005c9120.c	match
