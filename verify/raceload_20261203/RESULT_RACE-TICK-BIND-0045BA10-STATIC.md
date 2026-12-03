@@ -22,7 +22,8 @@ Menu walk s8_vs / s8_ddk (c3af30c6f): 8 of 8 runs rc 0, the head's 12 hashes (sa
 
 Clean build of 7320290be: object exe sha256 593f83827e11f2b1c31cc94d52e061d8cf600c9f898ec04658a671ebd9c7d570, VS2022 f84f3605...;
 IDENTICAL 2776/2956, DIFFERENT 127, refusals 19, units linked 2788/3116, provisional VS2022 units 309; rva-lint NEW 0.
-Menu walk s9_vs / s9_ddk (7320290be): @WALK@
+Menu walk s9_vs / s9_ddk (7320290be, clean exes, OFF/ON/OFF/ON): 8 of 8 runs rc 0, the head's 12 hashes (the same 203-char list as s7 / s8).
+selftest --applied PASS (bind62/binder_selftest_applied_16.txt). PROVISIONAL.tsv duplicate rvas at HEAD: none.
 
 | item | RO_RFWAD-r1 (scored arm) | RO_RFWA-r1 |
 |---|---|---|
