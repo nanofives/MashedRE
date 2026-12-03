@@ -1,0 +1,32 @@
+78:[ORIG_TOP] [REPLAY] MASHED_REPLAY_READWAIT=1: GetOverlappedResult cell 0035F200 (was 74B51A50) -> Replay_GOR; main-thread polls returning into the 0x004b67e0 body 0005A040..+0x100 wait (ref1 --read-wait, original poll 0x004b68a2)
+165:[ORIG_TOP] [PIZ_FS] 0x004b6560 -> 0x004b6610 (MASHED_OT_PIZCB=1): callback 001FDB20 arg 0 stored, [0x007d3e5c] 001FDB20 [0x007d3e60] 00000000; the matched reader 0x004b67e0 calls it per poll (0x004b688f)
+199:[ORIG_TOP] [PIZ_FS] 0x00495280 mount d:\toastart\common\font36.piz -> original/toastart/common/font36.piz: OK, 26 entries (depth 1)
+200:[ORIG_TOP] [PIZ_CB] callback call 1 (args 008AD8A0 008AB6E0), phase 1
+201:[ORIG_TOP] [PIZ_CB] callback call 2 (args 008AD8A0 008AB6E0), phase 1
+202:[ORIG_TOP] [PIZ_CB] callback call 3 (args 008AD8A0 008AB6E0), phase 1
+203:[ORIG_TOP] [PIZ_CB] callback call 4 (args 008AD8A0 008AB6E0), phase 1
+271:[ORIG_TOP] [PIZ_FS] 0x00495280 mount d:\toastart\common\sfx.piz -> original/toastart/common/sfx.piz: OK, 30 entries (depth 1)
+272:[ORIG_TOP] [PIZ_CB] callback call 5 (args 008AD8A0 008AB6E0), phase 1
+273:[ORIG_TOP] [PIZ_CB] callback call 6 (args 008AD8A0 008AB6E0), phase 1
+274:[ORIG_TOP] [PIZ_CB] callback call 7 (args 008AD8A0 008AB6E0), phase 1
+275:[ORIG_TOP] [PIZ_CB] callback call 8 (args 008AD8A0 008AB6E0), phase 1
+309:[ORIG_TOP] [PIZ_FS] 0x00495280 mount d:\toastart\common\powerups\powerups.piz -> original/toastart/common/powerups/powerups.piz: OK, 36 entries (depth 1)
+310:[ORIG_TOP] [PIZ_CB] callback call 9 (args 008AD8A0 008AB6E0), phase 1
+311:[ORIG_TOP] [PIZ_CB] callback call 10 (args 008AD8A0 008AB6E0), phase 1
+312:[ORIG_TOP] [PIZ_CB] callback call 11 (args 008AD8A0 008AB6E0), phase 1
+313:[ORIG_TOP] [PIZ_CB] callback call 12 (args 008AD8A0 008AB6E0), phase 1
+314:[ORIG_TOP] [PIZ_CB] callback call 13 (args 008AD8A0 008AB6E0), phase 1
+373:[ORIG_TOP] [PIZ_FS] 0x00495280 mount d:\toastart\common\Panel\Panel.piz -> original/toastart/common/Panel/Panel.piz: OK, 15 entries (depth 1)
+374:[ORIG_TOP] [PIZ_CB] callback call 14 (args 008AD8A0 008AB6E0), phase 1
+375:[ORIG_TOP] [PIZ_CB] callback call 15 (args 008AD8A0 008AB6E0), phase 1
+376:[ORIG_TOP] [PIZ_CB] callback call 16 (args 008AD8A0 008AB6E0), phase 1
+396:[ORIG_TOP] [PIZ_FS] 0x00495280 mount d:\ToastArt\common\perm.piz -> original/ToastArt/common/perm.piz: OK, 26 entries (depth 1)
+397:[ORIG_TOP] [PIZ_CB] callback call 17 (args 008AD8A0 008AB6E0), phase 1
+398:[ORIG_TOP] [PIZ_CB] callback call 18 (args 008AD8A0 008AB6E0), phase 1
+399:[ORIG_TOP] [PIZ_CB] callback call 19 (args 008AD8A0 008AB6E0), phase 1
+400:[ORIG_TOP] [PIZ_CB] callback call 20 (args 008AD8A0 008AB6E0), phase 1
+514:[ORIG_TOP] [REPLAY] warp at tick 300: track 0 mode 10 rule 0 car 0 team 0 cars 4, CarSlotStateSet x4, DAT_00771968 1 -> 2
+522:[ORIG_TOP] [PIZ_FS] 0x00495280 mount c:\toastart\tracks\training.piz -> original/toastart/tracks/training.piz: OK, 43 entries (depth 1)
+523:[ORIG_TOP] [PIZ_CB] callback call 21 (args 008AD8A0 008AB6E0), phase 2
+524:[ORIG_TOP] rva 0x00401DA0: race-frame stop (PORT-TOP-06), call 1, callers 0x00401570, return 00041E72, exits
+525:[ORIG_TOP] [OT_TIMER] STOP: the matched 0x00000000 called original 0x00401DA0 (DAT_006904e8 = 1, DAT_006904ec = 1); the exe has no body for it. Return address 00041E72

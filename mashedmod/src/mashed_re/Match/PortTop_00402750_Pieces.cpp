@@ -151,10 +151,24 @@ void PortTop_PizFs_Init_004b6540(int flag) {
     }
 }
 // rva 0x004b6560 (thunk to 0x004b6610): stores the callback 0x00402750 passes (0x00429290) and its argument. The exe
-// reader loads synchronously and has no point to call it, so it is recorded only.
+// reader loads synchronously and has no point to call it, so by default it is recorded only.
+// REPLAY-PIZ-PROGRESS-CB-429290: sub-knob MASHED_OT_PIZCB=1 (default OFF) runs the byte-matched 0x004b6610 body
+// (Match/PortTop_PizCb_004b6610.cpp: DAT_007d3e5c = fn, DAT_007d3e60 = arg), as the original's jmp 0x004b6610 does. The
+// matched reader 0x004b67e0 (the bound mount chain 0x004b6570 -> 0x004b6940 on the RW core frame route) then calls it at
+// the original's point 0x004b688f with the original's arguments (0x008ad8a0, 0x008ab6e0, [0x007d3e60]). The pointer is
+// the one the matched 0x00402750 passes: PortTop_Sel_00429290 (the bound 0x00429290 under MASHED_OT_TITLETICK=1).
+extern "C" void PortTop_PizCb_004b6610(unsigned int param_1, unsigned int param_2);
 void PortTop_PizFs_SetIdle_004b6560(void* fn, int arg) {
     s_pizIdle = fn;
     s_pizIdleArg = arg;
+    const char* const k = std::getenv("MASHED_OT_PIZCB");
+    if (k && k[0] == '1') {
+        PortTop_PizCb_004b6610(static_cast<unsigned int>(reinterpret_cast<std::uintptr_t>(fn)), static_cast<unsigned int>(arg));
+        Log04E("[PIZ_FS] 0x004b6560 -> 0x004b6610 (MASHED_OT_PIZCB=1): callback %p arg %d stored, [0x007d3e5c] %08X "
+               "[0x007d3e60] %08X; the matched reader 0x004b67e0 calls it per poll (0x004b688f)", fn, arg,
+               *reinterpret_cast<volatile unsigned*>(0x007d3e5cu), *reinterpret_cast<volatile unsigned*>(0x007d3e60u));
+        return;
+    }
     Log04E("[PIZ_FS] 0x004b6560 callback %p arg %d recorded (not called by the exe reader)", fn, arg);
 }
 // rva 0x00495280 piz mount wrapper
@@ -270,7 +284,16 @@ SI(00429290, "title tick, passed to 0x004b6560 as a callback only")
 // profile root). PortTop_PizFs_SetIdle_004b6560 records the pointer and never calls it, so neither path runs on this tree.
 // The two int arguments are the bound source's signature (re/match/s06/00429290.c:75); 0x00402750.c declares int(void).
 void PortTop_Bound_00429290(int a, int b);
+// REPLAY-PIZ-PROGRESS-CB-429290: calls of the selected callback (either path), read by the replay summary and its warp /
+// anchor lines (Match/PortTop_Replay.cpp) for the load-window count against ref1's 104.
+extern "C" { unsigned g_PortTop_PizCbCalls = 0; }
 int PortTop_Sel_00429290(int a, int b) {
+    ++g_PortTop_PizCbCalls;
+    // one line per call (MASHED_OT_PIZCB=1 only): the count before a named stop that exits inside the callback
+    static int lg = -1;
+    if (lg < 0) { const char* const k = std::getenv("MASHED_OT_PIZCB"); lg = (k && k[0] == '1') ? 1 : 0; }
+    if (lg) Log04E("[PIZ_CB] callback call %u (args %08X %08X), phase %u", g_PortTop_PizCbCalls, static_cast<unsigned>(a),
+                   static_cast<unsigned>(b), static_cast<unsigned>(*reinterpret_cast<volatile unsigned char*>(0x00771968u)));
     static int knob = -1;
     if (knob < 0) {
         const char* const v = std::getenv("MASHED_OT_TITLETICK");

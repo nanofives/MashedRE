@@ -69,6 +69,10 @@ void ReplayTrace_Finish(void);
 int   __cdecl ddkcrt_rand(void);
 void  __cdecl ddkcrt_srand(unsigned int seed);
 void* __cdecl ddkcrt__getptd(void);
+// REPLAY-PIZ-PROGRESS-CB-429290: the matched piz read 0x004b67e0 (Match/PortTop_004b67e0.cpp) and the call count of the
+// progress callback the exe stores at 0x007d3e5c (PortTop_Sel_00429290, Match/PortTop_00402750_Pieces.cpp)
+void __cdecl PortTop_Bound_004b67e0(unsigned long off, void* buf, unsigned int size, unsigned long* got);
+extern unsigned g_PortTop_PizCbCalls;
 }
 
 namespace {
@@ -197,6 +201,9 @@ int  g_active = 0;
 int  g_ctl[64] = {};
 unsigned g_inputApplied = 0, g_pollSkipped = 0, g_rwCalls = 0, g_normChanged[2] = {};
 unsigned g_checks = 0, g_fails = 0, g_tickChecks = 0, g_tickFails = 0;
+// READWAIT / piz progress callback counts (REPLAY-PIZ-PROGRESS-CB-429290), snapshots at the warp and the anchor
+int g_readWait = 0;
+unsigned g_rdWaits = 0, g_rdPass = 0, g_rdWaitsWarp = 0, g_rdWaitsAnchor = 0, g_cbWarp = 0, g_cbAnchor = 0;
 
 struct St534870 { unsigned int* base; unsigned int* rp; unsigned int* wp; unsigned int* end; };
 unsigned int g_ring[31];
@@ -296,6 +303,7 @@ void DoWarp() {
     PinNorm("warp", 0);
     if (c.warpPhase >= 0) *reinterpret_cast<volatile unsigned char*>(0x00771968u) = static_cast<unsigned char>(c.warpPhase);
     g_warped = true; g_warpAt = g_tick; g_active = 1;
+    g_cbWarp = g_PortTop_PizCbCalls; g_rdWaitsWarp = g_rdWaits;
     ReplayTrace_Warp(g_tick, g_wrapCalls, ph, 0);
     RLog("warp at tick %u: track %d mode %d rule %d car %d team %d cars %d, CarSlotStateSet x4, DAT_00771968 %u -> %d",
          g_tick, c.track, c.mode, c.rule, c.car, c.team, c.cars, ph, c.warpPhase);
@@ -303,6 +311,10 @@ void DoWarp() {
 void CheckAnchor() {
     if (*reinterpret_cast<volatile unsigned char*>(0x00771968u) != 3) return;
     g_anchored = true; g_anchorTick = g_tick;
+    g_cbAnchor = g_PortTop_PizCbCalls; g_rdWaitsAnchor = g_rdWaits;
+    RLog("piz progress callback calls: %u at the warp, %u at the anchor (load window %u); READWAIT %s, waited polls %u at "
+         "the warp, %u at the anchor (load window %u)", g_cbWarp, g_cbAnchor, g_cbAnchor - g_cbWarp,
+         g_readWait ? "on" : "off", g_rdWaitsWarp, g_rdWaitsAnchor, g_rdWaitsAnchor - g_rdWaitsWarp);
     ReplayTrace_Anchor(g_tick, g_wrapCalls);
     PinRngs("anchor");
     PinNorm("anchor", 1);
@@ -615,6 +627,62 @@ void PortTop_Replay_00493390(void) {
              *reinterpret_cast<volatile unsigned char*>(0x00771968u), g_wrapCalls, g_bootCalls, g_passCalls);
 }
 
+// READWAIT (REPLAY-PIZ-PROGRESS-CB-429290, default OFF): MASHED_REPLAY_READWAIT=1 is the exe counterpart of ref1's
+// --read-wait (re/frida/detorig.py): at the GetOverlappedResult poll of the piz read loop (original 0x004b68a2
+// `call ebp`, ebp = [0x005cc100], bWait pushed 0 at 0x004b6899) the call waits for the pending read, so every read
+// costs exactly one progress callback (the call at 0x004b688f runs once before the first poll). Scope: main-thread calls
+// whose return address lies in the exe body of 0x004b67e0 (PortTop_Bound_004b67e0); every other call passes through.
+// The exe's IAT cell of kernel32!GetOverlappedResult is found from the exe's import directory.
+using GorFn = BOOL(WINAPI*)(HANDLE, LPOVERLAPPED, LPDWORD, BOOL);
+GorFn g_realGor = nullptr;
+const unsigned char* g_rdBody = nullptr;
+BOOL WINAPI Replay_GOR(HANDLE h, LPOVERLAPPED ov, LPDWORD n, BOOL wait) {
+    const unsigned char* const r = static_cast<const unsigned char*>(_ReturnAddress());
+    if (g_rdBody && r >= g_rdBody && r < g_rdBody + 0x100 && GetCurrentThreadId() == g_mainTid) {
+        ++g_rdWaits;
+        return g_realGor(h, ov, n, TRUE);
+    }
+    ++g_rdPass;
+    return g_realGor(h, ov, n, wait);
+}
+void** FindImportCell(const char* dll, const char* fn) {
+    const unsigned char* const b = reinterpret_cast<const unsigned char*>(GetModuleHandleA(nullptr));
+    const IMAGE_NT_HEADERS* const nt =
+        reinterpret_cast<const IMAGE_NT_HEADERS*>(b + reinterpret_cast<const IMAGE_DOS_HEADER*>(b)->e_lfanew);
+    const IMAGE_DATA_DIRECTORY& d = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
+    if (!d.VirtualAddress) return nullptr;
+    for (const IMAGE_IMPORT_DESCRIPTOR* id = reinterpret_cast<const IMAGE_IMPORT_DESCRIPTOR*>(b + d.VirtualAddress);
+         id->Name; ++id) {
+        if (_stricmp(reinterpret_cast<const char*>(b + id->Name), dll) != 0 || !id->OriginalFirstThunk) continue;
+        const IMAGE_THUNK_DATA* nm = reinterpret_cast<const IMAGE_THUNK_DATA*>(b + id->OriginalFirstThunk);
+        void** cell = reinterpret_cast<void**>(const_cast<unsigned char*>(b) + id->FirstThunk);
+        for (; nm->u1.AddressOfData; ++nm, ++cell) {
+            if (IMAGE_SNAP_BY_ORDINAL(nm->u1.Ordinal)) continue;
+            const IMAGE_IMPORT_BY_NAME* ibn = reinterpret_cast<const IMAGE_IMPORT_BY_NAME*>(b + nm->u1.AddressOfData);
+            if (std::strcmp(reinterpret_cast<const char*>(ibn->Name), fn) == 0) return cell;
+        }
+    }
+    return nullptr;
+}
+void ReadWait_Init(void) {
+    const char* const v = std::getenv("MASHED_REPLAY_READWAIT");
+    if (!v || v[0] != '1') return;
+    const unsigned char* f = reinterpret_cast<const unsigned char*>(&PortTop_Bound_004b67e0);
+    if (f[0] == 0xE9) f = f + 5 + *reinterpret_cast<const int*>(f + 1);   // incremental-link thunk
+    void** const cell = FindImportCell("kernel32.dll", "GetOverlappedResult");
+    if (!cell) { RLog("READWAIT: no kernel32!GetOverlappedResult import cell in the exe: knob stays off"); return; }
+    DWORD old;
+    if (!VirtualProtect(cell, sizeof(void*), PAGE_READWRITE, &old)) { RLog("READWAIT: VirtualProtect failed: off"); return; }
+    g_realGor = reinterpret_cast<GorFn>(*cell);
+    *cell = reinterpret_cast<void*>(&Replay_GOR);
+    VirtualProtect(cell, sizeof(void*), old, &old);
+    g_rdBody = f;
+    g_readWait = 1;
+    RLog("MASHED_REPLAY_READWAIT=1: GetOverlappedResult cell %p (was %p) -> Replay_GOR; main-thread polls returning into the "
+         "0x004b67e0 body %p..+0x100 wait (ref1 --read-wait, original poll 0x004b68a2)", static_cast<void*>(cell),
+         reinterpret_cast<void*>(g_realGor), static_cast<const void*>(f));
+}
+
 // WinMain entry (PortTop_WinMain): read the knob, load the script, wrap the clock slot, run the init self-test
 void Replay_Init(void) {
     const char* const v = std::getenv("MASHED_REPLAY");
@@ -622,6 +690,7 @@ void Replay_Init(void) {
     if (!LoadCfg(v)) { RLog("MASHED_REPLAY=%s: not loaded, knob stays off", v); g_on = 0; return; }
     g_mainTid = GetCurrentThreadId();
     g_Q = g_c.q0; g_T = g_c.t0;
+    ReadWait_Init();
     if (const char* ql = std::getenv("MASHED_REPLAY_QPCLOG")) g_qlogOn = (ql[0] && !(ql[0] == '0' && !ql[1])) ? 1 : 0;
     if (!FindQpcCallSite()) { RLog("no IAT call found in the 0x004950b0 body: knob stays off"); g_on = 0; return; }
     if (const char* qw = std::getenv("MASHED_REPLAY_QPCWRAP")) g_qpcWrapX = (qw[0] && !(qw[0] == '0' && !qw[1])) ? 1 : 0;
@@ -654,6 +723,8 @@ void Replay_Summary(unsigned timerCalls480) {
     if (!g_on) return;
     QpcLogDump();
     if (g_qpcWrapX) RLog("QPCWRAP: %u of the wrapped QPC reads came from the 0x005ab040 / 0x005aafb0 bodies", g_wrapCallsX);
+    RLog("piz progress callback calls %u (warp %u, anchor %u); READWAIT %s: waited polls %u, passed %u", g_PortTop_PizCbCalls,
+         g_cbWarp, g_cbAnchor, g_readWait ? "on" : "off", g_rdWaits, g_rdPass);
     ReplayTrace_Finish();
     if (timerCalls480 != g_tick) Check(false, "ticks = 0x00493480 calls", g_tick, timerCalls480);
     RLog("self-test %s (%u of %u checks failed): ticks %u (0x00493480 calls %u), per-tick clock checks %u failed %u, "
