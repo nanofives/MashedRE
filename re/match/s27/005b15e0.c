@@ -209,9 +209,9 @@ LAB_005b1ee3:
           FUN_005ab1c0(10 + param_5,(iVar9 - param_5[0x4b]) - param_5[0x49],FUN_005b15e0,param_5);
           return;
         }
+        *(volatile int *)(param_5 + 0x62) = 0x10 | *(volatile int *)(param_5 + 0x62);
         param_5[0x20] = 0x80d;
         iVar9 = FUN_005ab370(10 + param_5,FUN_005b15e0,param_5);
-        *(volatile int *)(param_5 + 0x62) = 0x10 | *(volatile int *)(param_5 + 0x62);
         FUN_005ab1c0(10 + param_5,iVar9 + -0x14 + ((param_5[0x21] - param_5[0x4b]) - param_5[0x49]),FUN_005b15e0,param_5);
         return;
       }
@@ -241,8 +241,8 @@ LAB_005b1ee3:
       }
       if (0 == (*(volatile int *)(param_5 + 0x62) & 0x200)) {
         if (0 == (*(volatile int *)(param_5 + 0x62) & 0x400)) goto LAB_005b16e4;
-        *(volatile int *)(param_5 + 0x62) = 0xfffffbff & *(volatile int *)(param_5 + 0x62);
         iVar9 = *(int *)(0x20 + param_5[0x46]);
+        *(volatile int *)(param_5 + 0x62) = 0xfffffbff & *(volatile int *)(param_5 + 0x62);
         if (!((4 == param_3) || (0x80f != param_5[0x20]))) {
           if (0 == param_5[0x58]) {
             iVar3 = param_5[0x60];
