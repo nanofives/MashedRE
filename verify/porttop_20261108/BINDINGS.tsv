@@ -2876,3 +2876,4 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0045c4e0	FUN_0045c4e0	matched	PortTop_Local_0045cb20_0045c4e0	RACE-BIND-C4-BULK: existing exe body Match/PortTop_0045cb20.cpp	1	
 0x0045c510	FUN_0045c510	matched	PortTop_Local_0045cb20_0045c510	RACE-BIND-C4-BULK: existing exe body Match/PortTop_0045cb20.cpp	1	
 0x00550580	FUN_00550580	matched	RwCore_00550580	RACE-BIND-C4-BULK: existing exe body RwCore/RwCore_00550580.cpp	2	0x00550670
+0x005b73b0	FUN_005b73b0	matched	AudioFindExtension	RACE-BIND-62: existing exe body Audio/AudioLeaves_ab3.cpp	3	
