@@ -344,7 +344,9 @@ stop_reason	004758f0	class C on ref1 (census n1: 0 calls, verify/raceload_202612
 # RACE-TICK-SRC-NOROW-A (run 60): 0x0040bb30 (callee of 0x00451280) already has one exe body from re/match/s02/0040bb30.c (BINDINGS.tsv: Search40bb30, MatchS02 TU); samesrc listed the second copy
 alias	0040bb30	Search40bb30	Match/MatchS02_0040bb30.cpp
 # RACE-TICK-BIND-C4-WALLS-A: callees whose matched source another exe TU (committed PortTop_0045bae0.cpp / PortTop_00476650.cpp) already compiles, no exported symbol to alias: named stops, else rva-lint gets UNTAGGABLE two-body lines
-stop_force	0045ba10
+# RACE-TICK-BIND-0045BA10-STATIC (run 62): 0x0045ba10 binds the byte-identical file-static of re/match/s10/0045bae0.c through the
+# ESI thunk PortTop_Esi_0045ba10 (Match/PortTop_0045bae0.cpp); in the object build its call is repointed to the DDK body ___ddkreg_0045ba10
+alias	0045ba10	PortTop_Esi_0045ba10	Match/PortTop_0045bae0.cpp
 stop_force	00476710
 # BIND-C-EMIT-MGLOBAL (run 61): the 30 RACE-TICK-BIND-C4-WALLS-A C-emit stops (C2065 hidden DAT_ externs, LNK2019 MGLOBAL / PTR_FUN_) are released: the binder now emits the MGLOBAL preamble for C units (cunit_preamble) and unwraps / guards the hidden extern blocks (unwrap_hidden, EXTERN_PAT trailing dims). verify/raceload_20261202/RESULT_BIND-C-EMIT-MGLOBAL.md
 # BIND-C-EMIT-MGLOBAL (run 61): 0x00414060 / 0x00413fa0 already have one exe body each, the same byte-matched source (re/match/s03/h3_00414060.c, h2_00413fa0.c) compiled by Match/MatchS03_00414060.cpp / MatchS03_00413fa0.cpp inside extern "C" (samesrc). That TU binds the .rdata constants to named statics and its own DAT_ defines, so the source is not port-guarded: the C units reuse that body
