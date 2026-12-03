@@ -1,0 +1,67 @@
+{
+ "run": "D:/MashedWT/RACE-TICK-SRC-FRAME-62_data/insitu/j3",
+ "ref": "D:/MashedWT/RACE-TICK-SRC-FRAME-62_data/insitu/c1",
+ "ref2": "D:/MashedWT/RACE-TICK-SRC-FRAME-62_data/insitu/c1",
+ "ticks": 600,
+ "ref_ticks": 600,
+ "allowed_blocks": [],
+ "complete": false,
+ "verdict": "IDENTICAL-FOR-N",
+ "identical_for": 600,
+ "first": null,
+ "rc": 0,
+ "exit": null,
+ "notes": [],
+ "dn_warp": [
+  108,
+  108
+ ],
+ "segments": [
+  [
+   "menu",
+   0,
+   299
+  ],
+  [
+   "race",
+   300,
+   599
+  ]
+ ],
+ "run_segments": [
+  [
+   "menu",
+   0,
+   299
+  ],
+  [
+   "race",
+   300,
+   599
+  ]
+ ],
+ "segments_match": true,
+ "identical_by_segment": {
+  "menu": 300,
+  "race": 300
+ },
+ "ticks_by_segment": {
+  "menu": 300,
+  "race": 300
+ },
+ "boot_class": {
+  "run": {
+   "0x7f1030": "13419e9b",
+   "0x773d60": "74b3e8c0"
+  },
+  "ref": {
+   "0x7f1030": "13419e9b",
+   "0x773d60": "74b3e8c0"
+  },
+  "ref2": {
+   "0x7f1030": "13419e9b",
+   "0x773d60": "74b3e8c0"
+  }
+ },
+ "boot_class_match": true
+}

@@ -1,5 +1,5 @@
 // FLAGS: /O2 /GS /Ob1
-/* MATCH-S05 0x004228f0 (399 B): best 79.2% exact (regs 79.2, ops 95.8) by hand. Raw g2s 46.3%.
+/* MATCH-S05 0x004228f0 (399 B): best 90.0% exact (RACE-TICK-SRC-FRAME-62, 2026-12-03; was 79.2%) by hand. Raw g2s 46.3%.
    Shape: record r = &DAT_006403e8[i] (0xf40 stride: 64 triangles of 0x3c at +0, 4 texture pointers at 0xf00,
    RGBA bytes at 0xf28, count at 0xf30, texture index at 0xf34, f3c written here). Copies count triangles into a
    local array of 0x24-byte vertices (pos, unwritten 3 dwords, packed colour a<<24|r<<16|g<<8|b, u, v), then
@@ -10,6 +10,13 @@
    to integer moves). An index loop with the colour computed inside the loop (hoisted by the optimizer) fixed
    the prologue/count reload (73 -> 79%). Tried: pointer-walk loop, colour after the three vertices, other
    statement orders inside SetV, a 3-iteration inner loop (27.6%), match_permute (2 runs, no gain).
+   RACE-TICK-SRC-FRAME-62: SetV's u parameter as double (w stays float) moves both induction-variable adds to the
+   loop end and gives 90.0% (both double 85.0%, only w double 90.0% with the v store first). float->double->float
+   is exact, so values are unchanged. Residual: x87 / integer order in the loop body (colour stores and the first
+   u fstp scheduled earlier than the original), lea ecx/lea eax before the loop, add ecx/add eax order. Tried on top:
+   360 SetV statement orders x u/w types, 90 colour-param types, 256 call-site (double) casts, 120 SetV parameter
+   orders, colour stores after/before the three vertices, loop forms (while, do-while, goto, down-counter),
+   match_permute 1864 compiles: none above 90.0% (verify/raceload_20261203/srcframe62/match_attempts_004228f0.txt).
    Residual (b): the loop body store schedule (colour stores and the pointer increments land earlier than in
    the original); the right helper/macro shape for the vertex fill is not found yet. */
 /* ---- MATCH-S05 preamble (same text in every re/match/s05 source; not part of any function body) ----
@@ -58,7 +65,7 @@ MGLOBAL(struct RwGlobals_8f0 *, DAT_007d3ff8, 0x007d3ff8);
 int FUN_004cd070(void *verts, int n, void *ltm, int flags);
 int FUN_004cd2d0(int prim);
 int FUN_004cd140(void);
-static __inline void SetV_8f0(Im3DVertex_8f0 *d, V3_8f0 *p, unsigned int c, float u, float w) { d->pos.x = p->x; d->pos.y = p->y; d->pos.z = p->z; d->u = u; d->v = w; d->color = c; }
+static __inline void SetV_8f0(Im3DVertex_8f0 *d, V3_8f0 *p, unsigned int c, double u, float w) { d->pos.x = p->x; d->pos.y = p->y; d->pos.z = p->z; d->u = u; d->v = w; d->color = c; }
 // MATCH: 0x004228f0 FUN_004228f0
 void FUN_004228f0(int i, char *cam)
 {
