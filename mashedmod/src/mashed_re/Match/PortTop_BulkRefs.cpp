@@ -97,6 +97,7 @@
 #pragma comment(linker, "/include:_PortTop_Keep_0045a190")
 #pragma comment(linker, "/include:_PortTop_Keep_0045abb0")
 #pragma comment(linker, "/include:_PortTop_Keep_0045b300")
+#pragma comment(linker, "/include:_PortTop_Keep_0045b360")
 #pragma comment(linker, "/include:_PortTop_Keep_0045b9d0")
 #pragma comment(linker, "/include:_PortTop_Keep_0045baa0")
 #pragma comment(linker, "/include:_PortTop_Keep_0045bfd0")

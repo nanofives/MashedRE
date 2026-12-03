@@ -2871,3 +2871,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x005405c0	FUN_005405c0	missing	PortTop_BulkStop_005405c0	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x00543500
 0x005412d0	FUN_005412d0	near-match	RwCore_005412d0	RACE-BIND-C4-BULK: existing exe body RwCore/RwCore_005412d0.cpp (provisional body, L-126 provisional, re/match/PROVISIONAL.tsv RwCore_005412d0; NOT matched, knob path only; one body for the rva)	2	0x00543500
 0x00541d40	FUN_00541d40	missing	PortTop_BulkStop_00541d40	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x00543500
+0x004102f0	FUN_004102f0	matched	PortTop_Local_004111c0_004102f0	RACE-BIND-C4-BULK: existing exe body Match/PortTop_004111c0.cpp	1	
+0x0045b360	FUN_0045b360	matched	PortTop_Bound_0045b360	RACE-BIND-C4-BULK: re/match/s09/0045b360.c (c4=match), Match/PortTop_0045b360.cpp	1	
+0x0045c4e0	FUN_0045c4e0	matched	PortTop_Local_0045cb20_0045c4e0	RACE-BIND-C4-BULK: existing exe body Match/PortTop_0045cb20.cpp	1	
+0x0045c510	FUN_0045c510	matched	PortTop_Local_0045cb20_0045c510	RACE-BIND-C4-BULK: existing exe body Match/PortTop_0045cb20.cpp	1	

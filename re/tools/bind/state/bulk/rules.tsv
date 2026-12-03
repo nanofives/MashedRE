@@ -31,3 +31,7 @@ stop_reason	005b1030	link-unclean: LNK2019 _thunk_FUN_005b10a0 unresolved
 unclean_reuse	0041a8d0
 # the index carries no 0x0041a8d0 key for that C unit (only its file-local 0x0041a4a0), so unclean_reuse takes this alias
 alias	0041a8d0	PortTop_Bound_0041a8d0	Match/PortTop_0041a8d0.c
+# RACE-TICK-BULK-BIND-62-B cpB1 (census order): a root whose source another bound TU compiles with an external file-local symbol binds to that one exe copy (no second copy; sync DUP-IN-TARGET otherwise)
+alias	004102f0	PortTop_Local_004111c0_004102f0	Match/PortTop_004111c0.cpp
+alias	0045c4e0	PortTop_Local_0045cb20_0045c4e0	Match/PortTop_0045cb20.cpp
+alias	0045c510	PortTop_Local_0045cb20_0045c510	Match/PortTop_0045cb20.cpp
