@@ -78,3 +78,19 @@ UNCERTAIN_REGISTER / VERDICTS hits for 0x00407be0 before this row: RESULT_ORACLE
 | eb2 / ek2 write watch 0x00896548 | writer pcs 0x004c4c1c / 0x004c4cf3 (FUN_004c4a50) both sides, chain via 0x004c4d20, 0x00445aa0, 0x00538c80, 0x00407e20 |
 
 Raw files (D:/MashedWT/EQUIV-ADMIT-407BE0_data/orig): eb1, ek1, eb2, ek2 (meta.json, ticks.bin, ckpt*.data.bin, watch.jsonl), *.ctx.json, *.log.
+
+## 4. Same check on 0x00538d60 (L0, 2026-12-03 ~20:30): the differing dwords are RwMatrix pads too
+
+- Body record (bodies_phaseB_59c339a8d.json, 0x00538d60): frame 29, abs_in [], abs_out [], indirect writes through ebp ([ebp+0x0]@0x257,
+  [ebp+0x0]@0x271, [ebp+0x10]@0x291, [ebp+0xc]@0x294, ...): unlike 0x00407be0 it has a write set.
+- db1 (body) / dk1 (control), dumps at 299..302, DISPLAY5 only: firstdiv dk1 db1 --masks '' --tick 302 (record 301): the 0x0088xxxx
+  blocks differ in 8 dwords, all 0x00000000 at record 300 on both sides and at record 301 0x00000000 (control) vs 0x001af89c (body):
+  0x00881ee4, 0x00881f34, 0x00882be8, 0x00882c38, 0x008838ec, 0x0088393c, 0x008845f0, 0x00884640 = car records 0x008815a0 + n*0xd04
+  (n = 0..3), offsets +0x944 and +0x994 (fd_dk1_db1_t302.md). +0x944 = 0x928 + 0x1c (pad m[7] of the +0x928 matrix, memory
+  rw-matrix-rotate-pads-are-stack-garbage names record +0x944 / +0x954 / +0x964); +0x994 = 0x978 + 0x1c [UNCERTAIN: a matrix at
+  +0x978 is read from the offset only].
+- Write watch on 0x00881ee4 and 0x00881f34 (db2 / dk2): both runs write them at ticks 301 and 302 from pc 0x004c4cf1 (FUN_004c4a50),
+  return 0x004c4db1 (FUN_004c4d20, RwMatrixRotate), then 0x00470621, 0x0040ee95, 0x0041016c / 0x00410311, 0x00492d8a; first stack word
+  0x008815a0 (car record 0). 0x00538d60 is not on that chain. The value is a stack leftover (0x001af89c is a stack address).
+  [UNCERTAIN] the 6 unwatched dwords (cars 1..3, same offsets) follow the same writer: watch covered car 0 only (2 hardware slots).
+- So for 0x00538d60 too, the replay difference at record 301 is a pad word filled from leftover stack, not one of its own writes.
