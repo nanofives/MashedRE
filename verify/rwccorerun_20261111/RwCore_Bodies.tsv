@@ -1669,8 +1669,8 @@ rva	kind	source	best_pct	exe_symbol
 0x0057c270	match100	re/match/rwl06/0057c270.c	100.0	RwCore_0057c270
 0x0057c2b0	match100	re/match/rwl06/0057c2b0.c	100.0	RwCore_0057c2b0
 0x0057c2e0	lift	RwCore/RwCore_Lifted_NN.cpp		RwCoreLift_0057c2e0
-0x0057c3a0	missing			RwCoreMissing_0057c3a0
-0x0057c3f0	missing			RwCoreMissing_0057c3f0
+0x0057c3a0	provisional	re/match/racetick/0057c3a0.c		RwCore_0057c3a0
+0x0057c3f0	provisional	re/match/racetick/0057c3f0.c		RwCore_0057c3f0
 0x0057c440	match100	re/match/rwl06/0057c440.c	100.0	RwCore_0057c440
 0x0057c590	exe	Match/PortTop_0057c420.cpp		PortTop_Bound_0057c420
 0x0057c5a0	lift	RwCore/RwCore_Lifted_NN.cpp		RwCoreLift_0057c5a0
