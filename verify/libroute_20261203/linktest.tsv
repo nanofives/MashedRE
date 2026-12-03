@@ -1,0 +1,26 @@
+member	verdict	rvas	detail
+_file.obj	REFUSED	0x004a5f4a,0x004a5f9c	VS2022 /MT link fails: programa o archivo por lotes ejecutable.
+_sftbuf.obj	REFUSED	0x004a5fbf,0x004a6047	VS2022 /MT link fails: programa o archivo por lotes ejecutable.
+atan_pentium4.obj	LINKS	0x004a7940	
+cfout.obj	REFUSED	0x004ad0b4	VS2022 /MT link fails: programa o archivo por lotes ejecutable.
+chkstk.obj	LINKS	0x004a3440	
+clock.obj	LINKS	0x005c29cb	
+common.obj	LINKS	0x004a70a5,0x004a70d5,0x004a7118,0x004a713b	
+cvt.obj	REFUSED	0x004a5a0c,0x004a5aaf,0x004a5acc,0x004a5bee,0x004a5d92	VS2022 /MT link fails: programa o archivo por lotes ejecutable.
+floor_pentium4.obj	LINKS	0x004a3090,0x004a30d0	
+fpctrl.obj	LINKS	0x004a877a,0x004a879e	
+fpexcept.obj	LINKS	0x004a820b,0x004a842d	
+genexcep.obj	LINKS	0x004a7047	
+hypot.obj	LINKS	0x005c1a40,0x005c1cb7	
+isatty.obj	LINKS	0x004ac3ab	
+lldiv.obj	LINKS	0x004a4170	
+llmul.obj	LINKS	0x004a4220	
+malloc.obj	REFUSED	0x004a4554,0x004a45cf	VS2022 /MT link fails: programa o archivo por lotes ejecutable.
+mantold.obj	LINKS	0x004b044b,0x004b046c,0x004b04ca,0x004b04f8	
+output.obj	REFUSED	0x004a4fc1,0x004a4ff4,0x004a5018	VS2022 /MT link fails: programa o archivo por lotes ejecutable.
+qsort.obj	LINKS	0x005c2470,0x005c24e0	
+sehprolg.obj	REFUSED	0x004a59bf	registers an SEH handler (ddkcrt_lib.py step 5)
+setjmp3.obj	LINKS	0x005c1f1c	
+tidtable.obj	REFUSED	0x004a8828	VS2022 /MT link fails: programa o archivo por lotes ejecutable.
+ulldvrm.obj	LINKS	0x004a4da0	
+util.obj	LINKS	0x004a7e12,0x004a7e3c,0x004a7eac	

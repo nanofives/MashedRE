@@ -1878,7 +1878,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x004a45cf	FUN_004a45cf	missing	PortTop_BulkStop_004a45cf	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
 0x004a467e	FUN_004a467e	matched	PortTop_Bound_004a467e	RACE-BIND-C4-BULK: re/match/s17/004a467e.c (c4=match), Match/PortTop_004a467e.cpp	1	
 0x004a4b6e	FUN_004a4b6e	missing	PortTop_BulkStop_004a4b6e	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	3	0x004a787f
-0x004a4da0	FUN_004a4da0	missing	PortTop_BulkStop_004a4da0	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
+0x004a4da0	FUN_004a4da0	library	ddkcrt__aulldvrm	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__aulldvrm (ddkcrt:ulldvrm.obj:__aulldvrm, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
 0x004a4ea8	FUN_004a4ea8	missing	PortTop_BulkStop_004a4ea8	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x004a504f
 0x004a4fc1	FUN_004a4fc1	missing	PortTop_BulkStop_004a4fc1	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	3	
 0x004a4ff4	FUN_004a4ff4	missing	PortTop_BulkStop_004a4ff4	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	3	
@@ -1901,7 +1901,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x004aac76	FUN_004aac76	missing	PortTop_BulkStop_004aac76	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x004a467e
 0x004aaf72	FUN_004aaf72	missing	PortTop_BulkStop_004aaf72	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x004a467e
 0x004aaf90	FUN_004aaf90	missing	PortTop_BulkStop_004aaf90	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x004a467e
-0x004ac3ab	FUN_004ac3ab	missing	PortTop_BulkStop_004ac3ab	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
+0x004ac3ab	FUN_004ac3ab	library	ddkcrt__isatty	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__isatty (ddkcrt:isatty.obj:__isatty, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
 0x004ac435	FUN_004ac435	missing	PortTop_BulkStop_004ac435	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x004a504f
 0x004ac777	FUN_004ac777	missing	PortTop_BulkStop_004ac777	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
 0x004ac7f0	FUN_004ac7f0	missing	PortTop_BulkStop_004ac7f0	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
@@ -1913,10 +1913,10 @@ rva	name	kind	exe_symbol	note	level	caller
 0x004acaf3	FUN_004acaf3	missing	PortTop_BulkStop_004acaf3	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
 0x004acc4b	FUN_004acc4b	missing	PortTop_BulkStop_004acc4b	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x005c31d0
 0x004ad0b4	FUN_004ad0b4	missing	PortTop_BulkStop_004ad0b4	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
-0x004b044b	FUN_004b044b	missing	PortTop_BulkStop_004b044b	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
-0x004b046c	FUN_004b046c	missing	PortTop_BulkStop_004b046c	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
-0x004b04ca	FUN_004b04ca	missing	PortTop_BulkStop_004b04ca	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
-0x004b04f8	FUN_004b04f8	missing	PortTop_BulkStop_004b04f8	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
+0x004b044b	FUN_004b044b	library	ddkcrt___addl	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt___addl (ddkcrt:mantold.obj:___addl, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004b046c	FUN_004b046c	library	ddkcrt___add_12	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt___add_12 (ddkcrt:mantold.obj:___add_12, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004b04ca	FUN_004b04ca	library	ddkcrt___shl_12	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt___shl_12 (ddkcrt:mantold.obj:___shl_12, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004b04f8	FUN_004b04f8	library	ddkcrt___shr_12	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt___shr_12 (ddkcrt:mantold.obj:___shr_12, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
 0x004b0609	FUN_004b0609	missing	PortTop_BulkStop_004b0609	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x005c31d0
 0x004b40c0	FUN_004b40c0	matched	RenderElemArrayCopy	RACE-BIND-C4-BULK: existing exe body Render/RenderLeaves_ae2.cpp	3	0x004b4130
 0x004b4130	FUN_004b4130	matched	PortTop_Bound_004b4130	RACE-BIND-C4-BULK: re/match/s18/004b4130.c (c4=match), Match/PortTop_004b4130.cpp	2	0x004b5260
@@ -2209,9 +2209,9 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0057c550	FUN_0057c550	matched	PortTop_Bound_0057c550	RACE-BIND-C4-BULK: existing exe body Match/PortTop_0057c550.cpp	2	0x004218b0
 0x005b93a0	FUN_005b93a0	matched	PortTop_Bound_005b93a0	RACE-BIND-C4-BULK: re/match/s27/005b93a0.c (c4=match), Match/PortTop_005b93a0.cpp	1	
 0x005b9410	FUN_005b9410	matched	AudioSourceLoopSet	RACE-BIND-C4-BULK: existing exe body Audio/AudioLeaves_ab3.cpp	1	
-0x005c1f1c	FUN_005c1f1c	missing	PortTop_BulkStop_005c1f1c	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
+0x005c1f1c	FUN_005c1f1c	library	ddkcrt__setjmp3	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__setjmp3 (ddkcrt:setjmp3.obj:__setjmp3, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
 0x005c229b	FUN_005c229b	library	ddkcrt_rand	BIND-DDKCRT-ROUTE: DDK libcmt body ddkcrt_rand (ddkcrt:rand.obj:_rand, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
-0x005c2470	FUN_005c2470	missing	PortTop_BulkStop_005c2470	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	1	
+0x005c2470	FUN_005c2470	library	ddkcrt_shortsort	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt_shortsort (ddkcrt:qsort.obj:_shortsort, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
 0x005c31d0	FUN_005c31d0	matched	PortTop_Bound_005c31d0	RACE-BIND-C4-BULK: re/match/s28/005c31d0.c (c4=match), Match/PortTop_005c31d0.cpp	1	
 0x005c6b40	FUN_005c6b40	matched	PortTop_Bound_005c6b40	RACE-BIND-C4-BULK: re/match/s28/005c6b40.c (c4=match), Match/PortTop_005c6b40.cpp	1	
 0x005c7500	FUN_005c7500	matched	PortTop_Bound_005c7500	RACE-BIND-C4-BULK: re/match/s28/005c7500.c (c4=match), Match/PortTop_005c7500.cpp	1	
@@ -2854,7 +2854,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x005b8130	FUN_005b8130	matched	PortTop_Bound_005b8130	RACE-BIND-C4-BULK: re/match/s27/005b8130.c (c4=match), Match/PortTop_005b8130.cpp	1	
 0x005b81d0	FUN_005b81d0	matched	PortTop_Bound_005b81d0	RACE-BIND-C4-BULK: re/match/s27/005b81d0.c (c4=match), Match/PortTop_005b81d0.cpp	1	
 0x005bb820	FUN_005bb820	matched	PortTop_Bound_005bb820	RACE-BIND-C4-BULK: re/match/s27/005bb820.c (c4=match), Match/PortTop_005bb820.cpp	1	
-0x005c1cb7	FUN_005c1cb7	missing	PortTop_BulkStop_005c1cb7	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x004820e0
+0x005c1cb7	FUN_005c1cb7	library	ddkcrt__hypot	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__hypot (ddkcrt:hypot.obj:__hypot, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	2	0x004820e0
 0x005c8910	FUN_005c8910	missing	PortTop_BulkStop_005c8910	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	2	0x005c90a0
 0x005c90a0	FUN_005c90a0	matched	PortTop_Bound_005c90a0	RACE-BIND-C4-BULK: re/match/s28/005c90a0.c (c4=match), Match/PortTop_005c90a0.cpp	1	
 0x005c9120	FUN_005c9120	matched	PortTop_Bound_005c9120	RACE-BIND-C4-BULK: re/match/s28/005c9120.c (c4=match), Match/PortTop_005c9120.cpp	2	0x005c90a0
@@ -2877,6 +2877,71 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0045c510	FUN_0045c510	matched	PortTop_Local_0045cb20_0045c510	RACE-BIND-C4-BULK: existing exe body Match/PortTop_0045cb20.cpp	1	
 0x00550580	FUN_00550580	matched	RwCore_00550580	RACE-BIND-C4-BULK: existing exe body RwCore/RwCore_00550580.cpp	2	0x00550670
 0x005b73b0	FUN_005b73b0	matched	AudioFindExtension	RACE-BIND-62: existing exe body Audio/AudioLeaves_ab3.cpp	3	
+0x004a3090	FUN_004a3090	library	ddkcrt_floor	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt_floor (ddkcrt:floor_pentium4.obj:_floor, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004a30d0	FUN_004a30d0	library	ddkcrt__floor_pentium4	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__floor_pentium4 (ddkcrt:floor_pentium4.obj:__floor_pentium4, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004a7047	FUN_004a7047	library	ddkcrt__startOneArgErrorHandling	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__startOneArgErrorHandling (ddkcrt:genexcep.obj:__startOneArgErrorHandling, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004a70a5	FUN_004a70a5	library	ddkcrt__load_CW	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__load_CW (ddkcrt:common.obj:__load_CW, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004a70d5	FUN_004a70d5	library	ddkcrt__fload_withFB	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__fload_withFB (ddkcrt:common.obj:__fload_withFB, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004a7118	FUN_004a7118	library	ddkcrt__checkTOS_withFB	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__checkTOS_withFB (ddkcrt:common.obj:__checkTOS_withFB, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004a713b	FUN_004a713b	library	ddkcrt__math_exit	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__math_exit (ddkcrt:common.obj:__math_exit, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004a7940	FUN_004a7940	library	ddkcrt__CIatan_pentium4	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__CIatan_pentium4 (ddkcrt:atan_pentium4.obj:__CIatan_pentium4, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004a7e12	FUN_004a7e12	library	ddkcrt__set_exp	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__set_exp (ddkcrt:util.obj:__set_exp, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004a7e3c	FUN_004a7e3c	library	ddkcrt__get_exp	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__get_exp (ddkcrt:util.obj:__get_exp, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004a7eac	FUN_004a7eac	library	ddkcrt__decomp	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__decomp (ddkcrt:util.obj:__decomp, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004a820b	FUN_004a820b	library	ddkcrt__handle_exc	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__handle_exc (ddkcrt:fpexcept.obj:__handle_exc, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004a877a	FUN_004a877a	library	ddkcrt__ctrlfp	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__ctrlfp (ddkcrt:fpctrl.obj:__ctrlfp, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x004a879e	FUN_004a879e	library	ddkcrt__set_statfp	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__set_statfp (ddkcrt:fpctrl.obj:__set_statfp, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x00580090	FUN_00580090	library	qh_initialhull	RACE-BIND-C4-BULK: vendored library symbol qh_initialhull (lib:qhull-2002.1:src/poly2.c:1681)	1	
+0x00580ea0	FUN_00580ea0	library	qh_nearcoplanar	RACE-BIND-C4-BULK: vendored library symbol qh_nearcoplanar (lib:qhull-2002.1:src/poly2.c:2075)	1	
+0x00581120	FUN_00581120	library	qh_newhashtable	RACE-BIND-C4-BULK: vendored library symbol qh_newhashtable (lib:qhull-2002.1:src/poly2.c:2175)	1	
+0x005815f0	FUN_005815f0	library	qh_prependfacet	RACE-BIND-C4-BULK: vendored library symbol qh_prependfacet (lib:qhull-2002.1:src/poly2.c:2437)	1	
+0x00581930	FUN_00581930	library	qh_resetlists	RACE-BIND-C4-BULK: vendored library symbol qh_resetlists (lib:qhull-2002.1:src/poly2.c:2548)	1	
+0x00582680	FUN_00582680	library	qh_setappend	RACE-BIND-C4-BULK: vendored library symbol qh_setappend (lib:qhull-2002.1:src/qset.c:128)	1	
+0x005827f0	FUN_005827f0	library	qh_setappend2ndlast	RACE-BIND-C4-BULK: vendored library symbol qh_setappend2ndlast (lib:qhull-2002.1:src/qset.c:199)	1	
+0x00582ac0	FUN_00582ac0	library	qh_setdellast	RACE-BIND-C4-BULK: vendored library symbol qh_setdellast (lib:qhull-2002.1:src/qset.c:374)	1	
+0x00582e10	FUN_00582e10	library	qh_setequal_skip	RACE-BIND-C4-BULK: vendored library symbol qh_setequal_skip (lib:qhull-2002.1:src/qset.c:647)	1	
+0x00582e70	FUN_00582e70	library	qh_setfree	RACE-BIND-C4-BULK: vendored library symbol qh_setfree (lib:qhull-2002.1:src/qset.c:686)	1	
+0x00582ed0	FUN_00582ed0	library	qh_setfreelong	RACE-BIND-C4-BULK: vendored library symbol qh_setfreelong (lib:qhull-2002.1:src/qset.c:740)	1	
+0x00582f00	FUN_00582f00	library	qh_setin	RACE-BIND-C4-BULK: vendored library symbol qh_setin (lib:qhull-2002.1:src/qset.c:765)	1	
+0x005830a0	FUN_005830a0	library	qh_setnew	RACE-BIND-C4-BULK: vendored library symbol qh_setnew (lib:qhull-2002.1:src/qset.c:890)	1	
+0x00584430	FUN_00584430	library	qh_all_merges	RACE-BIND-C4-BULK: vendored library symbol qh_all_merges (lib:qhull-2002.1:src/merge.c:220)	1	
+0x00586340	FUN_00586340	library	qh_merge_degenredundant	RACE-BIND-C4-BULK: vendored library symbol qh_merge_degenredundant (lib:qhull-2002.1:src/merge.c:1582)	1	
+0x00586b90	FUN_00586b90	library	qh_mergecycle_all	RACE-BIND-C4-BULK: vendored library symbol qh_mergecycle_all (lib:qhull-2002.1:src/merge.c:1839)	1	
+0x005888f0	FUN_005888f0	library	qh_remove_extravertices	RACE-BIND-C4-BULK: vendored library symbol qh_remove_extravertices (lib:qhull-2002.1:src/merge.c:3027)	1	
+0x00589500	FUN_00589500	library	qh_tracemerge	RACE-BIND-C4-BULK: vendored library symbol qh_tracemerge (lib:qhull-2002.1:src/merge.c:3410)	1	
+0x00589650	FUN_00589650	library	qh_updatetested	RACE-BIND-C4-BULK: vendored library symbol qh_updatetested (lib:qhull-2002.1:src/merge.c:3501)	1	
+0x00589dc0	FUN_00589dc0	library	qh_freeqhull	RACE-BIND-C4-BULK: vendored library symbol qh_freeqhull (lib:qhull-2002.1:src/global.c:344)	1	
+0x0058d6d0	FUN_0058d6d0	library	qh_initqhull_buffers	RACE-BIND-C4-BULK: vendored library symbol qh_initqhull_buffers (lib:qhull-2002.1:src/global.c:1348)	1	
+0x0058fae0	FUN_0058fae0	library	qh_qhull	RACE-BIND-C4-BULK: vendored library symbol qh_qhull (lib:qhull-2002.1:src/qhull.c:57)	1	
+0x005905d0	FUN_005905d0	library	qh_buildtracing	RACE-BIND-C4-BULK: vendored library symbol qh_buildtracing (lib:qhull-2002.1:src/qhull.c:432)	1	
+0x00591020	FUN_00591020	library	qh_partitionall	RACE-BIND-C4-BULK: vendored library symbol qh_partitionall (lib:qhull-2002.1:src/qhull.c:770)	1	
+0x00592690	FUN_00592690	library	qh_determinant	RACE-BIND-C4-BULK: vendored library symbol qh_determinant (lib:qhull-2002.1:src/geom2.c:78)	1	
+0x00594c70	FUN_00594c70	library	qh_rand	RACE-BIND-C4-BULK: vendored library symbol qh_rand (lib:qhull-2002.1:src/geom2.c:1566)	1	
+0x00594cd0	FUN_00594cd0	library	qh_srand	RACE-BIND-C4-BULK: vendored library symbol qh_srand (lib:qhull-2002.1:src/geom2.c:1587)	1	
+0x005964e0	FUN_005964e0	library	qh_findbesthorizon	RACE-BIND-C4-BULK: vendored library symbol qh_findbesthorizon (lib:qhull-2002.1:src/geom.c:279)	1	
+0x005981c0	FUN_005981c0	library	qh_allstatA	RACE-BIND-C4-BULK: vendored library symbol qh_allstatA (lib:qhull-2002.1:src/stat.c:34)	1	
+0x005984d0	FUN_005984d0	library	qh_allstatB	RACE-BIND-C4-BULK: vendored library symbol qh_allstatB (lib:qhull-2002.1:src/stat.c:58)	1	
+0x00598980	FUN_00598980	library	qh_allstatC	RACE-BIND-C4-BULK: vendored library symbol qh_allstatC (lib:qhull-2002.1:src/stat.c:88)	1	
+0x00598ea0	FUN_00598ea0	library	qh_allstatD	RACE-BIND-C4-BULK: vendored library symbol qh_allstatD (lib:qhull-2002.1:src/stat.c:120)	1	
+0x00599290	FUN_00599290	library	qh_allstatE	RACE-BIND-C4-BULK: vendored library symbol qh_allstatE (lib:qhull-2002.1:src/stat.c:145)	1	
+0x005994a0	FUN_005994a0	library	qh_allstatE2	RACE-BIND-C4-BULK: vendored library symbol qh_allstatE2 (lib:qhull-2002.1:src/stat.c:159)	1	
+0x00599760	FUN_00599760	library	qh_allstatF	RACE-BIND-C4-BULK: vendored library symbol qh_allstatF (lib:qhull-2002.1:src/stat.c:178)	1	
+0x00599bf0	FUN_00599bf0	library	qh_allstatG	RACE-BIND-C4-BULK: vendored library symbol qh_allstatG (lib:qhull-2002.1:src/stat.c:207)	1	
+0x00599f60	FUN_00599f60	library	qh_allstatH	RACE-BIND-C4-BULK: vendored library symbol qh_allstatH (lib:qhull-2002.1:src/stat.c:230)	1	
+0x0059a3a0	FUN_0059a3a0	library	qh_allstatI	RACE-BIND-C4-BULK: vendored library symbol qh_allstatI (lib:qhull-2002.1:src/stat.c:259)	1	
+0x0059b360	FUN_0059b360	library	qh_appendfacet	RACE-BIND-C4-BULK: vendored library symbol qh_appendfacet (lib:qhull-2002.1:src/poly.c:36)	1	
+0x0059b3e0	FUN_0059b3e0	library	qh_appendvertex	RACE-BIND-C4-BULK: vendored library symbol qh_appendvertex (lib:qhull-2002.1:src/poly.c:70)	1	
+0x0059b9a0	FUN_0059b9a0	library	qh_deletevisible	RACE-BIND-C4-BULK: vendored library symbol qh_deletevisible (lib:qhull-2002.1:src/poly.c:290)	1	
+0x0059bab0	FUN_0059bab0	library	qh_facetintersect	RACE-BIND-C4-BULK: vendored library symbol qh_facetintersect (lib:qhull-2002.1:src/poly.c:341)	1	
+0x0059bc20	FUN_0059bc20	library	qh_gethash	RACE-BIND-C4-BULK: vendored library symbol qh_gethash (lib:qhull-2002.1:src/poly.c:402)	1	
+0x0059bd30	FUN_0059bd30	library	qh_makenewplanes	RACE-BIND-C4-BULK: vendored library symbol qh_makenewplanes (lib:qhull-2002.1:src/poly.c:497)	1	
+0x0059c7f0	FUN_0059c7f0	library	qh_matchnewfacets	RACE-BIND-C4-BULK: vendored library symbol qh_matchnewfacets (lib:qhull-2002.1:src/poly.c:820)	1	
+0x0059cb00	FUN_0059cb00	library	qh_matchvertices	RACE-BIND-C4-BULK: vendored library symbol qh_matchvertices (lib:qhull-2002.1:src/poly.c:929)	1	
+0x0059cbc0	FUN_0059cbc0	library	qh_newfacet	RACE-BIND-C4-BULK: vendored library symbol qh_newfacet (lib:qhull-2002.1:src/poly.c:962)	1	
+0x0059cde0	FUN_0059cde0	library	qh_removefacet	RACE-BIND-C4-BULK: vendored library symbol qh_removefacet (lib:qhull-2002.1:src/poly.c:1059)	1	
+0x0059ce60	FUN_0059ce60	library	qh_removevertex	RACE-BIND-C4-BULK: vendored library symbol qh_removevertex (lib:qhull-2002.1:src/poly.c:1090)	1	
+0x005c1a40	FUN_005c1a40	library	ddkcrt__hypothlp	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__hypothlp (ddkcrt:hypot.obj:__hypothlp, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
+0x005c29cb	FUN_005c29cb	library	ddkcrt_clock	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt_clock (ddkcrt:clock.obj:_clock, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
 0x00407580	FUN_00407580	matched	SubsystemARecordKey	RACE-BIND-C4-BULK: existing exe body Gameplay/SubsystemARecordKey.cpp	1	
 0x00407cd0	FUN_00407cd0	matched	PP_407cd0	RACE-BIND-C4-BULK: existing exe body Match/MatchS01_00407cd0.cpp	1	
 0x00407d70	FUN_00407d70	matched	RangeTableCountGroup	RACE-BIND-C4-BULK: existing exe body Match/PortBatch_GAMEPLAY_00407d70.cpp	1	
@@ -2909,13 +2974,6 @@ rva	name	kind	exe_symbol	note	level	caller
 0x00485c20	FUN_00485c20	matched	PortTop_Local_00485e50_00485c20	RACE-BIND-C4-BULK: existing exe body Match/PortTop_00485e50.cpp	1	
 0x0048aff0	FUN_0048aff0	matched	PortTop_Local_0048b440_0048aff0	RACE-BIND-C4-BULK: existing exe body Match/PortTop_0048b440.cpp	1	
 0x00496900	FUN_00496900	matched	SlotActiveThunk	RACE-BIND-C4-BULK: existing exe body Match/MatchGFFU_00497450.cpp	1	
-0x004a7047	FUN_004a7047	library	ddkcrt__startOneArgErrorHandling	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__startOneArgErrorHandling (ddkcrt:genexcep.obj:__startOneArgErrorHandling, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
-0x004a70a5	FUN_004a70a5	library	ddkcrt__load_CW	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__load_CW (ddkcrt:common.obj:__load_CW, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
-0x004a70d5	FUN_004a70d5	library	ddkcrt__fload_withFB	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__fload_withFB (ddkcrt:common.obj:__fload_withFB, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
-0x004a713b	FUN_004a713b	library	ddkcrt__math_exit	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__math_exit (ddkcrt:common.obj:__math_exit, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
-0x004a820b	FUN_004a820b	library	ddkcrt__handle_exc	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__handle_exc (ddkcrt:fpexcept.obj:__handle_exc, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
-0x004a877a	FUN_004a877a	library	ddkcrt__ctrlfp	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__ctrlfp (ddkcrt:fpctrl.obj:__ctrlfp, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
-0x004a879e	FUN_004a879e	library	ddkcrt__set_statfp	RACE-BIND-C4-BULK: DDK libcmt body ddkcrt__set_statfp (ddkcrt:fpctrl.obj:__set_statfp, byte-identical to the original at the rva, relocations masked; linked by re/tools/bind/ddkcrt_lib.py)	1	
 0x004b64e0	FUN_004b64e0	matched	MemsetInline	RACE-BIND-C4-BULK: existing exe body Input/MemsetInline_ag1.cpp	1	
 0x004c0b70	FUN_004c0b70	matched	RwCore_004c0b70	RACE-BIND-C4-BULK: existing exe body RwCore/RwCore_004c0b70.cpp	1	
 0x004c1740	FUN_004c1740	matched	RwCore_004c1740	RACE-BIND-C4-BULK: existing exe body RwCore/RwCore_004c1740.cpp	1	

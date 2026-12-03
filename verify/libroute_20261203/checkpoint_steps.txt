@@ -1,0 +1,12 @@
+== bulk
+total 0
+sources with unguarded extern data: 0
+allowlist - 0 (dry run; --apply writes)
+updated 263 added 65 (dry run)
+== raceload
+0042a8d0 re/match/s06/0042a8d0.c Match/MatchS06_0042a8d0.cpp FUN_0042a8d0
+0042fe50 re/match/s07/0042fe50.c Match/MatchS07_0042fe50.cpp RaceEndAltFlagIfEndMode
+total 17
+sources with unguarded extern data: 0
+allowlist - 0 (dry run; --apply writes)
+updated 122 added 27 (dry run)

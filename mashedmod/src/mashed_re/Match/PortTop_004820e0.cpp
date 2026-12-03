@@ -6,7 +6,7 @@
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
 #define FUN_004820e0 PortTop_Bound_004820e0
-#define FUN_005c1cb7 PortTop_BulkStop_005c1cb7   // named stop
+#define FUN_005c1cb7 ddkcrt__hypot   // exe body (ddkcrt:hypot.obj:__hypot)
 extern "C" {
 #include "../../../../re/match/s13/004820e0.c"
 }
