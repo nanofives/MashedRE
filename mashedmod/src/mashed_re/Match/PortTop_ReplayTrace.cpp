@@ -591,6 +591,7 @@ void ReplayTrace_SimRet(unsigned ret, unsigned arg0) {
     TLog("simret record at the return of 0x004111c0 (arg %u, ret 0x%08X): tick %u N %u phase %u -> %s", arg0, ret, g_srTick, g_srN,
          g_srPhase, sd.c_str());
     if (g_ticks) std::fflush(g_ticks);
+    WatchWrite();   // the write-watch hits so far (MASHED_REPLAY_TRACE_WATCH): the finish is not reached when the frame faults
     WriteMeta(-1);
 }
 
