@@ -1,7 +1,9 @@
 base p4 vs p5	want IDENTICAL	got ('IDENTICAL-FOR-N', 600, [], [])
-BOARD-MODECOUNT in (1 words)	want IDENTICAL	got ('IDENTICAL-FOR-N', 600, [], [])
+BOARD-MODECOUNT in (2 words)	want IDENTICAL	got ('IDENTICAL-FOR-N', 600, [], [])
 BOARD-MODECOUNT neighbour 0x00911f7c (below)	want DIVERGED	got ('DIVERGED', 0, ['0x911c00'], [('0x911f7c', '5a5a5a5a', '00000000')])
 BOARD-MODECOUNT neighbour 0x00911f84 (above)	want DIVERGED	got ('DIVERGED', 0, ['0x911c00'], [('0x911f84', '5a5a58da', '00000280')])
+BOARD-MODECOUNT neighbour 0x00911f88 (below)	want DIVERGED	got ('DIVERGED', 0, ['0x911c00'], [('0x911f88', '5a5a5bba', '000001e0')])
+BOARD-MODECOUNT neighbour 0x00911f90 (above)	want DIVERGED	got ('DIVERGED', 0, ['0x911c00'], [('0x911f90', '5a5a5a4d', '00000017')])
 BOOT-EXEPATH in (65 words)	want IDENTICAL	got ('IDENTICAL-FOR-N', 600, [], [])
 BOOT-EXEPATH neighbour 0x00773c3c (below)	want DIVERGED	got ('DIVERGED', 0, ['0x773c00'], [('0x773c3c', '5a5a5a5a', '00000000')])
 BOOT-EXEPATH neighbour 0x00773d44 (above)	want DIVERGED	got ('DIVERGED', 0, ['0x773c00'], [('0x773d44', '5a5a5a5a', '00000000')])
@@ -31,4 +33,4 @@ PAD-68BC neighbour 0x0068bcf0 (above)	want DIVERGED	got ('DIVERGED', 0, ['0x68bc
 PAD-68BC neighbour 0x0068bcf8 (below)	want DIVERGED	got ('DIVERGED', 0, ['0x68bc00'], [('0x68bcf8', 'e437877c', 'be6ddd26')])
 PAD-68BC neighbour 0x0068bd00 (above)	want DIVERGED	got ('DIVERGED', 0, ['0x68bc00'], [('0x68bd00', '5a5a5a5a', '00000000')])
 RAW PLANT TEST PASS
-base D:\MashedWT\REF-REFRESH-ON-NEW-BOARD_data\p4 ref D:\MashedWT\REF-REFRESH-ON-NEW-BOARD_data\p5; allowed set sha256 8b1b60c98def2070a40561e086e161b3e1e4a5f9c185747cf52b248a0b321a73
+base D:\MashedWT\REF-REFRESH-ON-NEW-BOARD_data\p4 ref D:\MashedWT\REF-REFRESH-ON-NEW-BOARD_data\p5; allowed set sha256 57229b79b9c1c688bab54dfbe3829c9fd41499f291040f53cab07b9786f7655d

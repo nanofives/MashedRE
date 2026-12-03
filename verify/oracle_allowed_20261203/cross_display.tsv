@@ -1,0 +1,16 @@
+a	b	board_a	board_b	verdict	identical_for	first_blocks	verdict_without_board_row	first_blocks_2
+k1	p4	0x12	0x302	IDENTICAL-FOR-N	600		DIVERGED 0	0x911c00
+k1	p5	0x12	0x302	IDENTICAL-FOR-N	600		DIVERGED 0	0x911c00
+k1	p6	0x12	0x302	IDENTICAL-FOR-N	600		DIVERGED 0	0x911c00
+p4	nref1	0x302	0x12	IDENTICAL-FOR-N	600		DIVERGED 0	0x911c00
+p4	nref2	0x302	0x12	IDENTICAL-FOR-N	600		DIVERGED 0	0x911c00
+p5	nref1	0x302	0x12	IDENTICAL-FOR-N	600		DIVERGED 0	0x911c00
+p5	nref2	0x302	0x12	IDENTICAL-FOR-N	600		DIVERGED 0	0x911c00
+p6	nref1	0x302	0x12	IDENTICAL-FOR-N	600		DIVERGED 0	0x911c00
+p6	nref2	0x302	0x12	IDENTICAL-FOR-N	600		DIVERGED 0	0x911c00
+# k1	board 0x12	display \\.\DISPLAY5=USB Mobile Monitor Virtual Display [1920, 1080]	D:/MashedWT/ORACLE-ALLOWED-SET-62_data/orig/k1
+# p4	board 0x302	display  None	D:/MashedWT/REF-REFRESH-ON-NEW-BOARD_data/p4
+# p5	board 0x302	display  None	D:/MashedWT/REF-REFRESH-ON-NEW-BOARD_data/p5
+# p6	board 0x302	display  None	D:/MashedWT/REF-REFRESH-ON-NEW-BOARD_data/p6
+# nref1	board 0x12	display  None	D:/MashedWT/RO-REF-NEWBOARD_data/ref1
+# nref2	board 0x12	display  None	D:/MashedWT/RO-REF-NEWBOARD_data/ref2

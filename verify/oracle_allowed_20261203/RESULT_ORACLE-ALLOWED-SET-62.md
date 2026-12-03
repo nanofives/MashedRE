@@ -147,6 +147,38 @@ Watch run wb (13:10-13:15, same root / RAW / display; watch/wb_watch.jsonl): 0x0
 (FUN_004c4600's second identity path, a whole copy of src1 0x00912b18), 1999 stores, value 4 (0 in the first). 0x0068bcec: one store,
 of 0, by 0x0045a736 (this run is in the 0 class, so the store of 4 is still not caught).
 
+## 5c. L0 ask on 0x00911f80's readers: CASE A (no reader matters, the mask is enough)
+
+- Static readers of 0x00911f80 (scan_9119_912b.tsv): only FUN_004c90a0, 0x004c90a9 and 0x004c9237. It sizes the mode-list
+  allocation ((n*5+5)*4 at 0x004c90bd / 0x004c90d7) and gates the final realloc (0x004c923e). The list [0x007d4130] and its count
+  0x007d4128 are read by RenderWare code only (FUN_004c7a70's device switch 0x004c7aab..0x004c7ca3, FUN_004c90a0, FUN_004c8c70).
+  Game-side callers of the RW mode API: FUN_00402750 / FUN_004921d0 / FUN_00493710 / FUN_00498c00 / FUN_00499170 / FUN_00499400;
+  FUN_00402750 and FUN_004921d0 take their dimensions from 0x00498bc0 / 0x00498bd0, which the patched original forces to 640x480.
+- Read watch wr (watch/wr_watch.jsonl; --watch 0x00911f80,0x007d4128 --watch-mode rw from install, same root / RAW / display):
+  every game access to either word is at game start (tick 0): FUN_004c7a70 pcs 0x004c7ab1, 0x004c7bf4, 0x004c7c2a, 0x004c7eba,
+  0x004c7eda, 0x004c7eeb, 0x004c8076, 0x004c8096, 0x004c80a7 and FUN_004c90a0 pcs 0x004c90ae .. 0x004c923d. The only accesses during
+  the race (pcs 0x041e0259 / 0x041e05ec, 23 hits) are outside the image: the harness's own per-tick raw copy of the watched block.
+- Cross-display compare (cross_display.py -> cross_display.tsv): this boot's DISPLAY5 runs (k1, new ref1 / ref2: 0x00911f80 =
+  0x12, 0x00911f8c = 0x3c) against REF-REFRESH p4..p6 (pre-reboot display: 0x302, 0x78), same root, same RAW: 9 of 9 pairs
+  IDENTICAL-FOR-600 with the set; 9 of 9 DIVERGED at tick 0 in block 0x00911c00 with the BOARD row removed. The only two compared
+  dwords that differ across the two displays are 0x00911f80 and 0x00911f8c.
+- 0x00911f8c is new in the set (BOARD-MODECOUNT row): the RefreshRate field (+8) of the D3DDISPLAYMODE at 0x00911f84 that call
+  [vtbl+0x20] on [0x007d4108] fills (push 0x911f84 at 0x004c7ef8 / 0x004c80b4); its only absolute reader is 0x004c7f4c in
+  FUN_004c7a70. Plants for its neighbours 0x00911f88 / 0x00911f90 are caught on both paths (plant_allowed.txt, plant_raw.txt PASS).
+- Verdict: case A. The display reaches no compared state outside these two words, and no game reader of 0x00911f80 runs after game
+  start. Runs on different displays compare under the set. Recommended all the same (not required): keep refs, controls and scored arms
+  on DISPLAY5, which this row's records name (ctx.json "display").
+
+## 5d. FONTPAD source, closed (L0 hint)
+
+The matrix FUN_00552e40 copies into 0x00912b18 (rep movsd 0x00552f60) is its stack local at S+0x24 (S = esp after `sub esp, 0x64`),
+built by RwMatrixMultiply 0x004c4600 (call 0x00552e87, dest S+0x24), RwMatrixScale 0x004c5010 mode 2 (0x00552ec1, 0x00552f04) and
+RwMatrixTranslate 0x004c51a0 (0x00552f43). Static store scan: Scale and Translate store only the flags word +0xc of a matrix, never the
+pads +0x1c / +0x2c / +0x3c; Multiply either copies a whole matrix (0x004c4636 / 0x004c464e) or calls the backend through a pointer. So
+no builder in the chain computes the pads: they hold what the slot or a copied source held, the stack-depth class of memory note
+rw-matrix-rotate-pads-are-stack-garbage (there for RwMatrixRotate 0x004c4d20). That is the justification of FONTPAD-912B and explains
+its root / instrumentation dependence. The register line is closed with this (L0: no further hunt).
+
 ## 6. Phase B (not started)
 
 Waits for: new ref1 / ref2 paths from L0 (REF-REFRESH-ON-NEW-BOARD), recorded after the reboot, with the RAW list of section 5.

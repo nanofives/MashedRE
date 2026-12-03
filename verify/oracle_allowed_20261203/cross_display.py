@@ -42,10 +42,12 @@ for a, b in itertools.combinations(runs, 2):
         continue
     r = pc.verdict(runs[a], runs[b], runs[b])
     w, pw = pc.VARIANT_BLOCKS.pop(0x00911c00)
+    pc.VARIANT_WORDS.difference_update(w)
     try:
         r2 = pc.verdict(runs[a], runs[b], runs[b])
     finally:
         pc.VARIANT_BLOCKS[0x00911c00] = (w, pw)
+        pc.VARIANT_WORDS.update(w)
     fb = lambda x: ",".join(k[0] for k in ((x.get("first") or {}).get("blocks") or [])[:4])
     rows.append([a, b, B[a], B[b], r["verdict"], str(r["identical_for"]), fb(r), r2["verdict"] + " " + str(r2["identical_for"]), fb(r2)])
     print("\t".join(rows[-1]), flush=True)
