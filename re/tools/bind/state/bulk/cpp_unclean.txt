@@ -57,3 +57,28 @@
 005518f0	C2632 'char' seguido de 'bool' no es vÃ¡lido
 00557d90	C2632 'char' seguido de 'bool' no es vÃ¡lido
 0057c2e0	C2632 'char' seguido de 'bool' no es vÃ¡lido
+00406370	C2632 'char' seguido de 'bool' no es v lido
+00407a40	C2632 'char' seguido de 'bool' no es v lido
+004098a0	C2632 'char' seguido de 'bool' no es v lido
+00412880	C3861 'PortTop_Bound_00412190': no se encontr¢ el identificador
+00412cf0	C3861 'RwCore_004c3ac0': no se encontr¢ el identificador
+00413fe0	C2065 'DAT_0089a36c': identificador no declarado
+00414030	C2065 'DAT_008032d4': identificador no declarado
+00414490	C3861 'GetRenderSubMode': no se encontr¢ el identificador
+004148b0	C2065 'DAT_0089a368': identificador no declarado
+00414a70	C2065 'DAT_005d757c': identificador no declarado
+004150e0	C2065 'DAT_007f1a9c': identificador no declarado
+00415190	C3861 'AiVehicleFloat4Get': no se encontr¢ el identificador
+00415860	C2632 'char' seguido de 'bool' no es v lido
+00415e20	C3861 'PtrCompute881ec8': no se encontr¢ el identificador
+004161e0	C3861 'PtrCompute881ec8': no se encontr¢ el identificador
+00416230	C2632 'char' seguido de 'bool' no es v lido
+00417370	C2065 'DAT_0089a4fc': identificador no declarado
+00417640	C3861 'GameStateFlagGet': no se encontr¢ el identificador
+00418860	C2065 'DAT_00801ca0': identificador no declarado
+004189a0	C2632 'char' seguido de 'bool' no es v lido
+004189f0	C3861 'PortTop_RFStop_00419760': no se encontr¢ el identificador
+0041b510	C2632 'char' seguido de 'bool' no es v lido
+0045b9d0	C2440 '=': no se puede realizar la conversi¢n de 'void **' a 'undefined **'
+0047cd50	C2664 'void PortTop_Bound_00486460(undefined4 *,undefined4)': el argumento 1 no puede convertirse de 'int' a 'undefi
+00487d60	C2664 'void PortTop_Bound_00476df0(int)': el argumento 1 no puede convertirse de 'undefined1 *' a 'int'

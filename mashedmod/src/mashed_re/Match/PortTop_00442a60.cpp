@@ -1,0 +1,20 @@
+// RACE-BIND-C4-BULK (2026-11-21): exe-only port body of rva 0x00442a60 = re/match/s08/00442a60.c
+// (match.py BYTE-IDENTICAL, hooks.csv C4 c4=match). Reached on the exe only under MASHED_ORIG_TOP + MASHED_OT_RACELOAD
+// through the race-load census (verify/bindbulk_20261121/tools/bulk_bind_gen.py). Callees bind to exe bodies
+// by name; a callee with no matched or admitted body is a named stop (Match/PortTop_BulkStops.cpp).
+// RVA-LINT: ORIGTOP-ONLY
+#ifdef MASHED_STANDALONE
+#define MATCH_PORT 1
+#define FUN_00442a60 PortTop_Bound_00442a60
+#define FUN_00408ad0 RaceScoreFloatGetBySlot   // exe body (Match/MatchS01.cpp)
+#define FUN_0040e180 PortTop_RFStop_0040e180   // named stop
+#define FUN_0040e370 IsCarSlotActive   // exe body (Match/MatchS02_0040e370.cpp)
+#define FUN_0046c7b0 PortTop_Bound_0046c7b0   // exe body (Match/PortTop_0046c7b0.cpp)
+#define FUN_0046cbb0 PortTop_Bound_0046cbb0   // exe body (Match/PortTop_0046cbb0.cpp)
+#define FUN_0046d4a0 PtrCompute881ec8   // exe body (Vehicle/VehicleRecordPtr.cpp)
+#define FUN_004c3ac0 RwCore_004c3ac0   // exe body (RwCore/RwCore_004c3ac0.cpp)
+extern "C" {
+#include "../../../../re/match/s08/00442a60.c"
+}
+extern "C" { void *PortTop_Keep_00442a60 = (void *)PortTop_Bound_00442a60; }   // anchor: BulkRefs /include
+#endif // MASHED_STANDALONE

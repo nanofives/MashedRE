@@ -19,3 +19,8 @@ callee_override	0042a5d0	004b3bf0	MatchS06_0042a5d0_Call004b3bf0	Match/MatchS06_
 not_local	0047bf70	0047be80
 # re/match/topm01/00411d90.c: 0x00411350 is only forward-declared under MATCH_PORT
 not_local	00411d90	00411350
+# RACE-TICK-BULK-BIND-62 cp1: roots whose wrapper compiles but does not link in the VS2022 exe (LNK2019, first unresolved symbol)
+stop_reason	0041b540	link-unclean: LNK2019 _FUN_0041af50_body unresolved
+stop_reason	00432080	link-unclean: LNK2019 _DAT_0067ecac unresolved (plain extern data)
+stop_reason	00456c70	link-unclean: LNK2019 _PortTop_Bound_00455fe0 unresolved
+stop_reason	00470670	link-unclean: LNK2019 _PortTop_Local_00470670_0046ddb0 unresolved
