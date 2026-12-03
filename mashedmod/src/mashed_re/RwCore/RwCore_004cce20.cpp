@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_004cc820 RwCore_004cc820
 #define FUN_004cce20 RwCore_004cce20
-#define FUN_004ccef0 RwCoreHand_004ccef0
+#define FUN_004ccef0 RwCore_004ccef0
 #define FUN_004ccf00 RwCoreHand_004ccf00
 #define FUN_005aead0 RwCoreCrt_realloc   // CRT realloc (RwGlobals +0x110)
 extern "C" {

@@ -1801,7 +1801,7 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0041f330	FUN_0041f330	matched	PortTop_Bound_0041f330	RACE-LOAD-BIND-C4-WALLS: existing exe body Match/PortTop_0041f330.cpp	3	
 0x0041fe10	FUN_0041fe10	matched	PortTop_Bound_0041fe10	RACE-LOAD-BIND-C4-WALLS: existing exe body Match/PortTop_0041fe10.cpp	3	
 0x00420230	FUN_00420230	matched	PortTop_Bound_00420230	RACE-BIND-C4-BULK: re/match/s05/00420230.c (c4=match), Match/PortTop_00420230.cpp	2	0x0040d110
-0x00420290	FUN_00420290	missing	PortTop_BulkStop_00420290	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	3	0x00420420
+0x00420290	FUN_00420290	matched	PortTop_Bound_00420290	RACE-BIND-C4-BULK: existing exe body Match/PortTop_00420290.cpp	3	0x00420420
 0x00420420	FUN_00420420	matched	PortTop_Bound_00420420	RACE-BIND-C4-BULK: re/match/s05/00420420.c (c4=match), Match/PortTop_00420420.cpp	2	0x0040d110
 0x004218b0	FUN_004218b0	matched	PortTop_Bound_004218b0	RACE-BIND-C4-BULK: re/match/s05/004218b0.c (c4=match), Match/PortTop_004218b0.cpp	1	
 0x004218d0	FUN_004218d0	matched	PortTop_Bound_004218d0	RACE-BIND-C4-BULK: existing exe body Match/PortTop_004218b0.cpp	2	0x00421a90

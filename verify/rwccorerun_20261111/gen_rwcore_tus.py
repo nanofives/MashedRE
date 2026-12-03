@@ -154,6 +154,8 @@ EXT = {
     'FUN_005c9d00': ('GetRaceEndTrigger', 'exe body, Util/GameStateGetters.cpp'),
     'FUN_00427580': ('FrontendQuadParamInit427580', 'exe body, Match/MatchS06_00427580.cpp (100%), called by 0x004275d0'),
     'FUN_004a2b60': ('RwCoreCrt_sprintf', 'CRT sprintf'),
+    # RACE-BIND-62 (L0 hand-off #6): re/match/s20/004ccef0.c calls CRT malloc 0x004a45fb; the exe's one body of that rva (binder CRT route)
+    'FUN_004a45fb': ('MashedCrt_malloc_004a45fb', 'CRT malloc, Match/PortTop_CrtHeap.cpp'),
     'FUN_004a42c5': ('RwCoreCrt_vsprintf', 'CRT vsprintf'),
     'FUN_004ac560': ('RwCoreCrt_strcpy', 'CRT strcpy'),
     'FUN_004a34b0': ('RwCoreCrt_strncpy', 'CRT strncpy'),

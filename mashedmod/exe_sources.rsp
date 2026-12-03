@@ -3138,6 +3138,8 @@
 "RwCore\RwCore_0042aae0.cpp"
 "RwCore\RwCore_0040bb50.cpp"
 "RwCore\RwCore_004c1be0.cpp"
+"RwCore\RwCore_004cca80.cpp"
+"RwCore\RwCore_004ccef0.cpp"
 "RwCore\RwCore_0042b8d0.cpp"
 "RwCore\RwCore_00492440.cpp"
 "RwCore\RwCore_00433f40.cpp"
@@ -3285,3 +3287,4 @@
 "Match\PortTop_004957a0.cpp"
 "Match\PortTop_00544a70.cpp"
 "Match\PortTop_00544ad0.cpp"
+"Match\PortTop_00420290.cpp"

@@ -30,10 +30,6 @@ unsigned PortTop_Bulk_StopHits(void) { return g_bulkStopHits; }
 int PortTop_BulkStop_0041a8d0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x0041a8d0u, "0x0040d110", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x0041a8d0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00420290: declared void by 0x00420420; no matched or admitted source
-int PortTop_BulkStop_00420290(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
-    if (n == 1 || ex) BulkStopLog(0x00420290u, "0x00420420", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00420290u, 0u, _ReturnAddress()); return 0; }
 // stop rva 004299d0: declared void by 0x00411d90; outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s06/004299d0.c
 int PortTop_BulkStop_004299d0(void) { static unsigned n = 0; ++n; ++g_bulkStopHits; const int ex = !BulkStopCount();
     if (n == 1 || ex) BulkStopLog(0x004299d0u, "0x00411d90", n, _ReturnAddress(), ex);

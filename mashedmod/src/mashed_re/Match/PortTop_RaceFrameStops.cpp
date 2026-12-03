@@ -202,10 +202,6 @@ int PortTop_RFStop_0041dca0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RFStop_0041e6c0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x0041e6c0u, "0x004111c0", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x0041e6c0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00420290: declared void by 0x00420870; no matched or admitted source
-int PortTop_RFStop_00420290(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x00420290u, "0x00420870", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00420290u, 0u, _ReturnAddress()); return 0; }
 // stop rva 00421980: declared void by 0x00421c10; static in re/match/s05/004219f0.c:38 (file-local there): no linkable exe body
 int PortTop_RFStop_00421980(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00421980u, "0x00421c10", n, _ReturnAddress(), ex);

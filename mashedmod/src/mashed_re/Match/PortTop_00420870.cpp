@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_00420870 PortTop_Bound_00420870
 #define FUN_0041f3d0 PortTop_Bound_0041f3d0
-#define FUN_00420290 PortTop_RFStop_00420290   // named stop
+#define FUN_00420290 PortTop_Bound_00420290
 #define FUN_00422470 PortTop_Bound_00422470
 #define FUN_00422aa0 SlotFieldSet   // exe body (Match/MatchS05_00422aa0.cpp)
 #define FUN_004260a0 GetDat00657438   // exe body (Match/MatchS06_004260a0.cpp)

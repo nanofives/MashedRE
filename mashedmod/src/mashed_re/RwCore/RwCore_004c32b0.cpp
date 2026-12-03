@@ -24,7 +24,7 @@
 #define FUN_004cbca0 RwCore_004cbca0
 #define FUN_004cbd00 RwCore_004cbd00
 #define FUN_004cc7e0 RwCore_004cc7e0
-#define FUN_004cca80 RwCoreHand_004cca80
+#define FUN_004cca80 RwCore_004cca80
 #define FUN_004ccba0 RwCore_004ccba0
 #define FUN_004cce20 RwCore_004cce20
 #define FUN_004ccf20 RwCore_004ccf20

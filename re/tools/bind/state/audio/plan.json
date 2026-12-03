@@ -3219,8 +3219,8 @@
 ],
 "004ccef0": [
 "reuse",
-"RwCoreHand_004ccef0",
-"RwCore/RwCore_Hand.cpp"
+"RwCore_004ccef0",
+"RwCore/RwCore_004ccef0.cpp"
 ],
 "005aead0": [
 "stop"
