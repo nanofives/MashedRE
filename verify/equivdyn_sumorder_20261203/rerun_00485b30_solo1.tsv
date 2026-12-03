@@ -1,0 +1,2 @@
+rva	src	runs	ign	rec_def	rec_seed	base_def	new_def	base_seed	new_seed	base_new_equal	old_legs_match_record	float	float_status	float_first	error
+0x00485b30	re/match/s14/00485b30.c	16		same=7 inc=9 diff=0	same=16 inc=0 diff=0	same=10 inc=6 diff=0	same=9 inc=7 diff=0	same=16 inc=0 diff=0	same=16 inc=0 diff=0	no	no	same=64 inc=0 diff=0	SAME		
