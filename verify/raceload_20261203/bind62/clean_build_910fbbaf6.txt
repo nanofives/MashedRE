@@ -1,0 +1,12 @@
+commit 910fbbaf6  build rc 0  log D:\MashedWT\RACE-BIND-62_data\builds\clean_910fbbaf6.log
+[rva-lint] 832 finding(s): CROSS-TARGET=445, DUP-IN-TARGET=387  |  allowlisted=832 NEW=0
+[rva-lint] OK -- no NEW duplicate bodies (832 known, tracked in re\tools\dual_copy_allowlist.txt)
+[ddkobj summary] IDENTICAL 2776/2956  DIFFERENT 127 [0x00401690 0x00407be0 0x00408590 0x00408610 0x0040b290 0x0040c690 0 ... not-in-map 53  units linked 2788/3115  refusals 19 (externalized-static-register-convention=14,static-global-unmapped=1,wrapper-redefines-globals=4)  provisional kept VS2022 308 units + 8 fns in linked units  dual body 39 (IDENTICAL, rva also has a listed provisional body: pre-bound)  fn-addr refs ok 66 bad 0
+D:\MashedWT\RACE-BIND-62_data\exes\ddk_clean_910fbbaf6.exe  sha256 53b4cc57aa956b6421358decddd50300d7dfe97c11eb8a5284d7fc43b7f1ed96  clean build (git archive of 910fbbaf6 into D:\MashedWT\RACE-BIND-62_clean\910fbbaf6)
+  .text    va 0x00001000 vsize 0x003605df raw 0x00360600
+  .rdata   va 0x00362000 vsize 0x0008b3a0 raw 0x0008b400
+  .data    va 0x003ee000 vsize 0x00d92088 raw 0x00043c00
+  .fptable va 0x01181000 vsize 0x00000080 raw 0x00000200
+  .rsrc    va 0x01182000 vsize 0x00008510 raw 0x00008600
+  .reloc   va 0x0118b000 vsize 0x0002a750 raw 0x0002a800
+VS2022 exe D:\MashedWT\RACE-BIND-62_clean\910fbbaf6\mashedmod\build\mashed_re.exe  sha256 c72be007a312a536da27e8b05ecb6783109411385077a471570b35092b4f5b9f

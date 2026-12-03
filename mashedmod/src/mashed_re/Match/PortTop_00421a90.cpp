@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_00421a90 PortTop_Bound_00421a90
 #define FUN_004218d0 PortTop_Bound_004218d0   // exe body (Match/PortTop_004218b0.cpp)
-#define FUN_00421930 BodyGeometryFirstDword   // exe body (Match/MatchS05_00421930.cpp)
+#define FUN_00421930 PortTop_Bound_00421930   // exe body (Match/PortTop_00421930.cpp)
 #define FUN_0042a5d0 PortTop_Bound_0042a5d0   // exe body (Match/PortTop_0042a5d0.cpp)
 #define FUN_004b3fc0 Orig_004b3fc0   // exe body (Match/PortTop_004b3fc0.cpp)
 #define FUN_004b5190 RwCore_004b5190   // exe body (RwCore/RwCore_004b5190.cpp)

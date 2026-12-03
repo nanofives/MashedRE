@@ -1,4 +1,4 @@
-not met, stop moved from 0x0045ba10 to the audio tick after the first race frame and render frame: AV in 0x0041efc0 (record 0x0063dc48 = 0) under 0x00463640; race ticks completed 0 (RO_RFWA-m1, clean build of cf2be3c04, same stop as l1); placeholders on path 39; RFWAD stops at 0x0053dea0
+not met, stop moved from 0x0045ba10 to the audio timer call of original 0x005a75b0 after the first race frame and render frame (RO_RFWAD-p1, 0x0040d110 executed, the 0x0041efc0 AV gone); race ticks completed 0 (clean build of 910fbbaf6); placeholders on path 38 (RFWAD) / 39 (RFWA)
 
 # RESULT RACE-TICK-BIND-0045BA10-STATIC (run 62, stack worker, orch/RACE-BIND-62)
 
@@ -7,6 +7,33 @@ Worker claude-opus-5-5 high on claude3. Worktree `.worktrees\RACE-BIND-62` (from
 (builds\, exes\, arms\), clean-build trees `D:\MashedWT\RACE-BIND-62_clean\<sha>`.
 UNCERTAIN_REGISTER / VERDICTS hits (L-189): 0x004a842d 1 register line (CRT, no action); 0x0045ba10, 0x00418990, 0x0041b450,
 0x0041eaa0, 0x004721e0, 0x004075a0, 0x00404320, 0x0041ebb0, 0x00476df0: none.
+
+## 0g. 910fbbaf6 (on 57e07f204; hand-off #10): RO_RFWAD-p1 reaches the race anchor with 0x0040d110 executed; RO_RFWA-p1
+
+Since 0f: merge of orch/integration 57e07f204; 0x0053dea0 bound PROVISIONAL on the D110 path (raceload prov_bind, class P4, the
+[UNCERTAIN] 2-of-5 replay evidence cited in log/orch/DECISIONS.md); 0x005c24e0 (CRT qsort, libid identical, 656 B) bound by the ddkcrt
+route (RO_RFWAD-n1 stop); 0x00421930 bound from its matched source on the D110 path (raceload root + force, bulk alias): the reused
+BodyGeometryFirstDword (Match/MatchS05_00421930.cpp) called original 0x0057c210 through its forwarder (RO_RFWAD-o1 code trap). No other
+reused TU in the 0x0040d110 closure calls an original address (scan of the bulk plan).
+
+Clean build of 910fbbaf6: object exe sha256 53b4cc57aa956b6421358decddd50300d7dfe97c11eb8a5284d7fc43b7f1ed96, VS2022 c72be007...;
+IDENTICAL 2776/2956, DIFFERENT 127, refusals 19; rva-lint NEW 0; selftest --applied PASS (binder_selftest_applied_15.txt).
+Menu walk not re-run for 910fbbaf6 (accepted by L0): every change since the last clean walk (cf2be3c04, 8 of 8 = head) is on the RW
+core frame route or the 0x0040d110 (RFWAD) path; the librw knob path the walk exercises is untouched.
+
+| item | RO_RFWAD-p1 | RO_RFWA-p1 |
+|---|---|---|
+| race ticks completed | 0 (no tick record after the anchor) | 0 |
+| anchor | **reached (tick 300) with 0x0040d110 executed** | reached, 0x0040d110 not executed |
+| anchor-aligned compare | 0 of 0 | 0 of 0 |
+| full-run compare | IDENTICAL-FOR-N 16 of 300, first NEW 0x67e800 at record 16 | 16 of 300 |
+| _rand by the anchor | 202 (holdrand before 0xCEB0657A) | 202 |
+| placeholders on path | 38 (39 minus 0x0040d110) | 39 |
+| honest stop | OT_TIMER STOP: the audio timer path calls original 0x005A75B0 from 0x005a7560 (return 0x0002E83A = _PortTop_Bound_005a7560+0x1a), after the first race frame and the render frame; **the 0x0041efc0 AV is gone** (0x00420420 ran and wrote PSlot[i].ent), log 686 | AV in 0x0041efc0, same as l1 / m1 / n1 / o1 |
+| own-image data pages executable | no | no |
+
+0x005a75b0: 593 B, PROVISIONAL 43.5% (re/match/s25/005a75b0.c, NOT-PROVEN x87-region), PROV-INSITU crash history (PROV-CRASH-12,
+PROV-FIX-9), no clean ref1 replay row; RACE-TICK-MAP-62 classA_tickmap.tsv: 12 window calls, 55932 over 600 ticks. Not bound (rule 33).
 
 ## 0f. cf2be3c04 (merged on 40746b0f7, drain 5; hand-off #9), the queueable state: RO_RFWA-m1 / RFWAD-m1 / RFWALUA-m1 + menu walk
 
@@ -56,9 +83,12 @@ selftest --applied PASS (binder_selftest_applied_10.txt). Menu walk s6_vs / s6_d
 | honest stop | AV in 0x0041efc0 (`*(*(0x0063dc48 + i*0x2ac) + 0x80)`, the record pointer is 0) under 0x00463640 (ADMITTED) <- 0x00462dd0 <- 0x00466b50 <- 0x005a6e10 <- 0x005a6f30 <- 0x004926c0 (the main loop's audio tick, after the first race frame and the render frame returned), log 651 | 0x0053dba0 race-load stop (caller 0x0053d460) inside 0x0040d110, log 632-633 | 0x00430250 race-load stop (caller 0x0047b280), log 344-345 |
 | own-image data pages executable | no | no | no |
 
-[UNCERTAIN] the writer of 0x0063dc48: no re/match source names it (only the reader 0x0041efc0); it lies inside 0x0063c800..0x00644000,
-which REPLAY-SIMRETURN-COMPARE-62 found left at 0 because the end-of-load subtree under 0x0040d110 does not run on RFWA. Test: an RFWAD
-arm that passes 0x0053dba0 and a write watch on 0x0063dc48.
+Writer of 0x0063dc48 (was [UNCERTAIN], resolved): 0x0063dc48 = PSlot record 0x0063d9e0 + 0x268 (`ent`, stride 0x2ac), written by
+the C4 0x00420420 at re/match/s05/00420420.c:199-202 (`s = &DAT_0063d9e0[param_1]; ... s->ent = ent;`), a callee of 0x0040d110. The
+diagnostic watch arm RO_RFWAW-w1 (clean build of cf2be3c04, exe-side write watch on 0x0063dc48 + i*0x2ac, i = 0..3, from tick 0,
+bind62/watch_RO_RFWAW-w1.md) saw 0 writes through the boot, the race load, the anchor and the first race frame, with 0x0040d110 on its
+PORT-OT-RACE stand-in; it ends at the same AV in 0x0041efc0. So the RFWA fault is the missing end-of-load path: it moves only when
+RFWAD runs 0x00420420 (now blocked at 0x0053dea0).
 Open source walls: 0x0053dba0 (679 B, C2, re/match/rwl03/0053dba0.c 75.6% rw9044; 16 ref1 calls to the anchor, class L),
 0x00430250 (53 B, C3, re/match/s07/00430250.c 71.4%; 39 ref1 calls before the warp).
 
