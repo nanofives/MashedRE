@@ -79,6 +79,16 @@ int PortTop_StandIn04G_004b3d20(char* p0) {
     once = 1;
     return 0;
 }
+// RACE-BIND-62 (run 62, L0 hand-off #5): 0x0048ae00 runs its C4 match body (re/match/s14/0048ae00.c, raceload root; its RpMorph
+// callees 0x00544a70 / 0x00544ad0 are byte matches since RACE-TICK-SRC-544A70-544AD0-420290) on the RW core frame route only
+// (RwCore_FrameRoute: MASHED_RWC_CORE + MASHED_RWC_FRAME). It writes DAT_00720040 / DAT_00720080 that the render frame 0x0048baf0
+// passes to 0x004770a0 (RO_RFWA-g1 AV with the stand-in). The librw knob path keeps the stand-in.
+bool RwCore_FrameRoute(void);
+void PortTop_Bound_0048ae00(void);
+void PortTop_Sel04G_0048ae00(void) {
+    if (RwCore_FrameRoute()) { PortTop_Bound_0048ae00(); return; }
+    PortTop_StandIn04G_0048ae00();
+}
 }  // extern "C"
 
 #define MATCH_PORT 1
@@ -138,6 +148,8 @@ int PortTop_StandIn04G_004b3d20(char* p0) {
 #define FUN_0048a830 Orig_0048a830                       // matched, Match/PortTop_0048a830.cpp, since PORT-OT-OTHER-2
 #undef FUN_0048ff20
 #define FUN_0048ff20 PortTop_TriPool_Call0048ff20        // matched, Match/PortTop_0048ff20.cpp, since PORT-OT-TRIPOOL
+#undef FUN_0048ae00
+#define FUN_0048ae00 PortTop_Sel04G_0048ae00                // matched on the RW core frame route, else the stand-in, since RACE-BIND-62
 extern "C" {
 #include "../../../../re/match/s02/0040bbb0.c"
 }

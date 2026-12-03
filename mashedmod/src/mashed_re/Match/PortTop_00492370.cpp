@@ -273,7 +273,13 @@ int PortTop_Bound_004929d0(void) {
 // rva 0x004967e0 (input poll, C2, no exe body) under the matched 0x00492d20: the hand keyboard poll.
 // [RO-EXE-REPLAY-KNOB] with MASHED_REPLAY on the raw poll reports no device: the hand poll is skipped, so no real
 // keystroke reaches the game (the original side hooks the device read 0x00495fe0 the same way, DESIGN section 3).
+bool RwCore_FrameRoute(void);
+void PortTop_Local_00496530_004967e0(void);   // Match/PortTop_00496530.cpp, re/match/s16/004967e0.c (PROVISIONAL 98.8%, linked)
 void PortTop_StandIn_004967e0(void) {
+    // RACE-BIND-62 (run 62, PLACEHOLDERS_followup.md (A)): on the RW core frame route the linked 0x004967e0 body runs, so the
+    // matched 0x00496530 writes the input globals 0x007f1044 / 0x007f1504 (the original's writer, pcs 0x00496552 / 0x00496568);
+    // its device read 0x00495fe0 goes through the replay seam PortTop_Replay_00495fe0. Elsewhere the hand keyboard poll, as before.
+    if (RwCore_FrameRoute()) { PortTop_Local_00496530_004967e0(); return; }
     if (Replay_RawPollNoDevice()) return;
     PortTop_HandPollKeyboard();
 }
@@ -291,8 +297,13 @@ int PortTop_Bound_00492d30(void) {
     if (!PortTop_HandFrameBegin()) return 1;   // frame cap reached: WM_QUIT is posted, the pump ends the loop
     const unsigned fe = g_PortTop05_FrontendCalls;
     const int r = Orig_00492d30();
-    if (g_PortTop05_FrontendCalls == fe) PortTop_HandFrameInputGlobals();
-    PortTop_HandFrameGameFlow();
+    // RACE-BIND-62 (run 62, PLACEHOLDERS_followup.md (A)/(B)): on the RW core frame route the input globals come from the
+    // matched 0x00496530 under 0x00492d20, and the hand session (GameFlow_Update) has no original counterpart (the main loop
+    // 0x00492290 runs 0x00492d30 then the render 0x00492e90): neither runs there. The librw knob path keeps both (its menu).
+    if (!RwCore_FrameRoute()) {
+        if (g_PortTop05_FrontendCalls == fe) PortTop_HandFrameInputGlobals();
+        PortTop_HandFrameGameFlow();
+    }
     if (s_frame < 600 ? (s_frame % 120) == 0 : (s_frame % 1800) == 0)
         PortTop_Log("frame %u: 0x00492d30 (matched) returned %d, phase %d, 0x0043dfd0 stand-in calls %u, 0x004111c0 calls %u",
                     s_frame, r, *reinterpret_cast<volatile int*>(0x00771968u), g_PortTop05_FrontendCalls,

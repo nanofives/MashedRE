@@ -2251,8 +2251,9 @@
 "Match/MatchS09_0045b350.cpp"
 ],
 "004957a0": [
-"stop",
-"outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s16/004957a0.c"
+"reuse",
+"PortTop_Bound_004957a0",
+"Match/PortTop_004957a0.cpp"
 ],
 "00497310": [
 "reuse",
@@ -2691,9 +2692,13 @@
 "RwCore/RwCore_0053fd30.cpp"
 ],
 "00544a70": [
-"stop"
+"reuse",
+"PortTop_Bound_00544a70",
+"Match/PortTop_00544a70.cpp"
 ],
 "00544ad0": [
-"stop"
+"reuse",
+"PortTop_Bound_00544ad0",
+"Match/PortTop_00544ad0.cpp"
 ]
 }

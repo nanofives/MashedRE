@@ -19,3 +19,6 @@ callee_override	0042a5d0	004b3bf0	MatchS06_0042a5d0_Call004b3bf0	Match/MatchS06_
 not_local	0047bf70	0047be80
 # re/match/topm01/00411d90.c: 0x00411350 is only forward-declared under MATCH_PORT
 not_local	00411d90	00411350
+# RACE-BIND-62 (run 62, L0 directive, PLACEHOLDERS_followup.md (A), the input globals): 0x00496530 calls the device read 0x00495fe0 through the replay seam, and reuses the raceload body of 0x004957a0 (bound_wins; raceload root, re/match/s16/004957a0.c c4=match)
+callee_override	00496530	00495fe0	PortTop_Replay_00495fe0	Match/PortTop_Replay.cpp: replay input seam (no device under MASHED_REPLAY raw_poll no device), else PortTop_Bound_00495fe0
+alias	004957a0	PortTop_Bound_004957a0	Match/PortTop_004957a0.cpp

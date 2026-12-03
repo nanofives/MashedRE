@@ -82,7 +82,17 @@ void PortTop_AInit_0045d460(void) {
           MemI(0x0068fc88u), MemI(0x0068fc84u), MemI(0x0088e674u), MemU(0x0069047cu), MemU(0x00604604u));
 }
 // rva 0x00429290 (string arg calls inside 0x004669b0) -> stand-in
+bool RwCore_FrameRoute(void);
+void PortTop_Bound_00429290(int a, int b);   // Match/PortTop_00429290.cpp (renderframe), re/match/s06/00429290.c (C4 match)
 void PortTop_AInit_00429290(char* a, char* b, int c) {
+    // RACE-BIND-62 (run 62, PLACEHOLDERS_RFWA.tsv @ 51a165d0e): the C4 match body on the RW core frame route (it takes two stack arguments,
+    // re/match/s06/00429290.c:75; the third argument 0x004669b0.c passes is not read), else the stand-in.
+    if (RwCore_FrameRoute()) {
+        static int once1;
+        if (!once1) { once1 = 1; LogAI("rva 0x00429290: matched body (first call %p %p %d)", a, b, c); }
+        PortTop_Bound_00429290(static_cast<int>(reinterpret_cast<unsigned long>(a)), static_cast<int>(reinterpret_cast<unsigned long>(b)));
+        return;
+    }
     static int once;
     if (!once) { once = 1; LogAI("rva 0x00429290: stand-in, not run (first call %p %p %d)", a, b, c); }
 }

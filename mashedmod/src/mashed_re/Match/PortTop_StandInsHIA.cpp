@@ -22,6 +22,14 @@ void HiaStandInLog(const char* rva, const char* job, int* once) {
 
 extern "C" {
 int PortTop_StandInHIA_005c4ad0() { static int once; HiaStandInLog("0x005c4ad0", "96.7% source, residual outside L-115", &once); return 0; }
+// RACE-BIND-62 (run 62, PLACEHOLDERS_RFWA.tsv @ 51a165d0e): 0x005c4ad0 is C4 by match now; its exe body RwCore_005c4ad0 runs on the RW core frame route
+// (RwCore_FrameRoute: MASHED_RWC_CORE + MASHED_RWC_FRAME), the librw path (MASHED_ORIG_TOP_RWMOD alone) keeps the stand-in.
+bool RwCore_FrameRoute(void);
+int RwCore_005c4ad0(int p0, unsigned int p1);
+int PortTop_SelHIA_005c4ad0(int p0, unsigned int p1) {
+    if (RwCore_FrameRoute()) return RwCore_005c4ad0(p0, p1);
+    return PortTop_StandInHIA_005c4ad0();
+}
 int PortTop_StandInHIA_005c4c60() { static int once; HiaStandInLog("0x005c4c60", "0x00553f40 node with a non-zero count", &once); return 0; }
 int PortTop_StandInHIA_0055deb0() { static int once; HiaStandInLog("0x0055deb0", "0x00553f40 count -1 read", &once); return 0; }
 }  // extern "C"

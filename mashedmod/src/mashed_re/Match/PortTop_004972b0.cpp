@@ -7,7 +7,7 @@
 #define MATCH_PORT 1
 #define FUN_004972b0 PortTop_Bound_004972b0
 #define FUN_00495790 Orig_00495790   // exe body (Match/PortTop_00495790.cpp)
-#define FUN_004957a0 PortTop_BulkStop_004957a0   // named stop
+#define FUN_004957a0 PortTop_Bound_004957a0   // exe body (Match/PortTop_004957a0.cpp)
 #define FUN_00496100 PortTop_Bound_00496100
 #define FUN_004b6520 Orig_004b6520   // exe body (Match/PortTop_004b6520.cpp)
 extern "C" {

@@ -34,8 +34,8 @@
 #define FUN_00543d70 RwCore_00543d70   // exe body (RwCore/RwCore_00543d70.cpp)
 #define FUN_00543e10 PortTop_Bound_00543e10
 #define FUN_005449f0 PortTop_Bound_005449f0
-#define FUN_00544a70 PortTop_BulkStop_00544a70   // named stop
-#define FUN_00544ad0 PortTop_BulkStop_00544ad0   // named stop
+#define FUN_00544a70 PortTop_Bound_00544a70   // exe body (Match/PortTop_00544a70.cpp)
+#define FUN_00544ad0 PortTop_Bound_00544ad0   // exe body (Match/PortTop_00544ad0.cpp)
 #define FUN_0041f330 PortTop_Local_00420420_0041f330   // file-local in this source
 #define FUN_0041f360 PortTop_Local_00420420_0041f360   // file-local in this source
 #define FUN_0041fe10 PortTop_Local_00420420_0041fe10   // file-local in this source

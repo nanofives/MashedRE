@@ -50,11 +50,11 @@
 #define FUN_00426340 PortTop_StandInRL_00426340
 #define FUN_00426020 GlobalDat00646e58Get
 #define FUN_00407800 PortTop_StandInRL_00407800
-#define FUN_004074a0 PortTop_StandInRL_004074a0
+#define FUN_004074a0 PortTop_Bound_004074a0   // RACE-BIND-62 (run 62, PLACEHOLDERS_RFWA.tsv @ 51a165d0e): C4 match body (Match/PortTop_004074a0.cpp), was the counting stand-in
 #define FUN_004264d0 PortTop_RL_004264d0   // Match/PortTop_StandInsRL.cpp: logs, then the matched body (checkpoint 3)
 #define FUN_004ccde0 PortTop_RL_004ccde0
 #define FUN_00426070 TrackPhysWorld2Get
-#define FUN_00411d90 PortTop_StandInRL_00411d90
+#define FUN_00411d90 PortTop_Bound_00411d90   // RACE-BIND-62 (run 62, PLACEHOLDERS_RFWA.tsv @ 51a165d0e): C4 match body (Match/PortTop_00411d90.cpp), was the counting stand-in
 #define FUN_004987b0 DbgPrintf_004987b0
 extern "C" {
 #include "../../../../re/match/top07/0040d270.c"

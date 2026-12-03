@@ -4,10 +4,8 @@
 // its wrapper defines. An rva leaves this file once a bound caller exists (BIND-CUNCLEAN-AS-C, 2026-11-21).
 // RVA-LINT: ORIGTOP-ONLY
 #ifdef MASHED_STANDALONE
-#pragma comment(linker, "/include:_PortTop_Keep_004074a0")
 #pragma comment(linker, "/include:_PortTop_Keep_0040cea0")
 #pragma comment(linker, "/include:_PortTop_Keep_00411750")
-#pragma comment(linker, "/include:_PortTop_Keep_00411d90")
 #pragma comment(linker, "/include:_PortTop_Keep_0041a400")
 #pragma comment(linker, "/include:_PortTop_Keep_0041a8d0")
 #pragma comment(linker, "/include:_PortTop_Keep_0041f120")
@@ -38,7 +36,7 @@
 #pragma comment(linker, "/include:_PortTop_Keep_0047bc90")
 #pragma comment(linker, "/include:_PortTop_Keep_0047bcc0")
 #pragma comment(linker, "/include:_PortTop_Keep_00487e20")
-#pragma comment(linker, "/include:_PortTop_Keep_00495fe0")
+#pragma comment(linker, "/include:_PortTop_Keep_004957a0")
 #pragma comment(linker, "/include:_PortTop_Keep_00496100")
 #pragma comment(linker, "/include:_PortTop_Keep_00496530")
 #pragma comment(linker, "/include:_PortTop_Keep_004972b0")
@@ -133,7 +131,6 @@
 #pragma comment(linker, "/include:_PortTop_Keep_00543b90")
 #pragma comment(linker, "/include:_PortTop_Keep_00543e10")
 #pragma comment(linker, "/include:_PortTop_Keep_005444a0")
-#pragma comment(linker, "/include:_PortTop_Keep_005449f0")
 #pragma comment(linker, "/include:_PortTop_Keep_00544e00")
 #pragma comment(linker, "/include:_PortTop_Keep_00544f10")
 #pragma comment(linker, "/include:_PortTop_Keep_005492d0")
