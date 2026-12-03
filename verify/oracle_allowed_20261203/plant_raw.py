@@ -7,7 +7,7 @@ record (and the word xored in every checkpoint dump).
   neighbour the word just below / just above each contiguous run of entry words, alone -> DIVERGED in that block
     py -3.12 verify/oracle_allowed_20261203/plant_raw.py [base] [ref]
 """
-import json, shutil, struct, sys
+import json, os, shutil, struct, sys
 from pathlib import Path
 
 import numpy as np
@@ -63,7 +63,12 @@ res, ok = [], True
 v = score(BASE)
 ok &= v[0].startswith("IDENTICAL")
 res.append((f"base {BASE.name} vs {REF.name}", "IDENTICAL", v))
+_m = json.loads((BASE / "meta.json").read_text())["ticks"]
+_rawva = {v for lo, hi in _m["raw"] for v in range(lo, hi, 4)}
 for eid, words in sorted(pc.ALLOWED["entries"].items()):
+    if not set(words) <= _rawva:   # block not raw in this base: the checkpoint-path plant (plant_allowed.py) covers it
+        res.append((f"{eid} ({len(words)} words)", "skip", ("not raw in the base run",)))
+        continue
     v = score(plant(f"{eid}_in", words))
     ok &= v[0].startswith("IDENTICAL")
     res.append((f"{eid} in ({len(words)} words)", "IDENTICAL", v))
@@ -87,6 +92,6 @@ for eid, words in sorted(pc.ALLOWED["entries"].items()):
 lines = [f"{a}\twant {b}\tgot {c}" for a, b, c in res]
 lines.append("RAW PLANT TEST " + ("PASS" if ok else "FAIL"))
 lines.append(f"base {BASE} ref {REF}; allowed set sha256 {pc.ALLOWED['sha256']}")
-Path(__file__).with_name("plant_raw.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+Path(__file__).with_name(os.environ.get("PLANT_RAW_OUT", "plant_raw.txt")).write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("\n".join(lines))
 sys.exit(0 if ok else 1)
