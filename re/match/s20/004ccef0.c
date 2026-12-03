@@ -24,11 +24,15 @@ typedef unsigned char bool;
 /* ---- end preamble ---- */
 /* RO-AUDIOINIT-45D460-REACH-5 (2026-11-27): new source from the listing 0x004ccef0..0x004ccefd (14 B, pc_funcs.csv;
    hooks.csv C1, no re/match source before this row): mov eax,[esp+4] / push eax / call 0x004a45fb / add esp,4 / ret.
-   0x005aea60 stores its address at RwGlobals+0x108 (re/match/s26/005aea60.c). */
+   0x005aea60 stores its address at RwGlobals+0x108 (re/match/s26/005aea60.c).
+   RWCORE-HAND-3-AFTER-ANCHOR (2026-12-03): the second parameter is the lever. With one parameter the DDK turns the call into a
+   tail jmp (0.0%); with the RW memory-function signature (size, hint: the RwGlobals +0x108 slot is called with two arguments,
+   the hand body RwCoreHand_004ccef0 has the same pair) the frame argument area differs from the callee's, the call stays
+   call / add esp,4 / ret, and the 14 B are BYTE-IDENTICAL under the TU's /O2 /Ob1 /G5. `hint` is not read. */
 void *FUN_004a45fb(unsigned int n);
 
 // MATCH: 0x004ccef0 FUN_004ccef0
-void *FUN_004ccef0(unsigned int param_1)
+void *FUN_004ccef0(unsigned int param_1, unsigned int hint)
 {
   return FUN_004a45fb(param_1);
 }
