@@ -13,7 +13,7 @@
 #define FUN_00414a70 PortTop_Bound_00414a70
 #define FUN_00414c30 PortTop_BulkStop_00414c30   // named stop
 #define FUN_00414f00 PortTop_BulkStop_00414f00   // named stop
-#define FUN_00415020 PortTop_BulkStop_00415020   // named stop
+#define FUN_00415020 AiLastPlaceFrustration   // exe body (HUD/ScenarioWriters_sa2s2.cpp)
 #define FUN_004150e0 PortTop_Bound_004150e0
 #define FUN_00415220 PortTop_BulkStop_00415220   // named stop
 #define FUN_00415880 PortTop_Bound_00415880

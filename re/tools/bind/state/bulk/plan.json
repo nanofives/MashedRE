@@ -37,7 +37,9 @@
 "stop"
 ],
 "004a8828": [
-"stop"
+"reuse",
+"ddkcrt__getptd",
+"Match/PortTop_DdkCrt.cpp"
 ],
 "004d53b0": [
 "reuse",
@@ -1034,7 +1036,9 @@
 "Match/PortTop_004d3450.c"
 ],
 "004a842d": [
-"stop"
+"reuse",
+"ddkcrt__set_errno",
+"ddkcrt:fpexcept.obj:__set_errno"
 ],
 "005142d0": [
 "reuse",
@@ -3799,6 +3803,646 @@
 ],
 []
 ],
+"004dc410": [
+"reuse",
+"RwCore_004dc410",
+"RwCore/RwCore_004dc410.cpp"
+],
+"004a70d5": [
+"reuse",
+"ddkcrt__fload_withFB",
+"ddkcrt:common.obj:__fload_withFB"
+],
+"004a70a5": [
+"reuse",
+"ddkcrt__load_CW",
+"ddkcrt:common.obj:__load_CW"
+],
+"004a713b": [
+"reuse",
+"ddkcrt__math_exit",
+"ddkcrt:common.obj:__math_exit"
+],
+"004a7047": [
+"reuse",
+"ddkcrt__startOneArgErrorHandling",
+"ddkcrt:genexcep.obj:__startOneArgErrorHandling"
+],
+"004a820b": [
+"reuse",
+"ddkcrt__handle_exc",
+"ddkcrt:fpexcept.obj:__handle_exc"
+],
+"004a879e": [
+"reuse",
+"ddkcrt__set_statfp",
+"ddkcrt:fpctrl.obj:__set_statfp"
+],
+"004a877a": [
+"reuse",
+"ddkcrt__ctrlfp",
+"ddkcrt:fpctrl.obj:__ctrlfp"
+],
+"004b5300": [
+"reuse",
+"RwCore_004b5300",
+"RwCore/RwCore_004b5300.cpp"
+],
+"004b64e0": [
+"reuse",
+"MemsetInline",
+"Input/MemsetInline_ag1.cpp"
+],
+"004e4440": [
+"reuse",
+"RwCore_004e4440",
+"RwCore/RwCore_004e4440.cpp"
+],
+"00418a30": [
+"reuse",
+"PortTop_Local_004194f0_00418a30",
+"Match/PortTop_004194f0.c"
+],
+"00496920": [
+"reuse",
+"TimerTable772ffcGet",
+"Match/MatchS16_00496920.cpp"
+],
+"004c4530": [
+"reuse",
+"RwCore_004c4530",
+"RwCore/RwCore_004c4530.cpp"
+],
+"004c42d0": [
+"reuse",
+"RwCore_004c42d0",
+"RwCore/RwCore_004c42d0.cpp"
+],
+"004c4270": [
+"reuse",
+"RwCore_004c4270",
+"RwCore/RwCore_004c4270.cpp"
+],
+"004c1740": [
+"reuse",
+"RwCore_004c1740",
+"RwCore/RwCore_004c1740.cpp"
+],
+"004d8350": [
+"reuse",
+"RwCore_004d8350",
+"RwCore/RwCore_004d8350.cpp"
+],
+"004e6880": [
+"reuse",
+"RwCore_004e6880",
+"RwCore/RwCore_004e6880.cpp"
+],
+"004d8280": [
+"reuse",
+"RwCore_004d8280",
+"RwCore/RwCore_004d8280.cpp"
+],
+"004ccba0": [
+"reuse",
+"RwCore_004ccba0",
+"RwCore/RwCore_004ccba0.cpp"
+],
+"004dc4a0": [
+"reuse",
+"RwCore_004dc4a0",
+"RwCore/RwCore_004dc4a0.cpp"
+],
+"004d83d0": [
+"reuse",
+"RwCore_004d83d0",
+"RwCore/RwCore_004d83d0.cpp"
+],
+"004cb8a0": [
+"reuse",
+"RwCore_004cb8a0",
+"RwCore/RwCore_004cb8a0.cpp"
+],
+"004844a0": [
+"reuse",
+"PortTop_Local_00484580_004844a0",
+"Match/PortTop_00484580.cpp"
+],
+"00543950": [
+"reuse",
+"RwCore_00543950",
+"RwCore/RwCore_00543950.cpp"
+],
+"004e5190": [
+"reuse",
+"RwCore_004e5190",
+"RwCore/RwCore_004e5190.cpp"
+],
+"004f8690": [
+"reuse",
+"RwCore_004f8690",
+"RwCore/RwCore_004f8690.cpp"
+],
+"004cbbd0": [
+"reuse",
+"RwCore_004cbbd0",
+"RwCore/RwCore_004cbbd0.cpp"
+],
+"005439d0": [
+"reuse",
+"RwCore_005439d0",
+"RwCore/RwCore_005439d0.cpp"
+],
+"004cb600": [
+"reuse",
+"RwCore_004cb600",
+"RwCore/RwCore_004cb600.cpp"
+],
+"004cb740": [
+"reuse",
+"RwCore_004cb740",
+"RwCore/RwCore_004cb740.cpp"
+],
+"00552b50": [
+"reuse",
+"Orig_00552b50",
+"Match/PortTop_00552b50.cpp"
+],
+"004f4200": [
+"reuse",
+"RwCore_004f4200",
+"RwCore/RwCore_004f4200.cpp"
+],
+"004cc7f0": [
+"reuse",
+"RwCore_004cc7f0",
+"RwCore/RwCore_004cc7f0.cpp"
+],
+"004cc820": [
+"reuse",
+"RwCore_004cc820",
+"RwCore/RwCore_004cc820.cpp"
+],
+"004dcaa0": [
+"reuse",
+"RwCore_004dcaa0",
+"RwCore/RwCore_004dcaa0.cpp"
+],
+"004cfee0": [
+"reuse",
+"RwCore_004cfee0",
+"RwCore/RwCore_004cfee0.cpp"
+],
+"00541b50": [
+"reuse",
+"RwCore_00541b50",
+"RwCore/RwCore_00541b50.cpp"
+],
+"004cff00": [
+"reuse",
+"RwCore_004cff00",
+"RwCore/RwCore_004cff00.cpp"
+],
+"004ebb00": [
+"reuse",
+"RwCore_004ebb00",
+"RwCore/RwCore_004ebb00.cpp"
+],
+"004d6910": [
+"reuse",
+"RwCore_004d6910",
+"RwCore/RwCore_004d6910.cpp"
+],
+"00537e60": [
+"reuse",
+"RwCore_00537e60",
+"RwCore/RwCore_00537e60.cpp"
+],
+"00537b20": [
+"reuse",
+"RwCore_00537b20",
+"RwCore/RwCore_00537b20.cpp"
+],
+"004216b0": [
+"reuse",
+"PortTop_Local_004219c0_004216b0",
+"Match/PortTop_004219c0.cpp"
+],
+"00536e90": [
+"reuse",
+"RwCore_00536e90",
+"RwCore/RwCore_00536e90.cpp"
+],
+"00537d70": [
+"reuse",
+"RwCore_00537d70",
+"RwCore/RwCore_00537d70.cpp"
+],
+"004c1a70": [
+"reuse",
+"RwCore_004c1a70",
+"RwCore/RwCore_004c1a70.cpp"
+],
+"004c7730": [
+"reuse",
+"RwCore_004c7730",
+"RwCore/RwCore_004c7730.cpp"
+],
+"004926c0": [
+"reuse",
+"AudioTickAndAvg",
+"Match/MatchS15_004926c0.cpp"
+],
+"005b73b0": [
+"reuse",
+"AudioFindExtension",
+"Audio/AudioLeaves_ab3.cpp"
+],
+"004d8680": [
+"reuse",
+"RwStricmp",
+"Render/RwStricmp.cpp"
+],
+"00550580": [
+"reuse",
+"RwCore_00550580",
+"RwCore/RwCore_00550580.cpp"
+],
+"00493480": [
+"reuse",
+"FpsDiscretise",
+"Match/MatchS15_00493480.cpp"
+],
+"00499690": [
+"reuse",
+"WindowMsgPump",
+"Match/MatchS16_00499690.cpp"
+],
+"004929d0": [
+"reuse",
+"Orig_004929d0",
+"Match/PortTop_004929d0.cpp"
+],
+"004927c0": [
+"reuse",
+"Step771980Advance",
+"Match/MatchGFFU_004927c0.cpp"
+],
+"0042c1d0": [
+"reuse",
+"RaceStateArrayZero",
+"Match/MatchS07_0042c1d0.cpp"
+],
+"0042c220": [
+"reuse",
+"FUN_0042c220",
+"Match/MatchS07_0042c220.cpp"
+],
+"00496900": [
+"reuse",
+"SlotActiveThunk",
+"Match/MatchGFFU_00497450.cpp"
+],
+"0042c1c0": [
+"reuse",
+"RaceInterruptFlagGet",
+"Match/MatchS07_0042c1c0.cpp"
+],
+"00492d20": [
+"reuse",
+"IntroSplashFrameTickShim",
+"Match/MatchS15_00492d20.cpp"
+],
+"00492d30": [
+"reuse",
+"Orig_00492d30",
+"Match/PortTop_00492d30.cpp"
+],
+"00426cb0": [
+"reuse",
+"SlotIndexToPtr",
+"Match/MatchS06_00426cb0.cpp"
+],
+"0046c5f0": [
+"reuse",
+"FUN_0046c5f0",
+"Match/MatchPilot_0046c5f0.cpp"
+],
+"0045a3a0": [
+"reuse",
+"Orig_0045a3a0",
+"Match/PortTop_0045a6b0.cpp"
+],
+"00443300": [
+"reuse",
+"AiSplineEval_x87_match",
+"Match/MatchS08_00443300.cpp"
+],
+"00484c70": [
+"reuse",
+"WorldObjectsBaseGet",
+"Match/MatchS14_00484c70.cpp"
+],
+"004826d0": [
+"reuse",
+"PhysicsCollisionBodyCreate",
+"Match/MatchS13_004826d0.cpp"
+],
+"004f3bc0": [
+"reuse",
+"RwCore_004f3bc0",
+"RwCore/RwCore_004f3bc0.cpp"
+],
+"004e8750": [
+"reuse",
+"RwCore_004e8750",
+"RwCore/RwCore_004e8750.cpp"
+],
+"004f3be0": [
+"reuse",
+"RwCore_004f3be0",
+"RwCore/RwCore_004f3be0.cpp"
+],
+"004f0ae0": [
+"reuse",
+"RwCore_004f0ae0",
+"RwCore/RwCore_004f0ae0.cpp"
+],
+"004f3bd0": [
+"reuse",
+"RwCore_004f3bd0",
+"RwCore/RwCore_004f3bd0.cpp"
+],
+"004f0c50": [
+"reuse",
+"RwCore_004f0c50",
+"RwCore/RwCore_004f0c50.cpp"
+],
+"004f3b00": [
+"reuse",
+"RwCore_004f3b00",
+"RwCore/RwCore_004f3b00.cpp"
+],
+"004f0970": [
+"reuse",
+"RwCore_004f0970",
+"RwCore/RwCore_004f0970.cpp"
+],
+"004f0d80": [
+"reuse",
+"RwCore_004f0d80",
+"RwCore/RwCore_004f0d80.cpp"
+],
+"004f0bd0": [
+"reuse",
+"RwCore_004f0bd0",
+"RwCore/RwCore_004f0bd0.cpp"
+],
+"004e67b0": [
+"reuse",
+"RwCore_004e67b0",
+"RwCore/RwCore_004e67b0.cpp"
+],
+"004e8e90": [
+"reuse",
+"RwCore_004e8e90",
+"RwCore/RwCore_004e8e90.cpp"
+],
+"004e8030": [
+"reuse",
+"RwCore_004e8030",
+"RwCore/RwCore_004e8030.cpp"
+],
+"004c0b70": [
+"reuse",
+"RwCore_004c0b70",
+"RwCore/RwCore_004c0b70.cpp"
+],
+"0047ea40": [
+"reuse",
+"RwpSceneStepWrapper",
+"Match/MatchS13_0047ea40.cpp"
+],
+"00442ce0": [
+"reuse",
+"RubberBandGripMatched",
+"Match/MatchS08_00442ce0.cpp"
+],
+"00442c80": [
+"reuse",
+"RubberBandGateMatched",
+"Match/MatchS08_00442c80.cpp"
+],
+"0046d700": [
+"reuse",
+"VehicleVec3At9C8Get",
+"Match/MatchS11_0046d700.cpp"
+],
+"0041f710": [
+"reuse",
+"CR_41f710Body",
+"Match/MatchS05_0041f710.cpp"
+],
+"00407d70": [
+"reuse",
+"RangeTableCountGroup",
+"Match/PortBatch_GAMEPLAY_00407d70.cpp"
+],
+"00407cd0": [
+"reuse",
+"PP_407cd0",
+"Match/MatchS01_00407cd0.cpp"
+],
+"00407db0": [
+"reuse",
+"RangeTableGroupOffset",
+"Match/PortBatch_GAMEPLAY_00407db0.cpp"
+],
+"0041f090": [
+"reuse",
+"GetPlayerStateBits",
+"Match/MatchS04_0041f090.cpp"
+],
+"00420e00": [
+"reuse",
+"PortTop_Local_004215a0_00420e00",
+"Match/PortTop_004215a0.cpp"
+],
+"0041c410": [
+"reuse",
+"PortTop_Local_0041cc50_0041c410",
+"Match/PortTop_0041cc50.cpp"
+],
+"005aed20": [
+"reuse",
+"AudioVectorLengthFast",
+"Audio/AudioVecLength.cpp"
+],
+"0041ae20": [
+"reuse",
+"Copy41ae20",
+"Race/SubStateCallees.cpp"
+],
+"0057c2b0": [
+"reuse",
+"RwCore_0057c2b0",
+"RwCore/RwCore_0057c2b0.cpp"
+],
+"0057c440": [
+"reuse",
+"RwCore_0057c440",
+"RwCore/RwCore_0057c440.cpp"
+],
+"005ab370": [
+"reuse",
+"ChannelField10Get",
+"Audio/AudioFieldGetters.cpp"
+],
+"00415020": [
+"reuse",
+"AiLastPlaceFrustration",
+"HUD/ScenarioWriters_sa2s2.cpp"
+],
+"00485c20": [
+"reuse",
+"PortTop_Local_00485e50_00485c20",
+"Match/PortTop_00485e50.cpp"
+],
+"00458920": [
+"reuse",
+"PK_458920",
+"Match/MatchS09_00458920.cpp"
+],
+"0045c330": [
+"reuse",
+"PredNot45c330",
+"Match/MatchS10_0045c330.cpp"
+],
+"0045bfa0": [
+"reuse",
+"PortTop_Bound_0045bfa0",
+"Match/PortTop_0045baa0.cpp"
+],
+"004e6710": [
+"reuse",
+"RwCore_004e6710",
+"RwCore/RwCore_004e6710.cpp"
+],
+"004c4360": [
+"reuse",
+"RwCore_004c4360",
+"RwCore/RwCore_004c4360.cpp"
+],
+"004cb2c0": [
+"reuse",
+"RwCore_004cb2c0",
+"RwCore/RwCore_004cb2c0.cpp"
+],
+"00413bc0": [
+"reuse",
+"HudUvRect413bc0",
+"HUD/ScenarioLeaves_sa1.cpp"
+],
+"0041c9a0": [
+"reuse",
+"FUN_0041c9a0",
+"Match/MatchS04_0041c9a0.cpp"
+],
+"00420de0": [
+"reuse",
+"PortTop_Local_004215c0_00420de0",
+"Match/PortTop_004215c0.cpp"
+],
+"00421100": [
+"reuse",
+"PortTop_Local_00421160_00421100",
+"Match/PortTop_00421160.cpp"
+],
+"00427680": [
+"reuse",
+"RwCore_00427680",
+"RwCore/RwCore_00427680.cpp"
+],
+"0046c570": [
+"reuse",
+"VehicleDampVec3",
+"Match/MatchS11_0046c570.cpp"
+],
+"0048aff0": [
+"reuse",
+"PortTop_Local_0048b440_0048aff0",
+"Match/PortTop_0048b440.cpp"
+],
+"00493390": [
+"reuse",
+"PortTop_Body_00493390",
+"Match/PortTop_00493390.cpp"
+],
+"004c4eb0": [
+"reuse",
+"RwCore_004c4eb0",
+"RwCore/RwCore_004c4eb0.cpp"
+],
+"00552750": [
+"reuse",
+"Orig_00552750",
+"Match/PortTop_00552750.cpp"
+],
+"00552da0": [
+"reuse",
+"RwCore_00552da0",
+"RwCore/RwCore_00552da0.cpp"
+],
+"00552df0": [
+"reuse",
+"RwCore_00552df0",
+"RwCore/RwCore_00552df0.cpp"
+],
+"00552e40": [
+"reuse",
+"RwCore_00552e40",
+"RwCore/RwCore_00552e40.cpp"
+],
+"00556ca0": [
+"reuse",
+"RwCore_00556ca0",
+"RwCore/RwCore_00556ca0.cpp"
+],
+"0055b750": [
+"reuse",
+"FUN_0055b750",
+"Collision/RwpSolverBroadphase3.cpp"
+],
+"0055bd70": [
+"reuse",
+"FUN_0055bd70",
+"Collision/RwpSolverBroadphase3.cpp"
+],
+"0056c8e0": [
+"reuse",
+"FUN_0056c8e0",
+"Collision/RwpSolverCore7.cpp"
+],
+"0056cf90": [
+"reuse",
+"FUN_0056cf90",
+"Collision/RwpSolverCore7.cpp"
+],
+"005751f0": [
+"reuse",
+"FUN_005751f0",
+"Collision/RwpSolverCore16.cpp"
+],
+"00577be0": [
+"reuse",
+"FUN_00577be0",
+"Collision/RwpSolverCore14.cpp"
+],
+"005c4d30": [
+"reuse",
+"Orig_005c4d30",
+"Match/PortTop_005c4d30.cpp"
+],
 "00550950": [
 "reuse",
 "RwCore_00550950",
@@ -4550,10 +5194,6 @@
 "stop",
 "outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/pilot/a1_00414f00.c"
 ],
-"00415020": [
-"stop",
-"outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s03/h2_00415020.c"
-],
 "00415220": [
 "stop"
 ],
@@ -4832,10 +5472,6 @@
 "AnyActive4576b0",
 "Match/MatchS09_004576b0.cpp"
 ],
-"00458920": [
-"stop",
-"outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s09/00458920.c"
-],
 "00458d00": [
 "reuse",
 "PortTop_Bound_00458d00",
@@ -4882,10 +5518,6 @@
 "reuse",
 "RwCore_004c5010",
 "RwCore/RwCore_004c5010.cpp"
-],
-"0045bfa0": [
-"stop",
-"outside the bulk cp1 list (RVA ownership: bind only the listed rvas), source re/match/s10/0045bfa0.c"
 ],
 "00468b40": [
 "reuse",
@@ -5066,11 +5698,6 @@
 "00541d40": [
 "stop"
 ],
-"00550580": [
-"reuse",
-"RwCore_00550580",
-"RwCore/RwCore_00550580.cpp"
-],
 "0052e0e0": [
 "stop"
 ],
@@ -5187,5 +5814,33 @@
 "reuse",
 "PortTop_Bound_005ade90",
 "Match/PortTop_005ade90.cpp"
+],
+"004950b0": [
+"reuse",
+"RwCore_004950b0",
+"RwCore/RwCore_004950b0.cpp"
+],
+"00496930": [
+"reuse",
+"Table773030Get",
+"Match/MatchS16_00496930.cpp"
+],
+"00482140": [
+"stop"
+],
+"00420870": [
+"reuse",
+"PortTop_Bound_00420870",
+"Match/PortTop_00420870.cpp"
+],
+"00407580": [
+"reuse",
+"SubsystemARecordKey",
+"Gameplay/SubsystemARecordKey.cpp"
+],
+"00465ca0": [
+"reuse",
+"PortTop_Bound_00465ca0",
+"Match/PortTop_00465ca0.cpp"
 ]
 }

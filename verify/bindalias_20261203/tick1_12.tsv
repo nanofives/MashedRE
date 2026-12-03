@@ -1,0 +1,13 @@
+rva	name	state_stack	rwcore_body	ddkcrt_member
+0x004a8828	FUN_004a8828	PROVISIONAL		_ddkcrt__getptd (5808ab292 map)
+0x004dc410	FUN_004dc410	PROVISIONAL	tu	
+0x004a70d5	FUN_004a70d5	c4_unbound		_ddkcrt__fload_withFB (5808ab292 map)
+0x004a70a5	FUN_004a70a5	c4_unbound		_ddkcrt__load_CW (5808ab292 map)
+0x004a713b	FUN_004a713b	c4_unbound		_ddkcrt__math_exit (5808ab292 map)
+0x004a7047	FUN_004a7047	c4_unbound		_ddkcrt__startOneArgErrorHandling (5808ab292 map)
+0x004a820b	FUN_004a820b	c4_unbound		_ddkcrt__handle_exc (5808ab292 map)
+0x004a879e	FUN_004a879e	c4_unbound		_ddkcrt__set_statfp (5808ab292 map)
+0x004a877a	FUN_004a877a	c4_unbound		_ddkcrt__ctrlfp (5808ab292 map)
+0x004a842d	FUN_004a842d	c4_unbound		_ddkcrt__set_errno (5808ab292 map)
+0x004b5300		source_not_c4	tu	
+0x004e4440	FUN_004e4440	c4_unbound	tu	
