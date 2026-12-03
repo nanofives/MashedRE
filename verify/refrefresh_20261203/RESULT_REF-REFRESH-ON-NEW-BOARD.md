@@ -1,5 +1,12 @@
 # RESULT REF-REFRESH-ON-NEW-BOARD (run 63, claude3, Opus 5.5 high) — DRAFT
 
+state (2026-12-03 12:33): recipe --tick-raw extended (79059c515, ORACLE-ALLOWED-SET-62 383bcccde: + 0x0068bc00-0x0068c000,
+0x00773c00-0x00774000, 0x00911c00-0x00912000, 0x00912800-0x00912c00; RAW_OLD kept in ref_arms.py, RAWSET=old selects it). p4..p6
+captured on it 12:27-12:31, same boot, root RO-REF-FIXED-LOAD_root: prov_compare (20aba9d30, git-archive copy) 3 of 3 IDENTICAL-FOR-N
+600 (pre_prov.tsv), detorig_ticks 3 of 3 (pre456_ticks.tsv). Frida folders: 6 new over p1..p6, all 6 deleted. After the reboot:
+ref1 ref2 c1 c2 c3 (default RAW = the extended list), record.py, then pre p4..p6 vs post c (prov_compare with refs new ref1/ref2,
+and p-pair refs), post vs post, pre vs pre; hash scorers on p1..p3 vs post.
+
 state (2026-12-03 12:31): L0 changed the order: pre-reboot controls p1..p3 captured 12:20-12:24 (boot 2026-12-01 18:08:52, runs/p*.md),
 pre-reboot compares committed (pre_ticks.tsv, pre_strict_*.tsv, pre_words_raw.tsv). Waiting for the reboot; then ref1, ref2, c1..c3
 (`test-slot bash -c 'cd D:/MashedWT/REF-REFRESH-ON-NEW-BOARD && py -3.12 verify/refrefresh_20261203/ref_arms.py ref1 ref2 c1 c2 c3'`),
