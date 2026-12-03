@@ -10,5 +10,4 @@
 #define FUN_00418990 PortTop_Bound_00418990
 #define FUN_004194f0 PortTop_Bound_004194f0
 #include "../../../../re/match/s03/h1_00418990.c"
-void *PortTop_Keep_00418990 = (void *)PortTop_Bound_00418990;   // anchor: Match/PortTop_BulkRefs.cpp /include (no bound caller yet)
 #endif // MASHED_STANDALONE

@@ -10,7 +10,7 @@
 #define FUN_0045be90 PortTop_Bound_0045be90
 #define FUN_004548a0 Orig_004548a0   // exe body (Match/PortTop_004548a0.cpp)
 #define FUN_0045b350 RwInitNullStub   // exe body (Match/MatchS09_0045b350.cpp)
-#define FUN_0045ba10 PortTop_RLStop_0045ba10   // named stop
+#define FUN_0045ba10 PortTop_Esi_0045ba10   // exe body (Match/PortTop_0045bae0.cpp)
 #define MATCH_PREAMBLE 1   // C unit (BIND-C-EMIT-MGLOBAL): the source preamble is replaced by these lines (its MGLOBAL is `extern T n` in C, unresolved in the exe)
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned __int64 undefined8;

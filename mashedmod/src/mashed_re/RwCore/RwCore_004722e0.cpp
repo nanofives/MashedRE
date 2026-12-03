@@ -5,7 +5,7 @@
 // RVA-LINT: ORIGTOP-ONLY
 #ifdef MASHED_STANDALONE
 #define MATCH_PORT 1
-#define FUN_004721e0 RwCoreMissing_004721e0
+#define FUN_004721e0 PortTop_Bound_004721e0
 #define FUN_004722e0 RwCore_004722e0
 #define FUN_004e5f90 RwCore_004e5f90
 extern "C" {

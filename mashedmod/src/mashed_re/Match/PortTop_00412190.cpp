@@ -13,7 +13,7 @@
 #define FUN_0047d080 PortTop_Bound_0047d080
 #define FUN_0047d100 PortTop_Bound_0047d100
 #define FUN_0047d180 PortTop_Bound_0047d180   // exe body (Match/PortTop_0047d180.cpp)
-#define FUN_004b42c0 PortTop_RLStop_004b42c0   // named stop
+#define FUN_004b42c0 PortTop_Bound_004b42c0
 #define FUN_004b4430 PortTop_RLStop_004b4430   // named stop
 #define FUN_004b4cd0 PortTop_Bound_004b4cd0
 #define FUN_004c1340 PortTop_Bound_004c1340

@@ -23,3 +23,5 @@ alias	00414060	Race89a360Compute	Match/MatchS03_00414060.cpp
 # BIND-C-EMIT-MGLOBAL: group sources (h1_00418a30.c, h1_grp_0041ad60.c) are not in the exe body index (file name rva differs): name the raceload C-unit body
 alias	004194f0	PortTop_Bound_004194f0	Match/PortTop_004194f0.c
 alias	0041b4d0	PortTop_Bound_0041b4d0	Match/PortTop_0041b4d0.c
+# RACE-TICK-BIND-0045BA10-STATIC (run 62): race-frame stop reached by RO_RFWA-a1 (caller 0x004111c0); raceload links its byte-identical C-unit body (re/match/s03/h1_00418990.c, c4=match, relocheck OK)
+unclean_reuse	00418990

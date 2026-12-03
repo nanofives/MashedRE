@@ -194,6 +194,9 @@ EXE_BODY = {
     # RACE-LOAD-004E99B0 (run 57, L-184): the race load reaches 0x005518f0 from RwCore_005515a0 after Lake.dff; its C4 match body is
     # the raceload C unit (re/match/rwtb/005518f0.c, BIND-CUNCLEAN-AS-C), so the core callers bind to it instead of a missing stop
     '005518f0': ('PortTop_Bound_005518f0', 'Match/PortTop_005518f0.c'),
+    # RACE-BIND-62 (run 62): the race tick reaches 0x004721e0, the atomic render callback 0x004722e0 stores at +0x48 (RO_RFWA-c1 stop);
+    # its C4 match body (re/match/racepath/004721e0.c) is a raceload root, so the core TU stores that body instead of a missing stop
+    '004721e0': ('PortTop_Bound_004721e0', 'Match/PortTop_004721e0.cpp'),
     # RACE-LOAD-X87-SLOTS (run 59): 0x0057c590 is the 5-byte thunk e9 8b fe ff ff = jmp 0x0057c420 (same stack, so the
     # same signature); the .data slot 0x00624054 holds it. Alias to 0x0057c420's exe body (re/match/rwl06/0057c420.c,
     # C4 c4=match, Match/PortTop_0057c420.cpp) instead of the RwCoreMissing_0057c590 stop the race load reached

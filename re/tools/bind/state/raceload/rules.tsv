@@ -344,7 +344,9 @@ stop_reason	004758f0	class C on ref1 (census n1: 0 calls, verify/raceload_202612
 # RACE-TICK-SRC-NOROW-A (run 60): 0x0040bb30 (callee of 0x00451280) already has one exe body from re/match/s02/0040bb30.c (BINDINGS.tsv: Search40bb30, MatchS02 TU); samesrc listed the second copy
 alias	0040bb30	Search40bb30	Match/MatchS02_0040bb30.cpp
 # RACE-TICK-BIND-C4-WALLS-A: callees whose matched source another exe TU (committed PortTop_0045bae0.cpp / PortTop_00476650.cpp) already compiles, no exported symbol to alias: named stops, else rva-lint gets UNTAGGABLE two-body lines
-stop_force	0045ba10
+# RACE-TICK-BIND-0045BA10-STATIC (run 62): 0x0045ba10 binds the byte-identical file-static of re/match/s10/0045bae0.c through the
+# ESI thunk PortTop_Esi_0045ba10 (Match/PortTop_0045bae0.cpp); in the object build its call is repointed to the DDK body ___ddkreg_0045ba10
+alias	0045ba10	PortTop_Esi_0045ba10	Match/PortTop_0045bae0.cpp
 stop_force	00476710
 # BIND-C-EMIT-MGLOBAL (run 61): the 30 RACE-TICK-BIND-C4-WALLS-A C-emit stops (C2065 hidden DAT_ externs, LNK2019 MGLOBAL / PTR_FUN_) are released: the binder now emits the MGLOBAL preamble for C units (cunit_preamble) and unwraps / guards the hidden extern blocks (unwrap_hidden, EXTERN_PAT trailing dims). verify/raceload_20261202/RESULT_BIND-C-EMIT-MGLOBAL.md
 # BIND-C-EMIT-MGLOBAL (run 61): 0x00414060 / 0x00413fa0 already have one exe body each, the same byte-matched source (re/match/s03/h3_00414060.c, h2_00413fa0.c) compiled by Match/MatchS03_00414060.cpp / MatchS03_00413fa0.cpp inside extern "C" (samesrc). That TU binds the .rdata constants to named statics and its own DAT_ defines, so the source is not port-guarded: the C units reuse that body
@@ -359,3 +361,11 @@ extra_pre	0041b4d0	#define RpClumpDestroy RwCore_004e6e00   // 0x0041b444 call 0
 not_local	00413a00	004128f0
 # RACE-TICK-SRC-SLOT0038-6: 0x00455f50 PROVISIONAL (P4), ref1 replay IDENTICAL-FOR-N 600 of 600 2 of 2 (verify/raceload_20261202/RESULT_RACE-TICK-SRC-SLOT0038-6.md)
 prov_bind	00455f50
+# RACE-BIND-62 (run 62, L0 item from RACE-TICK-MAP-62 @ 422fcb67e DIAG_clean_build_crash.md): re/match/s06/0042a6b0.c:53 passes 1 argument, Orig_004b3d80 takes 3; the VS2022 exe left the 2nd / 3rd slots to RwStreamFindChunk as lenOut / verOut
+callee_override	0042a6b0	004b3d80	MatchS06_0042a6b0_Call004b3d80	Match/MatchS06_0042a6b0.cpp: the source passes 1 argument, Orig_004b3d80 takes 3; declared deviation there, 2nd / 3rd passed as 0
+# RACE-BIND-62 (run 62, L0 hand-off #3, orch/RACE-TICK-SRC-FRAME-62 @ 410ad5e9e, verify/raceload_20261203/RESULT_RACE-TICK-SRC-FRAME-62.md): class-A tick-window stop 0x004b42c0, PROVISIONAL 89.0% (order-only residual), relocheck OK, in-situ ref1 replay IDENTICAL-FOR-N 600 of 600 2 of 2, body executed 10635 times; class P4
+prov_bind	004b42c0
+# RACE-BIND-62: 0x0041a060 (callee of the boot thunk 0x00418980) has one exe body, the file-local copy of re/match/s03/h1_00418a30.c in the C unit Match/PortTop_004194f0.c; reuse it (else 11 UNTAGGABLE DUP-IN-TARGET lines)
+alias	0041a060	PortTop_Local_004194f0_0041a060	Match/PortTop_004194f0.c
+# RACE-BIND-62: re/match/s06/00427ad0.c holds 0x004277a0 as a static only under C (line 43, DDK register convention); under MATCH_PORT it declares it extern (line 61) for one port body: bind it as a callee, not a file-local
+not_local	00427ad0	004277a0

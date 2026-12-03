@@ -30,10 +30,6 @@ unsigned PortTop_RF_StopHits(void) { return g_rlStopHits; }
 int PortTop_RFStop_004019d0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004019d0u, "0x0040dba0", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x004019d0u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00401da0: declared void by 0x00401570; no matched or admitted source
-int PortTop_RFStop_00401da0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x00401da0u, "0x00401570", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00401da0u, 0u, _ReturnAddress()); return 0; }
 // stop rva 004039f0: declared void by 0x004111c0; no matched or admitted source
 int PortTop_RFStop_004039f0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004039f0u, "0x004111c0", n, _ReturnAddress(), ex);
@@ -166,10 +162,6 @@ int PortTop_RFStop_00417530(void) { static unsigned n = 0; ++n; ++g_rlStopHits; 
 int PortTop_RFStop_00418860(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x00418860u, "0x004111c0 0x00425a40", n, _ReturnAddress(), ex);
     if (ex) PortTop_AudioCalleeStop(0x00418860u, 0u, _ReturnAddress()); return 0; }
-// stop rva 00418990: declared void by 0x004111c0; cpp-unclean: C3861 'PortTop_Bound_004194f0': no se encontrÂ¢ el identificador
-int PortTop_RFStop_00418990(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
-    if (n == 1 || ex) RlStopLog(0x00418990u, "0x004111c0", n, _ReturnAddress(), ex);
-    if (ex) PortTop_AudioCalleeStop(0x00418990u, 0u, _ReturnAddress()); return 0; }
 // stop rva 004189a0: declared void by 0x004111c0; cpp-unclean: C2632 'char' seguido de 'bool' no es vÂ lido
 int PortTop_RFStop_004189a0(void) { static unsigned n = 0; ++n; ++g_rlStopHits; const int ex = !RlStopCount();
     if (n == 1 || ex) RlStopLog(0x004189a0u, "0x004111c0", n, _ReturnAddress(), ex);

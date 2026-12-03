@@ -103,3 +103,9 @@ prov_bind	0045dd60
 prov_bind	005ba7f0
 # RO-AUDIOINIT-45D460-REACH-8: 0x005bc750 binds to the skip_audio_com boot-patch contract of the patched reference (XOR EAX,EAX; RET at entry, re/analysis/BOOT_PATCHES.md:14), not to its byte-matched body: the knob-on audio tick reaches it from 0x005ba7f0 with [p+0xa8] NULL, the fault the patch removes (verify/roaudinit_20261201/av_vs8c2.json)
 alias	005bc750	PortTop_BootPatch_005bc750	Match/PortTop_BootPatchAudioCom.cpp
+# RACE-BIND-62 (run 62, L0 hand-off RACE-TICK-SRC-AUDIO-62 @ b69cbb4af, verify/raceload_20261203/RESULT_RACE-TICK-SRC-AUDIO-62.md): class-A audio wall 0x0045efe0 (RACE-TICK-MAP-62 classA_tickmap.tsv) on the PROV-INSITU-REF1 replay; 0x005c7330 binds as a byte match since 73eaa5470 (re/promotions/RACE-TICK-SRC-AUDIO-62.tsv), its line here dropped, IDENTICAL-FOR-600 body executed (0x0045efe0 also 2724); 0x005c7330 [UNCERTAIN] (x+1)*0.5 vs x*0.5+0.5 at 0x005c7353 / 0x005c7359 (UNCERTAIN_REGISTER)
+prov_bind	0045efe0
+# RACE-BIND-62: 0x00420d80 (callee of the admitted 0x00463640) already has one exe body, the file-local copy in raceframe's Match/PortTop_00421160.cpp (re/match/s05/00421100.c:62, byte-identical source); reuse it, else rva-lint UNTAGGABLE DUP-IN-TARGET
+alias	00420d80	PortTop_Local_00421160_00420d80	Match/PortTop_00421160.cpp
+# RACE-BIND-62: 0x004075a0 binds raceload's C unit (raceload root), one exe body
+alias	004075a0	PortTop_Bound_004075a0	Match/PortTop_004075a0.c

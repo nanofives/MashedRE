@@ -1,0 +1,8 @@
+0x00403fa0 _FUN_00403fa0: 100.0% (regs 100.0%, ops 100.0%)  150/150 ins  flags=/O2 /GS /Ob1 tc=ddk
+   bytes: 529 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x00404320 _FUN_00404320: 98.3% (regs 98.3%, ops 98.3%)  236/232 ins  flags=/O2 /GS /Ob1 tc=ddk
+   ! pop edi                                      | 
+   ! pop esi                                      | 
+   ! add esp, 0x10                                | 
+   ! ret                                          | 
+   bytes: 808 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)

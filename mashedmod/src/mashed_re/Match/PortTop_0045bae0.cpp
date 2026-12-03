@@ -108,6 +108,23 @@ extern "C" {
 
 void Orig_004587a0(void);   // matched, Match/PortTop_004587a0.cpp
 
+// RACE-TICK-BIND-0045BA10-STATIC (run 62): exe entry of rva 0x0045ba10 for its outside callers. 0x0045be90 calls
+// 0x0045ba10 with no stack argument and the slot record in ESI (loop pointer 0x0088fbe0 + 0xb4*k, 0x0045beb2..0x0045bec8;
+// re/match/s10/0045be90.c declares `void FUN_0045ba10(void)`). The only byte-identical body of 0x0045ba10 is the
+// file-static above (re/match/s10/0045bae0.c, 100%, ESI convention), so this thunk passes ESI as the static's argument.
+// Default build: the VS2022 copy of the static. Object build (ddkobj.py DDKOBJ-REGCONV): the call below is repointed to
+// the generated adapter _FUN_0045ba10, which loads ESI and calls the DDK body ___ddkreg_0045ba10, byte-checked at
+// 0x0045ba10. ECX / EDX / EAX after the return are the body's own (the thunk and the adapter change none of them).
+// Bound by the alias rule in re/tools/bind/state/raceload/rules.tsv.
+__declspec(naked) void PortTop_Esi_0045ba10(void) {
+    __asm {
+        push esi
+        call FUN_0045ba10
+        add esp, 4
+        ret
+    }
+}
+
 static void PortTop_PWI_Trap(const char* rva) {
     PortTop_PWI_Log("rva %s: reached from the uncalled Orig_0045bba0, no exe path calls it", rva);
 }

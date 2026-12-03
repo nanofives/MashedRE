@@ -16,12 +16,36 @@ typedef struct { unsigned char red, green, blue, alpha; } RwRGBA;
 typedef struct { int a, b, c, d; float t; } Entry;
 typedef struct { float x, y; } RwV2d;
 typedef void (*RenderStateSetFn)(int, int);
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_007f100c (*(float *)0x007f100cu)
+#else
 extern float DAT_007f100c;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005ea0b0 (*(int *)0x005ea0b0u)
+#else
 extern int DAT_005ea0b0;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_005ea0b4 (*(int *)0x005ea0b4u)
+#else
 extern int DAT_005ea0b4;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_007f0fd0 (*(int *)0x007f0fd0u)
+#else
 extern int DAT_007f0fd0;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_007d3ff8 (*(int * *)0x007d3ff8u)
+#else
 extern int *DAT_007d3ff8;
+#endif
+#ifdef MATCH_PORT   /* PORT-OT-RACE: the port reads it at its original address */
+#define DAT_00636b88 (*(Entry (*)[6])0x00636b88u)
+#else
 extern Entry DAT_00636b88[6];
+#endif
 void FUN_00427e00(int p0, float p1, float p2, RwRGBA p3, float p4, int p5);
 void FUN_00403c60(void);
 void FUN_00403d30(void);

@@ -1,0 +1,156 @@
+not met, stop moved from 0x0045ba10 to the frame-render stop 0x00487de0 (caller 0x0040bde0, render frame); the first bound race-frame call 0x004111c0 returns; race ticks completed 0 (RO_RFWA-f1, clean build of 5808ab292)
+
+# RESULT RACE-TICK-BIND-0045BA10-STATIC (run 62, stack worker, orch/RACE-BIND-62)
+
+Worker claude-opus-5-5 high on claude3. Worktree `.worktrees\RACE-BIND-62` (from orch/integration 50a1fec43), arm root
+`D:\MashedWT\RACE-BIND-62_root` (prep of original\ + mashed_image.bin sha256 81CC7775...), data `D:\MashedWT\RACE-BIND-62_data`
+(builds\, exes\, arms\), clean-build trees `D:\MashedWT\RACE-BIND-62_clean\<sha>`.
+UNCERTAIN_REGISTER / VERDICTS hits (L-189): 0x004a842d 1 register line (CRT, no action); 0x0045ba10, 0x00418990, 0x0041b450,
+0x0041eaa0, 0x004721e0, 0x004075a0, 0x00404320, 0x0041ebb0, 0x00476df0: none.
+
+## 0a. Latest scored record (rule 29 / 45): RO_RFWA-f1 on 5808ab292 (based on fcd731f1a), STOP REPORT; menu walk
+
+5808ab292 = 2dd5f57af + the boot selectors: the ten boot inits (0x0041b450 and the nine of section 0) run their matched bodies
+only on the RW core frame route (`PortTop_Sel04E_<rva>`, Match/PortTop_00402750_Pieces.cpp, `RwCore_FrameRoute()` =
+MASHED_RWC_CORE + MASHED_RWC_FRAME); the librw knob path (MASHED_ORIG_TOP=1 alone) keeps the stand-ins.
+
+| item | value |
+|---|---|
+| exe | D:/MashedWT/RACE-BIND-62_data/exes/ddk_clean_5808ab292.exe, **clean build** (git archive), sha256 2bd5df8ceb3b400fa3d97f11acd3cbffec380a288b53f3d490be947d9727c868; VS2022 exe sha256 351af8409f88b98cb259d779e7472a13b40beceaf9b9fb3de983a6b9f4ed27ff |
+| object build | IDENTICAL 2634/2781, DIFFERENT 96 (same set), refusals 19; rva-lint NEW 0; selftest --applied PASS (bind62/clean_build_5808ab292.txt) |
+| race ticks completed | 0 |
+| anchor-aligned compare | 0 of 0, bind62/fd_ref1_RO_RFWA-f1_aligned.md |
+| full-run compare | IDENTICAL-FOR-N 16 of 300, first NEW block 0x67e800 at record 16, bind62/fd_ref1_RO_RFWA-f1.md |
+| _rand by the anchor | 202 (ref1 202), holdrand before 0xCEB0657A at the anchor pin |
+| honest stop | 0x00487de0 frame-render named stop, caller 0x0040bde0 (same as e1: the RW core route still runs the matched boot bodies) |
+| own-image data pages executable | no |
+| record | bind62/arm_RO_RFWA-f1.md, bind62/RAW_SHA256_RO_RFWA-f1.txt |
+
+Menu walk (12 captures, capflake_runs.py OFF@dflt ON@dflt OFF@dflt ON@dflt, ON = MASHED_ORIG_TOP=1, KNOB_EXE = each clean exe,
+root D:/MashedWT/RACE-BIND-62_root), table bind62/menuwalk_runs.tsv (raw runs.tsv sha256 030f9e39...5d3672):
+
+| exes | result |
+|---|---|
+| head fcd731f1a clean VS2022 + object (head_vs, head_ddk) | 16 of 16 runs rc 0, one hash list (the reference) |
+| 2dd5f57af clean VS2022 + object (b62_vs, b62_ddk) | OFF 4 of 4 = reference; **ON 4 of 4 rc 0xC0000005, no captures**: the matched panel / target dff loaders on the librw path fault after the dff read (same crash as RACE-TICK-BULK-BIND-62's knob boot of cce4a49a3) |
+| 5808ab292 clean VS2022 + object (s2_vs, s2_ddk) | **8 of 8 runs rc 0, the same 12 hashes as head**: captures unchanged ON against OFF and against head; class P1 (DECISIONS.md) |
+
+## 0. Latest scored record (rule 29 / 45): RO_RFWA-e1 on 2dd5f57af (based on orch/integration fcd731f1a), STOP REPORT
+
+| item | value |
+|---|---|
+| exe | D:/MashedWT/RACE-BIND-62_data/exes/ddk_clean_2dd5f57af.exe, object build of 2dd5f57af, **clean build** (git archive into D:\MashedWT\RACE-BIND-62_clean\2dd5f57af), sha256 d733981ff591e01b6b97482c2c5fe448fa3646660e6e93185f4aa94fdf887675; VS2022 exe of the same clean build sha256 3d8db74dc2c7e03a9f1d8514bc07a98e422c8e2cf2d8301482541507fe60e747 |
+| section sizes | .text vsize 0x0035080f, .rdata 0x0008b0e0, .data 0x00d918e8, .fptable 0x80, .rsrc 0x8510, .reloc 0x00029ad4 |
+| trap | MASHED_CODE_TRAP=1 armed, code-trap self-test PASS; selftest checks 16647 fails 0; RFWA stack (ROAUDINIT knobs) |
+| race ticks completed | **0** (no tick record after the anchor; the first bound race-frame call 0x004111c0 returns, the frame stops in the render frame) |
+| anchor-aligned compare | 0 of 0, bind62/fd_ref1_RO_RFWA-e1_aligned.md |
+| full-run compare | IDENTICAL-FOR-N 16 of 300, first NEW block 0x67e800 at record 16, bind62/fd_ref1_RO_RFWA-e1.md |
+| _rand by the anchor | 202 (ref1 202): holdrand before 0xCEB0657A at the anchor pin |
+| honest stop | 0x00487de0, frame-render named stop (PORT-TOP-RENDERFRAME-492E90), caller 0x0040bde0 (return 0x0004F3E3 = _PortTop_Bound_0040bde0+0x13), log lines 642-643. The class-A map lists 0x00487de0 as c4-bound in raceload (re/match/s14/00487de0.c) and a renderframe stop, like 0x00413f50, 0x004189c0, 0x00413a40, 0x00406130: next, renderframe reuses raceload's bodies (alias / unclean_reuse) |
+| own-image data pages executable | no |
+| record | bind62/arm_RO_RFWA-e1.md, raw sha256 bind62/RAW_SHA256_RO_RFWA-e1.txt |
+
+The d1 cause is confirmed: with 0x0041eaa0 bound at the boot call site the render frame passes 0x0041ebb0 / 0x00476df0.
+
+### Checks of 2dd5f57af (worktree build bind10 and the clean build, same numbers)
+
+| check | result |
+|---|---|
+| base | merges orch/integration fcd731f1a (drain 1), orch/RACE-TICK-SRC-00401DA0 @ 53a633142, orch/RACE-TICK-SRC-00404320 @ acdfc03a7, all clean |
+| binder selftest --applied | PASS, 4 pending promotion files applied on the copy (RACE-BIND-62-MATCH, RACE-TICK-SRC-00401DA0, RACE-TICK-SRC-AUDIO-62, RACE-TICK-SRC-00404320), bind62/binder_selftest_applied_4.txt |
+| plans | raceload bind 467 reuse 246 stop 51; raceframe 270/182/100; renderframe 110/141/19; audio 479/98/64; bulk 97/228/174 (regenerated with the tool; moved.tsv names 0x00401da0) |
+| object build | IDENTICAL 2634/2781, DIFFERENT 96 (the same 96 rvas as f0e790892's build), not-in-map 51, refusals 19 |
+| 0x00401da0 (/Oa) | its unit links with its own FLAGS, IDENTICAL; 0x00401570, 0x00401ee0, 0x00401000 stay IDENTICAL |
+| new IDENTICAL | 0x00401da0, 0x0041eaa0, 0x0041bec0, 0x0041cb10, 0x0041d6e0, 0x0041def0, 0x0041c100, 0x0041db90, 0x0041a1e0, 0x00418980, 0x004b48e0, 0x00404320, 0x00403fa0 (static, ddkreg), 0x00403c60, 0x00403d30, 0x00403db0, 0x00403ed0, 0x004041c0, 0x00427ad0 |
+| separate bound copies (samesrc, accepted) | 0x0041cb10 / 0x0041d6e0 (MatchS04_0041c320.cpp / MatchS04_0041cd20.cpp call raw addresses through their own forwarders), 0x00427ad0 (MatchS06_00427ad0.cpp calls 0x005555b0 / 0x00556e90 at the original address); allowlist ORIGTOP-ONLY lines from sync |
+| rules | raceload: 9 boot roots, alias 0x0041a060 -> PortTop_Local_004194f0_0041a060, not_local 0x00427ad0 0x004277a0 (the source's port view declares it extern), cpp_unclean 0x00418980 / 0x0041a1e0 (C units); renderframe: 7 aliases for 0x00404320 and its callees |
+| extern guards | re/match/s01/00401da0.c, s03/h1_0041a1e0.c, s01/00403fa0.c, s01/004041c0.c guarded, each still match.py --bytes BYTE-IDENTICAL; 00401da0 relocheck OK 17/0 |
+| rva-lint | OK, NEW 0 (751 allowlisted) |
+| knob boots kb_vs / kb_ddk | ORIG_TOP + DETERMINISTIC + AUDIOINIT + RWC_CORE + RWC_FRAME on the clean VS2022 and object exes: rc 0x5257F001 = the MASHED_RWC_FRAME designed end after present 1, 0 stop / trap / AV lines. That env runs the 0x00402750 stand-in, so the boot change is exercised by the arm instead |
+| boot through the new bodies | RO_RFWA-e1 runs the matched 0x00402750 with the nine bodies (their stand-in lines are gone from the log), boot, menus and race load with 0 stop / trap / AV lines before the race |
+| menu walk (12 captures) | not run; P1 not claimed, the boot change is filed class P4 (DECISIONS.md) |
+| PROVISIONAL.tsv duplicate keys | none |
+
+## 1. Earlier scored record: RO_RFWA-d1, STOP REPORT
+
+| item | value |
+|---|---|
+| exe | D:/MashedWT/RACE-BIND-62_data/exes/ddk_clean_f0e790892.exe, object build of f0e790892, **clean build** (git archive into D:\MashedWT\RACE-BIND-62_clean\f0e790892, bind62/clean_build.py), sha256 b86e4fcace54dc25da6776ffa969242bef1649892be2ec257f24fa050896b80b |
+| section sizes | .text vsize 0x0034ef4f, .rdata 0x0008add0, .data 0x00d91868, .fptable 0x80, .rsrc 0x8510, .reloc 0x00029a60 |
+| trap | MASHED_CODE_TRAP=1 armed, self-test PASS 0 of 7 failed; selftest checks 16647 fails 0; ROAUDINIT knobs (stack RFWA = ROLOADRWCA + RACEFRAME + RENDERFRAME) |
+| race ticks completed | **0**: no tick record after the anchor. The first bound race-frame call 0x004111c0 (arg 50) returns; the frame then faults in the render frame |
+| anchor-aligned compare | 0 of 0 (no exe record after the anchor), bind62/fd_ref1_RO_RFWA-d1_aligned.md |
+| full-run compare | IDENTICAL-FOR-N 16 of 300, first NEW block 0x67e800 at record 16, bind62/fd_ref1_RO_RFWA-d1.md |
+| _rand by the anchor | 202 (ref1 202): ddkcrt holdrand before 0xCEB0657A at the anchor pin, 202 LCG steps from the warp pin 0x12345678 (verify/raceload_20261202/ticksrc538d60/rand_steps.py) |
+| honest stop | AV at exe+0x39F5E = _PortTop_Bound_00476df0+0xe (`mov eax,[ebx+4]`, ebx = p = 0), return address 0x0041ebb0+0xb, under 0x00410b30+0x89 <- RwCore_00492e90+0x276 (render frame). Log line 622 |
+| own-image data pages executable | no (execute-exe-data trap kind armed, self-test exe-data ok) |
+| record | bind62/arm_RO_RFWA-d1.md, raw sha256 bind62/RAW_SHA256_RO_RFWA-d1.txt |
+
+Cause of the stop, from the sources: 0x0041ebb0 (re/match/s04/0041ebb0.c) calls 0x00476df0(DAT_0063e49c) and (DAT_0063e4a0). The
+only writer in the sources is 0x0041eaa0 (re/match/s04/0041eaa0.c: DAT_0063e49c = &DAT_0063d8a0, DAT_0063e4a0 = &DAT_0063d860),
+which the original calls from the boot 0x00402750. The matched boot on the exe (Match/PortTop_00402750.cpp:66) still binds it to
+the stand-in PortTop_StandIn04E_0041eaa0 ("particle emitters"), so both stay 0. Confirmed by RO_RFWA-e1 (section 0).
+
+## 2. Stop chain on this branch (every arm trap-1, RFWA stack)
+
+| arm | exe | build | stop | race ticks |
+|---|---|---|---|---|
+| RO_RFWA-a1 | ddk_7eccc9aed.exe 81705dc1 | incremental, not evidence | race-frame stop 0x00418990 (caller 0x004111c0) | 0 |
+| RO_RFWA-b1 | ddk_clean_33d89abf0.exe 292f9b08 | clean build | AV in 0x004b4130 (NULL), under 0x004b5260 <- 0x0041adb0 <- 0x0041b4d0 (race frame): panel records 0x0063c8d0 slot[5] = 0 | 0 |
+| RO_RFWA-c1 | ddk_clean_5320a9f66.exe 0a1cac49 | clean build | RwCore STOP 0x004721e0 (RwCoreMissing, stored by RwCore_004722e0) | 0 |
+| RO_RFWA-d1 | ddk_clean_f0e790892.exe b86e4fca | clean build | AV in 0x00476df0 under 0x0041ebb0 (render frame), section 1 | 0 |
+
+All four: full-run IDENTICAL-FOR-N 16 of 300, aligned 0 of 0, _rand by the anchor 202, own-image data pages executable no
+(bind62/arm_*.md, fd_ref1_*.md, RAW_SHA256_*.txt). The clean object build of 50a1fec43 in this worktree (first build, empty
+build dir) reproduced the head numbers and did not crash in the race load (a1 reached the race frame; L0 item 2).
+
+## 3. What was bound
+
+| rva | how | evidence | commit |
+|---|---|---|---|
+| 0x0045ba10 | alias to `PortTop_Esi_0045ba10` (Match/PortTop_0045bae0.cpp): naked thunk `push esi; call FUN_0045ba10; add esp,4; ret` over the byte-identical file-static of re/match/s10/0045bae0.c. Object build: ddkobj's DDKOBJ-REGCONV adapter `_FUN_0045ba10` (`push esi; mov esi,[esp+8]; call ___ddkreg_0045ba10; pop esi; ret`) and the wrapper surgery repoints the thunk's call to it; `___ddkreg_0045ba10` is the DDK body, byte-checked IDENTICAL at 0x0045ba10. Disassembly of the linked exe: DDK 0x0045be90 `mov esi,0x88fbe0 .. call thunk .. add esi,0xb4` loop. No binder code change, unit 0045bae0.c stays IDENTICAL (5 functions), refusals 19 | 100% / relocheck as recorded for 0045bae0.c | 7eccc9aed |
+| 0x00418990 | raceframe `unclean_reuse` of raceload's C unit | re/match/s03/h1_00418990.c c4=match | 33d89abf0 |
+| 0x0041b450 | boot 0x00402750 call site -> `PortTop_Local_0041b4d0_0041b450` (raceload C unit PortTop_0041b4d0.c); stand-in SI line dropped | h1_grp_0041ad60.c c4=match; 0x0041b450 / 0x0041ad60 went not-in-map -> IDENTICAL | 5320a9f66 |
+| 0x0042a6b0 -> 0x004b3d80 | raceload `callee_override` to MatchS06_0042a6b0_Call004b3d80 (x,0,0) (L0 item, RACE-TICK-MAP-62 DIAG_clean_build_crash.md) | declared deviation already in MatchS06_0042a6b0.cpp | 5320a9f66 |
+| 0x004721e0 (+0x004721b0, 0x00472150) | raceload root; gen_rwcore_tus.py maps it (`PortTop_Bound_004721e0`), RwCore_004722e0.cpp regenerated (RwCore_Missing.cpp renumbered, LIFT_REFUSED -1 line); renderframe selectors re-applied after the generator | racepath/004721e0.c BYTE-IDENTICAL, relocheck OK 10/0, c4=match; all three IDENTICAL in the object build | f0e790892 |
+| 0x004075a0 | raceload root as a C unit (C2632 as C++), audio alias; promotion re/promotions/RACE-BIND-62-MATCH.tsv (reearn 1: old-route C4 re-earned as c4=match, dry run PASS) | s01/raw/004075a0.c 6 B BYTE-IDENTICAL, relocheck OK 1/0; IDENTICAL | f0e790892 |
+| 0x005b7750, 0x005b7a90, 0x005c7330 | audio, from source (re/promotions/RACE-TICK-SRC-AUDIO-62.tsv, merged 73eaa5470) | byte matches (ddk / rw9044); all three IDENTICAL in the object build (the rw9044 units link) | f0e790892 |
+| 0x00463640, 0x005af8f0 | audio, ADMITTED | ADMITTED.tsv (merged); DIFFERENT in the object build as expected (not byte matches) | f0e790892 |
+| 0x0045efe0 | audio prov_bind | PROVISIONAL.tsv, in-situ ref1 600/600 (merged) | f0e790892 |
+| 0x004b42c0 | raceload prov_bind, renderframe alias | PROVISIONAL.tsv (merged 342431055) | f0e790892 |
+| 0x004228f0 | renderframe prov_bind | PROVISIONAL.tsv (merged 342431055) | f0e790892 |
+| 0x00420d80 | audio alias to raceframe's `PortTop_Local_00421160_00420d80` (else UNTAGGABLE DUP-IN-TARGET) | s05/00421100.c | f0e790892 |
+
+New closure callees: 0x0041efc0, 0x005b09c0, 0x005b0df0, 0x005b11f0 bind; new named stops 0x005afa00, 0x005afcf0, 0x005b0bb0 (audio).
+Not bound: 0x004a842d (CRT __set_errno; callers are CRT bodies; the object build links _ddkcrt__set_errno inside the CRT closure;
+no exe caller binds it), 0x00404320 (98.3%, no byte match, no replay evidence: needs a source/replay row).
+Binder bug found, not fixed (tool row, rule 2): an audio-profile C unit gains one more `// C unit (BIND-CUNCLEAN-AS-C ...` header
+pair on every write (`header()` keep style re-reads the file's comment lines, `wrapper_text` appends the pair again), so the
+selftest fails on it. Worked around by binding 0x004075a0 in raceload (hdr template) and aliasing it in audio.
+
+## 4. Checks (worktree build of f0e790892's tree = bind7; clean build = clean_f0e790892)
+
+| check | result |
+|---|---|
+| binder selftest --applied | PASS (2 pending promotion files applied on the copy, overlay IDENTICAL), bind62/binder_selftest_applied_3.txt |
+| plans | raceload bind 450 reuse 230 stop 52; raceframe 269/182/101; renderframe 110/140/20; audio 479/98/64; bulk 97/227/175 |
+| object build | IDENTICAL 2609/2757, DIFFERENT 96, not-in-map 52, refusals 19 (unchanged vs head 2597/2744, 93, 19) |
+| newly DIFFERENT vs head | 0x00463640 ADMITTED (ADMITTED.tsv), 0x005af8f0 ADMITTED, 0x005b09c0 replay-C4 body (source re/match/s26/005b09c0.c = verify/provinsitu_ref1_20261121/PROMOTIONS.tsv) |
+| listed unit -> 100% neighbour fallback | none (refusals unchanged at 19; provisional VS2022 units 301 -> 304 = 0x0045efe0, 0x004b42c0, 0x004228f0) |
+| rva-lint | OK, NEW 0 (741 allowlisted) |
+| VS2022 exe | links (both builds every step); BINDINGS.tsv from the audio plan regenerated (bindings --profile audio, no --step); raceload bindings not run (rule 14) |
+| PROVISIONAL.tsv duplicate keys | `git show HEAD:re/match/PROVISIONAL.tsv | cut -f1 | sort | uniq -d` empty |
+| C4 counts | byte-matched bodies newly bound: 0x00418990, 0x0041b450, 0x0041ad60 (linked), 0x004721e0, 0x004721b0, 0x00472150, 0x004075a0, 0x005b7750, 0x005b7a90, 0x005c7330, 0x0041efc0, 0x005b0df0, 0x005b11f0 (match); replay-C4 0x005b09c0; admitted 2; provisional 3 |
+| frida folders | 2 before, 17 new after; none from this row (no Frida harness run here), none deleted |
+
+## 5. Merged on this branch
+
+orch/RACE-TICK-SRC-AUDIO-62 @ b69cbb4af, e23a7be4f, 73eaa5470; orch/RACE-TICK-SRC-FRAME-62 @ 410ad5e9e, 342431055 (PROVISIONAL.tsv
+conflicts resolved as a union, one row per RVA, 0x005c7330's row dropped per 73eaa5470).
+
+## 6. Left
+
+- 0x0041eaa0 boot stand-in (this stop) and the other boot stand-ins of Match/PortTop_00402750.cpp with C4 match sources
+  (0x0041bec0, 0x0041cb10, 0x0041d6e0, 0x0041def0, 0x0041c100, 0x0041db90, 0x0041a1e0, 0x00418980): none has an exe body yet.
+- L0 hand-off #2: orch/RACE-TICK-SRC-00401DA0 @ 53a633142 (0x00401da0, raceframe), not merged yet.
+- 0x00404320 needs a source / replay row.

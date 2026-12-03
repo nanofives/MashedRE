@@ -32,3 +32,15 @@ unclean_reuse	0048fd40
 unclean_reuse	0048fd70
 unclean_reuse	00490490
 unclean_reuse	004914b0
+# RACE-BIND-62 (run 62, L0 hand-off #3, verify/raceload_20261203/RESULT_RACE-TICK-SRC-FRAME-62.md): 0x004b42c0 PROVISIONAL (ref1 in-situ 600 of 600 2 of 2, 10635 calls; class P4) has one exe body, raceload's prov_bind wrapper; reuse it
+alias	004b42c0	PortTop_Bound_004b42c0	Match/PortTop_004b42c0.cpp
+# RACE-BIND-62 (run 62, L0, orch/RACE-TICK-SRC-FRAME-62 @ 342431055, verify/raceload_20261203/RESULT_RACE-TICK-SRC-FRAME-62.md): class-A render-frame stop 0x004228f0 (caller 0x00420050), PROVISIONAL 90.0%, in-situ ref1 replay IDENTICAL-FOR-N 600 of 600 2 of 2, body executed 10135 times; class P4
+prov_bind	004228f0
+# RACE-BIND-62 (L0 hand-off #4, orch/RACE-TICK-SRC-00404320 @ acdfc03a7): 0x00404320 (re/match/s01/00403fa0.c, byte match, re/promotions/RACE-TICK-SRC-00404320.tsv) and its 6 matched callees have one exe body each, raceload's wrappers; reuse them
+alias	00404320	PortTop_Bound_00404320	Match/PortTop_00404320.cpp
+alias	00403c60	PortTop_Bound_00403c60	Match/PortTop_00403c60.cpp
+alias	00403d30	PortTop_Bound_00403d30	Match/PortTop_00403d30.cpp
+alias	00403db0	PortTop_Bound_00403db0	Match/PortTop_00403db0.cpp
+alias	00403ed0	PortTop_Bound_00403ed0	Match/PortTop_00403ed0.cpp
+alias	004041c0	PortTop_Bound_004041c0	Match/PortTop_004041c0.cpp
+alias	00427ad0	PortTop_Bound_00427ad0	Match/PortTop_00427ad0.cpp

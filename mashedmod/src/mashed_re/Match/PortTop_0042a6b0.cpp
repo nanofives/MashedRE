@@ -8,7 +8,7 @@
 #define FUN_0042a6b0 PortTop_Bound_0042a6b0
 #define FUN_0042a530 PortTop_Bound_0042a530
 #define FUN_004b3d20 PortTop_Bound_004b3d20
-#define FUN_004b3d80 Orig_004b3d80   // exe body (Match/PortTop_004b3d80.cpp)
+#define FUN_004b3d80 MatchS06_0042a6b0_Call004b3d80   // Match/MatchS06_0042a6b0.cpp: the source passes 1 argument, Orig_004b3d80 takes 3; declared deviation there, 2nd / 3rd passed as 0
 extern "C" {
 #include "../../../../re/match/s06/0042a6b0.c"
 }

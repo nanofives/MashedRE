@@ -45,7 +45,7 @@
 #define FUN_00414180 PortTop_RFStop_00414180   // named stop
 #define FUN_00414220 PortTop_RFStop_00414220   // named stop
 #define FUN_00418860 PortTop_RFStop_00418860   // named stop
-#define FUN_00418990 PortTop_RFStop_00418990   // named stop
+#define FUN_00418990 PortTop_Bound_00418990   // exe body (Match/PortTop_00418990.c)
 #define FUN_004189a0 PortTop_RFStop_004189a0   // named stop
 #define FUN_00419760 PortTop_RFStop_00419760   // named stop
 #define FUN_0041a250 PortTop_RFStop_0041a250   // named stop
