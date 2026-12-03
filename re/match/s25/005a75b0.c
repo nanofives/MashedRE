@@ -3,6 +3,7 @@
    &DAT_007dca18), FastSqrt-table path through a float/uint/ushort union, permuter swap/commute applied. Residual: x87 operand order and
    fcomp/fnstsw flag-test forms, register use; not tuned further for budget. Class (a)/(b): x87 compare+order residuals. */
 /* PROV-FIX-9 2026-11-12 (verify/provfix9_20261112/RESULT_PROV-FIX-9.md, diagnosis verify/provcrash_20261112/RESULT_PROV-CRASH-12.md): three statement orders follow the original: exponent read after u.f = fVar11 (0x005a7655..0x005a7664); node->prev takes the old prev first (0x005a777b..0x005a7788); old tail linked before DAT_007dca1c moves (0x005a77e6..0x005a77ee). Best now 43.5%. */
+/* RACE-TICK-SRC-005A75B0 2026-12-03 (run 62): rewritten, 43.5% -> 65.1% under both ddk and rw9044 /O2 /Ob1 /G5 (verify/match_20261203/src5a75b0/RESULT_RACE-TICK-SRC-005A75B0.md). Distance held in the union u (the original keeps it in u's stack slot, 0x005a7600), sum order dz*dz + (dy*dy + dx*dx) gives the original's x87 sequence (dy*dy, dx*dx, add, dz*dz, add at 0x005a75e6..0x005a760a), the far/near arm as d / n locals, near test as !(near*near > dist), loop as for(;;) with the two continue arms (0x005a7714..0x005a7765). Residual: ebx = 1 held in a register in the original (0x005a75cb; test bl,al 0x005a7670; test [ecx+0xc],bl 0x005a7705; or eax,ebx), dx/dy/dz as fsubr against fsub here (same squares), the gain = 1 block placement (0x005a76af), stack slot offsets. */
 /* MATCH-S25 0x005a75b0: hand-matched (h1). */
 /* ---- MATCH-S11 preamble (same text in every re/match/s11 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
@@ -46,92 +47,85 @@ MGLOBAL(V *, DAT_007dca1c, 0x007dca1c);
 // MATCH: 0x005a75b0 FUN_005a75b0
 void FUN_005a75b0(V *param_1)
 {
-  V *piVar12;
-  float fVar3;
-  V *piVar4;
+  V *node;
+  V *next;
+  V *prev;
+  V *pos;
   FU u;
-  float fPrev;
-  float fVar11;
-  V *piVar5;
-  V *piVar9;
-  float fVar2;
-  float fVar7;
-  uint uVar10;
-  piVar9 = param_1;
+  float d, n, dx, dy, dz, dist, fFar, fNear, gain, s, nextS, prevS;
+  uint e;
   param_1->score = 0;
-  if (!(param_1->vol > DAT_005d757c)) goto LAB_005a7705;
-  fVar7 = DAT_005cc320;
-  if ((param_1->obj[0x54] & 2) != 0) {
-    fVar3 = param_1->far_;
-    fVar2 = param_1->near_;
-    fVar11 = (DAT_007dca4c - param_1->x2) * (DAT_007dca4c - param_1->x2) +
-             (DAT_007dca44 - param_1->x0) * (DAT_007dca44 - param_1->x0) +
-             (DAT_007dca48 - param_1->x1) * (DAT_007dca48 - param_1->x1);
-    if (fVar2 * fVar2 <= fVar11) goto LAB_005a7705;
-    if (fVar11 != DAT_005d757c) {
-      u.f = fVar11;
-      uVar10 = (u.u >> 0x17) - 0x7f;
-      u.u = u.u & 0x7fffff;
-      if ((uVar10 & 1) != 0) {
-        u.u = u.u | 0x800000;
+  if (param_1->vol > DAT_005d757c) {
+    if ((param_1->obj[0x54] & 2) != 0) {
+      fNear = param_1->near_;
+      fFar = param_1->far_;
+      dx = param_1->x0 - DAT_007dca44;
+      dy = param_1->x1 - DAT_007dca48;
+      dz = param_1->x2 - DAT_007dca4c;
+      u.f = dz * dz + (dy * dy + dx * dx);
+      if (!(fNear * fNear > u.f)) goto LAB_end;
+      if (u.f != DAT_005d757c) {
+        e = (u.u >> 0x17) - 0x7f;
+        u.u = u.u & 0x7fffff;
+        if ((e & 1) != 0) {
+          u.u = u.u | 0x800000;
+        }
+        u.u = ((int)DAT_00633b48[u.s[1]] << 0x10) | ((short)((short)e >> 1) + 0x7f) * 0x800000;
       }
-      u.u = ((int)DAT_00633b48[u.s[1]] << 0x10) | ((short)((short)uVar10 >> 1) + 0x7f) * 0x800000;
-      fVar11 = u.f;
-    }
-    if ((fVar11 >= fVar3) &&
-       (fVar7 = (((fVar2 - fVar3) - (fVar11 - fVar3)) /
-                (DAT_00632f08 * (fVar11 - fVar3) + (fVar2 - fVar3))) * param_1->vol,
-       fVar7 <= DAT_005d757c)) goto LAB_005a7705;
-  }
-  param_1->score = param_1->a * param_1->b + fVar7 * (DAT_005cc320 - param_1->b);
-LAB_005a7705:
-  if (0 != (param_1->flags & 1)) {
-    piVar4 = param_1;
-    do {
-      piVar12 = piVar4;
-      piVar4 = piVar12->next;
-      piVar5 = piVar12->prev;
-      fVar7 = DAT_005cc574;
-      if (piVar4 != (V *)&DAT_007dca18) {
-        fVar7 = piVar4->score;
-      }
-      if (piVar5 == (V *)&DAT_007dca18) {
-        fPrev = -1.0f;
+      if (u.f < fFar) {
+        gain = DAT_005cc320;
       }
       else {
-        fPrev = piVar5->score;
+        d = u.f - fFar;
+        n = fNear - fFar;
+        gain = ((n - d) / (DAT_00632f08 * d + n)) * param_1->vol;
+        if (gain <= DAT_005d757c) goto LAB_end;
       }
-    } while ((fVar7 < param_1->score) || (piVar4 = piVar5, param_1->score < fPrev));
-    if (piVar12 != piVar9) {
-      *(V **)piVar9->prev = piVar9->next;
-      piVar9->next->prev = piVar9->prev;
-LAB_005a777b:
-      piVar9->next = piVar12;
-      piVar9->prev = piVar12->prev;
-      *(V **)piVar12->prev = piVar9;
-      piVar12->prev = piVar9;
     }
-    piVar9->flags = piVar9->flags | 1;
-    return;
-  }
-  *(V **)param_1->prev = param_1->next;
-  param_1->next->prev = param_1->prev;
-  {
-    V *puVar8 = DAT_007dca1c;
-    piVar12 = DAT_007dca18;
-    if (piVar12 != (V *)&DAT_007dca18) {
-      do {
-        if (param_1->score < piVar12->score) {
-          if (piVar12 != (V *)&DAT_007dca18) goto LAB_005a777b;
-          break;
-        }
-        piVar12 = piVar12->next;
-      } while (piVar12 != (V *)&DAT_007dca18);
+    else {
+      gain = DAT_005cc320;
     }
-    param_1->prev = puVar8;
-    param_1->next = (V *)&DAT_007dca18;
-    *(V **)DAT_007dca1c = param_1;
-    DAT_007dca1c = param_1;
-    param_1->flags = param_1->flags | 1;
+    param_1->score = param_1->a * param_1->b + gain * (DAT_005cc320 - param_1->b);
   }
+LAB_end:
+  if ((param_1->flags & 1) != 0) {
+    s = param_1->score;
+    node = param_1;
+    for (;;) {
+      next = node->next;
+      prev = node->prev;
+      nextS = (next == (V *)&DAT_007dca18) ? DAT_005cc574 : next->score;
+      prevS = (prev == (V *)&DAT_007dca18) ? -1.0f : prev->score;
+      if (s > nextS) { node = next; continue; }
+      if (s < prevS) { node = prev; continue; }
+      break;
+    }
+    if (node == param_1) {
+      param_1->flags = param_1->flags | 1;
+      return;
+    }
+    *(V **)param_1->prev = param_1->next;
+    param_1->next->prev = param_1->prev;
+    pos = node;
+  }
+  else {
+    *(V **)param_1->prev = param_1->next;
+    param_1->next->prev = param_1->prev;
+    for (pos = DAT_007dca18; pos != (V *)&DAT_007dca18; pos = pos->next) {
+      if (param_1->score < pos->score) break;
+    }
+    if (pos == (V *)&DAT_007dca18) {
+      param_1->next = (V *)&DAT_007dca18;
+      param_1->prev = DAT_007dca1c;
+      *(V **)DAT_007dca1c = param_1;
+      DAT_007dca1c = param_1;
+      param_1->flags = param_1->flags | 1;
+      return;
+    }
+  }
+  param_1->next = pos;
+  param_1->prev = pos->prev;
+  *(V **)pos->prev = param_1;
+  pos->prev = param_1;
+  param_1->flags = param_1->flags | 1;
 }
