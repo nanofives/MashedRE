@@ -1,0 +1,4 @@
+[1/1] 0x005aa180 match PASS byte-identical 82 B, relocheck OK (3/0)
+batch: 1 pass, 0 refused, 0 skipped (already C4), 1 rows  [by route: match=1]
+dry run: nothing written. CHANGELOG lines that --apply would prepend:
+  2026-12-03  0x005aa180  FUN_005aa180  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s26/005aa180.c; evidence: <RESULT>
