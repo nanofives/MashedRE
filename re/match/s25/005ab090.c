@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Ob1 /G5
-/* MATCH-S25 0x005ab090 (h2): best 85.7% (regs 88.6%), class b. switch(param_3){case 2}; store order of [0x10]/[0x11] and constant-1 register reuse. relocheck BAD only because the code differs from the original. */
+// TOOLCHAIN rw9044
+/* MATCH-S25 0x005ab090 (h2): 85.7% raised to 100% byte-identical (RACE-TICK-SRC-005AB090, run 63): param_2[3] = 1 written first (c2 9044 gives the constant 1 its own register, edx, while the zero register ecx is live) and param_7 read through a volatile lvalue into a local (keeps the param_7 load after param_5, so param_5 takes edx and the 0x11 / param_5 pushes land before the tail stores). */
 /* ---- MATCH-S11 preamble (same text in every re/match/s11 source; not part of any function body) ----
    C under the DDK (match.py), C++ under VS2022 when the port includes this file (MATCH_PORT). */
 #ifndef MATCH_PREAMBLE
@@ -32,22 +33,24 @@ int * FUN_005ab090(int *param_1,int *param_2,int param_3,int param_4,undefined4 
                   int param_7)
 
 {
+  int t7;
   *param_1 = param_3;
   param_1[2] = 0;
   param_1[1] = param_4;
   switch (param_3) {
   case 2:
+    param_2[3] = 1;
     param_2[2] = 0;
     param_2[1] = 0;
     param_2[4] = 0;
     param_2[9] = 0;
-    param_2[3] = 1;
-    param_2[0x11] = param_6;
     param_2[0x10] = 1;
+    param_2[0x11] = param_6;
     param_2[0xe] = (int)FUN_005ab100;
     param_2[0xf] = (int)param_2;
     *param_2 = (int)param_1;
-    param_2[0x12] = param_7;
+    t7 = *(volatile int *)&param_7;
+    param_2[0x12] = t7;
     FUN_00550670(param_5,0x11,FUN_005ab710,param_2);
     break;
   }
