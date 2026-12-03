@@ -26,6 +26,7 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-03  0x00407be0  FUN_00407be0  ADMITTED admitted->suspended  EQUIV-ADMIT-407BE0-DIVERGES: replay DIVERGED@302 block 0x00896400, 0 of 4 controls; row commented out in re/match/ADMITTED.tsv (admitted total 65->64); evidence: verify/oracle_allowed_20261203/RESULT_ORACLE-ALLOWED-SET-62.md
 2026-12-03  0x00407be0  FUN_00407be0  C4->C3  demoted: c4=frida-replay withdrawn, body DIVERGED@302 (block 0x00896400) on the new refs, 0 of 4 controls; evidence: verify/oracle_allowed_20261203/RESULT_ORACLE-ALLOWED-SET-62.md
 2026-12-03  0x00538d60  FUN_00538d60  PROVISIONAL provisional->refused  DIVERGED@301 on the new refs, 0 of 4 controls; evidence: verify/oracle_allowed_20261203/RESULT_ORACLE-ALLOWED-SET-62.md
 2026-12-03  0x00539ec0  FUN_00539ec0  PROVISIONAL provisional->refused  original AVs at the race anchor with the body live, 2 of 2; evidence: verify/oracle_allowed_20261203/RESULT_ORACLE-ALLOWED-SET-62.md

@@ -315,3 +315,7 @@ frida-<hash> folders: 40 created by this row, 40 deleted (state paragraph).
 - 0x00539ec0 fault address [UNCERTAIN] (register).
 - The five [UNCERTAIN] lines (register), each settled by one --watch-write or ReadFile-hook run after the reboot. None of them
   changes what the compare drops.
+
+## 6b. 0x00407be0 suspended in re/match/ADMITTED.tsv (parent decision, 2026-12-03)
+
+Row EQUIV-ADMIT-407BE0-DIVERGES: the row is kept but commented out (`#0x00407be0 ...`) under a `# SUSPENDED 2026-12-03` note line; every reader of the file skips `#` lines or keeps only rows starting `0x`. admitted_count.py (prov_drop.admitted_rvas, rw_tail_recount tsv, porttop_bind.py:283 and :1664): 65 before, 64 after, 0x00407be0 out in all four (admitted_count_after.txt). ADMITTED and PROVISIONAL dup keys 0, rva-lint NEW=0.
