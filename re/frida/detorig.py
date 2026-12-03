@@ -294,6 +294,15 @@ def run(args):
             cfg["prov"] = {"rlog": [x.strip() for x in args.prov_rlog.split(",") if x.strip()],
                            "snap": snap, "bodies": bodies, "count": cnt, "wlog": args.prov_wlog, "wstride": (json.loads(Path(args.prov_wstride).read_text()) if args.prov_wstride else None), "warm": args.prov_warm, "probe": args.prov_probe, "wcap": args.prov_wcap, "wlive": (str(out / "wlive.jsonl").replace("\\", "/") if args.prov_wlog else "")}
             print(f"  prov: {len(bodies)} bodies, {len(cnt)} counters", flush=True)
+        if args.census_sites:
+            # RACE-TICK-CENSUS-TICK1-ORIG: counting INT3 census from the race anchor (detorig.js censusArm). Sites file:
+            # one "va<TAB>byte" per line (hex VA, the on-disk byte at that VA in <root>/original/MASHED.exe).
+            cs = []
+            for l in Path(args.census_sites).read_text().splitlines():
+                if l and not l.startswith("#"):
+                    va, b = l.split("\t")[:2]; cs.append([int(va, 16), int(b, 16)])
+            cfg["census"] = {"sites": cs, "tick": int(args.census_tick, 16), "limit": args.census_limit, "live": str(out / "census_live.jsonl").replace("\\", "/")}
+            print(f"  census: {len(cs)} sites, tick 0x{int(args.census_tick, 16):08x}, limit {args.census_limit}", flush=True)
         if args.warp_clock:
             cfg["warpClock"] = args.warp_clock
         if args.boot:
@@ -306,7 +315,9 @@ def run(args):
                 cfg["ckptTicks"] = [int(x) for x in args.ckpt_ticks.split(",") if x != ""]
             if args.neg_tick:
                 cfg["negTick"] = args.neg_tick
-        meta["cfg"] = {k: v for k, v in cfg.items() if k != "prov"}
+        meta["cfg"] = {k: v for k, v in cfg.items() if k not in ("prov", "census")}
+        if "census" in cfg:
+            meta["census_cfg"] = {"sites": len(cfg["census"]["sites"]), "tick": cfg["census"]["tick"], "limit": cfg["census"]["limit"], "file": args.census_sites}
         if "prov" in cfg:
             meta["prov_cfg"] = {"bodies": [b["rva"] for b in cfg["prov"]["bodies"]], "count": cfg["prov"]["count"], "file": args.prov}
         src = "const DETORIG_CFG = " + json.dumps(cfg) + ";\n" + (HERE / "js" / "detorig.js").read_text(encoding="utf-8")
@@ -383,6 +394,17 @@ def run(args):
                 (out / "inputrec.json").write_text(json.dumps({"format": "mashed-inputrec-1", "tick_anchor": p["tick_anchor"],
                                                                "overflow": p["overflow"], "rows": rows}), encoding="utf-8")
                 print(f"  inputrec: {p['rows']} rows, anchor tick {p['tick_anchor']}, overflow {p['overflow']}", flush=True)
+            elif p["kind"] == "census_arm":
+                (out / "census_arm.json").write_text(json.dumps(p, indent=0))
+                meta["census_arm"] = {k: p[k] for k in p if k != "skipped"}; meta["census_arm"]["skipped"] = len(p["skipped"])
+                print(f"  census armed {p['armed']} of {p['sites']} sites, {len(p['skipped'])} skipped, main {p['main']} N={p['n_clock']}", flush=True)
+            elif p["kind"] == "census":
+                (out / f"census_{p['stage']}.bin").write_bytes(data or b"")
+                (out / f"census_{p['stage']}.json").write_text(json.dumps(p, indent=0))
+                meta.setdefault("census", {})[p["stage"]] = {"stats": p["stats"], "n_clock": p["n_clock"], "file": f"census_{p['stage']}.bin"}
+                print(f"  census {p['stage']} N={p['n_clock']} stats={p['stats']}", flush=True)
+            elif p["kind"] == "census_err":
+                meta["census_err"] = p["msg"]; print("  CENSUS ERROR", p["msg"], flush=True)
             elif p["kind"] == "done":
                 state["done"] = True
                 meta["done"] = p
@@ -599,6 +621,9 @@ if __name__ == "__main__":
     ap.add_argument("--prov-snap", default="", help="T2-RACEPATH-CENSUS: comma list rva[:enter|leave][#N]; with --prov-count, copy every counter at the first (or N-th) enter/leave of each (prov.json snaps)")
     ap.add_argument("--prov-probe", action="store_true", help="T2-RACETICK-CENSUS: with --prov-count, attach each counter as a probe (bare onEnter pointer, no return-address replacement)")
     ap.add_argument("--prov-rlog", default="", help="RACE-LOAD-RAND-COUNT-231: comma list of RVAs whose calls go into an ordered native log (index, return address, tid, arg0): rlog_<stage>.bin/.json; needs --prov-count")
+    ap.add_argument("--census-sites", default="", help="RACE-TICK-CENSUS-TICK1-ORIG: va<TAB>byte file; counting INT3 census of every site from the race anchor (census_t1/final/end.bin)")
+    ap.add_argument("--census-tick", default="0x004111c0", help="RACE-TICK-CENSUS-TICK1-ORIG: race tick entry that splits the census counts")
+    ap.add_argument("--census-limit", type=int, default=300, help="RACE-TICK-CENSUS-TICK1-ORIG: counting stops at the leave of this tick entry")
     ap.add_argument("--prov-count", default="", help="comma list or file of RVAs that get a native call counter only (census)")
     ap.add_argument("--warp-at", type=int, default=600, help="N after install at which the warp runs")
     ap.add_argument("--boot", action="store_true", help="RO-MENU-REPLAY: frida-spawn, install at the PE entry point, hash every tick from boot (needs --clock tick)")
