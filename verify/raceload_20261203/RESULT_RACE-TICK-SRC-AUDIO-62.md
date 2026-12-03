@@ -1,4 +1,4 @@
-not met (in progress): 1 of 6 functions done (0x00463640 admitted, EQUIV). Left: 0x0045efe0, 0x005af8f0, 0x005b7750, 0x005b7a90, 0x005c7330.
+not met (in progress): 4 of 6 functions sourced and listed (0x00463640 and 0x005af8f0 admitted, EQUIV; 0x0045efe0 and 0x005c7330 PROVISIONAL on the ref1 replay). Left: 0x005b7750, 0x005b7a90 (no hooks.csv row, no source), then the 0x0045efe0 byte match.
 
 # RESULT RACE-TICK-SRC-AUDIO-62 (run 62, 2026-12-03)
 
@@ -89,3 +89,45 @@ Source `re/match/s26/005af8f0.c` unchanged (last commit `12234ab8b`), sha256
 | ref1 replay (prior) | IDENTICAL-FOR-600, 46 calls executed (PROV-INSITU-REF1 VERDICTS.tsv), same source |
 
 Row added to `re/match/ADMITTED.tsv`. Not C4.
+
+## 3. 0x0045efe0 (caller 0x00466b50, 2724 calls) and 0x005c7330 (68946 calls): PROVISIONAL on the ref1 replay
+
+L0 decision (Claude, 2026-12-03): list both now on their current sources, with the PROV-INSITU-REF1 lines as evidence; a
+later byte match replaces the line. One `re/match/PROVISIONAL.tsv` row each (neither RVA was in the file).
+
+| rva | source (unchanged) | match.py --bytes | equiv.py (d1a827e7d) | replay (VERDICTS.tsv) |
+|---|---|---|---|---|
+| 0x0045efe0 | `re/match/s10/0045efe0.c` `64cc344b2`, sha256 `73519f686d642123125e05d4937fa55596ea7efbeb6bc81c2972d70d8b9754e5` | 89.8%, 401/402 ins, 172 bytes from +0x14c | NOT-PROVEN x87-region, orig 0x0045f105 instruction 5: `fstp m4[eax+0x3c]` vs `fld st(0)` | IDENTICAL-FOR-600 (2724 calls executed), IDENTICAL-FOR-2724 on the 2026-11-11 long race |
+| 0x005c7330 | `re/match/s28/005c7330.c` `769f09634`, sha256 `a588905c7737ee4e728d07fa6a1e95a95984f1e0042aa213d5b621630437bda5` | 29.3%, 89/123 ins, 237 bytes from +0x0 | NOT-PROVEN x87-region, orig 0x005c7330 instruction 3: `fld m4[esi+0x48]` vs `fstp m4[esp+0x8]` | IDENTICAL-FOR-600 (68945 calls executed) |
+
+The PROV-INSITU-REF1 replay links the XP DDK object of each source (PREREG_PROV-INSITU-REF1.md:17, provlink.py), so it
+ran exactly the code `match.py` compares here. Both units hold one function, and neither was byte-identical, so listing
+them takes no IDENTICAL function out of the object build (rule 40). In the exe a provisional row keeps its VS2022 body
+(ddkobj.py `load_provisional`, DDKOBJ-PROV-MIXED-UNIT).
+
+Instructions that differ (rule 40, both below or at 90%):
+
+- **0x0045efe0.** At 0x0045f12b the original keeps `22050.0 - sin(DAT_0069059c) * 500.0` on the x87 stack (`fld st(0)`;
+  `fstp dword [eax+0x3c]`; `fstp dword [esp]` into FUN_005a6dc0 at 0x0045f13f; `fstp st(0)` on the `h == 0` path at
+  0x0045f151). The source re-reads `obj->freq` (`mov edx,[eax+0x3c]; push edx`), so the same float value reaches
+  FUN_005a6dc0. After that only eax/ecx/edx renaming to the end of the 0x0045f1e4 block and in the 0x590-slot SETPOS
+  stores after 0x0045f279 (one obj pointer reload in another register). No arithmetic or call-order difference.
+  Tried in this row (all spill the value to `fst [esp+4]`, frame 0x28, 81.8%): an `__inline` helper with a float,
+  double or long double parameter, a block-scoped double local, and a local copy of the phase global under the
+  double-evaluating `FREQ` macro. The global form under `FREQ` recomputes `sin` (93.8% score, 879 bytes). The original
+  does double-evaluate the macro argument for the two FUN_00472650 blocks (calls at 0x0045f04d and 0x0045f07a), so the
+  source's macro shape is right there.
+- **0x005c7330.** (1) **Arithmetic:** the original computes `x * 0.5f + 0.5f` (`fmul dword [0x5cc32c]`;
+  `fadd dword [0x5cc32c]`, 0x005c7353 / 0x005c7359; 0x5cc32c = `0000003f` = 0.5f). The DDK object of this source
+  computes `(x + 1.0f) * 0.5f` (`fadd __real@3f800000`; `fmul [0x5cc32c]`): cl factors the source's `x * C + C`. The two
+  forms can round differently. The replay saw no divergence over 68945 calls. [UNCERTAIN] for other inputs: one line in
+  `re/orchestrator/UNCERTAIN_REGISTER.md` (test: a long-race replay of the object body, or a source that keeps
+  `x * C + C` under the DDK). (2) The three float-to-int stores use `call __ftol` where the original inlines
+  `fnstcw / or ah,0xc / fldcw / fistp / fldcw` (3 sites). (3) The original moves the fVar1 product and the two
+  sqrt-table operands through fixed stack dwords esp+0x8 / 0x10 / 0x18 (frame `sub esp,0x1c`); this object uses
+  `push ecx` / esp+4 / esp+0xc. (4) The original hoists `mov edx,0x800000` (`or ecx,edx`); this object uses an
+  immediate.
+
+Checks before the commit: `cut -f1 re/match/ADMITTED.tsv | sort | uniq -d` and
+`git show HEAD:re/match/PROVISIONAL.tsv | cut -f1 | sort | uniq -d` print nothing. VS2022 C++ compile (MATCH_PORT) of
+0x0045efe0: OK.
