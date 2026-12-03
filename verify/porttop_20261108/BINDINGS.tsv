@@ -2278,7 +2278,6 @@ rva	name	kind	exe_symbol	note	level	caller
 0x0045de80	FUN_0045de80	near-match	PortTop_Bound_0045de80	RACE-LOAD-WALLS-REBIND: re/match/s10/0045de80.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_0045de80.cpp	3	0x00462950
 0x0045e160	FUN_0045e160	matched	PortTop_Bound_0045e160	RACE-LOAD-BIND-C4-WALLS: re/match/s10/0045e160.c (c4=match), Match/PortTop_0045e160.cpp	3	0x00462950
 0x0045e2a0	FUN_0045e2a0	matched	PortTop_Bound_0045e2a0	RACE-LOAD-BIND-C4-WALLS: re/match/s10/0045e2a0.c (c4=match), Match/PortTop_0045e2a0.cpp	3	0x00462950
-0x00462950	FUN_00462950	near-match	PortTop_Bound_00462950	RACE-LOAD-BIND-C4-WALLS: re/match/s10/00462950.c (L-126 provisional, re/match/PROVISIONAL.tsv, NOT matched, knob path only), Match/PortTop_00462950.cpp	2	0x00426e10
 0x00471430	FUN_00471430	matched	PortTop_Bound_00471430	RACE-LOAD-BIND-C4-WALLS: re/match/s11/00471430.c (c4=match), Match/PortTop_00471430.cpp	5	0x0047b3c0
 0x00471450	FUN_00471450	matched	PortTop_Bound_00471450	RACE-LOAD-BIND-C4-WALLS: re/match/s11/00471450.c (c4=match), Match/PortTop_00471450.cpp	5	0x0047b3c0
 0x00471490	FUN_00471490	matched	PortTop_Bound_00471490	RACE-LOAD-BIND-C4-WALLS: re/match/s11/00471490.c (c4=match), Match/PortTop_00471490.cpp	5	0x0047b3c0
@@ -3049,3 +3048,4 @@ rva	name	kind	exe_symbol	note	level	caller
 0x00538d60	FUN_00538d60	missing	PortTop_RLStop_00538d60	PORT-OT-RACE: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	5	0x00538c80
 0x00539ec0	FUN_00539ec0	missing	PortTop_RLStop_00539ec0	PORT-OT-RACE: named stop (log + exit code = rva, Match/PortTop_RaceLoadStops.cpp). No matched or admitted body	5	0x00538c80
 0x0055b4a0	FUN_0055b4a0	missing	PortTop_BulkStop_0055b4a0	RACE-BIND-C4-BULK: named stop (log + exit code = rva, Match/PortTop_BulkStops.cpp). No matched or admitted body	3	0x0055b080
+0x00462950	FUN_00462950	matched	PortTop_Bound_00462950	RACE-TICK-STACK-63: re/match/s10/00462950.c (c4=match), Match/PortTop_00462950.cpp	2	0x00426e10
