@@ -1,4 +1,4 @@
-not met, stop moved from 0x0045ba10 to the audio timer call of original 0x005a75b0 after the first race frame and render frame (RO_RFWAD-p1, 0x0040d110 executed, the 0x0041efc0 AV gone); race ticks completed 0 (clean build of 910fbbaf6); placeholders on path 38 (RFWAD) / 39 (RFWA)
+not met, stop moved from 0x0045ba10 to the audio timer call of original 0x005afa00 after the first race frame and render frame (RO_RFWAD-r1, 0x0040d110 executed, 0x005a75b0 bound PROVISIONAL and passed); race ticks completed 0 (clean build of 7320290be); placeholders on path 38 (RFWAD) / 39 (RFWA)
 
 # RESULT RACE-TICK-BIND-0045BA10-STATIC (run 62, stack worker, orch/RACE-BIND-62)
 
@@ -7,6 +7,39 @@ Worker claude-opus-5-5 high on claude3. Worktree `.worktrees\RACE-BIND-62` (from
 (builds\, exes\, arms\), clean-build trees `D:\MashedWT\RACE-BIND-62_clean\<sha>`.
 UNCERTAIN_REGISTER / VERDICTS hits (L-189): 0x004a842d 1 register line (CRT, no action); 0x0045ba10, 0x00418990, 0x0041b450,
 0x0041eaa0, 0x004721e0, 0x004075a0, 0x00404320, 0x0041ebb0, 0x00476df0: none.
+
+## 0h. 7320290be (on c3af30c6f; hand-off #11, run end): 0x005a75b0 bound, RO_RFWAD-r1 stops at the next timer callee 0x005afa00
+
+Since 0g: merge of c3af30c6f (orch/integration, fast-forward; the exe diff is one PROVISIONAL.tsv row order) and of
+orch/RACE-TICK-SRC-005A75B0 @ 5f1953a40; 0x005a75b0 bound PROVISIONAL (audio prov_bind, class P4, log/orch/DECISIONS.md): re/match/s25/005a75b0.c
+65.1%, NOT-PROVEN, in-situ ref1 replay with the body executed (55,932 calls per run) 3 of 3 body runs IDENTICAL-FOR-N 600 of 600
+against every pair of 3 no-body controls (9 of 9), rule 33 with the 3-control bar. The binder turns the named stop
+PortTop_AStop_005a75b0 into Match/PortTop_005a75b0.cpp (callers 0x005a7520 and 0x005a7560); no new stop under it.
+
+Clean build of c3af30c6f (before the bind): object exe sha256 5170f3915b408ffc..., VS2022 3ce8ec50...; IDENTICAL 2776/2956, DIFFERENT
+127, refusals 19; rva-lint NEW 0. Clean arms RO_RFWAD-q1 / RO_RFWA-q1: the same stops as p1 (0x005a75b0 timer call / AV exe+0x6B560).
+Menu walk s8_vs / s8_ddk (c3af30c6f): 8 of 8 runs rc 0, the head's 12 hashes (same 203-char list as s7).
+
+Clean build of 7320290be: object exe sha256 593f83827e11f2b1c31cc94d52e061d8cf600c9f898ec04658a671ebd9c7d570, VS2022 f84f3605...;
+IDENTICAL 2776/2956, DIFFERENT 127, refusals 19, units linked 2788/3116, provisional VS2022 units 309; rva-lint NEW 0.
+Menu walk s9_vs / s9_ddk (7320290be): @WALK@
+
+| item | RO_RFWAD-r1 (scored arm) | RO_RFWA-r1 |
+|---|---|---|
+| race ticks completed | 0 (no tick record after the anchor) | 0 |
+| anchor | reached (tick 300) | reached (tick 300) |
+| anchor-aligned compare | 0 of 0 (exe records after the anchor 0) | 0 of 0 |
+| full-run compare | IDENTICAL-FOR-N 16 of 300, first NEW block 0x67e800 at record 16 | 16 of 300 |
+| _rand by the anchor | 202 (srand 0x12345678 to 0xCEB0657A pinned at the anchor) | 202 |
+| end-of-load path | 0x0040d110 executed | not executed |
+| placeholders on path | 38 (39 minus 0x0040d110) | 39 |
+| honest stop | OT_TIMER STOP, log 686: the timer called original 0x005afa00 (C2, re/match/s26/005afa00.c 74.7%, no PROVISIONAL row, no replay); return address exe 0x00083FF2 | the same AV as q1: exe+0x6B560 read 0x80 under the RW core, log 651 |
+| own-image data pages executable | no | no |
+| code trap | mode 1, self-test PASS 7 of 7, selftest 16647 checks 0 fails | same |
+
+Records: verify/raceload_20261203/bind62/arm_RO_RFWAD-r1.md, arm_RO_RFWA-r1.md, fd_ref1_RO_RFWAD-r1{,_aligned}.md,
+fd_ref1_RO_RFWA-r1{,_aligned}.md, RAW_SHA256_RO_RFWAD-r1.txt, RAW_SHA256_RO_RFWA-r1.txt (q1 likewise). Next source wall: 0x005afa00
+(751 B, caller in the original 0x005af8f0 per re/match/s26/005af8f0.c).
 
 ## 0g. 910fbbaf6 (on 57e07f204; hand-off #10): RO_RFWAD-p1 reaches the race anchor with 0x0040d110 executed; RO_RFWA-p1
 
