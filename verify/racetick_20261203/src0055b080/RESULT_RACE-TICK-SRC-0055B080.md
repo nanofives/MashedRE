@@ -3,7 +3,7 @@ bound in the bulk profile (PortTop_Bound_0055b080, replacing the named stop Port
 No arm ran in this row (source + binding inputs only), so it makes no load, tick or compare claim: the stack worker's next arm
 measures where the stop moves.
 
-state: (2026-12-03) see section 5 for what is committed on orch/RACE-TICK-SRC-0055B080 (D:\MashedWT\RACE-TICK-SRC-0055B080, locked,
+state: (2026-12-03) done; sections 3-3a list what is committed on orch/RACE-TICK-SRC-0055B080 (D:\MashedWT\RACE-TICK-SRC-0055B080, locked,
 branched from orch/RACE-TICK-SRC-0057C3A0 @ a7f632144).
 
 # RESULT RACE-TICK-SRC-0055B080 (run 63, worker)
