@@ -13,7 +13,20 @@ for L in sys.argv[1:]:
     m = json.loads((D / L / "meta.json").read_text())
     log = (D / f"{L}.log").read_text(errors="replace").splitlines()
     keys = ("bootlen", "warp at", "race anchor", "=== rc", "exited", "error", "crash", "Traceback")
+    # 0x00911f80 (FUN_004c7a70, set at game start from the attached display) from the tick-1 checkpoint dump
+    w = "n/a"
+    for c in m.get("ckpt") or []:
+        if c.get("k", 0) >= 200 and int(c.get("tick", -1)) == 1 and (D / L / c["file"]).exists():
+            b = (D / L / c["file"]).read_bytes()
+            o = 0x00911f80 - 0x005ea000
+            w = f"0x{int.from_bytes(b[o:o + 4], 'little'):x}" if len(b) >= o + 4 else "dump too short"
+    disp = ctx.get("display")
+    if disp is None:
+        side = Path(__file__).resolve().parent / "runs" / "display_ref1_ref2.json"
+        disp = {"note": f"driver started before the display probe existed; snapshot {side.name} (same boot)",
+                **(json.loads(side.read_text()) if side.exists() else {})}
     lines = [f"# run {L} (REF-REFRESH-ON-NEW-BOARD)", "",
+             f"0x00911f80 at tick 1: {w}", f"display: {json.dumps(disp)[:700]}",
              f"dir {D.as_posix()}/{L}", f"root {ctx['root']}", f"harness head {ctx['harness_head']}",
              f"Windows boot: LastBootUpTime {ctx['boot_time'].get('LastBootUpTime')} (GetTickCount64: "
              f"{ctx['boot_time'].get('from_GetTickCount64')})",

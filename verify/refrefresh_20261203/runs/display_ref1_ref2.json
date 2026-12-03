@@ -1,0 +1,24 @@
+{
+ "taken": "2026-12-03 13:06:10",
+ "boot": {
+  "LastBootUpTime": "2026-12-03 12:41:25",
+  "from_GetTickCount64": "2026-12-03 12:41:25"
+ },
+ "display": {
+  "desktop_monitors": [
+   "Monitor gen\u201arico que no es PnP | DISPLAY\\DEFAULT_MONITOR\\1&28A6823A&0&UID256 | OK",
+   "Monitor PnP gen\u201arico | DISPLAY\\PHL04C3\\5&88E4EAE&0&UID37120 | OK"
+  ],
+  "video": [
+   "USB Mobile Monitor Virtual Display | 1920x1080@60Hz bpp=32 | OK",
+   "NVIDIA GeForce RTX 3070 | x@Hz bpp= | OK"
+  ],
+  "pnp_monitors": [
+   "Generic Monitor | DISPLAY\\DEFAULT_MONITOR\\1&28A6823A&0&UID256 | OK",
+   "Generic Monitor (Philips FTV) | DISPLAY\\PHL04C3\\5&88E4EAE&0&UID37120 | OK"
+  ],
+  "screens": [
+   "\\\\.\\DISPLAY5 primary=True 1920x1080@0,0 bpp=32"
+  ]
+ }
+}

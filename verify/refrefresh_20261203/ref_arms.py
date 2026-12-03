@@ -46,6 +46,27 @@ def boot_time():
     return {"LastBootUpTime": r.stdout.strip(), "from_GetTickCount64": tick}
 
 
+DISPLAY_PS = (
+    "Add-Type -AssemblyName System.Windows.Forms; "
+    "$s = [System.Windows.Forms.Screen]::AllScreens | ForEach-Object { \"$($_.DeviceName) primary=$($_.Primary) "
+    "$($_.Bounds.Width)x$($_.Bounds.Height)@$($_.Bounds.X),$($_.Bounds.Y) bpp=$($_.BitsPerPixel)\" }; "
+    "$m = Get-CimInstance Win32_DesktopMonitor | ForEach-Object { \"$($_.Name) | $($_.PNPDeviceID) | $($_.Status)\" }; "
+    "$v = Get-CimInstance Win32_VideoController | ForEach-Object { \"$($_.Name) | $($_.CurrentHorizontalResolution)x"
+    "$($_.CurrentVerticalResolution)@$($_.CurrentRefreshRate)Hz bpp=$($_.CurrentBitsPerPixel) | $($_.Status)\" }; "
+    "$p = Get-PnpDevice -Class Monitor -PresentOnly -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.FriendlyName) | $($_.InstanceId) | $($_.Status)\" }; "
+    "@{screens=@($s); desktop_monitors=@($m); video=@($v); pnp_monitors=@($p)} | ConvertTo-Json -Depth 3")
+
+
+def display_state():
+    """Display state at launch (ORACLE-ALLOWED-SET-62: 0x00911f80, FUN_004c7a70, is a sum over display formats set at boot, so it
+    follows the display attached when the game boots)."""
+    r = subprocess.run(["pwsh", "-NoProfile", "-Command", DISPLAY_PS], capture_output=True, text=True)
+    try:
+        return json.loads(r.stdout)
+    except ValueError:
+        return {"error": (r.stdout + r.stderr)[-400:]}
+
+
 def lock_status():
     r = subprocess.run(["py", "-3.12", LOCK, "status"], capture_output=True, text=True)
     return r.stdout.strip().splitlines()[:4]
@@ -60,7 +81,7 @@ for L in sys.argv[1:]:
     if out.exists():
         raise SystemExit(f"{out} exists; pick a new label (reference captures are never overwritten)")
     ctx = {"label": L, "out": out.as_posix(), "root": ROOT, "harness_head": head, "boot_time": boot_time(),
-           "start": time.strftime("%Y-%m-%d %H:%M:%S"), "lock_before": lock_status(), "root_hashes_before": hashes()}
+           "start": time.strftime("%Y-%m-%d %H:%M:%S"), "lock_before": lock_status(), "root_hashes_before": hashes(), "display": display_state()}
     cmd = ["py", "-3.12", LOCK, "run", "--label", "REF-REFRESH-ON-NEW-BOARD", "--",
            "py", "-3.12", "re/frida/detorig.py", "--label", L, "--out", out.as_posix(), "--clock", "tick", "--boot",
            "--q0", "0x40000000", "--tick-raw", RAW, "--timeout", os.environ.get("TMO", "600"), "--tick-cap", "600",
