@@ -26,3 +26,9 @@ mapping of the exe dump may differ from where the refs were read. Test: read the
 script's mapping.
 Both v2 and w1 are display-mismatch runs (rule 56): their stops (v2: OT_TIMER call of 0x005b1260; w1: OT_TIMER call of 0x005ab090)
 are not findings until re-run with DISPLAY5 primary.
+
+## v3 (18:03, DISPLAY5 the only screen, 1920x1080 at 0,0, checked before and after)
+
+| run | tick 1 at | 0x00911f80 | 0x00911f8c | 0x00616028 | 0x007d40b0 | verdict |
+|---|---|---|---|---|---|---|
+| RO_RFWAD-v3 (baseline, ad4d8c56c) | 18:03 | 0x9 | 0x3c | 0x280 | 0x780 | port gate FAIL on 0x00911f80 (want 0x12); stop unchanged (OT_TIMER call of 0x005b1260); sent to L0, stack arm held |
