@@ -19,6 +19,9 @@ JOBS = [("wb", ["--watch", "0x00912bb4,0x0068bcec", "--watch-from", "install", "
         ("wl_5ab090", ["--prov", BJ, "--prov-rvas", "0x005ab090", "--prov-count", "0x005ab090", "--prov-wlog", "8"])]
 JOBS += [(f"b_{r[2:]}", ["--prov", BJ, "--prov-rvas", r, "--prov-count", r]) for r in RVAS]
 JOBS += [("k4", [])]
+# L0 2026-12-03: 0x005ab090 is a byte match now (orch/RACE-TICK-SRC-005AB090 @ 799b1821e, bound c4=match, PROVISIONAL row dropped):
+# off the phase B list, write-log run included.
+JOBS = [(l, a) for l, a in JOBS if l not in ("wl_5ab090", "b_005ab090")]
 
 flt = sys.argv[1:]
 for label, args in JOBS:

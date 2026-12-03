@@ -198,7 +198,11 @@ its root / instrumentation dependence. The register line is closed with this (L0
   b_005a75b0 started 13:28:10 on DISPLAY1 before the gate was saved; its game (pid 19520, this row's) was stopped; set aside.
 - Batch paused at 13:29 (every launch refused: DISPLAY1 primary). Runs kept: k1, k2, k3 (each IDENTICAL-FOR-600 vs the new refs).
 
-## 6. Phase B (not started)
+## 6. Phase B
+
+Update (L0, 2026-12-03): 0x005ab090 is a byte match (orch/RACE-TICK-SRC-005AB090 @ 799b1821e), bound c4=match by the stack with its
+PROVISIONAL row dropped: removed from this list (32 binds now), and its write-log run is not run.
+
 
 Waits for: new ref1 / ref2 paths from L0 (REF-REFRESH-ON-NEW-BOARD), recorded after the reboot, with the RAW list of section 5.
 Plan: at least 3 no-body controls on the new refs (same root, same boot, same RAW), scored with this branch's prov_compare; then for
