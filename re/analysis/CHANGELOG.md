@@ -26,6 +26,7 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-03  0x005aa180  FUN_005aa180  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s26/005aa180.c; evidence: verify/match_20261203/src5aa180/RESULT_RACE-TICK-SRC-005AA180.md
 2026-12-03  0x005aa180  FUN_005aa180  (none)->C1  added (RACE-TICK-SRC-005AA180): 82 B, callees FUN_005ad320, FUN_005addd0, FUN_005ade90; source BYTE-IDENTICAL (ddk and rw9044), relocheck OK; evidence: verify/match_20261203/src5aa180/RESULT_RACE-TICK-SRC-005AA180.md
 2026-12-03  0x004ccef0  FUN_004ccef0  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s20/004ccef0.c; evidence: verify/rwcorehand_20261203/RESULT_RWCORE-HAND-3-AFTER-ANCHOR.md
 2026-12-03  0x00544a70  FUN_00544a70  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/rwl04/00544a70.c; evidence: verify/raceload_20261203/RESULT_RACE-TICK-SRC-544A70-544AD0-420290.md
