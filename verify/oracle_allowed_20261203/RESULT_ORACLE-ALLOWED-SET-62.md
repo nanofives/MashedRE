@@ -23,7 +23,7 @@ run: 78 (D:/MashedWT/ORACLE-ALLOWED-SET-62_data/frida_before.txt).
 |---|---|---|---|
 | BOOT-EXEPATH | 0x00773c40..0x00773d43 | named per-path writer: GetModuleFileNameA at 0x004abeb0 fills the 0x104-byte buffer 0x00773c40 (esi at 0x004abea9) with the install path, which carries the root folder name; measured: 0x00773c4c..0x00773c80 differ in every control vs ref1 / ref2 (ORACLE_REPEATABILITY.md s2), root-dependent, not run-dependent | per-path writer |
 | BOOT-K32PTR | 0x00773d60 | named per-boot writer: 0x004ae2d8 stores the GetProcAddress result (a kernel32 address, fixed per machine boot); measured: changed at the 2026-11-12 and 2026-12-01 reboots (RESULT_RO-CONTROL-DRIFT, RESULT_RACE-LOAD-STOP-00574920.md:91), and 75d8e8c0 (refs) vs 74b3e8c0 (controls) | per-boot writer |
-| BOARD-MODECOUNT | 0x00911f80 | named per-machine writer: FUN_004c7a70 sums the eax of [0x007d4108] vtable +0x18 over 3 formats (stores 0x004c7eb4/0x004c7ee5 or 0x004c8070/0x004c80a1); measured: 0x2b4 on the old board (ref1, ref2, p1..p3 vs old refs), 0x302 on this board in every control (ORACLE_REPEATABILITY.md s2; REF-REFRESH pre_strict_pairs.tsv) | per-machine writer |
+| BOARD-MODECOUNT | 0x00911f80 | named writer, per game start (follows the display attached when the game starts, L0 2026-12-03): FUN_004c7a70 sums the eax of [0x007d4108] vtable +0x18 over 3 formats (stores 0x004c7eb4/0x004c7ee5 or 0x004c8070/0x004c80a1); measured: 0x2b4 on the old board (ref1, ref2, p1..p3 vs old refs), 0x302 on this board in every control (ORACLE_REPEATABILITY.md s2; REF-REFRESH pre_strict_pairs.tsv) | per game start, follows the attached display |
 | PAD-68BC | 0x0068bc0c, 0x0068bc1c, 0x0068bcec, 0x0068bcfc | measured control-vs-control variance: 0x0068bcec / 0x0068bcfc differ between no-body controls d2 and the 9 others (ORACLE_REPEATABILITY.md s2; repeat_allowed.tsv OLD column: 9 control pairs DIVERGED at 0x0068bc00); 0x0068bc0c / 0x0068bc1c: 160 vs 35 of 195 recorded runs (RO-CTL-68BC0C) | measured control-vs-control |
 | FONTPAD-912B | 0x00912b34, b44, b54, bb4, bc4, bd4 | measured control-vs-control variance: x1 (no body, counter only) holds 4 / 0x1b / 0x3e and the 9 plain controls 0, all from one root (repeat_allowed.tsv OLD column: 9 pairs DIVERGED at 0x00912800); REF-REFRESH: root-dependent as well (p1..p3 and the old refs 4/0x1b/0x3e) | measured control-vs-control |
 
@@ -137,7 +137,9 @@ prov_ticks_all.py (execs verdict's source) still runs: d2 vs c1 0 diverging tick
 - 0x00911f80: 16 stores, all at the install / boot (tick 0, record 0), one thread (tid 3916): 0x004c7eb4 = 0 then 0x004c7ee5 three
   times (9, 0x12, 0x12) once; 0x004c8070 = 0 then 0x004c80a1 three times (9, 0x12, 0x12), three times. Both paths of FUN_004c7a70
   run. Value 0x12 on this boot (0x302 in the pre-reboot controls, 0x2b4 on the old board): the value follows the display attached at
-  boot, not only the board. Per-machine / per-display writer, measured. No store after boot.
+  boot, not only the board. Correction (L0): FUN_004c7a70 runs at GAME start, so the word is per game start and follows the display
+  attached then (wa ran on the usbmmidd virtual monitor \.\DISPLAY5, plugged 12:53:15 per scripts/logs/ensure-display.log); it can change
+  between two game runs inside one Windows boot when the display changes. No store after game start.
 - 0x00912b34: 1984 stores to tick 300, every one by the rep movsd at 0x00552f60 (FUN_00552e40), value 4 in 1983 and 0 in the first.
   Writer measured; the source stack slot's writer is still [UNCERTAIN] (register line).
 

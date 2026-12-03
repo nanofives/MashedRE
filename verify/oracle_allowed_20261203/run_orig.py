@@ -27,6 +27,29 @@ ctx = {"label": L, "root": ROOT, "raw": RAW, "extra": extra, "start": time.strft
        "boot": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() - k.GetTickCount64() / 1000.0)),
        "head": subprocess.run(["git", "-C", str(WT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
        "lock": subprocess.run(["py", "-3.12", LOCK, "status"], capture_output=True, text=True).stdout.strip().splitlines()[:3]}
+
+
+def displays():
+    """attached display devices (EnumDisplayDevicesW: adapter device + its monitor) and the primary mode (L0, 0x00911f80 follows the
+    display attached at game start)."""
+    class DD(ctypes.Structure):
+        _fields_ = [("cb", ctypes.c_ulong), ("DeviceName", ctypes.c_wchar * 32), ("DeviceString", ctypes.c_wchar * 128),
+                    ("StateFlags", ctypes.c_ulong), ("DeviceID", ctypes.c_wchar * 128), ("DeviceKey", ctypes.c_wchar * 128)]
+    u, out, i = ctypes.windll.user32, [], 0
+    while True:
+        d = DD(); d.cb = ctypes.sizeof(d)
+        if not u.EnumDisplayDevicesW(None, i, ctypes.byref(d), 0):
+            break
+        if d.StateFlags & 1:   # attached to the desktop
+            m = DD(); m.cb = ctypes.sizeof(m)
+            mon = m.DeviceString if u.EnumDisplayDevicesW(d.DeviceName, 0, ctypes.byref(m), 0) else ""
+            out.append({"device": d.DeviceName, "adapter": d.DeviceString, "monitor": mon, "monitor_id": m.DeviceID,
+                        "primary": bool(d.StateFlags & 4)})
+        i += 1
+    return {"attached": out, "screen": [u.GetSystemMetrics(0), u.GetSystemMetrics(1)]}
+
+
+ctx["display"] = displays()
 cmd = ["py", "-3.12", LOCK, "run", "--label", "ORACLE-ALLOWED-SET-62", "--",
        "py", "-3.12", "re/frida/detorig.py", "--label", L, "--out", out.as_posix(), "--clock", "tick", "--boot",
        "--q0", "0x40000000", "--tick-raw", RAW, "--timeout", os.environ.get("TMO", "600"), "--tick-cap", "600",
