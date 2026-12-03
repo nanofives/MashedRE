@@ -14,8 +14,15 @@
 #define FUN_004960e0 PortTop_StandIn_004960e0
 extern "C" {
 void PortTop_HandSetOutputActive(int active);       // exe_main.cpp
+void PortTop_Bound_004960e0(int active);            // Match/PortTop_004960e0.cpp, re/match/s16/004960e0.c (C4), STANDIN-CLASS-25
+int PortTop_SC25Knob(const char* name);             // Match/PortTop_00402750_Pieces.cpp
 void PortTop_StandIn_004960e0(int active) {
-    PortTop_HandSetOutputActive(active);
+    // STANDIN-CLASS-25: MASHED_OT_SC25_BOOT=1 (default OFF) runs the matched body (vtable +0x1c / +0x20 on [0x00772fb8])
+    // in place of the hand Audio::SetOutputActive
+    static int k = -1;
+    if (k < 0) k = PortTop_SC25Knob("MASHED_OT_SC25_BOOT");
+    if (k) PortTop_Bound_004960e0(active);
+    else PortTop_HandSetOutputActive(active);
     // no_focus_pause equivalent (see PortTop_00492370.cpp): the reference never parks in WaitMessage.
     static const bool s_focusPause = std::getenv("MASHED_ORIG_TOP_FOCUSPAUSE") != nullptr;
     if (!s_focusPause) *reinterpret_cast<volatile int*>(0x0077391cu) = 1;
