@@ -1,9 +1,9 @@
 # RO_RFWAD-s1 (RACE-BIND-62): STOP REPORT, not a score (rule 29)
 
-exe D:/MashedWT/RACE-BIND-62_data/exes/D:/MashedWT/RACE-BIND-62_data/exes/ddk_clean_6d89772f9.exe = object build of D:/MashedWT/RACE-BIND-62_data/arms/RO_RFWAD-s1, clean build (sha256 3b75c2d0c70cce13f0956138b72b6c5b83d0233b0abbb8020d313bb504137954)
+exe D:/MashedWT/RACE-BIND-62_data/exes/ddk_clean_6d89772f9.exe = object build of D:/MashedWT/RACE-BIND-62_data/arms/RO_RFWAD-s1, clean build (sha256 3b75c2d0c70cce13f0956138b72b6c5b83d0233b0abbb8020d313bb504137954)
 code_trap {'mode': 1, 'armed': True, 'off': False}  rc 1  selftest {'checks': 16647, 'fails': 0}
 race {'kind': 'race', 'n': 3339, 'dn_warp': 3, 'tick': 300, 'frames_7f101c': 0, 'clk_7f0ff0': 50, 'clk_7f0ff4': 0, 'witness': []}
-own-image data pages executable: yes (measured: B16-GUARD-SECTION-CLASS MapRange fix in the tree, execute-exe-data trap kind armed)
+own-image data pages executable: no (measured: B16-GUARD-SECTION-CLASS MapRange fix in the tree, execute-exe-data trap kind armed)
 placeholders on path: inventory pending (rule 46; verify/raceload_20261203/placeholders/PLACEHOLDERS_RFWA.tsv not committed yet)
 end-of-load path: 0x0040d110 executed (MASHED_OT_RL_D110=1)
 stop/trap/AV lines: 2
