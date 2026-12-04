@@ -374,6 +374,40 @@ def test_pushdepth():
     assert not bad, bad
 
 
+# HB-EQUIV-FRAME-ESCAPE (--frame-escape): name -> (verdict with the flag, kind with the flag or None, verdict without)
+FRAME_ESCAPE_CASES = {
+    "fe_arg_cross": ("EQUIV", None, "NOT-PROVEN"),
+    "neg_fe_store": ("NOT-PROVEN", "frame-escape", "NOT-PROVEN"),
+    "neg_fe_call": ("NOT-PROVEN", "frame-escape", "NOT-PROVEN"),
+    "neg_fe_overwrite": ("NOT-PROVEN", None, "NOT-PROVEN"),
+}
+
+
+def check_frame_escape(name):
+    want_on, kind, want_off = FRAME_ESCAPE_CASES[name]
+    saved = equiv.FRAME_ESCAPE
+    try:
+        equiv.FRAME_ESCAPE = False
+        off = run_pair(name)
+        equiv.FRAME_ESCAPE = True
+        on = run_pair(name)
+    finally:
+        equiv.FRAME_ESCAPE = saved
+    ok = on["verdict"] == want_on and off["verdict"] == want_off
+    if ok and want_on == "NOT-PROVEN" and kind:
+        ok = on.get("kind") == kind
+    if ok and want_on == "EQUIV":
+        ok = "ARGPTR-FRAME" in on.get("rules", [])
+    return ok, on, off
+
+
+def test_frame_escape():
+    res = {n: check_frame_escape(n) for n in FRAME_ESCAPE_CASES}
+    bad = {n: (r[1].get("verdict"), r[1].get("kind"), str(r[1].get("detail", ""))[:200], r[2].get("verdict"))
+           for n, r in res.items() if not r[0]}
+    assert not bad, bad
+
+
 def test_budgets():
     bad = [n for n, f in BUDGET_CHECKS.items() if not f()[0]]
     assert not bad, bad

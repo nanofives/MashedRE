@@ -44,6 +44,23 @@ Limit (HB-ORACLE-RWPAD-CLASS, 2026-12-03): callee reads of dead caller stack are
 replay cross-check. The frame a body leaves behind after its return (assumption A1) is not an observable, but a later
 callee can read those bytes: 0x00407be0 (EQUIV) left other stack bytes than the original, and FUN_004c4a50 under
 RwMatrixRotate 0x004c4d20 copied them into a matrix pad word (RESULT_EQUIV-ADMIT-407BE0-DIVERGES.md on orch/RACE-BIND-63).
+
+Argument pointer against own frame (HB-EQUIV-FRAME-ESCAPE, flag --frame-escape, default OFF until approved). ASSUMPTION
+the tool cannot prove: THE CALLER DOES NOT PASS A POINTER INTO DEAD STACK BELOW ITS OWN ESP (at or below this function's
+entry esp0). Every admission that relies on the rule needs a runtime witness of that (a hook on the entry logging esp
+and every pointer argument, all pointers outside [esp0 - frame, esp0)); the verdict line names the rule and the lowest
+frame offset it was used against. Scope, all of it required:
+  * only a LOAD (never a store) whose address is exactly argval + k, where argval is the argument dword as it was at
+    entry: the incoming slot esp0 + 4i (i >= 1) read from the entry memory in strict mode (ld32(M0, esp0+4i)), or the
+    unwritten argument atom in default mode, or any register copy of that same term. A pointer chased through memory,
+    derived from a global, joined with another value or rewritten on any path is a different term and is not covered;
+  * the other access is a frame slot esp0 + n with n + size <= 0;
+  * no frame address escapes on any path before the load: after the proof, every load that used the rule must not be
+    reachable in that side's CFG (loops included) from an instruction where a frame address escaped: a store of a value
+    holding esp0 (any store: memory, the frame itself, a push, a stack argument), a register holding esp0 at a call, or
+    a store of a join that merged a frame address. One such path gives NOT-PROVEN frame-escape.
+The rule is used in two places only: the load walk (a load passes such a store) and the x87 motion check (`_x87_dep`).
+Tests fe_arg_cross (EQUIV), neg_fe_store, neg_fe_call, neg_fe_overwrite (NOT-PROVEN).
 """
 from __future__ import annotations
 
@@ -570,6 +587,97 @@ def _stack_image(d1, k1, s1, d2, k2, s2):
     return img.lo <= (k1 & M32) and (k1 & M32) + s1 <= img.hi
 
 
+# HB-EQUIV-FRAME-ESCAPE (--frame-escape, default OFF until approved): see the header. ARGF holds the proof run's
+# bookkeeping: cur = (side name, pc) of the instruction being run, uses = loads that relied on the rule, esc = escape
+# sites, phi = ids of joins that merged a frame address, lo = lowest frame offset the rule was used against.
+FRAME_ESCAPE = False
+ARGF = {"cur": None, "uses": set(), "esc": set(), "phi": set(), "lo": 0}
+
+
+def argf_reset():
+    ARGF.update(cur=None, uses=set(), esc=set(), phi=set(), lo=0)
+
+
+def _argptr(a):
+    """Offset 4i of the argument when a == argval + k (argval the entry argument dword), else None."""
+    d, _k = to_lin(a)
+    if len(d) != 1:
+        return None
+    (t, c), = d.items()
+    if c != 1 or t.w != 32:
+        return None
+    if t.op == "arg":
+        base = t.a[0]
+        return base if base >= 4 else None
+    if t.op == "ld" and t.a[0].op == "M0":
+        dd, kk = to_lin(t.a[1])
+        if len(dd) != 1:
+            return None
+        (s, cc), = dd.items()
+        if cc != 1 or s.op != "s" or s.a[0] != "esp0":
+            return None
+        kk &= M32
+        off = kk - (1 << 32) if kk >= 0x80000000 else kk
+        return off if off >= 4 and off % 4 == 0 else None
+    return None
+
+
+def _frame_slot(a, sz):
+    """n when a == esp0 + n and the access [n, n+sz) lies below esp0, else None."""
+    if a is None:
+        return None
+    d, k = to_lin(a)
+    if len(d) != 1:
+        return None
+    (s, c), = d.items()
+    if c != 1 or s.op != "s" or s.a[0] != "esp0":
+        return None
+    k &= M32
+    n = k - (1 << 32) if k >= 0x80000000 else k
+    return n if n + sz <= 0 else None
+
+
+ARGF_EVER = [False]     # the rule was used by some run of the current _check_once
+
+
+def _argframe_use(n, where=None):
+    ARGF_EVER[0] = True
+    ARGF["uses"].add(where if where is not None else ARGF["cur"])
+    ARGF["lo"] = min(ARGF["lo"], n)
+
+
+# Terms whose value is a memory content, a callee's result or an x87 value: a frame address can be in one only after
+# it was stored or passed, which is itself an escape site (the same list as Ctx.esp_offsets). An esp0 inside such a
+# term is the address it was read from (an argument slot), not the value.
+_OPAQUE = ("ld", "st", "M0", "Mc", "Mfill", "call", "X", "Xc", "ret", "reta", "retc", "retd", "argc", "x87o", "x87sw",
+           "x87")
+
+
+def mentions_frame(v):
+    """True when value v may hold a frame address: esp0 outside a memory / callee / x87 term, or a join that merged
+    a frame address (strict mode)."""
+    if not has_sym(v, "esp0") and not ARGF["phi"]:
+        return False
+    memo = {}
+
+    def walk(t):
+        if not isinstance(t, T):
+            return any(walk(x) for x in t) if isinstance(t, tuple) else False
+        r = memo.get(t.id)
+        if r is None:
+            if t.op == "s":
+                r = t.a[0] == "esp0"
+            elif t.op == "phi":
+                r = t.id in ARGF["phi"]
+            elif t.op in _OPAQUE:
+                r = False
+            else:
+                r = any(walk(x) for x in t.a if isinstance(x, (T, tuple)))
+            memo[t.id] = r
+        return r
+    return walk(v)
+
+
 def disjoint(a, sa, b, sb):
     da, ka = to_lin(a)
     db, kb = to_lin(b)
@@ -608,13 +716,14 @@ def store(m, a, v, sz):
     return mk("st", 0, m, a, v, sz)
 
 
-def load(m, a, sz, ctx=None):
+def load(m, a, sz, ctx=None, argok=False):
     w = 8 * sz
     if ctx is not None:
         k = ctx.ro_fold(a, sz)
         if k is not None:
             return k
     cur = m
+    argp = _argptr(a) if argok else None
     while cur.op == "st":
         pm, a2, v2, sz2 = cur.a
         if a2 is a and sz2 == sz:
@@ -625,6 +734,13 @@ def load(m, a, sz, ctx=None):
         if disjoint(a, sz, a2, sz2):
             cur = pm
             continue
+        if argp is not None:
+            # HB-EQUIV-FRAME-ESCAPE: an entry-argument pointer load passes a store into this function's own frame
+            n = _frame_slot(a2, sz2)
+            if n is not None:
+                _argframe_use(n)
+                cur = pm
+                continue
         break
     return mk("ld", w, cur, a)
 
@@ -1323,6 +1439,7 @@ class Ctx:
         self.pairs_seen = []
         self._pins = {}
         self.steps = 0              # instructions executed by this proof run (STEP_BUDGET)
+        argf_reset()                # HB-EQUIV-FRAME-ESCAPE bookkeeping, per proof run
 
     # ------------------------------------------------------------ constants
     def ro_fold(self, a, sz):
@@ -1380,6 +1497,26 @@ class Ctx:
         if a.op != "lin" and has_sym(a, "esp0"):
             raise Fallback("stack address inside a non-linear term")
         return None
+
+    def argframe_check(self):
+        """HB-EQUIV-FRAME-ESCAPE, after a proof run: every load that used the argument-pointer / own-frame rule must not
+        be reachable in its side's CFG (loops included) from a frame-address escape site of that side. NotProven
+        otherwise. Records the rule in `used` when it was relied on."""
+        if not ARGF["uses"]:
+            return
+        sides = {s.name: s for s in self.sides}
+        for sname, upc in sorted(ARGF["uses"], key=lambda u: (u[0], u[1] if u[1] is not None else -1)):
+            side = sides[sname]
+            for ename, epc in ARGF["esc"]:
+                if ename != sname:
+                    continue
+                if upc is None or epc is None or _cfg_reaches(side, epc, upc):
+                    raise NotProven("frame-escape",
+                                    f"{sname} load at {side.label(upc) if upc is not None else '?'} relies on the "
+                                    f"argument-pointer / own-frame rule, but a frame address escapes at "
+                                    f"{side.label(epc) if epc is not None else '?'} on a path before it")
+        self.used.add("ARGPTR-FRAME")
+        self.argf_lo = ARGF["lo"]
 
     def esp_offsets(self, t, out=None, memo=None):
         """Every esp0 + k linear subterm of t (k signed); raises Fallback on any other use of esp0."""
@@ -1509,12 +1646,15 @@ class Ctx:
                 return self.sread(side, st, k, sz)
             if st.xf is not None:
                 self._exposed_initial(side, st, a, sz)
-        return load(st.m, a, sz, self)
+        return load(st.m, a, sz, self, FRAME_ESCAPE)
 
     def _exposed_initial(self, side, st, a, sz):
         pass
 
     def memwrite(self, side, st, a, v, sz):
+        if FRAME_ESCAPE and mentions_frame(v):
+            # HB-EQUIV-FRAME-ESCAPE: any store of a frame address (memory, own frame, push) is an escape site
+            ARGF["esc"].add(ARGF["cur"] if ARGF["cur"] is not None else (side.name, None))
         if not self.strict:
             k = self.stack_off(a, st)
             if k is not None:
@@ -1703,6 +1843,9 @@ class Ctx:
                 n = self.cleanup(side, cs)
                 info = {"P": 0, "N": n, "livein": livein, "eax_def": False, "noreturn": False, "pin": 0}
         P_, N_, livein = info["P"], info["N"], info["livein"]
+        if FRAME_ESCAPE and any(mentions_frame(v) for r, v in st.r.items() if r != "esp"):
+            # HB-EQUIV-FRAME-ESCAPE: a register holding a frame address at a call is an escape site
+            ARGF["esc"].add(ARGF["cur"] if ARGF["cur"] is not None else (side.name, None))
         regargs = tuple((r, st.r[r]) for r in sorted(livein))
         if "pin" in info:
             regargs = regargs + (("pop", info["pin"]),)      # a call through a pointer: its pop count is observed
@@ -2074,7 +2217,19 @@ class Ctx:
         elif mn in ("pushal", "pushad", "popal", "popad", "pushfd", "pushf", "popfd", "popf", "leave", "enter") or \
                 re.fullmatch(r"(rep\w* )?(movs|stos|lods|scas|cmps|ins|outs)[bwdq]?", mn):
             mem.append((None, 0, True))
-        return rd, wt, [(a, sz, w, self._private_slot(st, a)) for a, sz, w in mem]
+        out = []
+        for a, sz, w in mem:
+            tag = None
+            if FRAME_ESCAPE and a is not None:
+                # HB-EQUIV-FRAME-ESCAPE: an entry-argument pointer LOAD, or an own-frame slot
+                if not w and _argptr(a) is not None:
+                    tag = ("argld", (side.name, cs.address))
+                else:
+                    n = _frame_slot(a, sz)
+                    if n is not None:
+                        tag = ("frame", n)
+            out.append((a, sz, w, self._private_slot(st, a), tag))
+        return rd, wt, out
 
     def _private_slot(self, st, a):
         """True when the access goes to a private frame or argument slot (A1), as memread / memwrite would route it,
@@ -2145,6 +2300,7 @@ class Ctx:
             nxt = pc + cs.size
             if self.trace:
                 print(f"    {side.name} {side.label(pc)}: {cs.mnemonic} {cs.op_str}")
+            ARGF["cur"] = (side.name, pc)
             try:
                 fx = self.effects(side, st, cs)
             except NotProven:
@@ -2343,8 +2499,8 @@ def _x87_dep(fi, fx, esp_normalized=False):
     r = sorted((wi & (rx | wx)) | (ri & wx))
     if r:
         return "register " + "/".join(r)
-    for ai, si, wi_, pi in mi:
-        for ax, sx, wx_, px in mx:
+    for ai, si, wi_, pi, ti in mi:
+        for ax, sx, wx_, px, tx in mx:
             if not (wi_ or wx_):
                 continue
             if ai is None or ax is None:
@@ -2352,6 +2508,12 @@ def _x87_dep(fi, fx, esp_normalized=False):
             if pi != px:
                 # A1: a private frame / argument slot is reached by no other pointer (the proof keeps it in its own
                 # store); strict mode marks nothing private, so a FRAME tag comes from the strict rerun as usual
+                continue
+            if ti is not None and tx is not None and {ti[0], tx[0]} == {"argld", "frame"}:
+                # HB-EQUIV-FRAME-ESCAPE: entry-argument pointer load against an own-frame slot (escape checked after
+                # the proof, Ctx.argframe_check)
+                ld, fr = (ti, tx) if ti[0] == "argld" else (tx, ti)
+                _argframe_use(fr[1], ld[1])
                 continue
             if not disjoint(ai, si, ax, sx):
                 return f"memory {show(ai)}/{si} {'written' if wi_ else 'read'} against {show(ax)}/{sx} " \
@@ -2430,6 +2592,44 @@ def x87_rule(ta, tb, here, fa=None, fb=None):
                                                       f"moved across x87 instruction {b} `{bt}`: {why}")
                     crossed = True
     return crossed
+
+
+def _cfg_reaches(side, src, dst):
+    """True when dst is reachable from src (src itself included) inside the body, or when a successor cannot be
+    resolved (an indirect jump that is not a body jump table): HB-EQUIV-FRAME-ESCAPE treats that as reachable."""
+    seen, work = set(), [src]
+    while work:
+        pc = work.pop()
+        if pc in seen:
+            continue
+        if pc == dst:
+            return True
+        seen.add(pc)
+        try:
+            cs = side.decode(pc)
+        except Exception:
+            return True
+        mn = cs.mnemonic
+        nxt = pc + cs.size
+        if mn in ("ret", "retn", "retf", "iret", "iretd", "int3", "ud2", "hlt"):
+            continue
+        if mn == "jmp":
+            op = cs.operands[0]
+            if op.type == X.X86_OP_IMM:
+                tg = [op.imm]
+            else:
+                tg = _table_targets(side, cs)
+                if tg is None:
+                    return True
+        elif mn.startswith("j") or mn.startswith("loop"):
+            op = cs.operands[0]
+            if op.type != X.X86_OP_IMM:
+                return True
+            tg = [op.imm, nxt]
+        else:
+            tg = [nxt]
+        work.extend(t for t in tg if side.internal(t))
+    return False
 
 
 def esp_reset_any(side):
@@ -2789,6 +2989,8 @@ class Explorer:
                 kind = members[0][1]
                 w = 32 if kind in ("r", "s") else 0
                 val[mem_t] = mk("phi", w, pair, mem_t)
+                if FRAME_ESCAPE and any(mentions_frame(x) for x in set(v)):
+                    ARGF["phi"].add(val[mem_t].id)     # HB-EQUIV-FRAME-ESCAPE: a join that merged a frame address
                 sticky |= set(members)
         self.part[pair] = part
         sa, sb = State(), State()
@@ -3737,18 +3939,43 @@ def check_sides(A, B, res, addr, out=None, trace=False):
 
 
 def _check_once(A, B, res, addr, out, trace, popsol, popsol_unique):
+    """HB-EQUIV-FRAME-ESCAPE: with --frame-escape, a NOT-PROVEN run that relied on the rule is run again without it,
+    and that result is kept when it is not NOT-PROVEN, so the flag only adds proofs and never removes one."""
+    global FRAME_ESCAPE
+    if not FRAME_ESCAPE:
+        return _check_once_run(A, B, res, addr, out, trace, popsol, popsol_unique)
+    ARGF_EVER[0] = False
+    o = _check_once_run(A, B, res, addr, dict(out), trace, popsol, popsol_unique)
+    if o["verdict"] != "NOT-PROVEN" or not ARGF_EVER[0]:
+        return o
+    FRAME_ESCAPE = False
+    try:
+        o2 = _check_once_run(A, B, res, addr, dict(out), trace, popsol, popsol_unique)
+    finally:
+        FRAME_ESCAPE = True
+    return o2 if o2["verdict"] != "NOT-PROVEN" else o
+
+
+def _check_once_run(A, B, res, addr, out, trace, popsol, popsol_unique):
     results = {}
     for strict in (False, True):
         reset_keep = None
         ctx = Ctx(A, B, strict, res, trace, popsol, popsol_unique)
         try:
             Explorer(ctx).run()
+            ctx.argframe_check()          # HB-EQUIV-FRAME-ESCAPE (no-op unless the rule was used)
             results[strict] = ("EQUIV", ctx)
         except Fallback as e:
             results[strict] = ("FALLBACK", str(e))
             if strict:
                 results[strict] = ("NOT-PROVEN", NotProven("internal", "fallback in strict mode"))
         except NotProven as e:
+            if FRAME_ESCAPE and e.kind != "frame-escape":
+                # HB-EQUIV-FRAME-ESCAPE: a failed proof that relied on the rule past an escape reports the escape
+                try:
+                    ctx.argframe_check()
+                except NotProven as e2:
+                    e = NotProven(e2.kind, f"{e2.detail} (the proof also stopped at {e.kind}: {e.detail[:200]})")
             results[strict] = ("NOT-PROVEN", e)
         except RecursionError:
             results[strict] = ("NOT-PROVEN", NotProven("internal", "recursion"))
@@ -3783,6 +4010,8 @@ def _check_once(A, B, res, addr, out, trace, popsol, popsol_unique):
     if A7_HITS[0]:
         ctx.used.add("A7-stack-image")
     out["rules"] = sorted(ctx.used)
+    if "ARGPTR-FRAME" in ctx.used:
+        out["argframe_lo"] = getattr(ctx, "argf_lo", 0)
     if ctx.halts:
         out["halts"] = list(ctx.halts)       # every path that ends at a no-return callee (or a trap), with the reason
     if res.unresolved:
@@ -3832,6 +4061,8 @@ def fmt(r):
         cls += f"; {r['pop_solutions']} pop solutions"
     if r.get("halts"):
         cls += "; unchecked after no-return: " + " | ".join(r["halts"])
+    if "ARGPTR-FRAME" in r.get("rules", ()):
+        cls += f"; ARGPTR-FRAME (caller assumption, lowest frame slot esp0{r.get('argframe_lo', 0):+#x})"
     if r["verdict"] == "EQUIV":
         return f"{a}\tEQUIV\t[{cls}]"
     cl = r["callers"]
@@ -3842,7 +4073,7 @@ def fmt(r):
 
 
 def main():
-    global RELAX_ICALL, X87_STRICT, X87_PUSHDEPTH, STEP_BUDGET, TERM_CAP, SHOW_BUDGET
+    global RELAX_ICALL, X87_STRICT, X87_PUSHDEPTH, FRAME_ESCAPE, STEP_BUDGET, TERM_CAP, SHOW_BUDGET
     ap = argparse.ArgumentParser()
     ap.add_argument("src", nargs="+")
     ap.add_argument("--only", default="")
@@ -3853,6 +4084,9 @@ def main():
     ap.add_argument("--x87-pushdepth", action="store_true",
                     help="HB-EQUIV-X87-PUSHDEPTH: compare esp-based x87-region operands as entry-relative slots where "
                          "the path's depth is known (default off until approved)")
+    ap.add_argument("--frame-escape", action="store_true",
+                    help="HB-EQUIV-FRAME-ESCAPE: a load at [entry argument + k] is disjoint from own-frame slots when no frame "
+                         "address escapes before it (caller assumption, needs a runtime witness; default off until approved)")
     ap.add_argument("--max-steps", type=int, default=STEP_BUDGET,
                     help="instructions one proof run may execute; past it NOT-PROVEN budget (default %(default)s)")
     ap.add_argument("--max-terms", type=int, default=TERM_CAP,
@@ -3864,6 +4098,7 @@ def main():
     RELAX_ICALL = a.relax_icall
     X87_STRICT = a.x87_strict
     X87_PUSHDEPTH = a.x87_pushdepth
+    FRAME_ESCAPE = a.frame_escape
     STEP_BUDGET, TERM_CAP, SHOW_BUDGET = a.max_steps, a.max_terms, a.show_budget
     only = {int(x, 16) for x in a.only.split(",")} if a.only else None
     allres = []
