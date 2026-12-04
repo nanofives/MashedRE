@@ -156,6 +156,10 @@ EXT = {
     'FUN_004a2b60': ('RwCoreCrt_sprintf', 'CRT sprintf'),
     # RACE-BIND-62 (L0 hand-off #6): re/match/s20/004ccef0.c calls CRT malloc 0x004a45fb; the exe's one body of that rva (binder CRT route)
     'FUN_004a45fb': ('MashedCrt_malloc_004a45fb', 'CRT malloc, Match/PortTop_CrtHeap.cpp'),
+    # RACE-TICK-SRC-0057C3A0 (run 63): re/match/racetick/0057c3a0.c / 0057c3f0.c (rwpOBJTYPEBODY create/destroy slots
+    # 0x0062404c / 0x00624050) call 0x0055b030 / 0x0055b060; the exe's one body of each (bulk bind, c4=match)
+    'FUN_0055b030': ('PortTop_Bound_0055b030', 'exe body, Match/PortTop_0055b030.cpp (re/match/rwl05/0055b030.c, c4=match)'),
+    'FUN_0055b060': ('PortTop_Bound_0055b060', 'exe body, Match/PortTop_0055b060.cpp (re/match/rwl05/0055b060.c, c4=match)'),
     'FUN_004a42c5': ('RwCoreCrt_vsprintf', 'CRT vsprintf'),
     'FUN_004ac560': ('RwCoreCrt_strcpy', 'CRT strcpy'),
     'FUN_004a34b0': ('RwCoreCrt_strncpy', 'CRT strncpy'),

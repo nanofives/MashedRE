@@ -1,0 +1,6 @@
+   bytes: 79 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0057c3a0	OK	checked=2	unchecked=0	0057c3a0.c	
+   bytes: 43 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x0057c3f0	OK	checked=1	unchecked=0	0057c3f0.c	
+[1/2] 0x0057c3a0 match PASS byte-identical 79 B, relocheck OK (2/0)
+[2/2] 0x0057c3f0 match PASS byte-identical 43 B, relocheck OK (1/0)

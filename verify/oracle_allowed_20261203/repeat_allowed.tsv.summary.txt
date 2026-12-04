@@ -1,0 +1,6 @@
+strict	ref-ref	pairs 1	old IDENTICAL 1	new IDENTICAL 1
+strict	ctl-ctl	pairs 45	old IDENTICAL 28	new IDENTICAL 45
+strict	ctl-ref1	pairs 10	old IDENTICAL 0	new IDENTICAL 10
+strict	ctl-ref2	pairs 10	old IDENTICAL 0	new IDENTICAL 10
+refpair	ctl-ref1ref2	pairs 10	old IDENTICAL 0	new IDENTICAL 10
+allowed set sha256 2af0c74a9586c10b9c52b7920c1d4c52566ef82f86f9f0cd48270461e9d7f25f

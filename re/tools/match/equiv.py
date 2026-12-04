@@ -39,6 +39,11 @@ symbolic ESP of that path, not from the linear listing); where ESP is not esp0 +
 alloca, unbalanced cleanup) the old text stays. Only the slot name changes: the x87 instructions must still match in
 order, and every integer instruction that crosses one (a push included) must be independent of it in memory, so a
 push that writes or reads the stored slot stays NOT-PROVEN (tests pd_push_cross, neg_pd_off4, neg_pd_pushslot).
+
+Limit (HB-ORACLE-RWPAD-CLASS, 2026-12-03): callee reads of dead caller stack are not proven; every admission needs one
+replay cross-check. The frame a body leaves behind after its return (assumption A1) is not an observable, but a later
+callee can read those bytes: 0x00407be0 (EQUIV) left other stack bytes than the original, and FUN_004c4a50 under
+RwMatrixRotate 0x004c4d20 copied them into a matrix pad word (RESULT_EQUIV-ADMIT-407BE0-DIVERGES.md on orch/RACE-BIND-63).
 """
 from __future__ import annotations
 

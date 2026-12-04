@@ -1,0 +1,3 @@
+   bytes: 1137 B whole symbol, 0 differing unmasked bytes -> BYTE-IDENTICAL (relocations masked)
+0x00462950	OK	checked=91	unchecked=2	00462950.c	  unchecked: @__security_check_cookie@4,___security_cookie
+[1/1] 0x00462950 match PASS byte-identical 1137 B, relocheck OK (91/2)

@@ -1,0 +1,13 @@
+BODY 0x00881ee4 first rec 301 recs 150 ctl 00000000 body 001af89c
+CTLS 0x00881ef4 controls disagree at 150 recs, first 301
+BODY 0x00881f34 first rec 301 recs 254 ctl 00000000 body 001af89c
+CTLS 0x00881f44 controls disagree at 254 recs, first 301
+BODY 0x00882be8 first rec 301 recs 150 ctl 00000000 body 001af89c
+CTLS 0x00882bf8 controls disagree at 150 recs, first 301
+BODY 0x00882c38 first rec 301 recs 299 ctl 00000000 body 001af89c
+CTLS 0x00882c48 controls disagree at 299 recs, first 301
+BODY 0x008838ec first rec 301 recs 150 ctl 00000000 body 001af89c
+CTLS 0x008838fc controls disagree at 150 recs, first 301
+BODY 0x0088393c first rec 301 recs 299 ctl 00000000 body 001af89c
+CTLS 0x0088394c controls disagree at 299 recs, first 301
+# x_b538 vs ['x_k5', 'x_k6', 'x_k7']: 600 records, 5888 raw dwords

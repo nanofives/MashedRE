@@ -66,30 +66,78 @@ def loadlen_rule(x, y, bad, raw_va, nblk, blk, mr, ma, notes):
 PHASE_NAME = {0: "boot", 1: "menu", 2: "load", 3: "race"}
 
 
-# BOOT-VARIANT block (RO-BOOT-BLOCK-MASK, 2026-11-13; measured in RO-CONTROL-DRIFT): block 0x00773c00 holds two CRT-startup
-# values written before any hook or body runs: the exe path buffer 0x00773c40 (0x104 bytes, GetModuleFileNameA at
-# 0x004abeb0, it carries the private root folder name) and a kernel32 proc pointer at 0x00773d60 (GetProcAddress result
-# stored at 0x004ae2d8, fixed for one boot of the machine). The block is hash-only in the tick records, and a MASK row in a
-# hash-only block would drop the whole block, so the block is decided here: when its hash differs, the two runs' checkpoint
-# dumps (ckptNN.data.bin = .data 0x005ea000..) must agree on every dword of the block outside BOOT_WORDS, and the hash must
-# change at the same ticks in both runs. A run with a raw range over the block takes the per-dword path with BOOT_WORDS dropped.
+# ALLOWED SET (ORACLE-ALLOWED-SET-62, run 63): the dwords that differ between two unmodified runs of the original live in one
+# committed data file, re/frida/oracle_allowed_set.tsv (each entry with its writer address or an [UNCERTAIN] and its test).
+# This module reads it; nothing here hard-codes an address of the set. Rules (column `rule`):
+#   VARIANT    (RO-BOOT-BLOCK-MASK, 2026-11-13) the block is hash-only in the tick records, and a MASK row in a hash-only block
+#              would drop the whole block, so the block is decided here: when its hash differs, the two runs' checkpoint
+#              dumps (ckptNN.data.bin = .data 0x005ea000..) must agree on every dword of the block outside the entry's words,
+#              and the hash must change at the same ticks in both runs. A run with a raw range over the block takes the
+#              per-dword path with the words dropped. ptr_eq 1: heap-pointer pairs count as equal outside the words, as the
+#              tick hash does (detorig.js tick hash, detorig.is_ptr; RO-CTL-68BC0C).
+#   IOBUF:<k>  a file-read buffer: words dropped per dword where raw; a hash-only block of the entry is allowed at record i only
+#              when a raw word of the same entry differs at record i and the block hash is equal again within k records.
+# Before run 63 the boot words (0x00773c40..0x00773d43, 0x00773d60) and the pad words 0x0068bc0c / 0x0068bc1c were constants
+# here; they are rows BOOT-EXEPATH, BOOT-K32PTR and PAD-68BC of the file now, with the same rule.
+ALLOWED_SET_FILE = Path(__file__).resolve().parent / "oracle_allowed_set.tsv"
+
+
+def _words(spec):
+    out = set()
+    for part in spec.split(","):
+        part = part.strip()
+        if "-" in part:
+            lo, hi = (int(x, 16) for x in part.split("-"))
+            out |= set(range(lo, hi, 4))
+        elif part:
+            out.add(int(part, 16))
+    return out
+
+
+def load_allowed_set(path=ALLOWED_SET_FILE):
+    """{'variant': {block: (words, ptr_eq)}, 'iobuf': {block: (words, k, id)}, 'name': {block: id}, 'entries': {id: words},
+    'sha256': ...}. Every word must sit in its row's block."""
+    import hashlib
+    raw = Path(path).read_bytes()
+    variant, iobuf, name, entries = {}, {}, {}, {}
+    hdr = None
+    for ln in raw.decode("utf-8").splitlines():
+        if not ln.strip() or ln.startswith("#"):
+            continue
+        f = ln.split("\t")
+        if hdr is None:
+            hdr = f
+            continue
+        r = dict(zip(hdr, f))
+        blk, words = int(r["block"], 16), _words(r["words"])
+        assert all(blk <= w < blk + 0x400 for w in words), f"allowed set row {r['id']}: a word outside block {blk:#010x}"
+        entries.setdefault(r["id"], set()).update(words)
+        name[blk] = name.get(blk, r["id"]) if name.get(blk) in (None, r["id"]) else name[blk] + "+" + r["id"]
+        if r["rule"] == "VARIANT":
+            w0, p0 = variant.get(blk, (set(), False))
+            variant[blk] = (w0 | words, p0 or r["ptr_eq"] == "1")
+        elif r["rule"].startswith("IOBUF:"):
+            w0 = iobuf.get(blk, (set(), 0, r["id"]))[0]
+            iobuf[blk] = (w0 | words, int(r["rule"].split(":", 1)[1]), r["id"])
+        else:
+            raise ValueError(f"allowed set row {r['id']}: unknown rule {r['rule']}")
+    assert not set(variant) & set(iobuf), "a block is both VARIANT and IOBUF"
+    return {"variant": variant, "iobuf": iobuf, "name": name, "entries": entries,
+            "sha256": hashlib.sha256(raw).hexdigest(), "file": str(path)}
+
+
+ALLOWED = load_allowed_set()
 BOOT_BLOCK = 0x00773c00
-BOOT_WORDS = set(range(0x00773c40, 0x00773d44, 4)) | {0x00773d60}
-
-# PAD-VARIANT words (RO-CTL-68BC0C, 2026-11-13): FUN_0045a6b0 (C4 by match, re/match/s29/0045a6b0.c:73; the copy is the
-# rep movsd at 0x0045a736, ecx = 0x10 at 0x0045a72c) copies the 0x40-byte frame matrix FUN_004c0ed0 returns (frame +0x50)
-# into each of the four 0x68-byte records at 0x0068bb60, at record +0x28. 0x0068bc0c / 0x0068bc1c are record 1 (base
-# 0x0068bbc8) +0x44 / +0x54 = matrix words m[7] / m[11]. Across 195 recorded runs they are 4 / heap pointer in 160 and
-# 0 / 0 in 35, while no other .data dword splits the two groups at checkpoints 0, 7 or 14, and r1 / r2 hold different
-# pointers in m[11] (0x0f0e0038 / 0x0f0f0038). The block is hash-only; the tick hash already counts a heap-pointer dword
-# as 0 (detorig.js tick hash, detorig.is_ptr), so the check below takes pointer pairs as equal, like the hash does.
 PAD_BLOCK = 0x0068bc00
-PAD_WORDS = {0x0068bc0c, 0x0068bc1c}
-
 # hash-only block -> (words dropped, pointer pairs equal outside them)
-VARIANT_BLOCKS = {BOOT_BLOCK: (BOOT_WORDS, False), PAD_BLOCK: (PAD_WORDS, True)}
-VARIANT_WORDS = BOOT_WORDS | PAD_WORDS
-VARIANT_NAME = {BOOT_BLOCK: "boot-variant", PAD_BLOCK: "pad-variant"}
+VARIANT_BLOCKS = ALLOWED["variant"]
+BOOT_WORDS = VARIANT_BLOCKS.get(BOOT_BLOCK, (set(), False))[0]
+PAD_WORDS = VARIANT_BLOCKS.get(PAD_BLOCK, (set(), False))[0]
+IOBUF_BLOCKS = ALLOWED["iobuf"]
+VARIANT_WORDS = set().union(*(w for w, _ in VARIANT_BLOCKS.values()), *(w for w, _, _ in IOBUF_BLOCKS.values()))
+# note labels: the two pre-run-63 blocks keep their old labels (scripts grep "boot-variant")
+VARIANT_NAME = {b: {BOOT_BLOCK: "boot-variant", PAD_BLOCK: "pad-variant"}.get(b, "variant " + ALLOWED["name"][b])
+                for b in VARIANT_BLOCKS}
 
 
 def _ckpt_blocks(rundir, lo, size):
@@ -97,7 +145,9 @@ def _ckpt_blocks(rundir, lo, size):
     out = {}
     for f in sorted(Path(rundir).glob("ckpt*.data.bin")):
         try:
-            k = int(f.name[4:6])
+            # run 63: the whole number (was f.name[4:6], which read ckpt200..ckpt206, the race-tick dumps, all as 20, so
+            # only the last of them was compared)
+            k = int(f.name[4:].split(".", 1)[0])
             with open(f, "rb") as fh:
                 fh.seek(lo - DATA_LO)
                 b = fh.read(size)
@@ -123,8 +173,17 @@ def boot_block_check(run, ref, blk, lo=BOOT_BLOCK):
             if ptr_eq and is_ptr_pair(struct.unpack_from("<I", a[k], o)[0], struct.unpack_from("<I", b[k], o)[0]):
                 continue
             return False, f"ckpt{k:02d} dword {w:#010x} differs {a[k][o:o+4][::-1].hex()} vs {b[k][o:o+4][::-1].hex()}"
-    kind = "boot" if lo == BOOT_BLOCK else "pad"
-    return True, f"{len(ks)} checkpoints equal outside the {len(words)} {kind} words" + (" (pointer pairs equal)" if ptr_eq else "")
+    return True, f"{len(ks)} checkpoints equal outside the {len(words)} {VARIANT_NAME.get(lo, hex(lo))} words" + (" (pointer pairs equal)" if ptr_eq else "")
+
+
+def iobuf_ok(rr, ra, i, j, lo, rawpos, n):
+    """IOBUF rule for hash-only block lo (column j) at record i: a raw word of the same entry differs at record i, and the
+    block hash is equal again within k records."""
+    words, k, eid = IOBUF_BLOCKS[lo]
+    ent = [w for w in ALLOWED["entries"][eid] if w in rawpos]
+    if not ent or not any(rr[i][rawpos[w]] != ra[i][rawpos[w]] for w in ent):
+        return False
+    return any(rr[i + d][j] == ra[i + d][j] for d in range(1, k + 1) if i + d < n)
 
 
 def segments(meta):
@@ -204,6 +263,11 @@ def verdict(run, ref_a, ref_b, extra_pairs=()):
                     if i and ((x[j] != rr[i - 1][j]) != (y[j] != ra[i - 1][j])):
                         bad.append(j)
             elif j not in allowed and not any(lo <= w < lo + blk for w in MASKED_LIST):
+                # IOBUF after the MASK test: a block a MASK row already drops (MASK:audio covers the 0x007dce08 buffer
+                # today, warp_normalize.tsv) stays dropped; the rule decides only blocks no MASK row touches
+                if lo in IOBUF_BLOCKS and iobuf_ok(rr, ra, i, j, lo, rawpos, n):
+                    notes.append(f"io-buffer block {lo:#010x} ({IOBUF_BLOCKS[lo][2]}): allowed at record {i}")
+                    continue
                 bad.append(j)
         if i == race0 and bad and loadlen_rule(x, y, bad, raw_va, nblk, blk, mr, ma, notes):
             bad = []
@@ -216,7 +280,9 @@ def verdict(run, ref_a, ref_b, extra_pairs=()):
            "allowed_blocks": [hex(va(j)) for j in sorted(allowed)], "complete": n >= 2724,
            "verdict": ("IDENTICAL-FOR-N" if n >= n0 else "INCOMPLETE") if first is None else "DIVERGED", "identical_for": n if first is None else first["tick"],
            "first": first, "rc": mr.get("rc"), "exit": mr.get("exit"), "notes": notes,
-           "dn_warp": [mr["race"].get("dn_warp"), ma["race"].get("dn_warp")]}
+           "dn_warp": [mr["race"].get("dn_warp"), ma["race"].get("dn_warp")],
+           "allowed_set": {"file": "re/frida/oracle_allowed_set.tsv", "sha256": ALLOWED["sha256"],
+                           "entries": sorted(ALLOWED["entries"])}}
     segs = segments(ma)
     if segs:
         # boot mode: the segments of the reference, the run's own, and where the first divergence falls

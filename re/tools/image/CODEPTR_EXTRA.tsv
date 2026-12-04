@@ -16,3 +16,6 @@ slot	target	evidence
 0x005f3420	0x00451520	RACE-FRAME-WALL-00426030 (decided (Claude), L0): TRAINING record of the per-track hook table 0x005f33f8, slot 5; arm RO_RFWRCT-t1 trap at 0x00451280 from PortTop_Bound_00426e10+0x294 (verify/raceload_20261202/RESULT_RACE-FRAME-WALL-00426030.md)
 0x005f3428	0x0045b350	RACE-FRAME-WALL-00426030 (decided (Claude), L0): TRAINING record of the per-track hook table 0x005f33f8, slot 7; arm RO_RFWRCT-t1 trap at 0x00451280 from PortTop_Bound_00426e10+0x294 (verify/raceload_20261202/RESULT_RACE-FRAME-WALL-00426030.md)
 0x005f3434	0x004514f0	RACE-FRAME-WALL-00426030 (decided (Claude), L0): TRAINING record of the per-track hook table 0x005f33f8, slot 10; arm RO_RFWRCT-t1 trap at 0x00451280 from PortTop_Bound_00426e10+0x294 (verify/raceload_20261202/RESULT_RACE-FRAME-WALL-00426030.md)
+0x00634904	0x005b0f70	RACE-TICK-STACK-63 (run 63): code trap execute original 0x005B0F70 from AudioTableDispatchAt8+0x1f (RO_RFWAD-x2); +0x14 word of static record 0x006348f0 (verify/match_20261203/src5b0f70/RESULT_RACE-TICK-SRC-005B0F70.md:42)
+0x006357f4	0x005b0f70	RACE-TICK-STACK-63 (run 63): as 0x00634904, +0x14 word of static record 0x006357e0 (same RESULT:42)
+0x00636174	0x005b0f70	RACE-TICK-STACK-63 (run 63): as 0x00634904, +0x14 word of static record 0x00636160 (same RESULT:42)
