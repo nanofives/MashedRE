@@ -84,4 +84,9 @@ No build, no binder change, no arm. No frida folders. The permuter runs were sto
 
 ## 6. Long permuter pass
 
-(filled in below when it ends)
+match_permute.py on v12, 8 rounds walk 600, 6 jobs (21:28..21:37 local): round 1 no improvement (933 variants), best 98.1% after
+4533 compiles (log/permute/00538d60.c in the worktree, untracked). Total permuter compiles on this row: 2733 + 4533 on v12.
+
+Parked at 21:38 local: last gain 21:18 (v12), so 20 minutes without gain, not the full hour of the park rule. Reason: every lever
+class left (source order, operand forms, aliasing, types, flags, both back ends, 7266 permuter compiles) gives the same 123 B, and the
+remaining explanation (c2 build) cannot be tested with the tools in hand. L0 can reopen it for the rest of the 3-hour budget.
