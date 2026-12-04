@@ -101,12 +101,12 @@ remaining explanation (c2 build) cannot be tested with the tools in hand. L0 can
   store that moves across a push is never proven. Per L0: NOT-PROVEN, so no ADMITTED row, PROVISIONAL.tsv and
   re/match/rwl03/00538d60.c unchanged.
 - Frame identity (parent requirement), verify/racetick_20261203/src538d60b/frame_identity.py on ours_b12.asm (DDK compile of b12) and
-  orig_00538d60.asm (MASHED.exe.unpatched 0x00538d60..0x005398f0): frame  both; [ebp-N] operands 0 both; 266 stack
+  orig_00538d60.asm (MASHED.exe.unpatched 0x00538d60..0x005398f0): frame `sub esp, 0x598` both; [ebp-N] operands 0 both; 266 stack
   operands each side, equal as a multiset of (load/store/lea, frame offset, size) with each [esp+N] corrected for the bytes pushed
   at that point: **FRAME-IDENTICAL** (frame_identity_b12.txt). Limit: the push depth is tracked along the linear listing (the function
   keeps esp balanced per call site, push args / call / add esp, so every block starts at depth 0 or at the 4 register pushes).
 - Which body the object build links for an ADMITTED unit: ddkobj.py has no ADMITTED handling (grep: no match). Its only exclusion is
-  provisional: ddkobj.py:504-505 is_prov() from PROVISIONAL.tsv / a binding of kind provisional, and ddkobj.py:616 . So an admitted (non-provisional)
+  provisional: ddkobj.py:504-505 is_prov() from PROVISIONAL.tsv / a binding of kind provisional, and ddkobj.py:616 `if plain in u["info"]["ported"] and not is_prov(r, u["src"]):   # a provisional body stays the VS2022 copy`. So an admitted (non-provisional)
   unit's DDK object is the one linked, and it byte-checks as DIFFERENT (BYTECHECK result IDENTICAL / DIFFERENT, ddkobj.py:1725). The
   binder side reads ADMITTED.tsv at porttop_bind.py:283 / :1664 / :1687 (kind matched, "L-126 admitted ... not a byte match").
   [UNCERTAIN] that no other ddkobj path drops a DIFFERENT unit back to VS2022 (read from these lines only; test: object build with an
