@@ -60,6 +60,8 @@ frame offset it was used against. Scope, all of it required:
     holding esp0 (any store: memory, the frame itself, a push, a stack argument), a register holding esp0 at a call, or
     a store of a join that merged a frame address. One such path gives NOT-PROVEN frame-escape.
 The rule is used in two places only: the load walk (a load passes such a store) and the x87 motion check (`_x87_dep`).
+It is a last resort: the proof runs without it first and only a NOT-PROVEN result is run again with it, so a row the
+tool proves without the flag keeps its exact result.
 Tests fe_arg_cross (EQUIV), neg_fe_store, neg_fe_call, neg_fe_overwrite (NOT-PROVEN).
 """
 from __future__ import annotations
@@ -3939,21 +3941,22 @@ def check_sides(A, B, res, addr, out=None, trace=False):
 
 
 def _check_once(A, B, res, addr, out, trace, popsol, popsol_unique):
-    """HB-EQUIV-FRAME-ESCAPE: with --frame-escape, a NOT-PROVEN run that relied on the rule is run again without it,
-    and that result is kept when it is not NOT-PROVEN, so the flag only adds proofs and never removes one."""
+    """HB-EQUIV-FRAME-ESCAPE: with --frame-escape the rule is a last resort. The proof runs without it first; only a
+    NOT-PROVEN result is run again with the rule. So every row the tool proves without the flag keeps its exact
+    result (verdict, classes, rules), and the rule is reported only where the proof needed it."""
     global FRAME_ESCAPE
     if not FRAME_ESCAPE:
         return _check_once_run(A, B, res, addr, out, trace, popsol, popsol_unique)
-    ARGF_EVER[0] = False
-    o = _check_once_run(A, B, res, addr, dict(out), trace, popsol, popsol_unique)
-    if o["verdict"] != "NOT-PROVEN" or not ARGF_EVER[0]:
-        return o
     FRAME_ESCAPE = False
     try:
-        o2 = _check_once_run(A, B, res, addr, dict(out), trace, popsol, popsol_unique)
+        o = _check_once_run(A, B, res, addr, dict(out), trace, popsol, popsol_unique)
     finally:
         FRAME_ESCAPE = True
-    return o2 if o2["verdict"] != "NOT-PROVEN" else o
+    if o["verdict"] != "NOT-PROVEN":
+        return o
+    ARGF_EVER[0] = False
+    o2 = _check_once_run(A, B, res, addr, dict(out), trace, popsol, popsol_unique)
+    return o2 if (o2["verdict"] != "NOT-PROVEN" or ARGF_EVER[0]) else o
 
 
 def _check_once_run(A, B, res, addr, out, trace, popsol, popsol_unique):
