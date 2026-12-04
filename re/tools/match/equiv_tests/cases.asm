@@ -1268,4 +1268,163 @@ neg_pd_pushslot_b PROC
     ret
 neg_pd_pushslot_b ENDP
 
+; ------------------------------------------------------------------ HB-EQUIV-FRAME-ESCAPE (--frame-escape)
+; HB-EQUIV-FRAME-ESCAPE: arg1+4 load crosses an x87 store into the own frame; a join of two frame addresses sends the proof to strict mode
+fe_arg_cross_a PROC
+    sub esp, 8
+    mov eax, [esp+0Ch]
+    lea edx, [esp]
+    test eax, eax
+    je fe_arg_cross_a_j
+    lea edx, [esp+4]
+fe_arg_cross_a_j:
+    fld dword ptr ds:[G1]
+    fstp dword ptr [esp+4]
+    mov ecx, [eax+4]
+    mov dword ptr ds:[G2], ecx
+    mov ecx, [esp+4]
+    mov dword ptr ds:[G3], ecx
+    add esp, 8
+    ret
+fe_arg_cross_a ENDP
+fe_arg_cross_b PROC
+    sub esp, 8
+    mov eax, [esp+0Ch]
+    lea edx, [esp]
+    test eax, eax
+    je fe_arg_cross_b_j
+    lea edx, [esp+4]
+fe_arg_cross_b_j:
+    fld dword ptr ds:[G1]
+    mov ecx, [eax+4]
+    fstp dword ptr [esp+4]
+    mov dword ptr ds:[G2], ecx
+    mov ecx, [esp+4]
+    mov dword ptr ds:[G3], ecx
+    add esp, 8
+    ret
+fe_arg_cross_b ENDP
+
+; mutant (i): a frame address is stored to memory before the load
+neg_fe_store_a PROC
+    sub esp, 8
+    mov eax, [esp+0Ch]
+    lea edx, [esp]
+    test eax, eax
+    je neg_fe_store_a_j
+    lea edx, [esp+4]
+neg_fe_store_a_j:
+    lea ecx, [esp]
+    mov dword ptr ds:[G1+0Ch], ecx
+    fld dword ptr ds:[G1]
+    fstp dword ptr [esp+4]
+    mov ecx, [eax+4]
+    mov dword ptr ds:[G2], ecx
+    mov ecx, [esp+4]
+    mov dword ptr ds:[G3], ecx
+    add esp, 8
+    ret
+neg_fe_store_a ENDP
+neg_fe_store_b PROC
+    sub esp, 8
+    mov eax, [esp+0Ch]
+    lea edx, [esp]
+    test eax, eax
+    je neg_fe_store_b_j
+    lea edx, [esp+4]
+neg_fe_store_b_j:
+    lea ecx, [esp]
+    mov dword ptr ds:[G1+0Ch], ecx
+    fld dword ptr ds:[G1]
+    mov ecx, [eax+4]
+    fstp dword ptr [esp+4]
+    mov dword ptr ds:[G2], ecx
+    mov ecx, [esp+4]
+    mov dword ptr ds:[G3], ecx
+    add esp, 8
+    ret
+neg_fe_store_b ENDP
+
+; mutant (ii): a frame address is passed to a call before the load (the argument rides the call in ebx)
+neg_fe_call_a PROC
+    sub esp, 8
+    mov eax, [esp+0Ch]
+    mov ebx, eax
+    lea ecx, [esp+4]
+    push ecx
+    call FUN_0040bb30
+    add esp, 4
+    mov eax, ebx
+    lea edx, [esp]
+    test eax, eax
+    je neg_fe_call_a_j
+    lea edx, [esp+4]
+neg_fe_call_a_j:
+    fld dword ptr ds:[G1]
+    fstp dword ptr [esp+4]
+    mov ecx, [eax+4]
+    mov dword ptr ds:[G2], ecx
+    mov ecx, [esp+4]
+    mov dword ptr ds:[G3], ecx
+    add esp, 8
+    ret
+neg_fe_call_a ENDP
+neg_fe_call_b PROC
+    sub esp, 8
+    mov eax, [esp+0Ch]
+    mov ebx, eax
+    lea ecx, [esp+4]
+    push ecx
+    call FUN_0040bb30
+    add esp, 4
+    mov eax, ebx
+    lea edx, [esp]
+    test eax, eax
+    je neg_fe_call_b_j
+    lea edx, [esp+4]
+neg_fe_call_b_j:
+    fld dword ptr ds:[G1]
+    mov ecx, [eax+4]
+    fstp dword ptr [esp+4]
+    mov dword ptr ds:[G2], ecx
+    mov ecx, [esp+4]
+    mov dword ptr ds:[G3], ecx
+    add esp, 8
+    ret
+neg_fe_call_b ENDP
+
+; mutant (iii): the pointer is the argument, overwritten with a frame address on one branch first
+neg_fe_overwrite_a PROC
+    sub esp, 8
+    mov eax, [esp+0Ch]
+    cmp dword ptr ds:[G2], 0
+    jne neg_fe_overwrite_a_j
+    lea eax, [esp]
+neg_fe_overwrite_a_j:
+    fld dword ptr ds:[G1]
+    fstp dword ptr [esp+4]
+    mov ecx, [eax+4]
+    mov dword ptr ds:[G2], ecx
+    mov ecx, [esp+4]
+    mov dword ptr ds:[G3], ecx
+    add esp, 8
+    ret
+neg_fe_overwrite_a ENDP
+neg_fe_overwrite_b PROC
+    sub esp, 8
+    mov eax, [esp+0Ch]
+    cmp dword ptr ds:[G2], 0
+    jne neg_fe_overwrite_b_j
+    lea eax, [esp]
+neg_fe_overwrite_b_j:
+    fld dword ptr ds:[G1]
+    mov ecx, [eax+4]
+    fstp dword ptr [esp+4]
+    mov dword ptr ds:[G2], ecx
+    mov ecx, [esp+4]
+    mov dword ptr ds:[G3], ecx
+    add esp, 8
+    ret
+neg_fe_overwrite_b ENDP
+
 END
