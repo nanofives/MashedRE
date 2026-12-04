@@ -1,0 +1,4 @@
+frame size ours 0x598 orig 0x598 SAME
+[ebp-N] operands ours 0 orig 0
+stack operands ours 266 orig 266; ours-only 0 orig-only 0
+FRAME-IDENTICAL

@@ -90,3 +90,24 @@ match_permute.py on v12, 8 rounds walk 600, 6 jobs (21:28..21:37 local): round 1
 Parked at 21:38 local: last gain 21:18 (v12), so 20 minutes without gain, not the full hour of the park rule. Reason: every lever
 class left (source order, operand forms, aliasing, types, flags, both back ends, 7266 permuter compiles) gives the same 123 B, and the
 remaining explanation (c2 build) cannot be tested with the tools in hand. L0 can reopen it for the rest of the 3-hour budget.
+
+## 7. Admission attempt (L0, L-126 route), stopped at equiv.py
+
+- equiv.py (re/tools/match/equiv.py on a copy of wip_00538d60_b12.c, --only 0x00538d60, steps 296 terms 287):
+  **NOT-PROVEN x87-region: region ours +0x20b / orig 0x00538f6b x87 instruction 3 differs: fstp m4[esp+0x28c] | fstp m4[esp+0x288]**.
+  That is residue site B: the same store to the same frame slot (ext.x, frame +0x27c), issued after the 4th push on our side and after
+  the 3rd on the original's. equiv.py's x87 rule (equiv.py:2305-2316, x87_rule: "the x87 instructions of the region must be the same
+  instructions with the same operands in the same order; that is never relaxed") compares the esp-relative operand text, so an x87
+  store that moves across a push is never proven. Per L0: NOT-PROVEN, so no ADMITTED row, PROVISIONAL.tsv and
+  re/match/rwl03/00538d60.c unchanged.
+- Frame identity (parent requirement), verify/racetick_20261203/src538d60b/frame_identity.py on ours_b12.asm (DDK compile of b12) and
+  orig_00538d60.asm (MASHED.exe.unpatched 0x00538d60..0x005398f0): frame  both; [ebp-N] operands 0 both; 266 stack
+  operands each side, equal as a multiset of (load/store/lea, frame offset, size) with each [esp+N] corrected for the bytes pushed
+  at that point: **FRAME-IDENTICAL** (frame_identity_b12.txt). Limit: the push depth is tracked along the linear listing (the function
+  keeps esp balanced per call site, push args / call / add esp, so every block starts at depth 0 or at the 4 register pushes).
+- Which body the object build links for an ADMITTED unit: ddkobj.py has no ADMITTED handling (grep: no match). Its only exclusion is
+  provisional: ddkobj.py:504-505 is_prov() from PROVISIONAL.tsv / a binding of kind provisional, and ddkobj.py:616 . So an admitted (non-provisional)
+  unit's DDK object is the one linked, and it byte-checks as DIFFERENT (BYTECHECK result IDENTICAL / DIFFERENT, ddkobj.py:1725). The
+  binder side reads ADMITTED.tsv at porttop_bind.py:283 / :1664 / :1687 (kind matched, "L-126 admitted ... not a byte match").
+  [UNCERTAIN] that no other ddkobj path drops a DIFFERENT unit back to VS2022 (read from these lines only; test: object build with an
+  admitted row, then link_ddk.rsp names ddk_<unit>.obj).
