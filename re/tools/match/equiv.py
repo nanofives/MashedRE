@@ -29,6 +29,11 @@ The named classes (re/tools/match/equiv_rules.md has the exact conditions) are r
 runs after the proof: ENC, SIB, REG, ORDER, LAYOUT, COMM, plus FRAME (the proof needed the private-frame
 assumption A1) and VALUE-FLOW (proven, but not one of the six syntactic classes, e.g. a value kept in a register on
 one side and reloaded from its stack slot on the other). Attribution never changes a verdict.
+
+Limit (HB-ORACLE-RWPAD-CLASS, 2026-12-03): callee reads of dead caller stack are not proven; every admission needs one
+replay cross-check. The frame a body leaves behind after its return (assumption A1) is not an observable, but a later
+callee can read those bytes: 0x00407be0 (EQUIV) left other stack bytes than the original, and FUN_004c4a50 under
+RwMatrixRotate 0x004c4d20 copied them into a matrix pad word (RESULT_EQUIV-ADMIT-407BE0-DIVERGES.md on orch/RACE-BIND-63).
 """
 from __future__ import annotations
 

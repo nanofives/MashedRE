@@ -1,0 +1,38 @@
+{
+ "label": "wr",
+ "root": "D:\\MashedWT\\ORACLE-ALLOWED-SET-62_root",
+ "raw": "0x00603400-0x00603800,0x00614400-0x00614800,0x00618000-0x00618400,0x0068bc00-0x0068c000,0x006dcc00-0x006dd400,0x00773800-0x00773c00,0x00773c00-0x00774000,0x007dd000-0x007dd400,0x007f0c00-0x007f1400,0x00911c00-0x00912000,0x00912800-0x00912c00",
+ "extra": [
+  "--watch",
+  "0x00911f80,0x007d4128",
+  "--watch-mode",
+  "rw",
+  "--watch-from",
+  "install",
+  "--watch-stack",
+  "16"
+ ],
+ "start": "2026-12-03 13:16:17",
+ "boot": "2026-12-03 12:41:25",
+ "head": "95691d854921a2756be96d8827db4ba75835100b",
+ "lock": [
+  "HELD 'mashed_machine' pid=4356 alive=True label=ORACLE-ALLOWED-SET-62 since=2026-12-03T13:15:45  (C:\\Users\\maria\\AppData\\Local\\Temp\\mashed_machine.lock)"
+ ],
+ "display": {
+  "attached": [
+   {
+    "device": "\\\\.\\DISPLAY5",
+    "adapter": "USB Mobile Monitor Virtual Display",
+    "monitor": "Generic Non-PnP Monitor",
+    "monitor_id": "MONITOR\\Default_Monitor\\{4d36e96e-e325-11ce-bfc1-08002be10318}\\0000",
+    "primary": true
+   }
+  ],
+  "screen": [
+   1920,
+   1080
+  ]
+ },
+ "end": "2026-12-03 13:17:53",
+ "rc": 0
+}

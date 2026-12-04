@@ -1,0 +1,8 @@
+CTLS 0x00881ef4 controls disagree at 150 recs, first 301
+CTLS 0x00881f44 controls disagree at 254 recs, first 301
+CTLS 0x00882bf8 controls disagree at 150 recs, first 301
+CTLS 0x00882c48 controls disagree at 299 recs, first 301
+CTLS 0x008838fc controls disagree at 150 recs, first 301
+CTLS 0x0088394c controls disagree at 299 recs, first 301
+BODY 0x00896548 first rec 302 recs 298 ctl bd7fc180 body 66a56c96
+# x_b407 vs ['x_k5', 'x_k6', 'x_k7']: 600 records, 5888 raw dwords
