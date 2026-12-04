@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "re/orchestrator/roadmap_seed_20261024.md verified by account2 worker 2026-10-24 + DECISIONS.md W0",
-  "updated": "2026-12-03T14:39:31Z",
+  "updated": "2026-12-04T04:16:17Z",
   "rows": [
     {
       "id": "D1-R1",
@@ -17230,11 +17230,12 @@
       "decision": "",
       "wave": 9,
       "next": "",
-      "note": "",
-      "updated": "2026-11-14T17:50:41Z",
-      "run": 46,
+      "note": "run 63 (stack ad4d8c56c): 0x004a3440 is __chkstk (compiler-inserted; exe links VS2022 LIBCMT chkstk), moot for binding; the counter-reader question stands.",
+      "updated": "2026-12-03T15:21:50Z",
+      "run": 63,
       "runs": [
-        46
+        46,
+        63
       ]
     },
     {
@@ -20010,11 +20011,12 @@
       "decision": "",
       "wave": 2,
       "next": "",
-      "note": "moved to run 54 (parent 03:30, worker budget 15) unless a slot sits idle near the end of run 53; ROADMAP rows first",
-      "updated": "2026-11-21T06:20:59Z",
-      "run": 53,
+      "note": "run 63 (stack ad4d8c56c, stack63/RESULT): 0x004a5984 and 0x004a2d18 moot for the exe (only under the printf stand-in 0x004a2cbd); other 7 RVAs unaffected. Earlier: moved to run 54.",
+      "updated": "2026-12-03T15:21:48Z",
+      "run": 63,
       "runs": [
-        53
+        53,
+        63
       ]
     },
     {
@@ -20393,12 +20395,13 @@
       "decision": "",
       "wave": 2,
       "next": "",
-      "note": "run 56 item added in run 55 (parent): 0x0041f590 and 0x0041f770 have different bodies in re/match/s05/00420870.c (file-local copies, bound and replay-run through 0x00420870) and in their own files re/match/s04/0041f590.c / re/match/s05/0041f770.c (signature types and expression form differ; log/orch/run55_localcopy_diff.txt).",
-      "updated": "2026-11-22T01:40:51Z",
-      "run": 55,
+      "note": "run 63 (stack ad4d8c56c): 0x004773f0 already has an exe body as a file-local of 0x00477730 and 0x004777d0 (two copies); byte-match goal and other 4 RVAs stand. Earlier: 0x0041f590 / 0x0041f770 local-copy diff (log/orch/run55_localcopy_diff.txt).",
+      "updated": "2026-12-03T15:21:49Z",
+      "run": 63,
       "runs": [
         53,
-        55
+        55,
+        63
       ]
     },
     {
@@ -24133,9 +24136,9 @@
       "id": "REPLAY-SIMRETURN-COMPARE-62",
       "section": "REPLAY",
       "title": "Run 62 (parent): both sides record at onEnter of 0x00493390 (port PortTop_Replay.cpp:619, ref1 detorig.py --tick-va default 0x00493390), called by 0x00493480, the last call in the main loop 0x00492290 after render 0x00492e90 (re/match/s15/00492290.c:38-45). The race sim 0x004111c0 runs inside 0x0042c960 (re/match/s07/0042c960.c:113-115, loop over DAT_007f1000 in steps of 50), before the render, so the first race tick's sim state exists at the d1 stop but is not recorded. Add ONE extra record at the return of the first post-anchor 0x004111c0 call on BOTH sides: port (knob on the replay trace, trap 1, clean build of the stack tip) and an additional original-side capture of the ref1 recipe (detorig onLeave of 0x004111c0, same recipe, does NOT replace ref1). Compare block by block; first divergent block and its writer.",
-      "stage": "open",
-      "owner": "",
-      "parent": "L0-run62",
+      "stage": "merged",
+      "owner": "cmx7psewn39f2pl1bbz1seq1p",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
       "branch": "orch/REPLAY-SIMRETURN-COMPARE-62",
       "worktree": "C:UsersmariaDesktopProyectosMashed.worktreesREPLAY-SIMRETURN-COMPARE-62",
       "evidence": "verify/raceload_20261203/RESULT_REPLAY-SIMRETURN-COMPARE-62.md",
@@ -24145,12 +24148,14 @@
       "decision": "",
       "wave": 1,
       "next": "",
-      "note": "run 62: branch orch/REPLAY-SIMRETURN-COMPARE-62 @ 5cfbf1128 (knob MASHED_REPLAY_TRACE_SIMRET, detorig --simret, groups A/B writers) NOT merged: based on old stack cce4a49a3. Run 63: merge the head, rebuild, queue; re-run the sim-return compare on RFWAD.",
-      "updated": "2026-12-03T14:39:31Z",
-      "run": 62,
+      "note": "merge train 20261203_183952: G-CTRL 8284be46/67931834/31fe043e  B 1d5bf4f9/1d5bf4f9/1d5bf4f9; (b) 3/3 arms 3/3; (e) 3/3 launch same; D2 3/3; 13 tracks identical gates PASS",
+      "updated": "2026-12-03T22:07:39Z",
+      "run": 63,
       "runs": [
-        62
-      ]
+        62,
+        63
+      ],
+      "sha": "ad5dff2b76ad1d1fbf840f4e4186f2a63bbcf6a7"
     },
     {
       "id": "PLACEHOLDERS-RFWA-62",
@@ -24462,10 +24467,10 @@
       "id": "BIND-ALIAS-EXISTING-118",
       "section": "RACE",
       "title": "Run 62 (TICK1-DISTANCE-62 @ d326eb381 race526_reconcile.tsv): 118 of the 526 race_run c4_unbound functions already have an exe body under another name (60 in the RW core) that no binder plan reaches. Bind them by alias (data rows, rule 1), census order; plus the 12 tick-1 functions with bodies outside the plans.",
-      "stage": "open",
-      "owner": "",
-      "parent": "",
-      "branch": "",
+      "stage": "merged",
+      "owner": "cmx7om69n2zzqpl1b2n8la20u",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "orch/BIND-ALIAS-EXISTING-118",
       "worktree": "",
       "evidence": "",
       "deps": [],
@@ -24474,12 +24479,14 @@
       "decision": "",
       "wave": 1,
       "next": "",
-      "note": "",
-      "updated": "2026-12-03T10:29:34Z",
-      "run": 62,
+      "note": "merge train 20261203_132938: G-CTRL 8284be46/67931834/31fe043e  B 1d5bf4f9/1d5bf4f9/1d5bf4f9; (b) 3/3 arms 3/3; (e) 3/3 launch same; D2 3/3; 13 tracks identical gates PASS",
+      "updated": "2026-12-03T17:00:39Z",
+      "run": 63,
       "runs": [
-        62
-      ]
+        62,
+        63
+      ],
+      "sha": "758210f95ae2281f218e1e33291edaea37607227"
     },
     {
       "id": "RACE-TICK-SRC-0053DEA0",
@@ -24532,33 +24539,35 @@
       "id": "REF-REFRESH-ON-NEW-BOARD",
       "section": "REPLAY",
       "title": "MARIANO DECISION (run 63 kickoff, top; parent recommends YES): re-capture ref1 / ref2 on LIVING-PC's new board (since 2026-11-30) with the fixed-load recipe, keeping the old refs alongside. Basis: ORACLE-REPEATABILITY-62 (control-vs-ref1 disagreement before any body is installed, 0x00911f80 = 0x302 machine value).",
-      "stage": "open",
-      "owner": "",
-      "parent": "",
-      "branch": "",
-      "worktree": "",
-      "evidence": "",
+      "stage": "merged",
+      "owner": "cmx7om1wi2zy6pl1boabnzide",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "orch/REF-REFRESH-ON-NEW-BOARD",
+      "worktree": "D:\\MashedWT\\REF-REFRESH-ON-NEW-BOARD",
+      "evidence": "verify/refrefresh_20261203/RESULT_REF-REFRESH-ON-NEW-BOARD.md",
       "deps": [],
       "needs": [],
       "solo": false,
       "decision": "",
       "wave": 1,
       "next": "",
-      "note": "",
-      "updated": "2026-12-03T11:39:28Z",
-      "run": 62,
+      "note": "merge train 20261203_180943: G-CTRL 8284be46/67931834/31fe043e  B 1d5bf4f9/1d5bf4f9/1d5bf4f9; (b) 3/3 arms 3/3; (e) 3/3 launch same; D2 3/3; 13 tracks identical gates PASS",
+      "updated": "2026-12-03T21:37:45Z",
+      "run": 63,
       "runs": [
-        62
-      ]
+        62,
+        63
+      ],
+      "sha": "c917f57da49fddbcb8c91ed37ea6b305124b6ac1"
     },
     {
       "id": "ORACLE-ALLOWED-SET-62",
       "section": "REPLAY",
       "title": "Run 62 (ORACLE_REPEATABILITY.md @ 731a7ab36): define the replay oracle's allowed set from measured run variance (exe path string 0x00773c4c..0x00773c80, kernel32 pointer 0x00773d60, board word 0x00911f80, 0x00912b34..0x00912bd4, the I/O-driven 0x007dcc00 / 0x007dd000 records) with each entry's writer or [UNCERTAIN]; raise controls per verdict to at least 3 and re-judge this run's replay-based PROVISIONAL binds.",
-      "stage": "open",
-      "owner": "",
-      "parent": "",
-      "branch": "",
+      "stage": "merged",
+      "owner": "cmx7om2y82zyipl1bc1wxcg7t",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "orch/ORACLE-ALLOWED-SET-62",
       "worktree": "",
       "evidence": "",
       "deps": [],
@@ -24567,12 +24576,14 @@
       "decision": "",
       "wave": 1,
       "next": "",
-      "note": "",
-      "updated": "2026-12-03T11:50:55Z",
-      "run": 62,
+      "note": "merge train 20261203_213451: G-CTRL 8284be46/67931834/31fe043e  B 1d5bf4f9/1d5bf4f9/1d5bf4f9; (b) 3/3 arms 3/3; (e) 3/3 launch same; D2 3/3; 13 tracks identical gates PASS",
+      "updated": "2026-12-04T01:07:42Z",
+      "run": 63,
       "runs": [
-        62
-      ]
+        62,
+        63
+      ],
+      "sha": "63bba676c082daf15bb23cf0a42d5a09eb91dc19"
     },
     {
       "id": "RACE-TICK-SRC-005A75B0",
@@ -24647,9 +24658,9 @@
       "id": "RACE-TICK-SRC-005B1260",
       "section": "RACE",
       "title": "Run 62 end (stack @ 2c723ce15): RO_RFWAD-u1 passes 0x005aa180 and stops at the OT_TIMER call of 0x005b1260 (C2, re/match/s27/005b1260.c 63.0%, no replay). Next wall for run 63.",
-      "stage": "open",
-      "owner": "",
-      "parent": "L0-run62",
+      "stage": "done",
+      "owner": "cmx7om5792zzepl1bksqnzk53",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
       "branch": "orch/RACE-TICK-SRC-005B1260",
       "worktree": "D:\\MashedWT\\RACE-TICK-SRC-005B1260",
       "evidence": "verify/match_20261203/src5b1260/RESULT_RACE-TICK-SRC-005B1260.md",
@@ -24659,13 +24670,571 @@
       "decision": "",
       "wave": 1,
       "next": "",
-      "note": "run 62 head start on orch/RACE-TICK-SRC-005B1260 @ e4ca896e2: 63.0% -> 86.1% rw9044, old source semantically wrong (3 defects fixed). Not merged: RESULT lacks the 'not met' first line (merge bar). Run 63: continue to match or replay, then merge.",
-      "updated": "2026-12-03T14:17:43Z",
-      "run": 62,
+      "note": "run 63: byte match c397b3db4 (663 B, relocheck 19/0, promo TSV), merges via the stack orch/RACE-BIND-63 (rule 20). D: worktree D:\\MashedWT\\RACE-TICK-SRC-005B1260 locked: remove with diag.py wt-remove after the stack merges (R51, worker closed).",
+      "updated": "2026-12-03T15:27:47Z",
+      "run": 63,
       "runs": [
-        62
+        62,
+        63
+      ]
+    },
+    {
+      "id": "RACE-TICK-STACK-63",
+      "section": "RACE",
+      "title": "Run 63 stack (rule 39, branch orch/RACE-BIND-63 from 1bd70d44b): bind the 35 tick-1 functions with no exe body (TICK1-DISTANCE-62 @ d326eb381 and the endrun re-join; 0x004a3440, 0x004a5984, 0x004a2d18, 0x004773f0 have rows) plus 0x005b1260 once RACE-TICK-SRC-005B1260 lands, merge BIND-ALIAS-EXISTING-118 / LIB-ROUTE-166 first (R48), then the RFWAD scored arm on a clean object build: first completed race tick, anchor-aligned compare.",
+      "stage": "merged",
+      "owner": "cmx7om41j2zyypl1brd3ohc9t",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "orch/RACE-BIND-63",
+      "worktree": "",
+      "evidence": "",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "merge train 20261203_232847: G-CTRL 8284be46/67931834/31fe043e  B 1d5bf4f9/1d5bf4f9/1d5bf4f9; (b) 3/3 arms 3/3; (e) 3/3 launch same; D2 3/3; 13 tracks identical gates PASS",
+      "updated": "2026-12-04T02:55:31Z",
+      "run": 63,
+      "runs": [
+        63
+      ],
+      "sha": "23559c37cd3036ad9fc3b2dcad6c125e5101592a"
+    },
+    {
+      "id": "LIB-ROUTE-166",
+      "section": "RACE",
+      "title": "Run 63 kickoff item 7: library route for the 166 libid no-source race_run functions (TICK1-DISTANCE-62 race526_reconcile.tsv @ d326eb381): bind each to its vendored library body or library source built with its recorded flags (libmatch one candidate), as binder data rows (rule 1), census order. Merges before the stack sha is cut (R48).",
+      "stage": "merged",
+      "owner": "cmx7om7cs300spl1bqjeyesy9",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "orch/LIB-ROUTE-166",
+      "worktree": "C:\\Users\\maria\\Desktop\\Proyectos\\Mashed\\.worktrees\\LIB-ROUTE-166",
+      "evidence": "verify/libroute_20261203/RESULT_LIB-ROUTE-166.md",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "merge train 20261203_143534: G-CTRL 8284be46/67931834/31fe043e  B 1d5bf4f9/1d5bf4f9/1d5bf4f9; (b) 3/3 arms 3/3; (e) 3/3 launch same; D2 3/3; 13 tracks identical gates PASS",
+      "updated": "2026-12-03T18:02:28Z",
+      "run": 63,
+      "runs": [
+        63
+      ],
+      "sha": "dc19f8b2427f951edc70c1084b93e58539cab114"
+    },
+    {
+      "id": "PAD-FIRST-LINK-LAYOUT",
+      "section": "RACE",
+      "title": "Run 63 kickoff item 3: pad-first link layout. The untrapped below-pad range grew 0x0042F2FF -> 0x00441FFF in run 62, so the fail-open region grows with every bind (T2 study item 5c; UNCERTAIN_REGISTER.md:142 / :159). Lay out the object build so the trap pad sits first and no bound body lands below it; trap check on the RFWAD arm.",
+      "stage": "merged",
+      "owner": "cmx7ppc2738awpl1bkdhe6hvb",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "orch/PAD-FIRST-LINK-LAYOUT",
+      "worktree": "C:\\Users\\maria\\Desktop\\Proyectos\\Mashed\\.worktrees\\PAD-FIRST-LINK-LAYOUT",
+      "evidence": "verify/raceload_20261203/padfirst/RESULT_PAD-FIRST-LINK-LAYOUT.md",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 2,
+      "next": "",
+      "note": "merge train 20261203_143534: G-CTRL 8284be46/67931834/31fe043e  B 1d5bf4f9/1d5bf4f9/1d5bf4f9; (b) 3/3 arms 3/3; (e) 3/3 launch same; D2 3/3; 13 tracks identical gates PASS",
+      "updated": "2026-12-03T18:02:27Z",
+      "run": 63,
+      "runs": [
+        63
+      ],
+      "sha": "dc19f8b2427f951edc70c1084b93e58539cab114"
+    },
+    {
+      "id": "STANDIN-CLASS-25",
+      "section": "RACE",
+      "title": "Run 63 kickoff item 6: the 25 pre-anchor hand stand-ins by class (PLACEHOLDERS_followup.md @ b785429ad): boot pieces 7, piz FS 4 (with REPLAY-RWFS-DEVICE-ROUTE), RW-core hand bodies 11, hand menu / frame 3. Replace with matched / admitted / provisional bodies on the knob path; placeholders on path count must drop.",
+      "stage": "merged",
+      "owner": "cmx7pl7hi377apl1bv8d5rs7o",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "orch/STANDIN-CLASS-25",
+      "worktree": "C:\\Users\\maria\\Desktop\\Proyectos\\Mashed\\.worktrees\\STANDIN-CLASS-25",
+      "evidence": "verify/raceload_20261203/standin25/RESULT_STANDIN-CLASS-25.md",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 2,
+      "next": "",
+      "note": "merge train 20261203_180943: G-CTRL 8284be46/67931834/31fe043e  B 1d5bf4f9/1d5bf4f9/1d5bf4f9; (b) 3/3 arms 3/3; (e) 3/3 launch same; D2 3/3; 13 tracks identical gates PASS",
+      "updated": "2026-12-03T21:37:44Z",
+      "run": 63,
+      "runs": [
+        63
+      ],
+      "sha": "c917f57da49fddbcb8c91ed37ea6b305124b6ac1"
+    },
+    {
+      "id": "HB-BIND-LIB-IFDEF-DUP",
+      "section": "RACE",
+      "title": "Run 63 (LIB-ROUTE-166 @ 2ee4612cd, verify/libroute_20261203/RESULT): porttop_bind.py lib resolver sees two definitions of a qhull symbol under #if branches; 4 qhull libid rows refused. Tool fix (preprocess-aware resolver) then bind the 4.",
+      "stage": "open",
+      "owner": "",
+      "parent": "L0-run63",
+      "branch": "",
+      "worktree": "",
+      "evidence": "",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 3,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-03T15:33:10Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "HB-DDK-QHULL-LIB",
+      "section": "RACE",
+      "title": "Run 63 (LIB-ROUTE-166 @ 2ee4612cd): both builds link the VS2022-built qhull; the object build should link qhull-2002.1 built with the recorded DDK flags (/O2 /G5) so lib-route qhull bodies compute the original's values once a bound caller reaches them. Tool row.",
+      "stage": "open",
+      "owner": "",
+      "parent": "L0-run63",
+      "branch": "",
+      "worktree": "",
+      "evidence": "",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 3,
+      "next": "",
+      "note": "Parent ruling run 63: the 49 VS2022 qhull binds count as placeholders (class vs2022-lib) and are never C4/ADMITTED by that bind; this row moves to wave 2 of the run that sees any bound race-load/tick caller reach qhull.",
+      "updated": "2026-12-03T15:34:11Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "HB-PADFIRST-DEAD-BSS",
+      "section": "RACE",
+      "title": "Run 63 (PAD-FIRST-LINK-LAYOUT @ 82478cea4): the old 10 MB pad stays as unused .bss in exe_main.obj, so the object-build image ends 0xA00000 higher and heap pointer values move. Remove it from the object build; check the replay oracle heap-pointer pairing and the trap range are unchanged.",
+      "stage": "open",
+      "owner": "",
+      "parent": "L0-run63",
+      "branch": "",
+      "worktree": "",
+      "evidence": "",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 3,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-03T16:31:27Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "RACE-TICK-SRC-005AB090",
+      "section": "RACE",
+      "title": "Run 63 (stack orch/RACE-BIND-63 w1, display-mismatch run, re-run pending): with 0x005b1260 bound the stop moves to the OT_TIMER call of 0x005ab090 (return 000876AA). Source 85.7%, old-board replay VERDICTS.tsv:252. Raise to byte match (rank 1, rule 40) so the stack binds it C4 instead of PROVISIONAL.",
+      "stage": "done",
+      "owner": "cmx7rvemp3wpepl1bg7vfsq9s",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "orch/RACE-TICK-SRC-005AB090",
+      "worktree": "D:/MashedWT/RACE-TICK-SRC-005AB090",
+      "evidence": "verify/match_20261203/src5ab090/RESULT_RACE-TICK-SRC-005AB090.md",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "run 63: byte match 799b1821e (106 B, relocheck 3/0, promo TSV), merges via the stack orch/RACE-BIND-63 (rule 20). D: worktree D:\\MashedWT\\RACE-TICK-SRC-005AB090 locked: wt-remove after the stack merges.",
+      "updated": "2026-12-03T16:58:50Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "RACE-TICK-SRC-005AB710",
+      "section": "RACE",
+      "title": "Run 63 (stack orch/RACE-BIND-63 @ 28af589d1): with 0x005ab090 bound c4=match, its two new named stops are 0x005ab710 (C2, source re/match/s25/005ab710.c, audio-channel callback, owner of the 0x007dce08 read buffer) and 0x005ab100 (no hooks.csv row, no source). Byte match (rule 40 rank 1) both, or create + match 0x005ab100; hand to the stack.",
+      "stage": "done",
+      "owner": "cmx7tiqz3441mpl1byzkp8kjq",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "orch/RACE-TICK-SRC-005AB710",
+      "worktree": "D:/MashedWT/RACE-TICK-SRC-005AB710",
+      "evidence": "verify/match_20261203/src5ab710/RESULT_RACE-TICK-SRC-005AB710.md",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "run 63: 0x005ab710 + 0x005ab100 byte match @ 986a1a05a (promo TSV 2 rows), merges via the stack orch/RACE-BIND-63. D: worktree D:\\MashedWT\\RACE-TICK-SRC-005AB710 locked, wt-remove after stack merge.",
+      "updated": "2026-12-03T17:47:47Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "RACE-TICK-SRC-005B15E0",
+      "section": "RACE",
+      "title": "Run 63 (RACE-TICK-SRC-005AB710 @ 986a1a05a): 0x005b15e0 (2417 B, no row, best source 23.2%, a permute reached 36.0% unsaved) is the context+0x44 callback that 0x005b1260 installs (push 0x5b15e0 at 0x005b14d3); the stack's named stop. 0x005b2e70 (337 B) is the other +0x44 writer. Raise the match (L-168: no runtime debugging of a low body). Which runs on ref1 is [UNCERTAIN] until an arm.",
+      "stage": "blocked",
+      "owner": "cmx7tiqz3441mpl1byzkp8kjq",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "orch/RACE-TICK-SRC-005B15E0",
+      "worktree": "D:/MashedWT/RACE-TICK-SRC-005B15E0",
+      "evidence": "verify/match_20261203/src5b15e0/RESULT_RACE-TICK-SRC-005B15E0.md",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "parked: 0x005b15e0 at 62.7% (regs 48.5, ops 80.6) after the 60-min register-plan push; residue = register plan (orig param_3 ebp 0x005b15e2 / iVar9 edi 0x005b161b, ours param_3 edi); branch orch/RACE-TICK-SRC-005B15E0 @ 5ecf9a47f; worktree D:/MashedWT/RACE-TICK-SRC-005B15E0 kept, locked",
+      "updated": "2026-12-03T19:45:23Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "RO-PORT-BOARDWORD-911F80",
+      "section": "T2",
+      "title": "Port 0x00911f80 = 0x9 vs original 0x12 under one layout (DISPLAY5 only, DISPLAY1 detached): name the port's writer of 0x00911f80 (original FUN_004c7a70, sum over offered display formats) and its inputs; compare the enumerated mode list on both sides",
+      "stage": "open",
+      "owner": "",
+      "parent": "",
+      "branch": "",
+      "worktree": "",
+      "evidence": "verify/racetick_20261203/stack63/DISPLAY_CHECK_rule56.md (788ec500a); REF c4 18:04 orig 0x12",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-03T21:05:52Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "RACE-TICK-SRC-005B0F70",
+      "section": "T2",
+      "title": "Source + byte match for 0x005B0F70 (new stop after stack ec3f95f64: code trap via AudioTableDispatchAt8 +8 slot, 0x005b10e0 hand body); also name which bound function writes the +8 table slot",
+      "stage": "review",
+      "owner": "cmx81rtjz4srmpl1bszn5k498",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "",
+      "worktree": "",
+      "evidence": "verify/racetick_20261203/stack63/RESULT_RACE-TICK-STACK-63.md (ec3f95f64)",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "MATCHED c01c424e4 on orch/RACE-TICK-SRC-005B0F70: 0x005b0f70 BYTE-IDENTICAL relocheck OK; promotion TSV needs a binder regeneration with it (rule 20); slot writer 0x005ad0b0 @0x005ad28b [UNCERTAIN, register]",
+      "updated": "2026-12-03T21:21:33Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "RACE-TICK-SRC-004CAEA0",
+      "section": "T1",
+      "title": "Source for 0x004caea0 (stand-in device fills only slot +0xe4; [0x00771a0c] must hold the real D3D9 device before 0x00403640 on the RW-core route) -- blocks SC25_BOOT",
+      "stage": "blocked",
+      "owner": "cmx841q9a50o4pl1b2m974ngv",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "",
+      "worktree": "",
+      "evidence": "verify/raceload_20261203/standin25/RESULT_STANDIN-CLASS-25.md (ea03f6ab6)",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 2,
+      "next": "",
+      "note": "paused by L0 (re-priority to 0x00538d60): static answer and binding plan in verify/racetick_20261203/src004caea0/RESULT_RACE-TICK-SRC-004CAEA0.md on orch/RACE-TICK-SRC-004CAEA0; source already byte-identical",
+      "updated": "2026-12-03T23:52:42Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "RO-SIMRET-NAME16-RESIDUE",
+      "section": "T2",
+      "title": "First sim-return divergence 0x0060cce8: bound 0x0045de80 (+0xb4 / orig pc 0x0045def5) copies bytes after NUL of 0x00462950 stack name[16]: 0 on original, stack residue on port. Make the caller frame of 0x00462950 hold zeros there (which port body of 0x00462950 runs? matched or hand)",
+      "stage": "claimed",
+      "owner": "cmx841q9a50o4pl1b2m974ngv",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "",
+      "worktree": "",
+      "evidence": "verify/raceload_20261203/RESULT_REPLAY-SIMRETURN-COMPARE-62.md (96df33721)",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-03T23:22:27Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "RACE-TICK-SRC-0057C3A0",
+      "section": "T2",
+      "title": "Source + byte match for RW core 0x0057C3A0 (stop after stack 2716c648d at tick 301: [RWC_CORE] no body on the RW core path; missing in RwCore_Bodies.tsv)",
+      "stage": "claimed",
+      "owner": "cmx841q9a50o4pl1b2m974ngv",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "",
+      "worktree": "",
+      "evidence": "verify/racetick_20261203/stack63/RESULT_RACE-TICK-STACK-63.md (2716c648d)",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-03T22:13:27Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "HB-ORACLE-BLOCKDROP-RESWORDS",
+      "section": "T2",
+      "title": "Oracle compare drops whole blocks 0x00616000 (MASK crt-cookie 0x00616038, RULE FILEPTR 0x00616110) and 0x007d4000 (RULE HWND 0x007d4104), hiding resolution words 0x00616028/2c/0x00616114/0x007d40b0/b4/b8/0x007d4128; narrow to word-level masks so those words are compared",
+      "stage": "open",
+      "owner": "",
+      "parent": "",
+      "branch": "",
+      "worktree": "",
+      "evidence": "verify/oracle_allowed_20261203/RESULT_ORACLE-ALLOWED-SET-62.md (59c339a8d) section 5c",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-03T22:36:27Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "EQUIV-ADMIT-407BE0-DIVERGES",
+      "section": "T2",
+      "title": "0x00407be0 is ADMITTED (equiv.py EQUIV) but its body diverges in the replay at tick 302 (block 0x00896400, 0/4 controls): find whether equiv.py's proof or the inputs are wrong; ADMITTED row untouched until then",
+      "stage": "claimed",
+      "owner": "cmx7om41j2zyypl1brd3ohc9t",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "",
+      "worktree": "",
+      "evidence": "verify/oracle_allowed_20261203/RESULT_ORACLE-ALLOWED-SET-62.md (59c339a8d)",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-03T22:37:17Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "RACE-TICK-SRC-0055B080",
+      "section": "T2",
+      "title": "Byte match 0x0055b080 (next wall after 0x0057C3A0: bulk stop PortTop_BulkStop_0055b080, called by 0x0055b030 when 0x00559bc0 != 0; source 14.5%, 1047 B)",
+      "stage": "claimed",
+      "owner": "cmx841q9a50o4pl1b2m974ngv",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "",
+      "worktree": "",
+      "evidence": "verify/racetick_20261203/src0057c3a0/RESULT_RACE-TICK-SRC-0057C3A0.md (a7f632144)",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-03T22:45:36Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "HB-ORACLE-RWPAD-CLASS",
+      "section": "T2",
+      "title": "Allowed-set class for RwMatrix pad words (m[7]/m[11]/m[15]) filled from leftover stack by FUN_004c4a50 under RwMatrixRotate 0x004c4d20 (pcs 0x004c4c1c/0x004c4cf3); named-writer justification + neighbour planted test; then re-judge 0x00407be0 and 0x00538d60",
+      "stage": "open",
+      "owner": "",
+      "parent": "",
+      "branch": "",
+      "worktree": "",
+      "evidence": "verify/equivadmit407_20261203/RESULT_EQUIV-ADMIT-407BE0-DIVERGES.md (1d3f5f763)",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-03T22:50:08Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "RACE-TICK-SRC-0055B4A0",
+      "section": "T2",
+      "title": "Byte match 0x0055b4a0 (next bulk stop after 0x0055b080; called at 0x0055b13f when desc+0x48 & 2; source 50.8%, 362 B)",
+      "stage": "blocked",
+      "owner": "cmx841q9a50o4pl1b2m974ngv",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "",
+      "worktree": "",
+      "evidence": "verify/racetick_20261203/src0055b080/RESULT_RACE-TICK-SRC-0055B080.md (cea17a6c3)",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "parked: 99.2% (9 B at +0x12e, 0x0055b5d4 load placement), relocheck OK, not bound; source re/match/racetick/0055b4a0.c on orch/RACE-TICK-SRC-0055B4A0; RESULT verify/racetick_20261203/src0055b4a0/RESULT_RACE-TICK-SRC-0055B4A0.md",
+      "updated": "2026-12-03T23:21:59Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "RACE-TICK-SRC-00462950",
+      "section": "T2",
+      "title": "Byte match 0x00462950 (provisional 88.8%; residue = two count loops over 0x0088e670/0x00690478 from +0x251) so the object build links its DDK object and name[16] lands on original-written stack (fix for RO-SIMRET-NAME16-RESIDUE)",
+      "stage": "claimed",
+      "owner": "cmx841q9a50o4pl1b2m974ngv",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "",
+      "worktree": "",
+      "evidence": "verify/racetick_20261203/name16/RESULT_RO-SIMRET-NAME16-RESIDUE.md (08d1f43a2)",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "",
+      "updated": "2026-12-03T23:26:41Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "RACE-TICK-SRC-00538D60-B",
+      "section": "T2",
+      "title": "Byte match 0x00538d60 from 21.1% (re/match/rwl03/00538d60.c; frame sub esp,0x598; ray record interleaved at esp+0x258; unrolled mov copy 0x00539230..0x005392c3; residue in RESULT_RACE-TICK-SRC-00538D60-MATCH.md @389edf6ae). Race-load stop; both divergences are frame artifacts",
+      "stage": "blocked",
+      "owner": "cmx841q9a50o4pl1b2m974ngv",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "",
+      "worktree": "",
+      "evidence": "verify/racetick_20261203/src538d60_63/RESULT_RACE-TICK-SRC-00538D60-MATCH.md (389edf6ae)",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "parked: 98.1% (755/755 ins, 123 B at five instruction-order sites 0x00538d74 / 0x00538f7f / 0x00539589 / 0x00539644 / 0x00539862), likely c2 build 9178 vs 9466 (L-95); best source verify/racetick_20261203/src538d60b/wip_00538d60_b12.c on orch/RACE-TICK-SRC-00538D60-B",
+      "updated": "2026-12-04T00:37:55Z",
+      "run": 63,
+      "runs": [
+        63
+      ]
+    },
+    {
+      "id": "HB-EQUIV-X87-PUSHDEPTH",
+      "section": "T2",
+      "title": "equiv.py x87 rule (equiv.py:2305-2316) compares esp-relative operand text, so an x87 store moved across a push is never provable; add push-depth normalization behind a flag + regression over all ADMITTED/refused (only NOT-PROVEN->EQUIV push-depth flips allowed). Parent decision pending before use",
+      "stage": "merged",
+      "owner": "cmx841q9a50o4pl1b2m974ngv",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "orch/HB-EQUIV-X87-PUSHDEPTH",
+      "worktree": "",
+      "evidence": "verify/racetick_20261203/src538d60b/RESULT_RACE-TICK-SRC-00538D60-B.md (bab309a66)",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "merge train 20261204_010146: G-CTRL 8284be46/67931834/31fe043e  B 1d5bf4f9/1d5bf4f9/1d5bf4f9",
+      "updated": "2026-12-04T04:16:17Z",
+      "run": 63,
+      "runs": [
+        63
+      ],
+      "sha": "fe9970a95a160d484c9aac67a04ecd185d9ac636"
+    },
+    {
+      "id": "HB-EQUIV-FRAME-ESCAPE",
+      "section": "T2",
+      "title": "equiv.py frame-escape rule: [arg+k] loads disjoint from own frame slots when no frame address escaped on any path; own flag default off; 3 mutants; 402-row regression; caller-dead-stack assumption needs a per-function runtime witness",
+      "stage": "red-merge",
+      "owner": "cmx841q9a50o4pl1b2m974ngv",
+      "parent": "cmx7oj7wb2zbwpl1bqob4er59",
+      "branch": "orch/HB-EQUIV-FRAME-ESCAPE-r2",
+      "worktree": "",
+      "evidence": "parent decision 2026-12-03 run 63; verify/equivpd_20261203 (e1aa018c8)",
+      "deps": [],
+      "needs": [],
+      "solo": false,
+      "decision": "",
+      "wave": 1,
+      "next": "",
+      "note": "merge train 20261204_010146: union-resolve commit failed",
+      "updated": "2026-12-04T04:16:14Z",
+      "run": 63,
+      "runs": [
+        63
       ]
     }
   ],
-  "run": 62
+  "run": 63
 }
