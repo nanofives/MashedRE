@@ -345,6 +345,35 @@ def check_step_budget():
 BUDGET_CHECKS = {"show_budget": check_show_budget, "step_budget": check_step_budget}
 
 
+# HB-EQUIV-X87-PUSHDEPTH: name -> (verdict with --x87-pushdepth, NOT-PROVEN kind or None, verdict without the flag)
+PUSHDEPTH_CASES = {
+    "pd_push_cross": ("EQUIV", None, "NOT-PROVEN"),
+    "neg_pd_off4": ("NOT-PROVEN", "x87-region", "NOT-PROVEN"),
+    "neg_pd_pushslot": ("NOT-PROVEN", "x87-motion", "NOT-PROVEN"),
+}
+
+
+def check_pushdepth(name):
+    want_on, kind, want_off = PUSHDEPTH_CASES[name]
+    saved = equiv.X87_PUSHDEPTH
+    try:
+        equiv.X87_PUSHDEPTH = False
+        off = run_pair(name)
+        equiv.X87_PUSHDEPTH = True
+        on = run_pair(name)
+    finally:
+        equiv.X87_PUSHDEPTH = saved
+    ok = on["verdict"] == want_on and off["verdict"] == want_off
+    if ok and want_on == "NOT-PROVEN" and kind:
+        ok = on.get("kind") == kind
+    return ok, on, off
+
+
+def test_pushdepth():
+    bad = [n for n in PUSHDEPTH_CASES if not check_pushdepth(n)[0]]
+    assert not bad, bad
+
+
 def test_budgets():
     bad = [n for n, f in BUDGET_CHECKS.items() if not f()[0]]
     assert not bad, bad

@@ -1200,4 +1200,72 @@ neg_zxmask_b PROC
     mov dword ptr ds:[G1], edx
     ret
 neg_zxmask_b ENDP
+; HB-EQUIV-X87-PUSHDEPTH (--x87-pushdepth): an x87 store into one frame slot on either side of a push
+pd_push_cross_a PROC                    ; ours: the push first, then fstp into esp0-4 written as [esp+8]
+    sub esp, 8
+    fld dword ptr ds:[G1]
+    push esi
+    fstp dword ptr [esp+8]
+    mov eax, [esp+8]
+    mov dword ptr ds:[G2], eax
+    pop esi
+    add esp, 8
+    ret
+pd_push_cross_a ENDP
+pd_push_cross_b PROC                    ; original: fstp into esp0-4 as [esp+4], then the push
+    sub esp, 8
+    fld dword ptr ds:[G1]
+    fstp dword ptr [esp+4]
+    push esi
+    mov eax, [esp+8]
+    mov dword ptr ds:[G2], eax
+    pop esi
+    add esp, 8
+    ret
+pd_push_cross_b ENDP
+
+neg_pd_off4_a PROC                      ; mutant (i): after the push the store lands on esp0-8, 4 off the original's
+    sub esp, 8
+    fld dword ptr ds:[G1]
+    push esi
+    fstp dword ptr [esp+4]
+    mov eax, [esp+8]
+    mov dword ptr ds:[G2], eax
+    pop esi
+    add esp, 8
+    ret
+neg_pd_off4_a ENDP
+neg_pd_off4_b PROC
+    sub esp, 8
+    fld dword ptr ds:[G1]
+    fstp dword ptr [esp+4]
+    push esi
+    mov eax, [esp+8]
+    mov dword ptr ds:[G2], eax
+    pop esi
+    add esp, 8
+    ret
+neg_pd_off4_b ENDP
+
+neg_pd_pushslot_a PROC                  ; mutant (ii): a push that reads the stored slot crosses the store
+    sub esp, 8
+    fld dword ptr ds:[G1]
+    push dword ptr [esp+4]
+    fstp dword ptr [esp+8]
+    pop eax
+    mov dword ptr ds:[G2], eax
+    add esp, 8
+    ret
+neg_pd_pushslot_a ENDP
+neg_pd_pushslot_b PROC
+    sub esp, 8
+    fld dword ptr ds:[G1]
+    fstp dword ptr [esp+4]
+    push dword ptr [esp+4]
+    pop eax
+    mov dword ptr ds:[G2], eax
+    add esp, 8
+    ret
+neg_pd_pushslot_b ENDP
+
 END

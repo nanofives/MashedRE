@@ -30,6 +30,16 @@ runs after the proof: ENC, SIB, REG, ORDER, LAYOUT, COMM, plus FRAME (the proof 
 assumption A1) and VALUE-FLOW (proven, but not one of the six syntactic classes, e.g. a value kept in a register on
 one side and reloaded from its stack slot on the other). Attribution never changes a verdict.
 
+Limits next to the frame assumptions: stores into this function's own frame are dropped at return (A1', dead caller
+stack is not compared, strip_frame). x87 push depth (HB-EQUIV-X87-PUSHDEPTH, flag --x87-pushdepth, default OFF until
+approved): in an x87 region the operand `[esp+k]` names a different slot after a push, so by default an x87 store
+that sits on the other side of a `push` is never proven (the region texts differ). With the flag, an esp-based operand
+whose address on the current path is exactly esp0 + n is written as the slot esp0+n (the depth comes from the
+symbolic ESP of that path, not from the linear listing); where ESP is not esp0 + constant (join of different depths,
+alloca, unbalanced cleanup) the old text stays. Only the slot name changes: the x87 instructions must still match in
+order, and every integer instruction that crosses one (a push included) must be independent of it in memory, so a
+push that writes or reads the stored slot stays NOT-PROVEN (tests pd_push_cross, neg_pd_off4, neg_pd_pushslot).
+
 Limit (HB-ORACLE-RWPAD-CLASS, 2026-12-03): callee reads of dead caller stack are not proven; every admission needs one
 replay cross-check. The frame a body leaves behind after its return (assumption A1) is not an observable, but a later
 callee can read those bytes: 0x00407be0 (EQUIV) left other stack bytes than the original, and FUN_004c4a50 under
@@ -2139,12 +2149,15 @@ class Ctx:
                 fx = self.effects(side, st, cs)
             except NotProven:
                 fx = None
+            # HB-EQUIV-X87-PUSHDEPTH: the text is taken on the state BEFORE the instruction runs (the esp a
+            # `push [esp+k]` addresses with is the one before its own push)
+            txt = self.text(side, cs, st if X87_PUSHDEPTH else None)
             try:
                 t = self.step(side, st, cs, reg)
             except (KeyError, AssertionError, IndexError, TypeError) as e:
                 raise NotProven("unsupported", f"{side.name} {side.label(pc)}: {cs.mnemonic} {cs.op_str} ({type(e).__name__})")
             if t is None:
-                reg.texts.append(self.text(side, cs))
+                reg.texts.append(txt)
                 reg.fx.append(fx)
                 pc = nxt
                 continue
@@ -2246,8 +2259,13 @@ class Ctx:
         v = self.read(side, st, cs, op)
         return v
 
-    def text(self, side, cs):
-        """Encoding-independent text of one instruction (relocations resolved), for the x87 region rule."""
+    def text(self, side, cs, st=None):
+        """Encoding-independent text of one instruction (relocations resolved), for the x87 region rule.
+        HB-EQUIV-X87-PUSHDEPTH (--x87-pushdepth, st given): an `[esp+k]` operand (no index, no segment) whose address
+        on this path is exactly esp0 + n (n a constant: the depth is known on the path the proof is running) is
+        written as the entry-relative slot `m4[esp0-0x..]`, so the same frame slot has the same text whatever was
+        pushed in between. When the address is not esp0 + constant (a join of different depths, alloca, an
+        unbalanced call cleanup, an esp the proof lost), the old `esp+k` text stays and the rule stays textual."""
         parts = []
         for i, op in enumerate(cs.operands):
             if op.type == X.X86_OP_REG:
@@ -2257,6 +2275,12 @@ class Ctx:
                 parts.append(show(v))
             else:
                 mem = op.mem
+                if st is not None and mem.base and cs.reg_name(mem.base) == "esp" and not mem.index \
+                        and not mem.segment:
+                    n = self.esp0_slot(side, st, cs, op)
+                    if n is not None:
+                        parts.append(f"m{op.size}[esp0{n:+#x}]")
+                        continue
                 seg = (cs.reg_name(mem.segment) + ":") if mem.segment else ""
                 b = cs.reg_name(mem.base) if mem.base else ""
                 ix = (cs.reg_name(mem.index) + f"*{mem.scale}") if mem.index else ""
@@ -2273,8 +2297,31 @@ class Ctx:
                 parts.append(f"{seg}m{op.size}[" + "+".join(x for x in (b, ix, ds) if x) + "]")
         return cs.mnemonic + " " + ",".join(parts)
 
+    def esp0_slot(self, side, st, cs, op):
+        """The signed n of an esp-based operand whose address on this state is exactly esp0 + n, else None."""
+        try:
+            a = self.addr(side, st, cs, op)
+        except NotProven:
+            return None
+        d, k = to_lin(a)
+        if len(d) != 1:
+            return None
+        (x, c), = d.items()
+        if c != 1 or x.op != "s" or x.a[0] != "esp0":
+            return None
+        k &= M32
+        return k - (1 << 32) if k >= 0x80000000 else k
+
 
 X87_STRICT = False   # --x87-strict: a region with any x87 instruction must be identical text on both sides
+# HB-EQUIV-X87-PUSHDEPTH (--x87-pushdepth, default OFF until approved): esp-based operands in the x87 region texts
+# are compared as entry-relative frame slots where the path's depth is known (Ctx.text). Ordering is unchanged: the
+# x87 instructions must still be the same instructions in the same order, and an integer instruction that moves across
+# one (a `push` included) must still be independent of it by `_x87_dep`, which keeps the memory check (a push that
+# writes, or a `push [esp+k]` that reads, the slot the x87 store writes is a dependency). The one change in
+# `_x87_dep` under the flag: an x87 instruction whose esp-based operand was normalized no longer counts its read of
+# ESP (the address base) as a register dependency, because the slot it names is fixed by the normalized address.
+X87_PUSHDEPTH = False
 
 
 def _is_x87(t):
@@ -2282,13 +2329,17 @@ def _is_x87(t):
     return m.startswith("f") or m == "wait"
 
 
-def _x87_dep(fi, fx):
+def _x87_dep(fi, fx, esp_normalized=False):
     """Why integer instruction effects fi cannot cross x87 instruction effects fx (same side), or None.
-    Read-read is allowed; any write on either side that meets the other's read or write is a dependency."""
+    Read-read is allowed; any write on either side that meets the other's read or write is a dependency.
+    esp_normalized (HB-EQUIV-X87-PUSHDEPTH): the x87 instruction's esp-based operand was written as an entry-relative
+    slot, so its ESP read (address base only) is not a register dependency; its memory access is still checked."""
     if fi is None or fx is None:
         return "effects not modelled"
     ri, wi, mi = fi
     rx, wx, mx = fx
+    if esp_normalized:
+        rx = set(rx) - {"esp"}
     r = sorted((wi & (rx | wx)) | (ri & wx))
     if r:
         return "register " + "/".join(r)
@@ -2373,7 +2424,7 @@ def x87_rule(ta, tb, here, fa=None, fb=None):
                     if bt.startswith("call "):
                         raise NotProven("x87-region", f"region {here}: integer instruction `{t}` moved across "
                                                       f"barrier {b} `{bt}` (a call)")
-                    why = _x87_dep(f, bf)
+                    why = _x87_dep(f, bf, X87_PUSHDEPTH and "[esp0" in bt)
                     if why is not None:
                         raise NotProven("x87-motion", f"region {here}: `{t}` ({'ours' if side == 'A' else 'orig'}) "
                                                       f"moved across x87 instruction {b} `{bt}`: {why}")
@@ -3791,7 +3842,7 @@ def fmt(r):
 
 
 def main():
-    global RELAX_ICALL, X87_STRICT, STEP_BUDGET, TERM_CAP, SHOW_BUDGET
+    global RELAX_ICALL, X87_STRICT, X87_PUSHDEPTH, STEP_BUDGET, TERM_CAP, SHOW_BUDGET
     ap = argparse.ArgumentParser()
     ap.add_argument("src", nargs="+")
     ap.add_argument("--only", default="")
@@ -3799,6 +3850,9 @@ def main():
     ap.add_argument("--trace", action="store_true")
     ap.add_argument("--relax-icall", action="store_true")
     ap.add_argument("--x87-strict", action="store_true")
+    ap.add_argument("--x87-pushdepth", action="store_true",
+                    help="HB-EQUIV-X87-PUSHDEPTH: compare esp-based x87-region operands as entry-relative slots where "
+                         "the path's depth is known (default off until approved)")
     ap.add_argument("--max-steps", type=int, default=STEP_BUDGET,
                     help="instructions one proof run may execute; past it NOT-PROVEN budget (default %(default)s)")
     ap.add_argument("--max-terms", type=int, default=TERM_CAP,
@@ -3809,6 +3863,7 @@ def main():
     a = ap.parse_args()
     RELAX_ICALL = a.relax_icall
     X87_STRICT = a.x87_strict
+    X87_PUSHDEPTH = a.x87_pushdepth
     STEP_BUDGET, TERM_CAP, SHOW_BUDGET = a.max_steps, a.max_terms, a.show_budget
     only = {int(x, 16) for x in a.only.split(",")} if a.only else None
     allres = []
