@@ -956,6 +956,13 @@
 [],
 []
 ],
+"005b0f70": [
+"bind",
+"re/match/racepath/005b0f70.c",
+"match",
+[],
+[]
+],
 "0040e340": [
 "reuse",
 "GetLiveCarCount",

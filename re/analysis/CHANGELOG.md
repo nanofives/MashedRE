@@ -26,6 +26,9 @@ length of this header.
 Entries before 2026-06-15 live in `archive/CHANGELOG_pre20260615.md`.
 
 <!-- ENTRIES -->
+2026-12-03  0x0057c3f0  FUN_0057c3f0  (none)->C1  added (RACE-TICK-SRC-0057C3A0): destroy slot +0x14 (0x00624050) of the rwpOBJTYPEBODY record 0x0062403c that RWP37BodyCreate 0x0057c300 stores at 0x0057c31a; Ghidra-missed, extent by transient create; calls 0x0055b060; evidence: verify/racetick_20261203/src0057c3a0/RESULT_RACE-TICK-SRC-0057C3A0.md
+2026-12-03  0x0057c3a0  FUN_0057c3a0  (none)->C1  added (RACE-TICK-SRC-0057C3A0): create slot +0x10 (0x0062404c) of the rwpOBJTYPEBODY record 0x0062403c that RWP37BodyCreate 0x0057c300 stores at 0x0057c31a; Ghidra-missed, extent by transient create; calls 0x0055b030; writes 0x007dc8dc; evidence: verify/racetick_20261203/src0057c3a0/RESULT_RACE-TICK-SRC-0057C3A0.md
+2026-12-03  0x005b0f70  FUN_005b0f70  (none)->C1  added (RACE-TICK-SRC-005B0F70): table-slot target of 0x005b10e0 via the 0x005ad0b0 runtime table (static records 0x006348f0 / 0x006357e0 / 0x00636160, fn word +0x14); Ghidra-missed, extent by transient create (17 B); evidence: verify/match_20261203/src5b0f70/RESULT_RACE-TICK-SRC-005B0F70.md
 2026-12-03  0x005b1260  FUN_005b1260  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/s27/005b1260.c; evidence: verify/match_20261203/src5b1260/RESULT_RACE-TICK-SRC-005B1260.md
 2026-12-03  0x005ab710  FUN_005ab710  C2->C4  route match (L-93): byte-identical + relocheck OK, re/match/s25/005ab710.c; evidence: verify/match_20261203/src5ab710/RESULT_RACE-TICK-SRC-005AB710.md
 2026-12-03  0x005ab100  FUN_005ab100  C1->C4  route match (L-93): byte-identical + relocheck OK, re/match/s25/005ab100.c; evidence: verify/match_20261203/src5ab710/RESULT_RACE-TICK-SRC-005AB710.md
