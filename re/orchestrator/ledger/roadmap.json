@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "re/orchestrator/roadmap_seed_20261024.md verified by account2 worker 2026-10-24 + DECISIONS.md W0",
-  "updated": "2026-12-04T04:16:17Z",
+  "updated": "2026-12-04T04:18:52Z",
   "rows": [
     {
       "id": "D1-R1",
@@ -24939,7 +24939,7 @@
       "id": "RACE-TICK-SRC-005B0F70",
       "section": "T2",
       "title": "Source + byte match for 0x005B0F70 (new stop after stack ec3f95f64: code trap via AudioTableDispatchAt8 +8 slot, 0x005b10e0 hand body); also name which bound function writes the +8 table slot",
-      "stage": "review",
+      "stage": "done",
       "owner": "cmx81rtjz4srmpl1bszn5k498",
       "parent": "cmx7oj7wb2zbwpl1bqob4er59",
       "branch": "",
@@ -24951,8 +24951,8 @@
       "decision": "",
       "wave": 1,
       "next": "",
-      "note": "MATCHED c01c424e4 on orch/RACE-TICK-SRC-005B0F70: 0x005b0f70 BYTE-IDENTICAL relocheck OK; promotion TSV needs a binder regeneration with it (rule 20); slot writer 0x005ad0b0 @0x005ad28b [UNCERTAIN, register]",
-      "updated": "2026-12-03T21:21:33Z",
+      "note": "run 63: byte match c01c424e4, merged via RACE-TICK-STACK-63 (drain 3/5)",
+      "updated": "2026-12-04T04:18:52Z",
       "run": 63,
       "runs": [
         63
@@ -24985,8 +24985,8 @@
       "id": "RO-SIMRET-NAME16-RESIDUE",
       "section": "T2",
       "title": "First sim-return divergence 0x0060cce8: bound 0x0045de80 (+0xb4 / orig pc 0x0045def5) copies bytes after NUL of 0x00462950 stack name[16]: 0 on original, stack residue on port. Make the caller frame of 0x00462950 hold zeros there (which port body of 0x00462950 runs? matched or hand)",
-      "stage": "claimed",
-      "owner": "cmx841q9a50o4pl1b2m974ngv",
+      "stage": "open",
+      "owner": "",
       "parent": "cmx7oj7wb2zbwpl1bqob4er59",
       "branch": "",
       "worktree": "",
@@ -24997,8 +24997,8 @@
       "decision": "",
       "wave": 1,
       "next": "",
-      "note": "",
-      "updated": "2026-12-03T23:22:27Z",
+      "note": "run 63: cause = provisional VS2022 0x00462950 frame; fix = byte match 0x00462950 merged (drain 5). Open: confirm 0x0060cce8 = 0 at the sim return once the race reaches it (08d1f43a2)",
+      "updated": "2026-12-04T04:18:51Z",
       "run": 63,
       "runs": [
         63
@@ -25008,7 +25008,7 @@
       "id": "RACE-TICK-SRC-0057C3A0",
       "section": "T2",
       "title": "Source + byte match for RW core 0x0057C3A0 (stop after stack 2716c648d at tick 301: [RWC_CORE] no body on the RW core path; missing in RwCore_Bodies.tsv)",
-      "stage": "claimed",
+      "stage": "done",
       "owner": "cmx841q9a50o4pl1b2m974ngv",
       "parent": "cmx7oj7wb2zbwpl1bqob4er59",
       "branch": "",
@@ -25020,8 +25020,8 @@
       "decision": "",
       "wave": 1,
       "next": "",
-      "note": "",
-      "updated": "2026-12-03T22:13:27Z",
+      "note": "run 63: 0x0057c3a0 + 0x0057c3f0 byte match a7f632144, merged via stack (drain 5, 23559c37c)",
+      "updated": "2026-12-04T04:18:47Z",
       "run": 63,
       "runs": [
         63
@@ -25054,7 +25054,7 @@
       "id": "EQUIV-ADMIT-407BE0-DIVERGES",
       "section": "T2",
       "title": "0x00407be0 is ADMITTED (equiv.py EQUIV) but its body diverges in the replay at tick 302 (block 0x00896400, 0/4 controls): find whether equiv.py's proof or the inputs are wrong; ADMITTED row untouched until then",
-      "stage": "claimed",
+      "stage": "done",
       "owner": "cmx7om41j2zyypl1brd3ohc9t",
       "parent": "cmx7oj7wb2zbwpl1bqob4er59",
       "branch": "",
@@ -25066,8 +25066,8 @@
       "decision": "",
       "wave": 1,
       "next": "",
-      "note": "",
-      "updated": "2026-12-03T22:37:17Z",
+      "note": "run 63: case 2 (RwMatrix pad 0x00896548, dead stack), RESULT verify/equivadmit407_20261203 (1d3f5f763); 0x00407be0 reinstated after RWPAD re-judge (drain 4)",
+      "updated": "2026-12-04T04:18:49Z",
       "run": 63,
       "runs": [
         63
@@ -25077,7 +25077,7 @@
       "id": "RACE-TICK-SRC-0055B080",
       "section": "T2",
       "title": "Byte match 0x0055b080 (next wall after 0x0057C3A0: bulk stop PortTop_BulkStop_0055b080, called by 0x0055b030 when 0x00559bc0 != 0; source 14.5%, 1047 B)",
-      "stage": "claimed",
+      "stage": "done",
       "owner": "cmx841q9a50o4pl1b2m974ngv",
       "parent": "cmx7oj7wb2zbwpl1bqob4er59",
       "branch": "",
@@ -25089,8 +25089,8 @@
       "decision": "",
       "wave": 1,
       "next": "",
-      "note": "",
-      "updated": "2026-12-03T22:45:36Z",
+      "note": "run 63: byte match cea17a6c3, merged via stack (drain 5, 23559c37c)",
+      "updated": "2026-12-04T04:18:48Z",
       "run": 63,
       "runs": [
         63
@@ -25100,7 +25100,7 @@
       "id": "HB-ORACLE-RWPAD-CLASS",
       "section": "T2",
       "title": "Allowed-set class for RwMatrix pad words (m[7]/m[11]/m[15]) filled from leftover stack by FUN_004c4a50 under RwMatrixRotate 0x004c4d20 (pcs 0x004c4c1c/0x004c4cf3); named-writer justification + neighbour planted test; then re-judge 0x00407be0 and 0x00538d60",
-      "stage": "open",
+      "stage": "done",
       "owner": "",
       "parent": "",
       "branch": "",
@@ -25112,8 +25112,8 @@
       "decision": "",
       "wave": 1,
       "next": "",
-      "note": "",
-      "updated": "2026-12-03T22:50:08Z",
+      "note": "run 63: 3-address class merged with ORACLE-ALLOWED-SET-62 (96dc06c21, drain 4)",
+      "updated": "2026-12-04T04:18:50Z",
       "run": 63,
       "runs": [
         63
@@ -25146,7 +25146,7 @@
       "id": "RACE-TICK-SRC-00462950",
       "section": "T2",
       "title": "Byte match 0x00462950 (provisional 88.8%; residue = two count loops over 0x0088e670/0x00690478 from +0x251) so the object build links its DDK object and name[16] lands on original-written stack (fix for RO-SIMRET-NAME16-RESIDUE)",
-      "stage": "claimed",
+      "stage": "done",
       "owner": "cmx841q9a50o4pl1b2m974ngv",
       "parent": "cmx7oj7wb2zbwpl1bqob4er59",
       "branch": "",
@@ -25158,8 +25158,8 @@
       "decision": "",
       "wave": 1,
       "next": "",
-      "note": "",
-      "updated": "2026-12-03T23:26:41Z",
+      "note": "run 63: byte match 08cea490f, merged via stack (drain 5, 23559c37c)",
+      "updated": "2026-12-04T04:18:49Z",
       "run": 63,
       "runs": [
         63
