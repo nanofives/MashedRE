@@ -1,10 +1,9 @@
-not met, stop at the race-load stop of 0x00538D60 inside race tick 1 (RO_RFWAD-x6, clean 80def5651, with the 0x00462950 byte match
-folded); race ticks completed 0; anchor-aligned compare 0 of 0; full-run IDENTICAL-FOR-N 16 of 300; placeholders on path: 42; demoted
-binds bound in this exe: none (0x00407be0 waits for ORACLE 96dc06c21 to reach orch/integration; 0x00538d60 / 0x00539ec0 refused);
-0x0060cce8 = 0 at ticks 1 / 150 / 299 / 300 (the sim return is not reached); own-image data pages executable: no
+not met, stop at the race-load stop of 0x00538D60 inside race tick 1 (RO_RFWAD-x7, clean 3513e261e on orch/integration 63bba676c,
+0x00407be0 re-bound); race ticks completed 0; anchor-aligned compare 0 of 0; full-run IDENTICAL-FOR-N 16 of 300; placeholders on path: 42;
+demoted binds bound in this exe: 0x00407be0 only (0x00538d60 / 0x00539ec0 named stops); own-image data pages executable: no
 
-state: (2026-12-03 20:55) stack tip 80def5651 + records. Waiting: ORACLE merge (then drop 0x00407be0's stop_force and re-arm), and the
-routing of 0x00538d60 (its record-301/302 differences are stack residue, verify/racetick_20261203/src538d60_63/). Worktree locked.
+state: (2026-12-03 22:30) stack tip 3513e261e + records. 0x00538d60 is with the match worker (RACE-TICK-SRC-00538D60-B); fold its sha,
+re-bind, clean build, arm. Worktree locked.
 
 # RESULT RACE-TICK-STACK-63 (run 63, stack worker, orch/RACE-BIND-63)
 
@@ -229,6 +228,20 @@ No class P4 line: the stop is a code trap on a function with no source (an Opus 
   0x00462950 IDENTICAL.
 - RO_RFWAD-x6 (DISPLAY5 only, 0x007d40b0 0x780, 0x00911f80 0x12): same stop as x5 (0x00538D60 from 0x00538c80, log 667-668), 0 ticks,
   full-run 16 of 300, aligned 0 of 0. 0x0060cce8 read from the dumps: 0 at ticks 1, 150, 299, 300. Placeholders 42 (census z5).
+
+## 11. Merge of 63bba676c (drain 4), 0x00407be0 re-bound, RO_RFWAD-x7
+
+- The train bounced 71750d79c on one NEW selftest failure after the 4 promotion TSVs applied ("bulk listing ... FAIL 1 unnamed",
+  D:/MashedWT/mtrain_data/20261203_213451/merge_train.log:12 / :205). Here: merge 63bba676c (auto, no conflict); drop 0x00407be0's
+  stop_force / stop_reason (state/bulk/rules.tsv); every profile write (bulk: PortTop_00407be0.cpp back, PortTop_BulkStops.cpp);
+  moved.tsv: the 0x00407be0 move (stop -> bind, admitted) and a totals line with the post-promotion counts (match 227, replay 27,
+  admitted 1); bindings --profile bulk --rva 00407be0; sync --profile bulk (exe_sources.rsp +1: the re-created TU); refs --profile
+  raceload (PortTop_BulkRefs.cpp + the 0x00407be0 keep include). selftest --applied PASS (binder_selftest_applied_19.txt). The train's
+  unnamed line was the totals row (its counts change once the promotions apply).
+- Clean build 3513e261e: ddk c2a822fc..., VS2022 6d87c682..., IDENTICAL 2796/2974, DIFFERENT 126 (0x00407be0 back in the list: an
+  admitted 67.6% body, not a byte match), refusals 20, rva-lint NEW 0.
+- RO_RFWAD-x7 (DISPLAY5 only, 0x007d40b0 0x780, 0x00911f80 0x12): stop 0x00538D60 (log 667-668), 0 ticks, full-run 16 of 300, aligned
+  0 of 0, placeholders 42 (census z6).
 
 ## Checks run
 
