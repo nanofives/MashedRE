@@ -6,6 +6,7 @@
 #ifdef MASHED_STANDALONE
 #pragma comment(linker, "/include:_PortTop_Keep_00406370")
 #pragma comment(linker, "/include:_PortTop_Keep_00407a40")
+#pragma comment(linker, "/include:_PortTop_Keep_00407be0")
 #pragma comment(linker, "/include:_PortTop_Keep_004093b0")
 #pragma comment(linker, "/include:_PortTop_Keep_00409790")
 #pragma comment(linker, "/include:_PortTop_Keep_004098a0")
