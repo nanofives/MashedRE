@@ -393,9 +393,6 @@ since the commit named in the server manifest's label, or 1 once that build is 2
 copies on the server, and `publish.sh` wipes the previous local build first. Each release is appended to
 `log/orch/lan_releases.tsv`.
 
-## Happy info pane
-Keep `.happy/project-info.json` (the Happy right-sidebar Project Info pane) current: whenever a standing, glance-worthy fact for this folder changes (status, counts, key dates/names), proactively overwrite that JSON and bump `updatedAt`. Shape: `{ title, updatedAt, sections:[{ heading, fields:[{ label, value, kind }] }] }`, kind = text|number|date|list.
-
 ## Voice and tone (writing as Mariano)
 
 Before drafting ANY text that goes out under Mariano's name (emails, Teams messages, DMs, slide copy,

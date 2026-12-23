@@ -14,6 +14,7 @@ mechanical: diff structured draw streams, not pixels or impressions.
 |---|---|---|
 | `MASHED_DBG_DRAWSTREAM=<N|N:M>` (env, standalone) | RE | dumps every bridge Im2D draw of frontend frames N..M to `log/drawstream_re.json` (raw vert blobs + module-relative retaddrs + mirrored blend/tex state). `1` = frame 200 (BBDUMP timing). Pair with `MASHED_GOTO=<screen>`. |
 | `MASHED_SETTINGS_DEFAULTS=1` (env, standalone) | RE | ignores `mashed_re_settings.bin` and keeps the compiled settings defaults (music/sfx/insults 7/7/7, insults Manual, gamma 3, autosave On = the original's clean baseline), and suppresses the settings save so the user's file is never rewritten. Default OFF. Needed for any screen with value-dependent rows (19 sliders and insults text, 30 gamma, 32 autosave). The standalone log (`./mashed_re.log`) prints a `settings: source=...` line with the values it used, so check that the knob took. Added 2026-10-12. |
+| `MASHED_ALL_CONTROLLERS=1` (env, standalone) | RE | turns off the standalone's joystick-type filter (PLAYTEST-JOYFILTER, `Input/JoyFilter.h`, ON by default since 2026-11-27) and restores the original's controller count. The filter is a deliberate departure: the original's callback `0x00495ee0` counts every attached game controller whose CreateDevice succeeds (`0x00495f15`, increment `0x00495fcb`), while the standalone keeps only type bytes 0x14..0x17 (JOYSTICK, GAMEPAD, DRIVING, FLIGHT). A Keychron Link keyboard receiver reports as `dwDevType 0x00010318` (type 0x18, DI8DEVTYPE_1STPERSON) and is skipped. Needed for screen 4, whose row count is controllers + 1 (`0x00498510`, rows `0x004332a0`). `MASHED_ORIG_TOP=1` also disables the filter. The log prints `game controllers enumerated N, counted M, joystick filter on|off`. |
 | `re/frida/menu_draw_burst.py` | original | K consecutive frames of the original's device draw stream, raw blobs + RVA retaddr chains, nav-pushed to a screen. `--screen N --frames K`. Set `MASHED_ROOT` when running a worktree copy. |
 | `re/tools/drawlist_diff.py` | both | aligns the two streams (LCS + tolerance), classifies each divergence: MISSING / EXTRA / MISMATCH(color) / MISMATCH(moved) / MISMATCH(reordered). `--map mashedmod/build/mashed_re.map` resolves standalone retaddrs to function names. Exit 0 = GREEN. |
 | `re/tools/nav_coverage.py` | RE source | static walk of the kT* descriptor tables + ActionToScreen push map; flags table holes, dead-end actions, kind-inconsistent screens (screens of a kind where only some have `sid == N` handling — the "whole screen missing" class of items 20-25). |
@@ -32,9 +33,10 @@ py -3.12 re\frida\menu_draw_burst.py --screen S --frames 4
 
 # 2. standalone capture (MASHED_GOTO pushes at boot, skips splash/title)
 #    MASHED_SETTINGS_DEFAULTS=1 makes settings-dependent rows comparable
-$env:MASHED_GOTO="S"; $env:MASHED_DBG_DRAWSTREAM="200:203"; $env:MASHED_SETTINGS_DEFAULTS="1"
+#    MASHED_ALL_CONTROLLERS=1 counts controllers the way the original does (screen 4 rows)
+$env:MASHED_GOTO="S"; $env:MASHED_DBG_DRAWSTREAM="200:203"; $env:MASHED_SETTINGS_DEFAULTS="1"; $env:MASHED_ALL_CONTROLLERS="1"
 mashedmod\build\mashed_re.exe   # from repo root; kill after log/drawstream_re.json appears
-$env:MASHED_GOTO=$null; $env:MASHED_DBG_DRAWSTREAM=$null; $env:MASHED_SETTINGS_DEFAULTS=$null
+$env:MASHED_GOTO=$null; $env:MASHED_DBG_DRAWSTREAM=$null; $env:MASHED_SETTINGS_DEFAULTS=$null; $env:MASHED_ALL_CONTROLLERS=$null
 
 # 3. diff (font glyphs excluded: the original capture can't see its text pipe)
 py -3.12 re\tools\drawlist_diff.py log\menu_draw_burst.json log\drawstream_re.json `
