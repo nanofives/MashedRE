@@ -1,0 +1,12 @@
+exe=C:\Users\maria\Desktop\Proyectos\Mashed\verify\sea_fix_20260930\bin\mashed_re_prefix.exe
+pid=9588
+rc=0
+seconds=22.5
+MASHED_DETERMINISTIC=1
+MASHED_GOTO=6
+MASHED_MUTE=1
+MASHED_RACE_DEMO=1
+MASHED_TITLE=sea-tile acceptance pre-all 11=dump
+MASHED_TRACK_SEL=11
+MASHED_VERIFY_OUT=verify/sea_fix_20260930/pre_all/11_dump
+MASHED_WIN_POS=left-bl

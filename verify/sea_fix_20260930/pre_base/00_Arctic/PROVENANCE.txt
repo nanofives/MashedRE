@@ -1,0 +1,13 @@
+exe=C:\Users\maria\Desktop\Proyectos\Mashed\verify\sea_fix_20260930\bin\mashed_re_prefix.exe
+pid=26980
+rc=0
+seconds=22.3
+MASHED_CAM_POSE=-25.52725,4.55718,39.87078,-0.87753,0.47719,-0.04718,0.47952,0.87327,-0.08634,-0.00000,-0.09839,-0.99515
+MASHED_DETERMINISTIC=1
+MASHED_GOTO=6
+MASHED_MUTE=1
+MASHED_RACE_DEMO=1
+MASHED_TITLE=sea-tile acceptance pre-base 0=Arctic
+MASHED_TRACK_SEL=0
+MASHED_VERIFY_OUT=verify/sea_fix_20260930/pre_base/00_Arctic
+MASHED_WIN_POS=left-bl
