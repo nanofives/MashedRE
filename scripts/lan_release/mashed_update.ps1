@@ -15,7 +15,7 @@
 
 .USAGE
     Double-click update.bat, or:
-        powershell -ExecutionPolicy Bypass -File mashed_update.ps1 [-BaseUrl http://192.168.68.112:8088/mashed] [-NoPrune]
+        powershell -ExecutionPolicy Bypass -File mashed_update.ps1 [-BaseUrl http://192.168.68.117:8088/mashed] [-NoPrune]
 #>
 [CmdletBinding()]
 param(
@@ -41,8 +41,9 @@ if (Test-Path -LiteralPath (Join-Path $InstallRoot '.git')) {
     exit 1
 }
 if (-not $BaseUrl -or $BaseUrl.Count -eq 0) {
-    # the .local name on a flat LAN; the server's static IP when mDNS cannot cross a second router
-    $BaseUrl = @('http://mariano-server.local:8088/mashed', 'http://192.168.68.112:8088/mashed')
+    # the .local name on a flat LAN; the server's static IP when mDNS cannot cross a second router; last, the old
+    # server, which only relays port 8088 to mariano-server2
+    $BaseUrl = @('http://mariano-server2.local:8088/mashed', 'http://192.168.68.117:8088/mashed', 'http://mariano-server.local:8088/mashed')
 }
 $BaseUrl = @($BaseUrl | ForEach-Object { $_.TrimEnd('/') })
 

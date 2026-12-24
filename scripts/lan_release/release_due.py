@@ -24,7 +24,9 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SERVERS = ("http://mariano-server.local:8088/mashed", "http://192.168.68.112:8088/mashed")
+# mariano-server2 serves the files. The old mariano-server only relays port 8088 to it (last resort).
+SERVERS = ("http://mariano-server2.local:8088/mashed", "http://192.168.68.117:8088/mashed",
+           "http://mariano-server.local:8088/mashed")
 BUILD_PATHS = ("mashedmod",)  # what publish.sh archives and builds
 
 
